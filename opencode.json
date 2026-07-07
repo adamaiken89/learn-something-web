@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md", "PLAN.md"],
+  "references": {
+    "courses": {
+      "path": "../courses",
+      "description": "Desktop CourseReader (Electrobun). Source of all ported components, stores, pages."
+    },
+    "course-content": {
+      "path": "../course-content",
+      "description": "Course content repo. Source truth for lesson.md, quiz.yaml, syllabus.yaml. Ingested at build time."
+    }
+  },
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp/oauth",
+      "enabled": true
+    }
+  },
+  "lsp": true,
+  "plugin": ["opencode-dir"]
+}
