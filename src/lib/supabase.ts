@@ -1,6 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import type { Database } from './database.types';
-
+// Database types available in ./database.types (supabase gen types)
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
@@ -11,7 +10,7 @@ function createSupabaseClient() {
     }
     return null;
   }
-  return createClient<Database>(supabaseUrl, supabaseAnonKey, {
+  return createClient(supabaseUrl, supabaseAnonKey, {
     auth: {
       persistSession: true,
       autoRefreshToken: true,
