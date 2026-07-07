@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "renderHook creates an internal React component that calls your hook. result.current always reflects the latest return value after each render.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "12.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "rerender(newProps) re-renders the test component with updated props, triggering the hook to re-evaluate with the new prop values.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "12.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "The loading state is transient. If you only test final state, you miss bugs where the loading flag is never set (user sees no spinner, action feels unresponsive).",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "12.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Wrapping store.setState in act() triggers React's batching and re-render. After that, result.current reflects the hook's new return value based on updated store state.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "12.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "unmount() triggers all useEffect cleanup functions. After unmount, verify no side effects fire (timers, event listeners, subscriptions).",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "12.6",
@@ -91,9 +81,7 @@
     "answer": "A",
     "explanation": "Without act(), React may batch the update asynchronously. result.current might still show old state when asserted. An act() warning is also shown.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "12.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Use renderHook(() => useParams(), { wrapper: MemoryRouter }). Set MemoryRouter's initialEntries to the desired URL path. No mocking needed.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "12.8",
@@ -123,8 +109,6 @@
     "answer": "B",
     "explanation": "result.current is a ref that gets updated on each render cycle. After act() completes, React has committed the DOM update, and result.current reflects the latest hook return value.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   }
 ]

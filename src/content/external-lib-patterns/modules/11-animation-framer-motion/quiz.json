@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "motion(Component) wraps any component with motion capabilities — forwards ref, accepts motion props, preserves original component's API.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "11.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "AnimatePresence tracks children by key. When key disappears from render output, Framer Motion plays the exit animation defined on that element, then unmounts it.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "11.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "popLayout removes layout space immediately on exit, so surrounding elements animate to new positions without waiting. sync plays enter/exit simultaneously. wait plays exit then enter.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "layoutId tells Framer Motion that two separate components (e.g., thumbnail and modal image) represent same element. Position/size transitions animate smoothly instead of mount/unmount.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "useReducedMotion() reads prefers-reduced-motion media query. Wrapper conditionally renders children without motion props when user prefers reduced motion.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "11.6",
@@ -91,9 +81,7 @@
     "answer": "D",
     "explanation": "Transform and opacity are GPU-composited — they do not trigger layout or paint recalculations. Width, height, top, left all trigger layout recalc on each frame.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Same key = same element identity. Framer Motion uses layout animation (if layout prop set) to move element from old to new position. AnimatePresence is not involved in same-key swaps.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.8",
@@ -123,9 +109,7 @@
     "answer": "A",
     "explanation": "staggerChildren creates cascading delay: child 1 animates, then child 2 after staggerChildren delay, then child 3, etc. delayChildren adds initial delay before first child starts.",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "11.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Spring produces natural feel because real-world objects have mass, stiffness, and damping. Tween is predictable but can feel robotic. Inertia is for drag deceleration. Keyframes for multi-step.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "11.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "motion() requires forwarded ref for internal layout measurement, gesture detection, and scroll tracking. Without ref forwarding, motion props like layout, drag, and whileInView will not work.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

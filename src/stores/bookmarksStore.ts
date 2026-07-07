@@ -1,8 +1,8 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import { getSupabase } from '../lib/supabase';
-import type { Bookmark } from '../lib/types';
-import { showToast } from '../toast';
+import { getSupabase } from "../lib/supabase";
+import type { Bookmark } from "../lib/types";
+import { showToast } from "../toast";
 
 function key(courseId: string, moduleId: string) {
   return `${courseId}:${moduleId}`;
@@ -40,7 +40,11 @@ interface BookmarksState {
   ): Promise<void>;
   remove(id: string): Promise<void>;
   getForModule(courseId: string, moduleId: string): Bookmark[];
-  getActive(courseId: string, moduleId: string, sectionID: string | null): Bookmark | undefined;
+  getActive(
+    courseId: string,
+    moduleId: string,
+    sectionID: string | null,
+  ): Bookmark | undefined;
 }
 
 export const useBookmarksStore = create<BookmarksState>((set, get) => ({
@@ -54,15 +58,15 @@ export const useBookmarksStore = create<BookmarksState>((set, get) => ({
     set((s) => ({ loading: { ...s.loading, [k]: true } }));
     try {
       const { data } = await sb
-        .from('bookmarks')
-        .select('*')
-        .eq('course_id', courseId)
-        .eq('module_id', moduleId);
+        .from("bookmarks")
+        .select("*")
+        .eq("course_id", courseId)
+        .eq("module_id", moduleId);
       set((s) => ({
         byModule: { ...s.byModule, [k]: (data ?? []).map(rowToBookmark) },
       }));
     } catch {
-      showToast.error('toast.loadFailed');
+      showToast.error("toast.loadFailed");
       set((s) => ({ byModule: { ...s.byModule, [k]: [] } }));
     } finally {
       set((s) => ({ loading: { ...s.loading, [k]: false } }));
@@ -78,7 +82,7 @@ export const useBookmarksStore = create<BookmarksState>((set, get) => ({
       : get().byModule[k]?.find((b) => !b.sectionID);
     if (existing) {
       try {
-        await sb.from('bookmarks').delete().eq('id', existing.id);
+        await sb.from("bookmarks").delete().eq("id", existing.id);
         set((s) => ({
           byModule: {
             ...s.byModule,
@@ -86,12 +90,12 @@ export const useBookmarksStore = create<BookmarksState>((set, get) => ({
           },
         }));
       } catch {
-        showToast.error('toast.deleteFailed');
+        showToast.error("toast.deleteFailed");
       }
     } else {
       try {
         const { data, error } = await sb
-          .from('bookmarks')
+          .from("bookmarks")
           .insert({
             course_id: courseId,
             module_id: moduleId,
@@ -110,7 +114,7 @@ export const useBookmarksStore = create<BookmarksState>((set, get) => ({
           },
         }));
       } catch {
-        showToast.error('toast.saveFailed');
+        showToast.error("toast.saveFailed");
       }
     }
   },
@@ -119,7 +123,7 @@ export const useBookmarksStore = create<BookmarksState>((set, get) => ({
     const sb = getSupabase();
     if (!sb) return;
     try {
-      await sb.from('bookmarks').delete().eq('id', id);
+      await sb.from("bookmarks").delete().eq("id", id);
       set((s) => {
         const byModule = { ...s.byModule };
         for (const k of Object.keys(byModule)) {
@@ -128,7 +132,7 @@ export const useBookmarksStore = create<BookmarksState>((set, get) => ({
         return { byModule };
       });
     } catch {
-      showToast.error('toast.deleteFailed');
+      showToast.error("toast.deleteFailed");
     }
   },
 

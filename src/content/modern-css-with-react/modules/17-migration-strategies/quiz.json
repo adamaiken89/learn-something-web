@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "The strangler fig pattern grows new architecture alongside old, replacing pieces during feature work. No big-bang rewrite. Each component migrates when it's already being touched.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "17.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Never migrate a component unless touching it for a feature or bug fix. 'Style-only' migrations create work with zero user-facing value. Migrate when you add a feature.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "17.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Extract design tokens (colors, spacing, fonts) to CSS custom properties FIRST. This decouples visual values from implementation. Both old and new approaches read from the same source. Changing a value updates both systems.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "17.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Pure CSS migration tickets have no user-visible outcome. Management sees 'two sprints, zero features.' Pair migration with feature work: 'Add search bar (and convert related component to CSS Modules).'",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "17.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Old and new components coexist in the same tree. Each uses its own styling approach. CSS custom properties bridge theming. The old component reads var(--color-primary), the new component reads the same var.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "17.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Percentage of converted components is measurable and objective. 'Done by June' is a guess. Track converted/total weekly. Adjust timeline based on actual velocity, not estimates.",
     "difficulty": 1,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "17.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Start with leaf components (no children, simple styles). Low risk, fast success. Confidence builds. Complex components come later when the team is comfortable with the new approach.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "17.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "ESLint rules enforce the constraint automatically. 'No new imports from styled-components after migration start date.' Combined with code review, this prevents old-approach usage in new files.",
     "difficulty": 1,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "17.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Remove old dependencies and build config when zero imports reference them. Removing too early blocks migration. Removing too late creates confusion. Verify: zero source imports, zero CI references, zero docs.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "17.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "At 5/week for 24 weeks = 120 components in 6 months. Realistically 80-90% completion. Prioritize high-traffic components. '90% converted, no new old-style components' is a success state. Ship features alongside migration.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

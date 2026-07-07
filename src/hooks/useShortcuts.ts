@@ -1,10 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-import { SHORTCUTS, type Shortcut } from '../shortcuts';
+import { type Shortcut, SHORTCUTS } from "../shortcuts";
 
 type ShortcutHandlers = Record<string, () => void>;
 
-export function useShortcuts(scope: Shortcut['scope'], handlers: ShortcutHandlers) {
+export function useShortcuts(
+  scope: Shortcut["scope"],
+  handlers: ShortcutHandlers,
+) {
   useEffect(() => {
     const listener = (e: KeyboardEvent) => {
       const mod = e.metaKey || e.ctrlKey;
@@ -21,7 +24,7 @@ export function useShortcuts(scope: Shortcut['scope'], handlers: ShortcutHandler
         }
       }
     };
-    document.addEventListener('keydown', listener);
-    return () => document.removeEventListener('keydown', listener);
+    document.addEventListener("keydown", listener);
+    return () => document.removeEventListener("keydown", listener);
   }, [scope, handlers]);
 }

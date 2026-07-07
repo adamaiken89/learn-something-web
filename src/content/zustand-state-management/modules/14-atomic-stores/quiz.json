@@ -11,10 +11,7 @@
     "answer": "B",
     "explanation": "Atomic stores each have their own subscriber list. A change in store A never evaluates subscribers of store B. Monolithic store evaluates all selectors on every update — even those reading unrelated domains. Tree-shaking (A) is secondary; the primary win is subscription isolation.",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "comparison"
-    ]
+    "tags": ["concept", "comparison"]
   },
   {
     "id": "14.2",
@@ -28,10 +25,7 @@
     "answer": "B",
     "explanation": "Only the UI atomic store's subscribers evaluate on theme toggle. Other stores (auth, cart, products, orders, notifications) have independent subscriber lists — their selectors never run. This is the core performance win of atomic stores.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "calculation"
-    ]
+    "tags": ["scenario", "calculation"]
   },
   {
     "id": "14.3",
@@ -45,10 +39,7 @@
     "answer": "B",
     "explanation": "createSelectors generates a `useStore.use.propertyName()` for each top-level key in the store's state. Each selector extracts a single property by key, returning a stable reference. This eliminates inline object creation and unstable selectors without manual selector writing.",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "terminology"
-    ]
+    "tags": ["concept", "terminology"]
   },
   {
     "id": "14.4",
@@ -62,10 +53,7 @@
     "answer": "B",
     "explanation": "The selector creates a new `{ name, role }` object every call. Object.is compares references, not values. Token update → selector re-runs → new object → Object.is: false → re-render. Fix: use `useShallow` or extract scalar values individually.",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "scenario"
-    ]
+    "tags": ["concept", "scenario"]
   },
   {
     "id": "14.5",
@@ -79,10 +67,7 @@
     "answer": "B",
     "explanation": "useShallow is ideal for 2-3 related fields from the same store when updates are infrequent. For a single primitive, scalar selector is simpler. For deeply nested data (C), useShallow's shallow comparison is insufficient — need custom equality or deep compare. For multi-store data (D), each store gets its own selector call.",
     "difficulty": 2,
-    "tags": [
-      "application",
-      "scenario"
-    ]
+    "tags": ["application", "scenario"]
   },
   {
     "id": "14.6",
@@ -96,10 +81,7 @@
     "answer": "B",
     "explanation": "Extracting the entire `items` array subscribes to array reference changes. Adding, removing, or reordering items creates a new array reference → re-render. If component only needs length, use `useCartStore((s) => s.items.length)` — primitive number, no reference instability.",
     "difficulty": 1,
-    "tags": [
-      "concept",
-      "anti-pattern"
-    ]
+    "tags": ["concept", "anti-pattern"]
   },
   {
     "id": "14.7",
@@ -113,10 +95,7 @@
     "answer": "B",
     "explanation": "Hybrid approach: atomic stores for loosely related domains (auth, notifications, UI) — they share no state and need no cross-calls. Slices for tightly coupled domains (cart + checkout + orders) — they share order state and sequential workflows. This combines isolation benefits with coordination simplicity where needed.",
     "difficulty": 3,
-    "tags": [
-      "comparison",
-      "architecture"
-    ]
+    "tags": ["comparison", "architecture"]
   },
   {
     "id": "14.8",
@@ -130,10 +109,7 @@
     "answer": "B",
     "explanation": "Factory returns base store. Use `useProductsStore.setState` or extend the factory to accept an `extensions` callback parameter to inject domain-specific actions. Best: factory accepts `(set, get) => ({ ...base, ...extensions })`. This keeps factory reusable while allowing per-store customization.",
     "difficulty": 3,
-    "tags": [
-      "application",
-      "architecture"
-    ]
+    "tags": ["application", "architecture"]
   },
   {
     "id": "14.9",
@@ -147,10 +123,7 @@
     "answer": "B",
     "explanation": "Migrating from `useStore()` (no selector — subscribes to entire monolithic store) to `useAuthStore` (subscribes only to auth domain) eliminates re-evaluations from non-auth updates. The component now evaluates its selector only when auth store's state changes. Cart, products, UI, and orders updates are invisible.",
     "difficulty": 1,
-    "tags": [
-      "scenario",
-      "migration"
-    ]
+    "tags": ["scenario", "migration"]
   },
   {
     "id": "14.10",
@@ -164,9 +137,6 @@
     "answer": "C",
     "explanation": "Two issues: (1) if cart store is lazy-loaded and not yet initialized when logout fires, `clearCart` may not exist. (2) Subscriber runs on every auth store change (token update, user profile change), not just on logout. The guard condition `s.user === null && prev.user !== null` narrows it, but still runs selector on every auth update. Fix: check `useCartStore.getState().clearCart !== undefined` before calling, or use a dedicated event emitter.",
     "difficulty": 3,
-    "tags": [
-      "scenario",
-      "anti-pattern"
-    ]
+    "tags": ["scenario", "anti-pattern"]
   }
 ]

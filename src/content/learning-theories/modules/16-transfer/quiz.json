@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Near transfer = similar context. Far transfer = different context. Zero transfer = no application.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "16.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Surface features (apples, cars, money) hide the underlying structure (linear equation). Students don't recognize the equation.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "16.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Varied practice with diverse surface features teaches the learner to recognize the structure under different appearances.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "16.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Match between encoding and retrieval operations improves performance. Study format should match test format.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "16.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Transfer-appropriate processing: multiple-choice tests recognition, not recall. However, recall practice produces deeper learning overall — the tradeoff is worth it.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "16.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Analogy finds structural alignment between source and target domains, transferring the relational framework.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "16.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Painting and digital design have different surface features but share the structural principles of color theory.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "16.8",
@@ -123,9 +109,7 @@
     "answer": "C",
     "explanation": "Overlearning (continued practice beyond mastery) actually helps transfer. The others all impair transfer.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "16.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Comparing cases highlights shared structure and separates it from surface features — key for transfer.",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "16.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Transfer is the practical goal of learning. Knowledge that can't be used outside the study context is incomplete.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "AGENTS.md contains project conventions, testing approaches, and boundaries. Loaded automatically at session start.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "3.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "CLAUDE.md stores dynamic facts discovered during sessions. AGENTS.md is for static instructions you write upfront.",
     "difficulty": 1,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "3.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "30-50 turns or >70% context is good cadence. Too early (5 turns) is premature. Too late degrades quality.",
     "difficulty": 2,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   },
   {
     "id": "3.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Keep design decisions, rejected alternatives, file paths created, patterns established. Drop raw error traces and noise.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "3.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Patterns generalizing across projects should be elevated to custom skills. Per-project files require duplication.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "3.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Specific, actionable instructions beat vague encouragement. Name the framework, threshold, and pattern.",
     "difficulty": 1,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "3.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "AGENTS.md is authoritative static instructions. CLAUDE.md is discovered facts that may be stale.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "3.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Repeated questions indicate missing context. Add answer to AGENTS.md so every future session benefits.",
     "difficulty": 1,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "3.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Pattern elevates from session memory to project config to global skill as it proves generalizable.",
     "difficulty": 3,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   },
   {
     "id": "3.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Compress proactively before context degrades. Finish task in same session. Don't push through near-empty context.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

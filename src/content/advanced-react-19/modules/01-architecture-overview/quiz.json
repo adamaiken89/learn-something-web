@@ -11,9 +11,7 @@
     "answer": "C",
     "explanation": "React Compiler auto-memoizes components and hooks at build time. Actions handle mutations, Transitions handle priority, Server Components handle rendering location. Only the Compiler eliminates memoization boilerplate.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "User input (typing) is urgent — must respond immediately. Results fetch is a transition — can be interrupted by next keystroke. Wrapping setResults in startTransition prevents jank.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "1.3",
@@ -43,9 +39,7 @@
     "answer": "C",
     "explanation": "useActionState merges pending/error/success states into one hook. useFormStatus reads parent form state. useTransition marks non-urgent updates. useOptimistic handles instant UI updates before server confirms.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.4",
@@ -59,9 +53,7 @@
     "answer": "C",
     "explanation": "forwardRef still works in React 19. Upgrade first, then incrementally migrate with npx react-codemod update-ref-as-prop. No need to block the React 19 upgrade on forwardRef migration.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "1.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "StrictMode double-invokes reducers, initializers, and effects. This catches bugs from impure code and incorrect cleanup before they reach production. In React 19, double-invocation catches Action and Transition bugs that could cause silent data loss.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.6",
@@ -91,9 +81,7 @@
     "answer": "A",
     "explanation": "Actions (useActionState) handle form submission. Server Components + use() handle initial data loading. Transitions handle rendering priorities. External stores still needed for cross-cutting client-only state, complex derived state, and real-time data.",
     "difficulty": 3,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "1.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "The Compiler is conservative. When uncertain (cross-module boundaries, escaped values, non-primitive props from uncontrolled parents), it skips memoization rather than risk incorrect behavior. You keep manual useMemo/useCallback for those cases.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Enable Compiler module by module with the directive comment. Test each module under StrictMode. This isolates any Compiler-related issues and allows rollback per module. The Compiler is safe, but incremental rollout reduces risk surface.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "1.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Debouncing delays execution regardless of urgency. Transitions let React prioritize: urgent updates (typing) proceed immediately, transition updates can be interrupted and discarded. React manages the timeline, not a fixed delay.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "1.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Values that escape React's analysis — stored in refs, passed to imperative handles, or used with non-React interop — cannot be safely memoized by the Compiler. Functions using only props and state inside a component are analyzable. The Compiler understands setState, props, and component scope.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

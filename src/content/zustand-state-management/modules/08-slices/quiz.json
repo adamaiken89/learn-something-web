@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "A slice creator receives `set` and `get` and returns an object containing only that slice's state properties and actions. Multiple slice results are merged via spread into the final store.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "8.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Each slice creator receives the same `set`/`get`. Spreading their results merges all slices into one store object. TypeScript intersection of slice interfaces provides type safety.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "8.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "All slices share the same `get()` reference, which returns the full combined store state. Any action can read any property via `get()`. The slice type parameter lists dependencies so TypeScript validates the access.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.4",
@@ -59,9 +53,7 @@
     "answer": "C",
     "explanation": "JavaScript object spread overwrites duplicate keys. The last slice's `loading` replaces the first. This is why prefixed names (`productsLoading`, `authLoading`) or nested objects per slice are safer for common names.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Orchestrator slice centralizes cross-cutting workflows in one place. Each domain slice stays focused on its own state. Direct calls (A) create hard dependencies. Duplication (C) violates DRY. Monolithic (D) defeats slice purpose.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "8.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "One-slice-per-PR migration keeps the store working at every step. Each PR extracts a slice, spreads it, and handles cross-slice references. This avoids long-lived branches, large diffs, and regression risk.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "8.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Slice factory eliminates 90% code repetition while keeping each entity as its own slice. Each entity calls the factory with its type parameter and API base. Custom per-entity logic is added through composition or overrides.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "8.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Zustand uses `useSyncExternalStore` with reference equality on selector output. If `s.user` is the same reference, the component skips re-render — regardless of which slice triggered the update. This works identically for monolithic and sliced stores.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "The first generic parameter to `StateCreator` represents the full store type available via `get()`. When a slice reads from another slice, it must include the other slice's interface in the intersection. TypeScript validates cross-slice access at compile time.",
     "difficulty": 3,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "8.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Cross-slice `set()` is technically possible (set merges into the same store) but is an anti-pattern. It creates invisible dependencies and violates the principle that each slice controls its own state transitions. Preferred approach: call `get().logout()` from AuthSlice, which internally sets `token: null`.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

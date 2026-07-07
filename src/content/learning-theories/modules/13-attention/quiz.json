@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Attention selects what enters WM from sensory input. Without it, nothing gets encoded.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "13.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Each task switch requires disengagement, context loading, and inhibition — cognitive costs that reduce productivity.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "13.3",
@@ -43,9 +39,7 @@
     "answer": "C",
     "explanation": "The switch cost (reloading task context, inhibiting prior task) far exceeds the interruption duration.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "13.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Sleep is the primary restorative for attention. Naps and nature exposure also help. Willpower is not restorative.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "13.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Attention depletes with use. After 60-90 minutes, encoding efficiency drops sharply. Breaks restore capacity.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "13.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Acceptance + return is most efficient. Frustration activates emotional circuits, consuming additional WM capacity.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "13.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Smartphone presence alone creates an attentional cost — the brain suppresses the impulse to check, consuming WM resources.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "13.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Learners are poor judges of encoding effectiveness. Background dialogue competes for phonological loop — learning is impaired even if it doesn't feel like it.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "13.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Timer creates focus urgency. Short interval is sustainable. Breaks restore WM. Interruptions postponed to break.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "13.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Environmental changes (remove phone) are more effective than willpower-based strategies (resist phone). Design > willpower.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   }
 ]

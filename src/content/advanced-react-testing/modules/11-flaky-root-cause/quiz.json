@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Most flaky tests are timing-related: elements not rendered when assertion runs, async calls not resolved. Using findBy and waitFor instead of arbitrary timeouts fixes most cases.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "findBy queries wait for elements to appear. They adapt to timing variations. Arbitrary setTimeout assumes a fixed time, which varies between machines and CI.",
     "difficulty": 1,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "11.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Zustand stores are singletons. Test A's state persists into Test B. Reset all stores in afterEach to prevent leakage.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.4",
@@ -59,9 +53,7 @@
     "answer": "A",
     "explanation": "CI machines have different performance characteristics. A timing assumption that works locally (element renders in 200ms) may fail on slower CI. Use findBy for adaptive waits.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "11.5",
@@ -75,9 +67,7 @@
     "answer": "A",
     "explanation": "Tests that pass in isolation but fail in a suite almost always have shared state pollution. Another test modifies a store, module mock, or global that this test depends on.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "11.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "act() warnings mean a state update (setState, effect) fired outside act()'s batching. React may have unflushed renders. The test might pass today but flake when timing changes.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.7",
@@ -107,8 +95,6 @@
     "answer": "B",
     "explanation": "act() warnings signal timing instability. Fixing them prevents future flakiness. The most common fix: use `await screen.findByText()` instead of `screen.getByText()` to wait for state updates.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

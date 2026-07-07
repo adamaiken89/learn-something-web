@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Concrete scenario before abstract definition. Problem → motivation → concept.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "17.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "WM capacity limits how much new information can be processed simultaneously. More concepts = overload = no encoding.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "17.3",
@@ -43,9 +39,7 @@
     "answer": "C",
     "explanation": "Generation forces full retrieval with no cues — the strongest encoding mechanism.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "17.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Error-driven learning: immediate feedback strengthens the error-correction link.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "17.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Most content is passive (text to read). Active engagement (cloze, predict, generate) is rare but critical for learning.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "17.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Starts with abstract definition. Better: 'You run an online store. Customer orders arrive every minute. You need to store and query them...'",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "17.7",
@@ -107,9 +95,7 @@
     "answer": "C",
     "explanation": "Tables reveal structural relationships (similarities and differences) visually.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "17.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Prediction → outcome → gap (or match) = prediction error signal, which drives learning.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "17.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Copying is shallow encoding. Better: close book, recall from memory, check, fill gaps.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "17.10",
@@ -155,8 +137,6 @@
     "answer": "C",
     "explanation": "Error-spotting presents a plausible wrong solution — learner detects the error, which forces model comparison and update.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   }
 ]

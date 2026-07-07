@@ -11,11 +11,7 @@
     "answer": "B",
     "explanation": "TEY = 3% / (1 - 0.40 - 0.05) = 3% / 0.55 = 5.45%",
     "difficulty": 2,
-    "tags": [
-      "private bank",
-      "tax",
-      "calculation"
-    ]
+    "tags": ["private bank", "tax", "calculation"]
   },
   {
     "id": "19.2",
@@ -29,11 +25,7 @@
     "answer": "B",
     "explanation": "Corporate bonds fully taxable; best in tax-deferred accounts. Munis tax-exempt, better in taxable accounts.",
     "difficulty": 2,
-    "tags": [
-      "private bank",
-      "tax",
-      "allocation"
-    ]
+    "tags": ["private bank", "tax", "allocation"]
   },
   {
     "id": "19.3",
@@ -47,11 +39,7 @@
     "answer": "D",
     "explanation": "Treasuries are highest quality collateral, typically 90-95% LTV in securities-based lending.",
     "difficulty": 1,
-    "tags": [
-      "private bank",
-      "lending",
-      "LTV"
-    ]
+    "tags": ["private bank", "lending", "LTV"]
   },
   {
     "id": "19.4",
@@ -65,10 +53,7 @@
     "answer": "B",
     "explanation": "Zero-coupon bond purchased at discount, matures at par = principal guarantee. Remainder invested in options.",
     "difficulty": 2,
-    "tags": [
-      "private bank",
-      "structured products"
-    ]
+    "tags": ["private bank", "structured products"]
   },
   {
     "id": "19.5",
@@ -82,10 +67,7 @@
     "answer": "C",
     "explanation": "Mass affluent clients typically access bonds via funds/ETFs for cost-effective diversification.",
     "difficulty": 1,
-    "tags": [
-      "private bank",
-      "segmentation"
-    ]
+    "tags": ["private bank", "segmentation"]
   },
   {
     "id": "19.6",
@@ -99,11 +81,7 @@
     "answer": "B",
     "explanation": "Wash sale rule: cannot repurchase substantially identical security 30 days before or after sale at loss.",
     "difficulty": 2,
-    "tags": [
-      "private bank",
-      "tax",
-      "harvesting"
-    ]
+    "tags": ["private bank", "tax", "harvesting"]
   },
   {
     "id": "19.7",
@@ -117,11 +95,7 @@
     "answer": "B",
     "explanation": "Private bank bond portfolio loan typically offers lower rates (SOFR + small spread) than margin loans, with customized terms.",
     "difficulty": 2,
-    "tags": [
-      "private bank",
-      "lending",
-      "margin"
-    ]
+    "tags": ["private bank", "lending", "margin"]
   },
   {
     "id": "19.8",
@@ -135,11 +109,7 @@
     "answer": "B",
     "explanation": "I Bonds offer inflation protection with tax-deferred interest, ideal for taxable accounts. TIPS create phantom income (tax on inflation adjustment).",
     "difficulty": 3,
-    "tags": [
-      "private bank",
-      "inflation",
-      "tax"
-    ]
+    "tags": ["private bank", "inflation", "tax"]
   },
   {
     "id": "19.9",
@@ -153,11 +123,7 @@
     "answer": "B",
     "explanation": "Rule 144A bonds are private placements sold to QIBs, offering access to issues not available in public markets.",
     "difficulty": 2,
-    "tags": [
-      "private bank",
-      "UHNW",
-      "private placements"
-    ]
+    "tags": ["private bank", "UHNW", "private placements"]
   },
   {
     "id": "19.10",
@@ -171,10 +137,6 @@
     "answer": "B",
     "explanation": "Multi-jurisdiction clients trigger cross-border reporting obligations (FATCA, CRS) and each jurisdiction's suitability/advisory rules.",
     "difficulty": 2,
-    "tags": [
-      "private bank",
-      "cross-border",
-      "regulation"
-    ]
+    "tags": ["private bank", "cross-border", "regulation"]
   }
 ]

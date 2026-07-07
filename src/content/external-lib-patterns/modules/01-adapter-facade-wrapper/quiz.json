@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Adapter converts interface A to interface B so consumers depend on target interface. Facade simplifies complex subsystem. Wrapper composes component with app defaults. Decorator extends behavior.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.2",
@@ -27,9 +25,7 @@
     "answer": "A",
     "explanation": "Adapter converts each library's API to common IChart interface. Facade would hide too much. Wrapper per chart type duplicates effort. No abstraction makes migration impossible.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "1.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Thin wrapper passes all props unchanged — adds indirection without value. Defaults, constraints, and escape hatches are useful additions. Usage count does not determine thickness.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "De-facto standards with near-zero migration probability (React, TypeScript) do not need wrapping. Libraries with broad usage, complex lifecycle, or potential replacement candidates should be wrapped.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "1.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Documenting and tracking escape hatch usage is pragmatic. Removing it hurts power users. Proxying/logging adds complexity. Dev-only breaks production edge cases.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.6",
@@ -91,9 +81,7 @@
     "answer": "C",
     "explanation": "Abstraction pays off when library has realistic replacement candidates AND broad usage. Single-file usage: refactor when migration happens. Simple libs: direct dependency fine.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Leaky abstraction exposes library-specific concepts to consumers. FreezeColumns is AG Grid concept. Clean abstraction would expose 'columns: { frozen: boolean }' or similar app-level concept.",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Adding abstraction during migration is reactive — you build interface based on old library's quirks instead of clean domain interface. Create abstraction when library usage stabilizes.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Facade provides simplified view of complex subsystem (reducing surface area). Adapter converts one interface to another (preserving intent, changing shape). Both are structural patterns with different intents.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "God abstraction tries to cover every library's capabilities in one component. Better: adapter per library (each implements IChart interface). Simpler, testable, independently migratable.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   }
 ]

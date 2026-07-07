@@ -1,11 +1,14 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface PageContentProps {
   children: ReactNode;
   className?: string;
 }
 
-export default function PageContent({ children, className = '' }: PageContentProps) {
+export default function PageContent({
+  children,
+  className = "",
+}: PageContentProps) {
   return (
     <main
       data-testid="page-content"

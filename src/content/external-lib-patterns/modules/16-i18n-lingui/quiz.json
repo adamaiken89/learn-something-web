@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "<Plural> is Lingui's ICU plural component. It handles count-based text selection with one/other (and few/many for Slavic languages).",
     "difficulty": 1,
-    "tags": [
-      "syntax"
-    ]
+    "tags": ["syntax"]
   },
   {
     "id": "16.2",
@@ -27,9 +25,7 @@
     "answer": "A",
     "explanation": "Babel macros remove ICU parser from bundle. Application ships only compiled messages. Runtime approaches (react-i18next) include parser in bundle.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "16.3",
@@ -43,9 +39,7 @@
     "answer": "A",
     "explanation": "`lingui compile --typescript` generates .d.ts type declaration files alongside compiled catalogs, enabling autocomplete for message IDs.",
     "difficulty": 1,
-    "tags": [
-      "cli"
-    ]
+    "tags": ["cli"]
   },
   {
     "id": "16.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "`i18n.load(locale, messages)` loads catalog. `i18n.activate(locale)` sets active locale and triggers re-render via I18nProvider.",
     "difficulty": 1,
-    "tags": [
-      "api"
-    ]
+    "tags": ["api"]
   },
   {
     "id": "16.5",
@@ -75,9 +67,7 @@
     "answer": "A",
     "explanation": "`#` in ICU plural forms is replaced with the numeric value of the count argument. `{count, plural, one {# file} other {# files}}` with count=1 renders '1 file'.",
     "difficulty": 2,
-    "tags": [
-      "icu"
-    ]
+    "tags": ["icu"]
   },
   {
     "id": "16.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Macros operate on AST at compile time. Static template literal `msg`Hello ${name}`` is analyzable. Dynamic variable `msg(someVar)` cannot be extracted. Always use template literals.",
     "difficulty": 2,
-    "tags": [
-      "macro"
-    ]
+    "tags": ["macro"]
   },
   {
     "id": "16.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "`<Select value={gender} male=\"He\" female=\"She\" other=\"They\" />` handles gender-based text. ICU select format supports arbitrary category values.",
     "difficulty": 2,
-    "tags": [
-      "syntax"
-    ]
+    "tags": ["syntax"]
   },
   {
     "id": "16.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Dynamic import keeps locale catalogs in separate chunks. Only active locale's catalog loaded. `i18n.load(locale, messages)` after import.",
     "difficulty": 2,
-    "tags": [
-      "pattern"
-    ]
+    "tags": ["pattern"]
   },
   {
     "id": "16.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Runtime key resolution allows dynamic translation keys from CMS. Lingui requires rebuild for new messages. For CMS-driven multilingual apps, react-i18next flexibility wins.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "16.10",
@@ -155,8 +137,6 @@
     "answer": "C",
     "explanation": "Lingui embeds source message strings as fallback. Missing translation renders the source code message. No blank UI or runtime error — graceful degradation.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

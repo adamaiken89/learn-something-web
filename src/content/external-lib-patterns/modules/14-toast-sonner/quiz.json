@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Place <Toaster /> once at app root (App.tsx, layout.tsx). All toast.success/error/info calls render into this Toaster. Position, styling, expand mode configured here.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "14.2",
@@ -27,9 +25,7 @@
     "answer": "A",
     "explanation": "toast.promise returns a promise that resolves with the toast ID string/number. The original promise runs in parallel — the function does not await it.",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "14.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Typed helpers centralize toast configuration: error toasts get longer duration, all toasts get consistent action button styling, dismissible behavior is standardized. Changing app-wide behavior changes one file.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Default stacking: newest on top, older below. visibleToasts (default 3) limits simultaneous display. Excess queue until dismissal. Expand mode shows full content stacks.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "14.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Expanded mode shows toast content in full vertical layout. Good for: error details, multiple action buttons, rich content. Stacked mode better for high-frequency updates.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "14.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Pass existing toast ID to toast.success/error/info to update content. Pattern: const id = toast.loading('Uploading...'); later toast.success('Done', { id }). Updating dismisses loading and shows success.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "14.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Call toast from client component. Server action returns result object. Client useEffect watches state changes and calls appropriate toast helper. toast itself is client-side only.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "14.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "toast.custom() accepts render function. Receives toast ID as argument for custom dismiss behavior. Used for complex layouts with buttons, icons, and formatted text.",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "14.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Sonner exposes CSS custom properties on the Toaster element. Override: --sonner-normal-bg, --sonner-normal-text, --sonner-success-bg, --sonner-error-bg, --sonner-radius, etc.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Errors need longer duration because user must read and understand failure. Action button (Retry, Undo) increases duration further. Success toasts disappear faster — positive feedback is lightweight.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

@@ -116,12 +116,23 @@ export interface CompletedModule {
   completedAt: string;
 }
 
+export interface SearchResult {
+  type: "lesson" | "note" | "highlight";
+  courseID: string;
+  courseName: string;
+  moduleID: string;
+  moduleName: string;
+  sectionID?: string;
+  sectionTitle?: string;
+  snippet: string;
+}
+
 export interface StudySession {
   date: string;
   courseID: string;
   moduleID: string;
   durationMinutes: number;
-  type: 'reading' | 'quiz' | 'review';
+  type: "reading" | "quiz" | "review";
   score?: number;
   total?: number;
 }

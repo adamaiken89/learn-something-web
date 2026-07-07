@@ -1,9 +1,9 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import { getSupabase } from '../lib/supabase';
-import { performReview, toggleStar } from '../lib/srs';
-import type { SRSCard, SRSDeck, QuizQuestion } from '../lib/types';
-import { showToast } from '../toast';
+import { performReview, toggleStar } from "../lib/srs";
+import { getSupabase } from "../lib/supabase";
+import type { QuizQuestion, SRSCard, SRSDeck } from "../lib/types";
+import { showToast } from "../toast";
 
 interface SRSState {
   decks: Record<string, SRSDeck>;
@@ -11,7 +11,11 @@ interface SRSState {
   loadDeck(courseId: string): Promise<void>;
   reviewCard(courseId: string, cardId: string, correct: boolean): Promise<void>;
   toggleStarCard(courseId: string, cardId: string): Promise<void>;
-  createCard(courseId: string, moduleId: string, question: QuizQuestion): Promise<void>;
+  createCard(
+    courseId: string,
+    moduleId: string,
+    question: QuizQuestion,
+  ): Promise<void>;
 }
 
 function rowToCard(row: {
@@ -32,11 +36,11 @@ function rowToCard(row: {
   return {
     id: row.id,
     questionId: row.id,
-    moduleId: row.module_id ?? '',
-    courseId: '',
+    moduleId: row.module_id ?? "",
+    courseId: "",
     question: row.front,
     answer: row.back,
-    explanation: '',
+    explanation: "",
     easeFactor: row.ease,
     interval: row.interval,
     repetitions: row.repetitions,
@@ -76,17 +80,17 @@ export const useSRSStore = create<SRSState>((set, get) => ({
     set((s) => ({ loading: { ...s.loading, [courseId]: true } }));
     try {
       const { data: deckData } = await sb
-        .from('srs_decks')
-        .select('id')
-        .eq('course_id', courseId)
+        .from("srs_decks")
+        .select("id")
+        .eq("course_id", courseId)
         .maybeSingle();
 
       let deckId: string;
       if (!deckData) {
         const { data: newDeck, error: createError } = await sb
-          .from('srs_decks')
+          .from("srs_decks")
           .insert({ course_id: courseId, name: courseId })
-          .select('id')
+          .select("id")
           .single();
         if (createError) throw createError;
         deckId = newDeck.id;
@@ -95,9 +99,9 @@ export const useSRSStore = create<SRSState>((set, get) => ({
       }
 
       const { data: cards } = await sb
-        .from('srs_cards')
-        .select('*')
-        .eq('deck_id', deckId);
+        .from("srs_cards")
+        .select("*")
+        .eq("deck_id", deckId);
 
       const cardMap: Record<string, SRSCard> = {};
       for (const row of cards ?? []) {
@@ -110,7 +114,7 @@ export const useSRSStore = create<SRSState>((set, get) => ({
         decks: { ...s.decks, [courseId]: { cards: cardMap } },
       }));
     } catch {
-      showToast.error('toast.loadFailed');
+      showToast.error("toast.loadFailed");
     } finally {
       set((s) => ({ loading: { ...s.loading, [courseId]: false } }));
     }
@@ -137,7 +141,7 @@ export const useSRSStore = create<SRSState>((set, get) => ({
 
     try {
       const { error } = await sb
-        .from('srs_cards')
+        .from("srs_cards")
         .update({
           ease: updated.easeFactor,
           interval: updated.interval,
@@ -147,10 +151,10 @@ export const useSRSStore = create<SRSState>((set, get) => ({
           stability: updated.stability ?? 0,
           difficulty: updated.difficulty ?? 0.5,
         })
-        .eq('id', cardId);
+        .eq("id", cardId);
       if (error) throw error;
     } catch {
-      showToast.error('toast.saveFailed');
+      showToast.error("toast.saveFailed");
     }
   },
 
@@ -167,9 +171,12 @@ export const useSRSStore = create<SRSState>((set, get) => ({
 
     try {
       const card = updatedDeck.cards[cardId];
-      await sb.from('srs_cards').update({ starred: card.isStarred }).eq('id', cardId);
+      await sb
+        .from("srs_cards")
+        .update({ starred: card.isStarred })
+        .eq("id", cardId);
     } catch {
-      showToast.error('toast.saveFailed');
+      showToast.error("toast.saveFailed");
     }
   },
 
@@ -178,9 +185,9 @@ export const useSRSStore = create<SRSState>((set, get) => ({
     if (!sb) return;
     try {
       const { data: deckData } = await sb
-        .from('srs_decks')
-        .select('id')
-        .eq('course_id', courseId)
+        .from("srs_decks")
+        .select("id")
+        .eq("course_id", courseId)
         .maybeSingle();
       const deckId = deckData?.id;
       if (!deckId) return;
@@ -191,7 +198,7 @@ export const useSRSStore = create<SRSState>((set, get) => ({
         moduleId,
         courseId,
         question: question.question,
-        answer: `${question.answer}. ${question.options[question.answer] || ''}`,
+        answer: `${question.answer}. ${question.options[question.answer] || ""}`,
         explanation: question.explanation,
         easeFactor: 2.5,
         interval: 0,
@@ -202,7 +209,7 @@ export const useSRSStore = create<SRSState>((set, get) => ({
       };
 
       const { data, error } = await sb
-        .from('srs_cards')
+        .from("srs_cards")
         .insert(cardToRow(card, deckId))
         .select()
         .single();
@@ -216,12 +223,15 @@ export const useSRSStore = create<SRSState>((set, get) => ({
         decks: {
           ...s.decks,
           [courseId]: {
-            cards: { ...(s.decks[courseId]?.cards ?? {}), [savedCard.id]: savedCard },
+            cards: {
+              ...(s.decks[courseId]?.cards ?? {}),
+              [savedCard.id]: savedCard,
+            },
           },
         },
       }));
     } catch {
-      showToast.error('toast.saveFailed');
+      showToast.error("toast.saveFailed");
     }
   },
 }));

@@ -1,8 +1,8 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import { getSupabase } from '../lib/supabase';
-import type { Highlight } from '../lib/types';
-import { showToast } from '../toast';
+import { getSupabase } from "../lib/supabase";
+import type { Highlight } from "../lib/types";
+import { showToast } from "../toast";
 
 function key(courseId: string, moduleId: string) {
   return `${courseId}:${moduleId}`;
@@ -57,27 +57,34 @@ export const useHighlightsStore = create<HighlightsState>((set, get) => ({
     set((s) => ({ loading: { ...s.loading, [k]: true } }));
     try {
       const { data } = await sb
-        .from('highlights')
-        .select('*')
-        .eq('course_id', courseId)
-        .eq('module_id', moduleId);
+        .from("highlights")
+        .select("*")
+        .eq("course_id", courseId)
+        .eq("module_id", moduleId);
       set((s) => ({
         byModule: { ...s.byModule, [k]: (data ?? []).map(rowToHighlight) },
       }));
     } catch {
-      showToast.error('toast.loadFailed');
+      showToast.error("toast.loadFailed");
       set((s) => ({ byModule: { ...s.byModule, [k]: [] } }));
     } finally {
       set((s) => ({ loading: { ...s.loading, [k]: false } }));
     }
   },
 
-  add: async (courseId, moduleId, text, color, startOffset = 0, endOffset = 0) => {
+  add: async (
+    courseId,
+    moduleId,
+    text,
+    color,
+    startOffset = 0,
+    endOffset = 0,
+  ) => {
     const sb = getSupabase();
     if (!sb) return;
     try {
       const { data, error } = await sb
-        .from('highlights')
+        .from("highlights")
         .insert({
           course_id: courseId,
           module_id: moduleId,
@@ -103,7 +110,7 @@ export const useHighlightsStore = create<HighlightsState>((set, get) => ({
         return { byModule: { ...s.byModule, [k]: [...existing, highlight] } };
       });
     } catch {
-      showToast.error('toast.saveFailed');
+      showToast.error("toast.saveFailed");
     }
   },
 
@@ -111,7 +118,7 @@ export const useHighlightsStore = create<HighlightsState>((set, get) => ({
     const sb = getSupabase();
     if (!sb) return;
     try {
-      await sb.from('highlights').delete().eq('id', id);
+      await sb.from("highlights").delete().eq("id", id);
       set((s) => {
         const byModule = { ...s.byModule };
         for (const k of Object.keys(byModule)) {
@@ -120,7 +127,7 @@ export const useHighlightsStore = create<HighlightsState>((set, get) => ({
         return { byModule };
       });
     } catch {
-      showToast.error('toast.deleteFailed');
+      showToast.error("toast.deleteFailed");
     }
   },
 

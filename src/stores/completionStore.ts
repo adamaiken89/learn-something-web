@@ -1,15 +1,18 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import { getSupabase } from '../lib/supabase';
-import { logger } from '../logger';
-import { showToast } from '../toast';
+import { getSupabase } from "../lib/supabase";
+import { logger } from "../logger";
+import { showToast } from "../toast";
 
 function key(courseId: string, moduleId: string) {
   return `${courseId}:${moduleId}`;
 }
 
-export function countCompleted(completed: Record<string, boolean>, courseId: string): number {
-  const prefix = courseId + ':';
+export function countCompleted(
+  completed: Record<string, boolean>,
+  courseId: string,
+): number {
+  const prefix = courseId + ":";
   let n = 0;
   for (const [k, v] of Object.entries(completed)) {
     if (k.startsWith(prefix) && v) n++;
@@ -30,7 +33,11 @@ interface CompletionState {
   toggle(courseId: string, moduleId: string): Promise<void>;
   get(courseId: string, moduleId: string): boolean;
   getProgress(courseId: string): { completed: number; total: number };
-  setOptimisticCompleted(courseId: string, moduleId: string, value: boolean): void;
+  setOptimisticCompleted(
+    courseId: string,
+    moduleId: string,
+    value: boolean,
+  ): void;
   clearOptimisticCompleted(courseId: string, moduleId: string): void;
   getEffectiveCompleted(courseId: string, moduleId: string): boolean;
 }
@@ -48,14 +55,16 @@ export const useCompletionStore = create<CompletionState>((set, get) => ({
     const k = key(courseId, moduleId);
     try {
       const { data } = await sb
-        .from('user_progress')
-        .select('completed')
-        .eq('course_id', courseId)
-        .eq('module_id', moduleId)
+        .from("user_progress")
+        .select("completed")
+        .eq("course_id", courseId)
+        .eq("module_id", moduleId)
         .maybeSingle();
-      set((s) => ({ completed: { ...s.completed, [k]: data?.completed ?? false } }));
+      set((s) => ({
+        completed: { ...s.completed, [k]: data?.completed ?? false },
+      }));
     } catch {
-      showToast.error('toast.loadFailed');
+      showToast.error("toast.loadFailed");
     }
   },
 
@@ -65,9 +74,9 @@ export const useCompletionStore = create<CompletionState>((set, get) => ({
     set((s) => ({ loading: { ...s.loading, [courseId]: true } }));
     try {
       const { data } = await sb
-        .from('user_progress')
-        .select('module_id, completed')
-        .eq('course_id', courseId);
+        .from("user_progress")
+        .select("module_id, completed")
+        .eq("course_id", courseId);
       set((s) => {
         const completed = { ...s.completed };
         for (const row of data ?? []) {
@@ -76,7 +85,7 @@ export const useCompletionStore = create<CompletionState>((set, get) => ({
         return { completed };
       });
     } catch {
-      showToast.error('toast.loadFailed');
+      showToast.error("toast.loadFailed");
     } finally {
       set((s) => ({ loading: { ...s.loading, [courseId]: false } }));
     }
@@ -87,9 +96,9 @@ export const useCompletionStore = create<CompletionState>((set, get) => ({
     if (!sb) return;
     try {
       const { data } = await sb
-        .from('user_progress')
-        .select('module_id, completed')
-        .eq('course_id', courseId);
+        .from("user_progress")
+        .select("module_id, completed")
+        .eq("course_id", courseId);
       set((s) => {
         const completed = { ...s.completed };
         for (const row of data ?? []) {
@@ -98,7 +107,7 @@ export const useCompletionStore = create<CompletionState>((set, get) => ({
         return { completed };
       });
     } catch {
-      showToast.error('toast.loadFailed');
+      showToast.error("toast.loadFailed");
     }
   },
 
@@ -108,9 +117,9 @@ export const useCompletionStore = create<CompletionState>((set, get) => ({
     if (!sb) return;
     try {
       const { data } = await sb
-        .from('user_progress')
-        .select('course_id, module_id, completed')
-        .in('course_id', courseIds);
+        .from("user_progress")
+        .select("course_id, module_id, completed")
+        .in("course_id", courseIds);
       set((s) => {
         const completed = { ...s.completed };
         for (const row of data ?? []) {
@@ -133,22 +142,22 @@ export const useCompletionStore = create<CompletionState>((set, get) => ({
     const k = key(courseId, moduleId);
     const current = get().completed[k] ?? false;
     try {
-      const { error } = await sb.from('user_progress').upsert(
+      const { error } = await sb.from("user_progress").upsert(
         {
           course_id: courseId,
           module_id: moduleId,
           completed: !current,
           completed_at: !current ? new Date().toISOString() : null,
         },
-        { onConflict: 'user_id,course_id,module_id' },
+        { onConflict: "user_id,course_id,module_id" },
       );
       if (error) throw error;
       set((s) => ({ completed: { ...s.completed, [k]: !current } }));
       if (!current) {
-        logger.info({ courseId, moduleId }, 'Module completed');
+        logger.info({ courseId, moduleId }, "Module completed");
       }
     } catch {
-      showToast.error('toast.loadFailed');
+      showToast.error("toast.loadFailed");
     }
   },
 
@@ -165,7 +174,9 @@ export const useCompletionStore = create<CompletionState>((set, get) => ({
 
   setOptimisticCompleted: (courseId, moduleId, value) => {
     const k = key(courseId, moduleId);
-    set((s) => ({ optimisticCompleted: { ...s.optimisticCompleted, [k]: value } }));
+    set((s) => ({
+      optimisticCompleted: { ...s.optimisticCompleted, [k]: value },
+    }));
   },
 
   clearOptimisticCompleted: (courseId, moduleId) => {

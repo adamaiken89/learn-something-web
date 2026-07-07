@@ -1,31 +1,31 @@
 export interface Shortcut {
   key: string;
   id: string;
-  scope: 'global' | 'lesson' | 'lessonToolbar';
+  scope: "global" | "lesson" | "lessonToolbar";
   mod?: boolean;
 }
 
 export const SHORTCUTS: Shortcut[] = [
-  { key: 'k', id: 'search', scope: 'global', mod: true },
-  { key: '-', id: 'decFontSize', scope: 'lessonToolbar' },
-  { key: '=', id: 'incFontSize', scope: 'lessonToolbar' },
-  { key: 't', id: 'cycleTheme', scope: 'lessonToolbar' },
-  { key: 'w', id: 'toggleWidth', scope: 'lessonToolbar' },
-  { key: 'b', id: 'bookmark', scope: 'lessonToolbar' },
-  { key: 'f', id: 'focusMode', scope: 'lessonToolbar' },
-  { key: 'p', id: 'pomodoro', scope: 'lessonToolbar' },
-  { key: 'l', id: 'tools', scope: 'lessonToolbar' },
-  { key: 'c', id: 'reviewCards', scope: 'lessonToolbar' },
-  { key: 'q', id: 'quiz', scope: 'lessonToolbar' },
-  { key: 'r', id: 'review', scope: 'lessonToolbar' },
-  { key: 'x', id: 'cycleTransition', scope: 'lessonToolbar' },
-  { key: 'ArrowLeft', id: 'prevModule', scope: 'lesson' },
-  { key: 'ArrowRight', id: 'nextModule', scope: 'lesson' },
-  { key: 'ArrowUp', id: 'scrollUp', scope: 'lesson' },
-  { key: 'ArrowDown', id: 'scrollDown', scope: 'lesson' },
-  { key: 's', id: 'toggleSections', scope: 'lesson' },
-  { key: 'f', id: 'findInPage', scope: 'lesson', mod: true },
-  { key: 'g', id: 'courseSearch', scope: 'lesson', mod: true },
+  { key: "k", id: "search", scope: "global", mod: true },
+  { key: "-", id: "decFontSize", scope: "lessonToolbar" },
+  { key: "=", id: "incFontSize", scope: "lessonToolbar" },
+  { key: "t", id: "cycleTheme", scope: "lessonToolbar" },
+  { key: "w", id: "toggleWidth", scope: "lessonToolbar" },
+  { key: "b", id: "bookmark", scope: "lessonToolbar" },
+  { key: "f", id: "focusMode", scope: "lessonToolbar" },
+  { key: "p", id: "pomodoro", scope: "lessonToolbar" },
+  { key: "l", id: "tools", scope: "lessonToolbar" },
+  { key: "c", id: "reviewCards", scope: "lessonToolbar" },
+  { key: "q", id: "quiz", scope: "lessonToolbar" },
+  { key: "r", id: "review", scope: "lessonToolbar" },
+  { key: "x", id: "cycleTransition", scope: "lessonToolbar" },
+  { key: "ArrowLeft", id: "prevModule", scope: "lesson" },
+  { key: "ArrowRight", id: "nextModule", scope: "lesson" },
+  { key: "ArrowUp", id: "scrollUp", scope: "lesson" },
+  { key: "ArrowDown", id: "scrollDown", scope: "lesson" },
+  { key: "s", id: "toggleSections", scope: "lesson" },
+  { key: "f", id: "findInPage", scope: "lesson", mod: true },
+  { key: "g", id: "courseSearch", scope: "lesson", mod: true },
 ];
 
 const ID_TO_SHORTCUT: Record<string, Shortcut> = {};
@@ -47,9 +47,9 @@ for (const s of SHORTCUTS) {
 const dupes: string[] = [];
 for (const [key, entries] of KEY_SCOPE) {
   if (entries.length > 1) {
-    dupes.push(`  ${key}: ${entries.join(', ')}`);
+    dupes.push(`  ${key}: ${entries.join(", ")}`);
   }
 }
 if (dupes.length > 0) {
-  console.warn(`[shortcuts] Duplicate key bindings:\n${dupes.join('\n')}`);
+  console.warn(`[shortcuts] Duplicate key bindings:\n${dupes.join("\n")}`);
 }

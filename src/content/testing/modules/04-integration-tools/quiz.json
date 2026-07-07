@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "userEvent simulates the complete user interaction chain (mousedown, mouseup, click, focus, blur) with realistic async timing. fireEvent dispatches a single event type.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "4.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "userEvent instances hold state (keyboard modifiers, clipboard, pointer position). A shared instance leaks state between tests, causing non-deterministic failures.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "4.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "waitFor polls the assertion callback every ~50ms, passing when the assertion succeeds. It's deterministic — faster on fast machines, still correct on slow CI. Bun.sleep is a fixed delay that's either too slow or flaky.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "4.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "findBy* queries are shorthand for waitFor(getBy*). They poll until the element appears or the default timeout (1000ms) expires.",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "4.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "render, userEvent, and waitFor all call act internally. Manual act() is needed for direct state mutations (e.g., store.setState) that trigger React re-renders outside those scopes.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "4.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "waitFor polls the assertion until it passes or times out. Fixed delays (Bun.sleep, setTimeout) are flaky — they might pass locally but fail in CI when the system is slower.",
     "difficulty": 1,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "4.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "WaitFor throws the last error the callback produced, with a message like 'Timed out in waitFor after 1000ms'. This includes the assertion error that last failed.",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "4.8",
@@ -123,8 +109,6 @@
     "answer": "B",
     "explanation": "fireEvent is useful for performance testing (dispatching thousands of events), testing event handler internals in isolation, or dispatching events on non-interactive elements. For any user behavior simulation, userEvent is correct.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

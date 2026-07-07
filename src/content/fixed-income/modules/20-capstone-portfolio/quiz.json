@@ -11,11 +11,7 @@
     "answer": "A",
     "explanation": "Shorter duration = less sensitivity to rate increases. If yields rise 50bps, 4.5yr duration portfolio falls ~2.25% vs 3% for 6yr duration.",
     "difficulty": 2,
-    "tags": [
-      "capstone",
-      "duration",
-      "rate view"
-    ]
+    "tags": ["capstone", "duration", "rate view"]
   },
   {
     "id": "20.2",
@@ -29,12 +25,7 @@
     "answer": "C",
     "explanation": "TEY = 2.7% / (1 - 0.484) = 2.7% / 0.516 = 5.23%. Munis highly valuable for this client.",
     "difficulty": 2,
-    "tags": [
-      "capstone",
-      "muni",
-      "tax",
-      "calculation"
-    ]
+    "tags": ["capstone", "muni", "tax", "calculation"]
   },
   {
     "id": "20.3",
@@ -48,11 +39,7 @@
     "answer": "B",
     "explanation": "Bond portfolio covers ~$255K incl. tax benefit. Remaining income from existing equity dividends ($5M, ~1.5-2% = $75-100K) and real estate ($3M, ~3-5% = $90-150K) closes gap.",
     "difficulty": 2,
-    "tags": [
-      "capstone",
-      "income",
-      "portfolio construction"
-    ]
+    "tags": ["capstone", "income", "portfolio construction"]
   },
   {
     "id": "20.4",
@@ -66,11 +53,7 @@
     "answer": "B",
     "explanation": "Short Treasuries and cash provide predictable liquidity without forced sale losses. Total: $750K Treasuries + $250K cash = $1M.",
     "difficulty": 2,
-    "tags": [
-      "capstone",
-      "liquidity",
-      "allocation"
-    ]
+    "tags": ["capstone", "liquidity", "allocation"]
   },
   {
     "id": "20.5",
@@ -84,11 +67,7 @@
     "answer": "C",
     "explanation": "Max 3% per issuer limits single-name default risk across the $5M portfolio.",
     "difficulty": 2,
-    "tags": [
-      "capstone",
-      "diversification",
-      "risk"
-    ]
+    "tags": ["capstone", "diversification", "risk"]
   },
   {
     "id": "20.6",
@@ -102,12 +81,7 @@
     "answer": "A",
     "explanation": "Duration effect = -4.5 × 0.75 = -3.375%. Convexity = 0.5 × 0.4 × (0.0075)^2 = +0.1125%. Net = -3.26%. Note convexity formula: 0.5 × C × (Δy)^2.",
     "difficulty": 3,
-    "tags": [
-      "capstone",
-      "duration",
-      "convexity",
-      "calculation"
-    ]
+    "tags": ["capstone", "duration", "convexity", "calculation"]
   },
   {
     "id": "20.7",
@@ -121,11 +95,7 @@
     "answer": "B",
     "explanation": "Bearish rate view + long duration = maximum price decline. Also long corporate bonds less liquid than short/intermediate.",
     "difficulty": 2,
-    "tags": [
-      "capstone",
-      "corporate bonds",
-      "duration"
-    ]
+    "tags": ["capstone", "corporate bonds", "duration"]
   },
   {
     "id": "20.8",
@@ -139,12 +109,7 @@
     "answer": "B",
     "explanation": "Agency MBS have negative convexity from prepayment risk. Limiting to 10% controls convexity exposure that could distort portfolio duration.",
     "difficulty": 3,
-    "tags": [
-      "capstone",
-      "MBS",
-      "convexity",
-      "risk"
-    ]
+    "tags": ["capstone", "MBS", "convexity", "risk"]
   },
   {
     "id": "20.9",
@@ -158,12 +123,7 @@
     "answer": "D",
     "explanation": "TIPS generate phantom income (inflation adjustment taxed yearly even though not received as cash). Interest exempt from state/local but taxable federally. For high-tax client, this creates cash-flow mismatch.",
     "difficulty": 3,
-    "tags": [
-      "capstone",
-      "TIPS",
-      "tax",
-      "phantom income"
-    ]
+    "tags": ["capstone", "TIPS", "tax", "phantom income"]
   },
   {
     "id": "20.10",
@@ -177,10 +137,6 @@
     "answer": "B",
     "explanation": "Duration drifts naturally as bonds age and rates move, changing portfolio risk profile. Semi-annual duration rebalancing keeps risk consistent with IPS.",
     "difficulty": 2,
-    "tags": [
-      "capstone",
-      "rebalancing",
-      "risk"
-    ]
+    "tags": ["capstone", "rebalancing", "risk"]
   }
 ]

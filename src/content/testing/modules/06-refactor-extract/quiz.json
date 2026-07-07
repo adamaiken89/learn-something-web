@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Pure functions with no side effects are the ideal Tier 1 test target. They're deterministic, have zero mock cost, and are easy to cover fully.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "6.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Parameter injection with a default (now = new Date()) keeps production code clean while letting tests inject deterministic values. Mocking modules for time comparisons is overkill.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Complex business logic (algorithm, multi-line, used in multiple places) benefits from extraction. One-liners and JSX belong in the component.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "6.4",
@@ -59,9 +53,7 @@
     "answer": "C",
     "explanation": "Pure functions with no side effects are Tier 1. Import directly, call with inputs, assert outputs. No setup, no mocks.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "6.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "When business logic (filtering, sorting, validation) is mixed with store subscriptions, API calls, and effects, the component becomes Tier 3. Extract the logic to make it Tier 1.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "6.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Non-deterministic values (Date.now, random) and I/O (fetch, localStorage) should be injectable for testing. Pure language features (Array methods) don't need injection.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Extraction has overhead (new file, import). Trivial one-liners that never change don't benefit from extraction. Focus on complex, duplicated, or critical logic.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "6.8",
@@ -123,8 +109,6 @@
     "answer": "B",
     "explanation": "The component test no longer needs to exercise every edge case of filtering/sorting. It can set store state and assert render output. The extracted function's tests cover the logic exhaustively.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

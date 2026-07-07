@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Headless form libraries manage state only. Consumer renders every field, controls layout, styling, and behavior. Schema-driven libraries auto-render from JSON schema, limiting layout control.",
     "difficulty": 1,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "3.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Formio excels at dynamic forms rendered from persisted schemas — admin panels, surveys, user-configurable forms. RHF excels at lightweight, custom-layout forms.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "3.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Pure validation functions (Zod schema, custom validator) have no form library dependency. Adapter converts result to library-specific format (RHF resolver, Formio custom validation). Swap adapter when library changes.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "3.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Single useForm instance holds all fields. Each step calls register() for its subset of fields. trigger() validates current step. Final submit calls handleSubmit() with all fields.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "3.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Schema-driven forms trade layout flexibility for automation. Formio bundle is ~200KB. Custom layouts require renderer customization or component overrides. Accessibility depends on renderer quality.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "3.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Pure validation function (Zod refine, yup.test) works in both. RHF calls via resolver. Formio calls via onSubmit custom validation handler. Write once, adapt twice.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "3.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "FormContext<T> standardizes form operations (setValue, submit, errors, isValid). Components depend on context interface, not library-specific hooks. Change library: provide new FormContext implementation.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "3.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Client-side validation provides instant feedback. Server validation per step catches business rule violations. Merged errors let user fix per-step issues before proceeding. Both validations must pass for step to advance.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "3.9",
@@ -139,9 +123,7 @@
     "answer": "A",
     "explanation": "FormContext abstraction hides implementation. RHF and Formio both implement FormContext. Consumer components use FormContext regardless of which library runs which form.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "3.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Headless forms give consumer full layout control (CSS Grid, Flexbox, custom breakpoints). Schema-driven forms have opinionated layout engines that make pixel-perfect multi-column layouts difficult without customization.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   }
 ]

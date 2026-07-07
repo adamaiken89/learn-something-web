@@ -11,11 +11,7 @@
     "answer": "B",
     "explanation": "Document is the root component that wraps one or more Page components. It receives global style and metadata props.",
     "difficulty": 1,
-    "tags": [
-      "react-pdf",
-      "components",
-      "architecture"
-    ]
+    "tags": ["react-pdf", "components", "architecture"]
   },
   {
     "id": "25.2",
@@ -29,11 +25,7 @@
     "answer": "B",
     "explanation": "@react-pdf/renderer uses Flexbox for layout. Properties like flexDirection, justifyContent, alignItems, and flex work similarly to CSS Flexbox.",
     "difficulty": 1,
-    "tags": [
-      "react-pdf",
-      "layout",
-      "flexbox"
-    ]
+    "tags": ["react-pdf", "layout", "flexbox"]
   },
   {
     "id": "25.3",
@@ -47,11 +39,7 @@
     "answer": "B",
     "explanation": "Font.register registers fonts before rendering. It accepts a family name and array of font variants (weight, style, src).",
     "difficulty": 1,
-    "tags": [
-      "react-pdf",
-      "fonts",
-      "configuration"
-    ]
+    "tags": ["react-pdf", "fonts", "configuration"]
   },
   {
     "id": "25.4",
@@ -65,11 +53,7 @@
     "answer": "A",
     "explanation": "pdf(document).toBlob() asynchronously renders the document and returns a Blob object suitable for download or URL creation.",
     "difficulty": 2,
-    "tags": [
-      "react-pdf",
-      "download",
-      "blob"
-    ]
+    "tags": ["react-pdf", "download", "blob"]
   },
   {
     "id": "25.5",
@@ -83,11 +67,7 @@
     "answer": "B",
     "explanation": "useTransition marks the state update as non-urgent, allowing the browser to remain responsive during the PDF generation process.",
     "difficulty": 2,
-    "tags": [
-      "react-19",
-      "useTransition",
-      "performance"
-    ]
+    "tags": ["react-19", "useTransition", "performance"]
   },
   {
     "id": "25.6",
@@ -101,11 +81,7 @@
     "answer": "B",
     "explanation": "The Image component accepts src (local path, remote URL, or base64 data URI), width, height, and objectFit props.",
     "difficulty": 1,
-    "tags": [
-      "react-pdf",
-      "images",
-      "components"
-    ]
+    "tags": ["react-pdf", "images", "components"]
   },
   {
     "id": "25.7",
@@ -119,11 +95,7 @@
     "answer": "B",
     "explanation": "View is the generic layout container, equivalent to a div in HTML. Use it for grouping elements and applying layout styles.",
     "difficulty": 1,
-    "tags": [
-      "react-pdf",
-      "components",
-      "layout"
-    ]
+    "tags": ["react-pdf", "components", "layout"]
   },
   {
     "id": "25.8",
@@ -137,11 +109,7 @@
     "answer": "B",
     "explanation": "For large PDFs, use toBuffer() on the server and stream the response with Content-Length header for efficient delivery.",
     "difficulty": 2,
-    "tags": [
-      "react-pdf",
-      "streaming",
-      "performance"
-    ]
+    "tags": ["react-pdf", "streaming", "performance"]
   },
   {
     "id": "25.9",
@@ -155,11 +123,7 @@
     "answer": "B",
     "explanation": "Suspense wraps async data fetching for PDF content. The PDF component tree renders once data resolves, showing a fallback during loading.",
     "difficulty": 2,
-    "tags": [
-      "react-19",
-      "suspense",
-      "async"
-    ]
+    "tags": ["react-19", "suspense", "async"]
   },
   {
     "id": "25.10",
@@ -173,10 +137,6 @@
     "answer": "B",
     "explanation": "@react-pdf/renderer only understands its own components (Document, Page, View, Text, Image). HTML elements are not supported and cause errors or blank output.",
     "difficulty": 2,
-    "tags": [
-      "react-pdf",
-      "limitations",
-      "components"
-    ]
+    "tags": ["react-pdf", "limitations", "components"]
   }
 ]

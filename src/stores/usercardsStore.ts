@@ -1,9 +1,9 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import { getSupabase } from '../lib/supabase';
-import { performReview } from '../lib/srs';
-import type { UserCard } from '../lib/types';
-import { showToast } from '../toast';
+import { performReview } from "../lib/srs";
+import { getSupabase } from "../lib/supabase";
+import type { UserCard } from "../lib/types";
+import { showToast } from "../toast";
 
 function key(courseId: string, moduleId?: string) {
   return moduleId ? `${courseId}:${moduleId}` : courseId;
@@ -26,7 +26,7 @@ function rowToCard(row: {
   return {
     id: row.id,
     courseId: row.course_id,
-    moduleId: row.module_id ?? '',
+    moduleId: row.module_id ?? "",
     front: row.front,
     back: row.back,
     easeFactor: row.ease,
@@ -58,7 +58,12 @@ interface UserCardsState {
   byCourse: Record<string, UserCard[]>;
   loading: Record<string, boolean>;
   load(courseId: string, moduleId?: string): Promise<void>;
-  create(courseId: string, moduleId: string, front: string, back: string): Promise<void>;
+  create(
+    courseId: string,
+    moduleId: string,
+    front: string,
+    back: string,
+  ): Promise<void>;
   remove(id: string): Promise<void>;
   review(id: string, correct: boolean): Promise<void>;
   toggleStar(id: string): Promise<void>;
@@ -75,14 +80,14 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
     const k = key(courseId, moduleId);
     set((s) => ({ loading: { ...s.loading, [k]: true } }));
     try {
-      let query = sb.from('user_cards').select('*').eq('course_id', courseId);
-      if (moduleId) query = query.eq('module_id', moduleId);
+      let query = sb.from("user_cards").select("*").eq("course_id", courseId);
+      if (moduleId) query = query.eq("module_id", moduleId);
       const { data } = await query;
       set((s) => ({
         byCourse: { ...s.byCourse, [k]: (data ?? []).map(rowToCard) },
       }));
     } catch {
-      showToast.error('toast.loadFailed');
+      showToast.error("toast.loadFailed");
       set((s) => ({ byCourse: { ...s.byCourse, [k]: [] } }));
     } finally {
       set((s) => ({ loading: { ...s.loading, [k]: false } }));
@@ -94,7 +99,7 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
     if (!sb) return;
     try {
       const card: UserCard = {
-        id: '',
+        id: "",
         courseId,
         moduleId,
         front,
@@ -108,7 +113,7 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
         createdAt: new Date().toISOString(),
       };
       const { data, error } = await sb
-        .from('user_cards')
+        .from("user_cards")
         .insert(cardToRow(card))
         .select()
         .single();
@@ -120,7 +125,7 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
         byCourse: { ...s.byCourse, [k]: [...(s.byCourse[k] ?? []), created] },
       }));
     } catch {
-      showToast.error('toast.saveFailed');
+      showToast.error("toast.saveFailed");
     }
   },
 
@@ -128,7 +133,7 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
     const sb = getSupabase();
     if (!sb) return;
     try {
-      await sb.from('user_cards').delete().eq('id', id);
+      await sb.from("user_cards").delete().eq("id", id);
       set((s) => {
         const byCourse = { ...s.byCourse };
         for (const k of Object.keys(byCourse)) {
@@ -137,7 +142,7 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
         return { byCourse };
       });
     } catch {
-      showToast.error('toast.deleteFailed');
+      showToast.error("toast.deleteFailed");
     }
   },
 
@@ -159,7 +164,7 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
       courseId: card.courseId,
       question: card.front,
       answer: card.back,
-      explanation: '',
+      explanation: "",
       easeFactor: card.easeFactor,
       interval: card.interval,
       repetitions: card.repetitions,
@@ -189,7 +194,7 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
 
     try {
       await sb
-        .from('user_cards')
+        .from("user_cards")
         .update({
           ease: updated.easeFactor,
           interval: updated.interval,
@@ -197,9 +202,9 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
           due_date: updated.nextReviewDate,
           lapses: updated.lapses ?? 0,
         })
-        .eq('id', id);
+        .eq("id", id);
     } catch {
-      showToast.error('toast.saveFailed');
+      showToast.error("toast.saveFailed");
     }
   },
 
@@ -225,16 +230,19 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
     });
 
     try {
-      await sb.from('user_cards').update({ starred: !card.isStarred }).eq('id', id);
+      await sb
+        .from("user_cards")
+        .update({ starred: !card.isStarred })
+        .eq("id", id);
     } catch {
-      showToast.error('toast.saveFailed');
+      showToast.error("toast.saveFailed");
     }
   },
 
   getCards: (courseId, moduleId) => {
     if (moduleId) {
-      return (get().byCourse[key(courseId, moduleId)] ?? []);
+      return get().byCourse[key(courseId, moduleId)] ?? [];
     }
-    return (get().byCourse[courseId] ?? []);
+    return get().byCourse[courseId] ?? [];
   },
 }));

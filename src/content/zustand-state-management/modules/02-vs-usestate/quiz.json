@@ -11,10 +11,7 @@
     "answer": "B",
     "explanation": "Lifting state to common ancestor works but forces all siblings to re-render on every change, even siblings that only read, never write. Lösung: Zustand store — each sibling subscribes independently.",
     "difficulty": 1,
-    "tags": [
-      "concept",
-      "comparison"
-    ]
+    "tags": ["concept", "comparison"]
   },
   {
     "id": "2.2",
@@ -28,10 +25,7 @@
     "answer": "C",
     "explanation": "Modal open/close is local UI state — only the modal component cares. A, B, D are all cross-cutting or persistent, better suited to Zustand.",
     "difficulty": 1,
-    "tags": [
-      "concept",
-      "decision"
-    ]
+    "tags": ["concept", "decision"]
   },
   {
     "id": "2.3",
@@ -45,10 +39,7 @@
     "answer": "B",
     "explanation": "React re-renders every component in the parent chain when state changes, regardless of whether the intermediate component uses the prop. Zustand's selective subscriptions avoid this — only subscribed consumers re-render.",
     "difficulty": 1,
-    "tags": [
-      "concept",
-      "performance"
-    ]
+    "tags": ["concept", "performance"]
   },
   {
     "id": "2.4",
@@ -62,10 +53,7 @@
     "answer": "B",
     "explanation": "`useCartStore()` with no selector returns the entire store state. Any change to any property re-renders the component. Always pass a selector: `useCartStore(s => s.items)`.",
     "difficulty": 2,
-    "tags": [
-      "performance",
-      "pattern"
-    ]
+    "tags": ["performance", "pattern"]
   },
   {
     "id": "2.5",
@@ -79,10 +67,7 @@
     "answer": "C",
     "explanation": "Input value on every keystroke is local — useState. Sharing the submitted search term with SearchAnalytics is cross-cutting — Zustand. Writing on submit avoids re-render storm in SearchAnalytics on every keystroke.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "decision"
-    ]
+    "tags": ["scenario", "decision"]
   },
   {
     "id": "2.6",
@@ -96,10 +81,7 @@
     "answer": "B",
     "explanation": "Incremental refactor minimizes risk. Move one piece of shared state → test → deploy. Unaffected components keep working. Giant store creates coupling; deleting first breaks everything simultaneously.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "pattern"
-    ]
+    "tags": ["scenario", "pattern"]
   },
   {
     "id": "2.7",
@@ -113,10 +95,7 @@
     "answer": "B",
     "explanation": "Zustand uses referential equality (Object.is) on selected value. `notifications.length` unchanged → Component A skips re-render. Selective subscriptions prevent cascade.",
     "difficulty": 2,
-    "tags": [
-      "performance",
-      "concept"
-    ]
+    "tags": ["performance", "concept"]
   },
   {
     "id": "2.8",
@@ -130,10 +109,7 @@
     "answer": "B",
     "explanation": "Direct store calls are pure function tests — milliseconds, no DOM, catch logic bugs immediately. Component tests add setup overhead. E2E is slowest. Reserve A/C/D for integration, B for state logic.",
     "difficulty": 1,
-    "tags": [
-      "testing",
-      "comparison"
-    ]
+    "tags": ["testing", "comparison"]
   },
   {
     "id": "2.9",
@@ -147,10 +123,7 @@
     "answer": "B",
     "explanation": "Cart is cross-cutting and persists across navigation → Zustand. Filter is page-local and should reset on remount → useState. Using decision tree: isolated + ephemeral = useState, shared + persistent = Zustand.",
     "difficulty": 3,
-    "tags": [
-      "scenario",
-      "decision"
-    ]
+    "tags": ["scenario", "decision"]
   },
   {
     "id": "2.10",
@@ -164,9 +137,6 @@
     "answer": "B",
     "explanation": "Lifted useState re-renders all children on any change. Zustand selective subscriptions let each child subscribe independently — siblings that do not select the changed slice do not re-render. This is the core advantage of Zustand over lifted state.",
     "difficulty": 2,
-    "tags": [
-      "comparison",
-      "decision"
-    ]
+    "tags": ["comparison", "decision"]
   }
 ]

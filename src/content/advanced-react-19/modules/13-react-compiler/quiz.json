@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "React Compiler transforms source at build time, injecting memoization calls (useMemo, useCallback, React.memo) into components and hooks. No runtime overhead — output is standard React code with automatic memoization.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "13.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "The // @reactCompiler directive at the top of the file opts it into compiler analysis. Files without the directive compile normally. This enables incremental adoption across a codebase.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "13.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Compiler detects values that 'leak' outside React's component lifecycle (module scope, singletons). It conservatively skips memoization rather than risk incorrect behavior when a value escapes React's management.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "13.4",
@@ -59,9 +53,7 @@
     "answer": "C",
     "explanation": "Template literal from props/state is a derived value — compiler traces first/last to their sources and memoizes fullName. Dynamic key access, ref.current reads, and cross-module function calls are opaque to compiler analysis.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "13.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Incremental per-file opt-in means per-file rollback. Remove the directive from the broken component, fix its data flow, re-enable. No other files affected.",
     "difficulty": 1,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "13.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Both apply. Compiler wraps values in its own memoization on top of existing useMemo — resulting in nested memo closures. Not incorrect but wastes memory. Remove redundant manual memo after compiler enable.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "13.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Compiler traces the closure's dependencies and wraps it in useCallback. Same behavior as manual useCallback, but automatic and with precise dep tracking.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "13.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Suspense discards the previous render output. On resume, component runs fresh — compiler recomputes all derived values and creates new memoization cache. No value carryover across suspend boundaries.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "13.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Phased approach reduces risk: start with non-blocking warnings (team adapts), require directive on new files (grow adoption), finally require on all files (complete coverage). Each phase validates before escalation.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "13.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "store.getState() is a direct call on an imported module value. Compiler cannot analyze the store's internal state changes — it treats it as opaque and skips memoization. Using a hook like useStore(selector) gives the compiler a stable memoization signal.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   }
 ]

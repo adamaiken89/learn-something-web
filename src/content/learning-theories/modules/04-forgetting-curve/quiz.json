@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Ebbinghaus found rapid forgetting within hours, then deceleration. The curve is logarithmic.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "4.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Spread study sessions over time (distributed) beats same total time in one session (massed).",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "4.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Same total time, different schedule. Spaced practice triggers repeated consolidation cycles.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "4.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Immediate retrieval requires minimal effort. A gap forces harder retrieval, which strengthens the memory trace.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "4.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "He used nonsense syllables (e.g., ZOK, QAP) to eliminate prior knowledge effects and measure pure memory.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "4.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Gaps grow: 1 → 2 → 4 → 14 days. This is an expanding interval schedule.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "4.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Sleep consolidates recent traces. No waking interference between encoding and consolidation = stronger memory.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "4.8",
@@ -123,9 +109,7 @@
     "answer": "C",
     "explanation": "Encoding depth, prior knowledge, and sleep all affect forgetting rate. Intelligence is not a direct factor.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "4.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Spaced across the interval with gaps. Option D (daily) is overkill for a 7-day window. Option B optimizes spacing with meaningful gaps.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "4.10",
@@ -155,8 +137,6 @@
     "answer": "C",
     "explanation": "Massed practice fatigue is not the mechanism. Spacing works via effortful retrieval, context variation, and reconsolidation.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

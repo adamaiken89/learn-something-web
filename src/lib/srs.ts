@@ -1,9 +1,9 @@
-import type { SRSCard, SRSDeck, QuizQuestion } from './types';
+import type { QuizQuestion, SRSCard, SRSDeck } from "./types";
 
 const W = [
-  0.212, 1.2931, 2.3065, 8.2956, 8.2956, 0.8334, 3.0194,
-  0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629,
-  1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542,
+  0.212, 1.2931, 2.3065, 8.2956, 8.2956, 0.8334, 3.0194, 0.001, 1.8722, 0.1666,
+  0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658,
+  0.1542,
 ];
 
 const DECAY = -W[20];
@@ -15,7 +15,7 @@ function clamp(v: number, lo = 0.001, hi = MAX_INTERVAL): number {
 }
 
 function retrievability(elapsedDays: number, stability: number): number {
-  return (1 + FACTOR * elapsedDays / stability) ** DECAY;
+  return (1 + (FACTOR * elapsedDays) / stability) ** DECAY;
 }
 
 function initStability(rating: number): number {
@@ -28,13 +28,13 @@ function initDifficulty(rating: number): number {
 }
 
 function shortTermStability(stability: number, rating: number): number {
-  let increase = Math.exp(W[17] * (rating - 3 + W[18])) * (stability ** (-W[19]));
+  let increase = Math.exp(W[17] * (rating - 3 + W[18])) * stability ** -W[19];
   if (rating >= 3) increase = Math.max(increase, 1.0);
   return clamp(stability * increase);
 }
 
 function linearDamping(deltaD: number, d: number): number {
-  return (10 - d) * deltaD / 9;
+  return ((10 - d) * deltaD) / 9;
 }
 
 function meanReversion(arg1: number, arg2: number): number {
@@ -49,25 +49,40 @@ function nextDifficulty(difficulty: number, rating: number): number {
   return Math.max(1, Math.min(10, nd));
 }
 
-function nextRecallStability(difficulty: number, stability: number, retriev: number, rating: number): number {
+function nextRecallStability(
+  difficulty: number,
+  stability: number,
+  retriev: number,
+  rating: number,
+): number {
   const hardPenalty = rating === 2 ? W[15] : 1;
   const easyBonus = rating === 4 ? W[16] : 1;
-  const delta = Math.exp(W[8]) * (11 - difficulty) * (stability ** (-W[9]))
-    * (Math.exp((1 - retriev) * W[10]) - 1)
-    * hardPenalty * easyBonus;
+  const delta =
+    Math.exp(W[8]) *
+    (11 - difficulty) *
+    stability ** -W[9] *
+    (Math.exp((1 - retriev) * W[10]) - 1) *
+    hardPenalty *
+    easyBonus;
   return clamp(stability * (1 + delta));
 }
 
-function nextForgetStability(difficulty: number, stability: number, retriev: number): number {
-  const longTerm = W[11] * (difficulty ** (-W[12]))
-    * ((stability + 1) ** W[13] - 1)
-    * Math.exp((1 - retriev) * W[14]);
+function nextForgetStability(
+  difficulty: number,
+  stability: number,
+  retriev: number,
+): number {
+  const longTerm =
+    W[11] *
+    difficulty ** -W[12] *
+    ((stability + 1) ** W[13] - 1) *
+    Math.exp((1 - retriev) * W[14]);
   const shortTerm = stability / Math.exp(W[17] * W[18]);
   return clamp(Math.min(longTerm, shortTerm));
 }
 
 function nextInterval(stability: number): number {
-  const interval = (stability / FACTOR) * ((0.9 ** (1 / DECAY)) - 1);
+  const interval = (stability / FACTOR) * (0.9 ** (1 / DECAY) - 1);
   return Math.max(1, Math.min(MAX_INTERVAL, Math.round(interval)));
 }
 
@@ -80,25 +95,35 @@ function migrateSM2Card(card: SRSCard): void {
   card.stability = Math.max(1.0, card.interval);
   card.difficulty = Math.max(1, Math.min(10, 5 + (2.5 - card.easeFactor) * 2));
   card.lapses = 0;
-  card.state = card.repetitions > 0 ? 'Review' : 'New';
+  card.state = card.repetitions > 0 ? "Review" : "New";
 }
 
 export function getDueCards(deck: SRSDeck, now?: Date): SRSCard[] {
-  const nowDate = now || new Date();
+  const nowDate = now ?? new Date();
   return Object.values(deck.cards)
     .filter((c) => new Date(c.nextReviewDate) <= nowDate)
-    .sort((a, b) => new Date(a.nextReviewDate).getTime() - new Date(b.nextReviewDate).getTime());
+    .sort(
+      (a, b) =>
+        new Date(a.nextReviewDate).getTime() -
+        new Date(b.nextReviewDate).getTime(),
+    );
 }
 
 export function getStarredCards(deck: SRSDeck): SRSCard[] {
   return Object.values(deck.cards)
     .filter((c) => c.isStarred)
-    .sort((a, b) => new Date(a.nextReviewDate).getTime() - new Date(b.nextReviewDate).getTime());
+    .sort(
+      (a, b) =>
+        new Date(a.nextReviewDate).getTime() -
+        new Date(b.nextReviewDate).getTime(),
+    );
 }
 
 export function getAllCards(deck: SRSDeck): SRSCard[] {
   return Object.values(deck.cards).sort(
-    (a, b) => new Date(a.nextReviewDate).getTime() - new Date(b.nextReviewDate).getTime(),
+    (a, b) =>
+      new Date(a.nextReviewDate).getTime() -
+      new Date(b.nextReviewDate).getTime(),
   );
 }
 
@@ -106,11 +131,18 @@ export function getCardsForCourse(deck: SRSDeck, courseId: string): SRSCard[] {
   return getAllCards(deck).filter((c) => c.courseId === courseId);
 }
 
-export function getDueCardsForCourse(deck: SRSDeck, courseId: string, now?: Date): SRSCard[] {
+export function getDueCardsForCourse(
+  deck: SRSDeck,
+  courseId: string,
+  now?: Date,
+): SRSCard[] {
   return getDueCards(deck, now).filter((c) => c.courseId === courseId);
 }
 
-export function getStarredCardsForCourse(deck: SRSDeck, courseId: string): SRSCard[] {
+export function getStarredCardsForCourse(
+  deck: SRSDeck,
+  courseId: string,
+): SRSCard[] {
   return getStarredCards(deck).filter((c) => c.courseId === courseId);
 }
 
@@ -120,14 +152,14 @@ export function createSRSCard(
   courseId: string,
   now?: Date,
 ): SRSCard {
-  const nowISO = (now || new Date()).toISOString();
+  const nowISO = (now ?? new Date()).toISOString();
   return {
     id: `${courseId}-${moduleId}-${question.id}`,
     questionId: question.id,
     moduleId,
     courseId,
     question: question.question,
-    answer: `${question.answer}. ${question.options[question.answer] || ''}`,
+    answer: `${question.answer}. ${question.options[question.answer] ?? ""}`,
     explanation: question.explanation,
     easeFactor: 2.5,
     interval: 0,
@@ -138,51 +170,75 @@ export function createSRSCard(
   };
 }
 
-export function performReview(card: SRSCard, correct: boolean, now?: Date): SRSCard {
+export function performReview(
+  card: SRSCard,
+  correct: boolean,
+  now?: Date,
+): SRSCard {
   migrateSM2Card(card);
 
-  const nowDate = now || new Date();
+  const nowDate = now ?? new Date();
   const updated = { ...card };
   const r = rating(correct);
-  const state = updated.state || 'New';
+  const state = updated.state ?? "New";
 
   let elapsedDays = 0;
   if (updated.lastReviewed) {
     const lr = new Date(updated.lastReviewed);
-    elapsedDays = Math.max(0, Math.floor((nowDate.getTime() - lr.getTime()) / (1000 * 60 * 60 * 24)));
+    elapsedDays = Math.max(
+      0,
+      Math.floor((nowDate.getTime() - lr.getTime()) / (1000 * 60 * 60 * 24)),
+    );
   }
 
-  if (state === 'New') {
+  if (state === "New") {
     updated.stability = initStability(r);
     updated.difficulty = initDifficulty(r);
     updated.lapses = 0;
-    updated.state = 'Review';
+    updated.state = "Review";
   } else if (elapsedDays < 1) {
     if (r >= 3) {
       updated.stability = shortTermStability(updated.stability!, r);
     } else {
-      updated.stability = nextForgetStability(updated.difficulty!, updated.stability!, 1.0);
+      updated.stability = nextForgetStability(
+        updated.difficulty!,
+        updated.stability!,
+        1.0,
+      );
     }
     updated.difficulty = nextDifficulty(updated.difficulty!, r);
     if (r < 3) {
-      updated.lapses = (updated.lapses || 0) + 1;
-      updated.state = 'Relearning';
+      updated.lapses = (updated.lapses ?? 0) + 1;
+      updated.state = "Relearning";
     }
   } else if (r >= 3) {
     const ret = retrievability(elapsedDays, updated.stability!);
-    updated.stability = nextRecallStability(updated.difficulty!, updated.stability!, ret, r);
+    updated.stability = nextRecallStability(
+      updated.difficulty!,
+      updated.stability!,
+      ret,
+      r,
+    );
     updated.difficulty = nextDifficulty(updated.difficulty!, r);
   } else {
     const ret = retrievability(elapsedDays, updated.stability!);
-    updated.lapses = (updated.lapses || 0) + 1;
-    updated.stability = nextForgetStability(updated.difficulty!, updated.stability!, ret);
+    updated.lapses = (updated.lapses ?? 0) + 1;
+    updated.stability = nextForgetStability(
+      updated.difficulty!,
+      updated.stability!,
+      ret,
+    );
     updated.difficulty = nextDifficulty(updated.difficulty!, r);
-    updated.state = 'Relearning';
+    updated.state = "Relearning";
   }
 
   const interval = nextInterval(updated.stability!);
   updated.interval = interval;
-  updated.easeFactor = Math.round(Math.max(1.3, Math.min(5.0, 2.5 - (updated.difficulty! - 5) * 0.15)) * 100) / 100;
+  updated.easeFactor =
+    Math.round(
+      Math.max(1.3, Math.min(5.0, 2.5 - (updated.difficulty! - 5) * 0.15)) *
+        100,
+    ) / 100;
   updated.repetitions = r >= 3 ? (updated.repetitions || 0) + 1 : 0;
 
   const nextDate = new Date(nowDate);

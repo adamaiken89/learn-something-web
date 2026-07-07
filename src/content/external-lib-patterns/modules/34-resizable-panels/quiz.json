@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "PanelGroup wraps the layout (direction). Panel defines resizable regions with min/max/collapse. PanelResizeHandle is the draggable separator between panels.",
     "difficulty": 1,
-    "tags": [
-      "architecture"
-    ]
+    "tags": ["architecture"]
   },
   {
     "id": "34.2",
@@ -27,9 +25,7 @@
     "answer": "A",
     "explanation": "Controlled mode: parent manages sizes via size prop and receives updates via onLayout. Uncontrolled mode: panel manages own size via defaultSize without external state.",
     "difficulty": 1,
-    "tags": [
-      "control"
-    ]
+    "tags": ["control"]
   },
   {
     "id": "34.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "PanelGroup auto-normalizes sizes. If panels sum > 100%, each scales down proportionally. Use onLayout output (always normalized) for persistence.",
     "difficulty": 2,
-    "tags": [
-      "behavior"
-    ]
+    "tags": ["behavior"]
   },
   {
     "id": "34.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "onLayout fires number[] of percentage sizes. Save to localStorage. On mount, read saved array and pass as size prop to each Panel in controlled mode.",
     "difficulty": 2,
-    "tags": [
-      "persistence"
-    ]
+    "tags": ["persistence"]
   },
   {
     "id": "34.5",
@@ -75,10 +67,7 @@
     "answer": "B",
     "explanation": "onLayout fires during every pixel of drag at high frequency. useTransition marks localStorage write as low priority, keeping resize responsive.",
     "difficulty": 2,
-    "tags": [
-      "react",
-      "performance"
-    ]
+    "tags": ["react", "performance"]
   },
   {
     "id": "34.6",
@@ -92,10 +81,7 @@
     "answer": "B",
     "explanation": "Each Panel wraps its content in <Suspense> so lazy-loaded panel sections stream independently. One panel's loading state does not block adjacent panels.",
     "difficulty": 2,
-    "tags": [
-      "react",
-      "suspense"
-    ]
+    "tags": ["react", "suspense"]
   },
   {
     "id": "34.7",
@@ -109,9 +95,7 @@
     "answer": "B",
     "explanation": "Arrow keys adjust size incrementally. Home/End minimize/maximize panel. Enter toggles collapse. Enabled without extra configuration.",
     "difficulty": 1,
-    "tags": [
-      "accessibility"
-    ]
+    "tags": ["accessibility"]
   },
   {
     "id": "34.8",
@@ -125,9 +109,7 @@
     "answer": "A",
     "explanation": "collapsible=true enables collapse. collapsedSize=0 hides panel completely. onCollapse/onExpand callbacks notify parent of state change.",
     "difficulty": 2,
-    "tags": [
-      "collapse"
-    ]
+    "tags": ["collapse"]
   },
   {
     "id": "34.9",
@@ -141,9 +123,7 @@
     "answer": "B",
     "explanation": "dir='rtl' on PanelGroup reverses resize behavior — dragging handle left increases right panel. Arrow keys also reverse accordingly.",
     "difficulty": 2,
-    "tags": [
-      "rtl"
-    ]
+    "tags": ["rtl"]
   },
   {
     "id": "34.10",
@@ -157,9 +137,6 @@
     "answer": "A",
     "explanation": "Panels expose imperative API via ref: resize(percentage), collapse(), expand(). Pass ref as prop (React 19 pattern) for parent-controlled imperative operations.",
     "difficulty": 3,
-    "tags": [
-      "react",
-      "imperative"
-    ]
+    "tags": ["react", "imperative"]
   }
 ]

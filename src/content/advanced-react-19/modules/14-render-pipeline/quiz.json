@@ -11,10 +11,7 @@
     "answer": "B",
     "explanation": "Fiber uses linked list with child (first child), sibling (next sibling), and return (parent) pointers. This flattened structure allows pause/resume during traversal — impossible with recursive tree walking that uses the call stack.",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "concept"
-    ]
+    "tags": ["terminology", "concept"]
   },
   {
     "id": "14.2",
@@ -28,9 +25,7 @@
     "answer": "B",
     "explanation": "Render phase is pure computation with no DOM mutations — React can pause, yield to browser, or process urgent updates. Commit phase mutates DOM and runs synchronously — cannot be interrupted.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.3",
@@ -44,9 +39,7 @@
     "answer": "A",
     "explanation": "Bailout check runs at fiber level before calling component function. If pendingProps and memoizedProps are shallow-equal, no state updates queued, and no context dependency changed, React skips rendering the component entirely. React.memo adds memoizedProps comparison for function components, but the bailout check itself is universal.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.4",
@@ -60,10 +53,7 @@
     "answer": "B",
     "explanation": "Moving a fiber (updating parent's child order) reuses the existing DOM node and component state. This is cheaper than destroy+recreate (A), which tears down effects and DOM. Keyed reconciliation detects moves via key-to-fiber map. Deleting (C) and creating (D) each require separate DOM operations but are cheaper than combined delete+create.",
     "difficulty": 2,
-    "tags": [
-      "comparison",
-      "concept"
-    ]
+    "tags": ["comparison", "concept"]
   },
   {
     "id": "14.5",
@@ -77,9 +67,7 @@
     "answer": "B",
     "explanation": "Commit phase order: detach old refs → DOM mutations → attach new refs → run layout effects (useLayoutEffect) → paint. Passive effects (useEffect) run after paint. Layout effects block paint — use for DOM measurements and synchronous animations.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "14.6",
@@ -93,9 +81,7 @@
     "answer": "C",
     "explanation": "Double buffering prevents tearing — user never sees partially rendered UI. Current tree represents committed state. React builds workInProgress tree while user sees current tree. If render is interrupted or discarded, current tree remains unchanged. Only on successful commit does workInProgress become current.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.7",
@@ -109,10 +95,7 @@
     "answer": "A",
     "explanation": "Bailed-out components do not appear in DevTools flamegraph because their component function was never called — render time is 0ms. Only committed components (which actually rendered) appear. If a component appears in flamegraph but has no prop changes, check for context changes or state updates.",
     "difficulty": 2,
-    "tags": [
-      "application",
-      "tooling"
-    ]
+    "tags": ["application", "tooling"]
   },
   {
     "id": "14.8",
@@ -126,9 +109,7 @@
     "answer": "B",
     "explanation": "setState in callback ref triggers synchronous re-render within commit phase. This is legacy behavior that React 19 preserves for backward compatibility. It causes the parent to potentially see stale state until the next frame. Avoid setState in callback refs — use useLayoutEffect instead.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "14.9",
@@ -142,10 +123,7 @@
     "answer": "B",
     "explanation": "Inline array literal creates new array reference per render. Even with same string contents, shallow prop comparison fails. React re-renders the list component. DOM nodes are reused (same keys, same order → fiber reuse) but the component function re-executes. Fix: useMemo to stabilize array reference or wrap list component with React.memo.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "application"
-    ]
+    "tags": ["scenario", "application"]
   },
   {
     "id": "14.10",
@@ -159,9 +137,6 @@
     "answer": "B",
     "explanation": "workLoopConcurrent calls shouldYield() between processing units of work. shouldYield checks elapsed time (~5ms threshold) and whether higher-priority work (user input, animation frames) is pending. If yield needed, React suspends workLoopConcurrent and schedules resumption via the Scheduler. This is the mechanism that enables jank-free rendering during heavy computations.",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "scenario"
-    ]
+    "tags": ["concept", "scenario"]
   }
 ]

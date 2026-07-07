@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Write cost (time to author), maintain cost (time to update when code changes), CI run cost (compute time × frequency). Maintain cost is the hidden killer that grows with test fragility.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Hard-to-test code is architecture feedback. 30 lines of setup means the component is tightly coupled. Extract data fetching, state management, and rendering into separate units — each becomes testable with 5-10 lines.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "The E2E adds zero new coverage but adds 2 min CI time + flakiness. Only keep E2E for flows integration tests cannot simulate (e.g., third-party redirect). Each test must justify its cost.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "1.4",
@@ -59,10 +53,7 @@
     "answer": "B",
     "explanation": "Coverage percentage is vanity. What matters is boundary verification: zero, negative, division by zero, floats. The single test (A) executes the line but verifies nothing about edge cases.",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "comparison"
-    ]
+    "tags": ["concept", "comparison"]
   },
   {
     "id": "1.5",
@@ -76,9 +67,7 @@
     "answer": "B",
     "explanation": "Advanced tests verify behavior (what the code does), not implementation (how it does it). They survive refactors because the spec does not change when the implementation changes.",
     "difficulty": 1,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "1.6",
@@ -92,9 +81,7 @@
     "answer": "B",
     "explanation": "Coverage measures what code executed, not what was verified. The tests hit the price branch but never asserted behavior for edge cases like negative, zero, or non-numeric inputs.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.7",
@@ -108,9 +95,7 @@
     "answer": "B",
     "explanation": "Mock only external boundaries. Mocking internal modules hides coupling instead of fixing it. If setup is hard, the architecture needs refactoring, not more mocking.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.8",
@@ -124,9 +109,7 @@
     "answer": "D",
     "explanation": "If tests mock at the API boundary (MSW handlers) instead of the implementation (fetch vs React Query), they pass unchanged. The component still renders the same data. The mock boundary should match the external interface, not the internal implementation.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "1.9",
@@ -140,9 +123,7 @@
     "answer": "B",
     "explanation": "The test pyramid prioritizes fast feedback: 60% unit for pure logic, 30% integration for component flows, 10% E2E for critical paths only. This is about feedback speed vs confidence, not an exact rule.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.10",
@@ -156,8 +137,6 @@
     "answer": "B",
     "explanation": "A superficial bug-fix test asserts the exact scenario that broke. A good regression test verifies the invariant that was violated — and lives at the level closest to the root cause. If the bug was a calculation error, unit test. If it was a missing state, integration test.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

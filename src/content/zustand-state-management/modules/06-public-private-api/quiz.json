@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Store encapsulation creates a boundary between internal implementation (private fields, cache, raw data) and the public API (selectors + actions). Components depend on the stable public API, so internal refactors never break consumers.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.2",
@@ -27,9 +25,7 @@
     "answer": "C",
     "explanation": "Fields prefixed with `_` are internal implementation details. The convention signals that components should not read these fields directly. It is a team convention, not enforced by Zustand or TypeScript at runtime.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.3",
@@ -43,10 +39,7 @@
     "answer": "C",
     "explanation": "Convention without enforcement is suggestion. ESLint's no-restricted-imports blocks raw store imports at compile time. Code review and documentation help, but lint rules provide automated enforcement.",
     "difficulty": 2,
-    "tags": [
-      "application",
-      "pattern"
-    ]
+    "tags": ["application", "pattern"]
   },
   {
     "id": "6.4",
@@ -60,9 +53,7 @@
     "answer": "C",
     "explanation": "If components only consume public selectors (which return the same shape), the internal refactor is invisible. Zero component changes. This is the value of encapsulation: internal changes decoupled from consumer code.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.5",
@@ -76,10 +67,7 @@
     "answer": "B",
     "explanation": "Encapsulation means components should not depend on fields that only exist for internal bookkeeping. A field that serves both purposes is correctly public. Components show spinners, actions check retry gates — both read the same boolean.",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "scenario"
-    ]
+    "tags": ["concept", "scenario"]
   },
   {
     "id": "6.6",
@@ -93,10 +81,7 @@
     "answer": "C",
     "explanation": "Module-scoped variables are truly private — not part of the store type, invisible in devtools, inaccessible via getState(). The `_` prefix is convention; module scope is enforcement. Use for data that must never leak (connections, batches, secrets).",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "pattern"
-    ]
+    "tags": ["concept", "pattern"]
   },
   {
     "id": "6.7",
@@ -110,10 +95,7 @@
     "answer": "B",
     "explanation": "Moving computation to a selector encapsulates pricing logic. If discount rules change, only the selector changes — all consuming components are unaffected. The component's job is rendering, not implementing business rules.",
     "difficulty": 2,
-    "tags": [
-      "application",
-      "concept"
-    ]
+    "tags": ["application", "concept"]
   },
   {
     "id": "6.8",
@@ -127,10 +109,7 @@
     "answer": "C",
     "explanation": "Pure functions are the most testable — no store, no React, no mocking. `processRawFeed(raw)` takes input, returns output. Test with different raw data shapes. This is faster, more isolated, and more reliable than testing through the store or DOM.",
     "difficulty": 1,
-    "tags": [
-      "concept",
-      "testing"
-    ]
+    "tags": ["concept", "testing"]
   },
   {
     "id": "6.9",
@@ -144,10 +123,7 @@
     "answer": "B",
     "explanation": "The selector returns a new object reference each call, causing re-render. `useStore(selector, shallow)` compares values instead of references. Alternatively, split into individual primitive selectors (useSubtotal, useTax, useTotal) that return stable numbers.",
     "difficulty": 3,
-    "tags": [
-      "application",
-      "performance"
-    ]
+    "tags": ["application", "performance"]
   },
   {
     "id": "6.10",
@@ -161,8 +137,6 @@
     "answer": "B",
     "explanation": "When public selectors remain stable, internal state can be freely restructured — renamed, removed, added. The public API contract (selector return types) is the stability boundary. Internal state versioning is invisible to consumers who only use selectors.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

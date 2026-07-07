@@ -1,4 +1,4 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
 export interface TextSelection {
   text: string;
@@ -26,14 +26,16 @@ interface SelectionState {
   closeNoteEditor: () => void;
   closeCardEditor: () => void;
   resetSelection: () => void;
-  setPopoverNote: (val: { highlightId: string; x: number; y: number } | null) => void;
+  setPopoverNote: (
+    val: { highlightId: string; x: number; y: number } | null,
+  ) => void;
 }
 
 export const useSelectionStore = create<SelectionState>((set) => ({
   showToolbar: false,
   showNoteEditor: false,
   showCardEditor: false,
-  noteText: '',
+  noteText: "",
   selection: null,
   pickerPos: null,
   selectedHighlightId: null,
@@ -64,7 +66,7 @@ export const useSelectionStore = create<SelectionState>((set) => ({
   setSelectedHighlight: (id) => set({ selectedHighlightId: id }),
 
   openNoteEditor: () => {
-    set({ showToolbar: false, showNoteEditor: true, noteText: '' });
+    set({ showToolbar: false, showNoteEditor: true, noteText: "" });
   },
 
   openCardEditor: () => {
@@ -84,7 +86,7 @@ export const useSelectionStore = create<SelectionState>((set) => ({
       showToolbar: false,
       showNoteEditor: false,
       showCardEditor: false,
-      noteText: '',
+      noteText: "",
       selection: null,
       pickerPos: null,
     });

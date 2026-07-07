@@ -11,9 +11,7 @@
     "answer": "A",
     "explanation": "Over-subscription = component selects more state than it reads. Coarse selectors like `useStore((s) => s.user)` re-render on any user field change even when only user.name is displayed.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "13.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "`useStore()` with no selector subscribes to entire store — any field change re-renders the component. Leaf selectors (A, C) or selectors with shallow (D) are more granular.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "13.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Selectors returning objects/arrays create new references every call. Object.is compares by reference, always returns false → re-render. Fix: add shallow equality or extract scalar values individually.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "13.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "`.filter()` returns new array each call. length is primitive, but intermediate array creation happens before .length access. The selector runs on every state change → new array → reference changed → Object.is false → re-render. Fix: extract notifications with shallow, compute length in component with useMemo, or use a memoized selector.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "13.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "useShallow uses useMemo internally to stabilize the selector function reference. Inline arrow functions create new reference each render → extra store subscription calls. useShallow prevents this. Both apply shallow comparison to the selector result.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "13.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Devtools middleware labels each set with action name (third argument). Redux DevTools shows action timeline — you see 'setRevenueTrend' triggered, then see that NotificationBell re-rendered because its selector returned new array (bad selector). Subscribe logging shows state diffs but not action names without manual labeling.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "13.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Extracting `s.orders` returns new array reference each selector call. Even when orders array unchanged, the product catalog update triggers a new selector run → new array reference → Object.is false → re-render. Fix: use shallow equality or extract specific order properties.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "13.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Leaf selectors (`s.user.name` instead of `s.user`) ensure each component re-renders only when its specific data changes. React.memo (A) is a band-aid that does not fix root cause. Full store (C) makes over-subscription worse. Manual DOM (D) defeats React's purpose.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "13.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "`useStore()` or `useStore((s) => s)` subscribes to everything. Any store field change (including cart.total) re-renders Header. Fix: `useStore((s) => s.user.name)` — leaf selector for only the field Header needs.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "13.10",
@@ -155,9 +137,6 @@
     "answer": "D",
     "explanation": "A conditional flag toggling logger middleware enables on-demand tracing without redeploy. React DevTools Profiler works in production builds — record a session, examine flamegraph for unnecessary re-renders. Both approaches diagnose over-subscription without shipping devtools WebSocket connection to all users.",
     "difficulty": 3,
-    "tags": [
-      "scenario",
-      "application"
-    ]
+    "tags": ["scenario", "application"]
   }
 ]

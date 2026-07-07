@@ -11,10 +11,7 @@
     "answer": "A",
     "explanation": "Price = 1,000,000 × (1 - 0.035 × 180/360) = 1,000,000 × 0.9825 = $982,500",
     "difficulty": 1,
-    "tags": [
-      "calculation",
-      "treasuries"
-    ]
+    "tags": ["calculation", "treasuries"]
   },
   {
     "id": "3.2",
@@ -28,10 +25,7 @@
     "answer": "B",
     "explanation": "T-Notes: 2-10yr, semi-annual coupon. T-Bills ≤1yr zero. T-Bonds 20-30yr. STRIPS are zero-coupon.",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "treasuries"
-    ]
+    "tags": ["terminology", "treasuries"]
   },
   {
     "id": "3.3",
@@ -45,10 +39,7 @@
     "answer": "B",
     "explanation": "On-the-run most liquid → investors accept lower yield (higher price). Off-the-run less liquid → higher yield compensation.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "liquidity"
-    ]
+    "tags": ["terminology", "liquidity"]
   },
   {
     "id": "3.4",
@@ -62,10 +53,7 @@
     "answer": "D",
     "explanation": "20 semi-annual coupons + 1 principal repayment = 21 separate zero-coupon securities.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "strips"
-    ]
+    "tags": ["terminology", "strips"]
   },
   {
     "id": "3.5",
@@ -79,10 +67,7 @@
     "answer": "C",
     "explanation": "STRIPS = zero-coupon → known maturity value. No coupon reinvestment risk. Price volatile (long duration).",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "strips"
-    ]
+    "tags": ["scenario", "strips"]
   },
   {
     "id": "3.6",
@@ -96,10 +81,7 @@
     "answer": "B",
     "explanation": "Agencies have implicit but not explicit government backing → credit premium over Treasuries. Also liquidity premium.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "agencies"
-    ]
+    "tags": ["terminology", "agencies"]
   },
   {
     "id": "3.7",
@@ -113,10 +95,7 @@
     "answer": "B",
     "explanation": "Corporate bond yield = Treasury benchmark + credit spread. Treasury move directly impacts corporate yields even if spread unchanged.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "private-bank"
-    ]
+    "tags": ["scenario", "private-bank"]
   },
   {
     "id": "3.8",
@@ -130,10 +109,7 @@
     "answer": "B",
     "explanation": "TIPS total return = real coupon + inflation adjustment to principal. The 2% CPI adjustment is part of return, not total return.",
     "difficulty": 3,
-    "tags": [
-      "scenario",
-      "tips"
-    ]
+    "tags": ["scenario", "tips"]
   },
   {
     "id": "3.9",
@@ -147,10 +123,7 @@
     "answer": "C",
     "explanation": "Treasuries considered free of credit/default risk (full faith of US govt). Interest rate, reinvestment, and inflation risks remain.",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "risk"
-    ]
+    "tags": ["terminology", "risk"]
   },
   {
     "id": "3.10",
@@ -164,9 +137,6 @@
     "answer": "B",
     "explanation": "BEY = (1,000,000-980,000)/980,000 × 365/180 = 20,000/980,000 × 2.028 = 2.04% × 2.028 = 4.08%",
     "difficulty": 3,
-    "tags": [
-      "calculation",
-      "treasuries"
-    ]
+    "tags": ["calculation", "treasuries"]
   }
 ]

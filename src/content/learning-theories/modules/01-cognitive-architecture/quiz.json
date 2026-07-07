@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Cowan (2010) revised Miller's 7±2 to ~4 chunks. Working memory is severely limited.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Attention is the gatekeeper. Only attended stimuli pass from sensory memory to working memory.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Storage strength (encoding depth) persists. Retrieval strength (accessibility) decays with disuse but rebuilds quickly.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "1.4",
@@ -59,9 +53,7 @@
     "answer": "C",
     "explanation": "Both podcast (audio words) and reading text (subvocalized) compete for the phonological loop.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Task-switching drains cognitive resources. Single-tasking maximizes WM available for encoding.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "1.6",
@@ -91,9 +81,7 @@
     "answer": "C",
     "explanation": "Procedural memory is 'knowing how' — skills and habits performed automatically. Typing is procedural.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Dual coding uses both the phonological loop (text) and visuospatial sketchpad (diagram), increasing total WM bandwidth.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "1.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "WM holds information for ~20 seconds without active maintenance (rehearsal or manipulation).",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Dense text fills WM rapidly. Without pauses to process and encode, new input has no workspace.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "1.10",
@@ -155,8 +137,6 @@
     "answer": "C",
     "explanation": "The fact is stored (high storage strength) but inaccessible right now (low retrieval strength).",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

@@ -11,10 +11,7 @@
     "answer": "A",
     "explanation": "Baa3 (Moody's) = BBB- (S&P). Both lowest IG tier.",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "ratings"
-    ]
+    "tags": ["terminology", "ratings"]
   },
   {
     "id": "4.2",
@@ -28,10 +25,7 @@
     "answer": "B",
     "explanation": "BBB- = lowest IG. BB+ and below = high yield.",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "ratings"
-    ]
+    "tags": ["terminology", "ratings"]
   },
   {
     "id": "4.3",
@@ -45,10 +39,7 @@
     "answer": "B",
     "explanation": "Negative pledge: issuer cannot pledge assets as collateral for new debt without equally securing existing bondholders.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "covenants"
-    ]
+    "tags": ["terminology", "covenants"]
   },
   {
     "id": "4.4",
@@ -62,10 +53,7 @@
     "answer": "B",
     "explanation": "Senior unsecured typically recovers 30-50% of face. Senior secured higher (collateral), subordinated lower.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "recovery"
-    ]
+    "tags": ["terminology", "recovery"]
   },
   {
     "id": "4.5",
@@ -79,10 +67,7 @@
     "answer": "B",
     "explanation": "Recession fears → risk aversion → investors demand higher premium for credit risk → spreads widen.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "spreads"
-    ]
+    "tags": ["scenario", "spreads"]
   },
   {
     "id": "4.6",
@@ -96,10 +81,7 @@
     "answer": "B",
     "explanation": "6.5% - 4.2% = 2.3% = 230bp. Spread reflects credit + liquidity premium.",
     "difficulty": 1,
-    "tags": [
-      "calculation",
-      "spreads"
-    ]
+    "tags": ["calculation", "spreads"]
   },
   {
     "id": "4.7",
@@ -113,10 +95,7 @@
     "answer": "B",
     "explanation": "Spread widening = higher yield = lower price, even without defaults. Common in market stress.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "private-bank"
-    ]
+    "tags": ["scenario", "private-bank"]
   },
   {
     "id": "4.8",
@@ -130,10 +109,7 @@
     "answer": "B",
     "explanation": "Make-whole: issuer pays PV of remaining coupons + principal at Treasury rate + spread. Expensive for issuer.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "corporate"
-    ]
+    "tags": ["terminology", "corporate"]
   },
   {
     "id": "4.9",
@@ -147,10 +123,7 @@
     "answer": "A",
     "explanation": "Fallen angel: forced selling by IG-only mandates → price drops. Often overshoots → opportunity for HY buyers.",
     "difficulty": 3,
-    "tags": [
-      "scenario",
-      "ratings"
-    ]
+    "tags": ["scenario", "ratings"]
   },
   {
     "id": "4.10",
@@ -164,9 +137,6 @@
     "answer": "B",
     "explanation": "Senior secured = first claim on collateral assets. Highest recovery. Subordinated = last among bonds.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "capital-structure"
-    ]
+    "tags": ["terminology", "capital-structure"]
   }
 ]

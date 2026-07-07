@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "useCallback returns a stable reference, but that only matters if the child checks for reference changes via memo. Without memo (or PureComponent in class), the child re-renders whenever the parent renders, regardless of prop references.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "5.2",
@@ -27,9 +25,7 @@
     "answer": "C",
     "explanation": "The Compiler cannot analyze functions imported from other modules. It cannot prove that expensiveSort is idempotent or determine its cost. For cross-module expensive computations, manual useMemo is still needed.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "5.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "useRef returns a { current } object that persists across renders. Mutating current does not trigger re-render. Useful for timer IDs, animation frames, previous values, and other mutable data that should not cause re-rendering.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "5.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Empty deps means the function captures the state from the first render. If the handler reads count (state), it will always read the initial value. React DevTools ESLint rule (exhaustive-deps) flags this. Include all captured values in the deps array.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "5.5",
@@ -75,9 +67,7 @@
     "answer": "D",
     "explanation": "React 19 makes ref a regular prop, so forwardRef is no longer required. However, forwardRef still works for backward compatibility. useImperativeHandle is used the same way in both cases. TypeScript: define ref: React.Ref<HandleType> as a prop.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "5.6",
@@ -91,9 +81,7 @@
     "answer": "C",
     "explanation": "Without memo, the child re-renders on every parent render regardless of prop references. 0.2ms × 100 = 20ms total — trivial. useCallback would add overhead without benefit. The correct approach: profile, identify the actual bottleneck, then optimize.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "5.7",
@@ -107,9 +95,7 @@
     "answer": "A",
     "explanation": "React 19 allows ref callbacks to return a cleanup function, similar to useEffect. This is useful for disconnecting observers, removing event listeners, and cleaning up other side effects when the ref target changes or unmounts.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "5.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Imperative handles are appropriate for imperative operations: animations, media control, focus management. Form field values should flow declaratively (useActionState, controlled components). Data fetching belongs in effects or Server Components. Sibling state sharing should use lifting state or context.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "5.9",
@@ -139,9 +123,7 @@
     "answer": "A",
     "explanation": "The Compiler analyzes React rendering at build time and auto-memoizes values (functions, objects, arrays) derived from props and state within a component. It wraps the component in memo automatically. It does not handle cross-module values, refs, or values that escape React's scope.",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "5.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Zustand's getState() (and similar external store methods accessed directly, not via hooks) returns the current state on every call. The callback captures the getState function reference (stable), but getState() reads the latest store state at call time. This is a valid pattern for useCallback with empty deps when the callback does not capture React state.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

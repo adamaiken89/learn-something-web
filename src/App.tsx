@@ -1,18 +1,25 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
-import { useAppInit } from './hooks/useAppInit';
-import { useShortcuts } from './hooks/useShortcuts';
-import { useViewStore } from './stores/viewStore';
-import { useAuthStore } from './stores/authStore';
-import CourseListPage from './pages/CourseListPage';
-import ModuleListPage from './pages/ModuleListPage';
-import LessonPage from './pages/LessonPage';
+import { useAppInit } from "./hooks/useAppInit";
+import { useShortcuts } from "./hooks/useShortcuts";
+import BookmarksPage from "./pages/BookmarksPage";
+import CourseListPage from "./pages/CourseListPage";
+import DashboardPage from "./pages/DashboardPage";
+import LessonPage from "./pages/LessonPage";
+import ModuleListPage from "./pages/ModuleListPage";
+import QuizPage from "./pages/QuizPage";
+import ReviewPage from "./pages/ReviewPage";
+import SettingsPage from "./pages/SettingsPage";
+import UserCardReviewPage from "./pages/UserCardReviewPage";
+import { useAuthStore } from "./stores/authStore";
+import { useViewStore } from "./stores/viewStore";
 
 export default function App() {
   const { t } = useTranslation();
   const views = useViewStore((s) => s.views);
   const replace = useViewStore((s) => s.replace);
+  const pop = useViewStore((s) => s.pop);
   const currentView = views[views.length - 1];
   const initializeAuth = useAuthStore((s) => s.initialize);
   const authInitialized = useAuthStore((s) => s.initialized);
@@ -31,36 +38,58 @@ export default function App() {
       setLoading(false);
       return;
     }
-    replace({ type: 'courseList' });
+    replace({ type: "courseList" });
     setLoading(false);
   }, [currentView, replace, authInitialized]);
 
-  useShortcuts('global', {
+  useShortcuts("global", {
     search: () => {},
   });
 
   if (loading || !currentView) {
     return (
       <div className="min-h-screen bg-gray-900 text-gray-400 flex items-center justify-center">
-        {t('common.loading')}
+        {t("common.loading")}
       </div>
     );
   }
 
   const viewContent = (() => {
     switch (currentView.type) {
-      case 'courseList':
+      case "courseList":
         return <CourseListPage />;
-      case 'moduleList':
+      case "moduleList":
         return <ModuleListPage course={currentView.course} />;
-      case 'lesson':
+      case "lesson":
         return (
           <LessonPage
             course={currentView.course}
             module={currentView.module}
-            onBack={() => replace({ type: 'moduleList', course: currentView.course })}
+            onBack={() =>
+              replace({ type: "moduleList", course: currentView.course })
+            }
           />
         );
+      case "quiz":
+        return (
+          <QuizPage
+            courseId={currentView.course.id}
+            moduleId={currentView.module.id}
+            onBack={pop}
+          />
+        );
+      case "review":
+        return <ReviewPage courseId={currentView.course.id} onBack={pop} />;
+      case "userCardReview":
+        return (
+          <UserCardReviewPage courseId={currentView.course.id} onBack={pop} />
+        );
+      case "settings":
+        return <SettingsPage onBack={pop} />;
+      case "bookmarks":
+        return <BookmarksPage onBack={pop} />;
+      case "dashboard":
+        return <DashboardPage courseID={currentView.courseID} onBack={pop} />;
       default:
         return <CourseListPage />;
     }

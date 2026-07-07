@@ -1,5 +1,5 @@
-import { useAuthStore } from '../../stores/authStore';
-import { Button } from '../ui/Button';
+import { useAuthStore } from "../../stores/authStore";
+import { Button } from "../ui/Button";
 
 export function AuthButtons() {
   const user = useAuthStore((s) => s.user);
@@ -17,7 +17,7 @@ export function AuthButtons() {
         <span className="text-sm text-gray-400">
           {user.user_metadata?.name || user.email}
         </span>
-        <Button variant="ghost" size="sm" onClick={logout}>
+        <Button variant="ghost" size="sm" onClick={() => void logout()}>
           Logout
         </Button>
       </div>
@@ -26,7 +26,7 @@ export function AuthButtons() {
 
   return (
     <div className="flex items-center gap-2">
-      <Button variant="secondary" size="sm" onClick={login}>
+      <Button variant="secondary" size="sm" onClick={() => void login()}>
         GitHub
       </Button>
     </div>

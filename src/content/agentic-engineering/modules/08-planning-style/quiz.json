@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Without enforcement, agent optimizes for speed → starts writing immediately. Often wrong direction → rework.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Preventing wrong direction saves 2-3x of planning overhead. A 100-token plan prevents 1000-token rewrite.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Approval gate ensures agent presents plan and waits for human confirmation before writing code.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "8.4",
@@ -59,9 +53,7 @@
     "answer": "D",
     "explanation": "Linter auto-fix runs automatically post-hoc. Agent doesn't need to think about formatting.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "8.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Bug origin becomes ambiguous. Separate refactor (behavior-preserving) from feature (behavior-changing).",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Small batches (3-5) with verification after each. If something breaks, you know which step caused it.",
     "difficulty": 2,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   },
   {
     "id": "8.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Run typecheck (catches missed references), lint (styling), tests (behavior). Catch issues immediately.",
     "difficulty": 2,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   },
   {
     "id": "8.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "AGENTS.md loads every session automatically. Write planning protocol once.",
     "difficulty": 1,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "8.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Planning overhead (reading files, writing proposal) exceeds time saved for trivial fixes. Reserve for complex tasks.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "8.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Static grep misses dynamic references. Run typecheck after rename to catch these. Don't trust grep alone.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

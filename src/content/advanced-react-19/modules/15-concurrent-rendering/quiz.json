@@ -11,9 +11,7 @@
     "answer": "C",
     "explanation": "startTransition marks all setState calls inside its callback as TransitionLane (green in DevTools). TransitionLane is interruptible by higher-priority lanes (SyncLane, InputContinuousLane). IdleLane is used by useDeferredValue, not startTransition.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "15.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Concurrent mode splits render into ~5ms chunks via time slicing. Browser processes input between chunks. Legacy mode renders synchronously — browser cannot process input until render completes.",
     "difficulty": 1,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "15.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Lanes are binary bitmasks (31 fit in a 32-bit integer). React aggregates pending lanes with bitwise OR, tests intersection with bitwise AND, and picks highest priority via bitScan operations. Numeric sorting would be slower and cannot represent batched lane combinations.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "15.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "React throws a special error from the work loop, discarding all partial transition work. It then restarts with the higher-priority SyncLane. This ensures urgent updates (SyncLane) are never blocked by lower-priority work.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "15.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "useDeferredValue uses IdleLane. React skips re-rendering the deferred subtree if urgent work (keystroke handling) keeps arriving. Once user pauses and idle frames are available, deferred value catches up to the final value. Intermediate keystroke values may be skipped.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "15.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Concurrent mode suppresses Suspense fallbacks during transitions. React keeps committing stale UI (previous tab) instead of showing a fallback. isPending becomes true to indicate background loading. This prevents spinner flash during navigation.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "15.7",
@@ -107,9 +95,7 @@
     "answer": "C",
     "explanation": "React uses MessageChannel.postMessage to schedule continuation of work. The browser processes pending input, layout, and paint between the message being posted and the onmessage callback firing. setTimeout(0) is throttled to 4ms minimum in nested calls; MessageChannel fires in ~0-1ms.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "15.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "useSyncExternalStore forces getSnapshot to run synchronously at commit time, ensuring render and commit use same store snapshot. Without it, a store update between render and commit produces UI with inconsistent state (tearing). React detects snapshot changes and re-renders synchronously.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "15.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "startTransition only affects setState calls executed inside its callback. If any setState outside the callback triggers the render (e.g., a parent re-render, or a setState in the same handler but outside startTransition), it uses DefaultLane (blue). Check that all relevant setState calls are inside startTransition.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "15.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "startTransition only wraps React setState calls. External store mutations bypass React's scheduler. The correct pattern: use useSyncExternalStore for safe reads, then wrap the rendering of store-driven data in startTransition. For writes, trigger the store mutation outside transition and let useSyncExternalStore detect the change.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   }
 ]

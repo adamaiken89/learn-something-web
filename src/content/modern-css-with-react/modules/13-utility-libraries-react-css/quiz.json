@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "clsx takes strings, arrays, objects, and boolean conditions, returning a single className string. 'btn' && 'active' → 'btn active' or 'btn'.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "13.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "clsx is ~200 B smaller with the same API. classnames is legacy. For new projects, clsx is the standard.",
     "difficulty": 1,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "13.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "clsx concatenates — 'px-4 px-6' remains both classes. twMerge detects conflicts and keeps only the last (intended) value. Different purposes.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "13.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "twMerge at the component boundary where consumer className merges with defaults. Internal components don't need it. Adds 6 kB — don't use without need.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "13.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "cva defines variants with TypeScript types. Invalid variant name → compile error. Useful for multi-variant components.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "13.6",
@@ -91,9 +81,7 @@
     "answer": "A",
     "explanation": "cva defines variants (type-safe). twMerge merges variant class string with consumer className. clsx could also be needed for additional runtime conditions.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "13.7",
@@ -107,8 +95,6 @@
     "answer": "A",
     "explanation": "clsx (228 B) + twMerge (6 kB) + cva (1.3 kB) = ~7.5 kB gzip total. Modest cost for significant DX improvement.",
     "difficulty": 2,
-    "tags": [
-      "calculation"
-    ]
+    "tags": ["calculation"]
   }
 ]

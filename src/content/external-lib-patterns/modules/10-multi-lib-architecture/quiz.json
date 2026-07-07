@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Embed when library is stable, single-use, and unlikely to change. Wrapping adds unnecessary indirection. Example: a utility like uuid or clsx.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "10.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Strangler Fig gradually replaces library usage module by module while both libraries coexist behind feature flags. Big Bang replaces all at once.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "10.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Adapter hides library version behind common interface. Module A uses date-fns v2 adapter, Module B uses date-fns v3 adapter — both expose same DateAdapter. Version conflicts isolated inside adapter files.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "10.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Big Bang replaces all at once. If migration has bugs, entire app is affected. Strangler Fig limits blast radius to one module at a time.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "10.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "5 date libraries indicate governance failure. Audit each library's usage. Keep only those with distinct, justified purpose (e.g., date-fns for general, Temporal for calendar math). Remove duplicates.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "10.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Polyglot works if each library has clear, documented context. Problems arise when boundaries blur — teams use wrong library for wrong task. Document: 'Recharts for standard business charts. D3 for custom visualizations only.'",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "10.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Dynamic import (`await import('new-lib')`) ensures old and new libraries are not loaded together unless flag is toggled. When migration completes, remove old library dynamic import is removed.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "10.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Thin wrapper that passes every prop through adds indirection without value. Wrap when you enforce constraints, set app defaults, or transform types. Otherwise, embed directly.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "10.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Files × integration depth (simple import = 1h, complex component = 4h, deep lifecycle integration = 8h). API surface comparison helps but actual effort depends on integration complexity.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "10.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "With expected growth to 15 charts across 5 modules, adding abstraction early pays off. Adding it later requires retrofitting. Write adapter now, use it for initial 2 charts. When migration happens, only adapter changes.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   }
 ]

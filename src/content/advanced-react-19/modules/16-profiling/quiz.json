@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Ranked timeline lists components from slowest to fastest by total render time per commit. Flamegraph shows hierarchy. Interactions timeline maps user actions to commits. Component tree is not a Profiler mode.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "16.2",
@@ -27,9 +25,7 @@
     "answer": "C",
     "explanation": "Self-time = total - children sum. 20ms - 17ms = 3ms. P itself is cheap; children are the bottleneck. Flamegraph shows total inclusive time. Compute self-time by subtracting children.",
     "difficulty": 2,
-    "tags": [
-      "calculation"
-    ]
+    "tags": ["calculation"]
   },
   {
     "id": "16.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "baseDuration estimates render time without memoization. actualDuration is real time including memo benefits. If actualDuration ≈ baseDuration, memoization is not helping. commitTime and startTime are timestamps, not duration estimates.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "16.4",
@@ -59,9 +53,7 @@
     "answer": "C",
     "explanation": "actualDuration > baseDuration means memoization is not fully effective. Either children bypass memo (inline props, context changes) or memo overhead is significant. Ideally actualDuration ≤ baseDuration when memo works.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "16.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Commit gap measures time between commits. If React renders fast (<5ms) but gap is high, non-React JS is the bottleneck. Event handlers, analytics, network callbacks running on main thread delay next commit start.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "16.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Dev mode inflates React render time. If production is slower than dev under load, the bottleneck is outside React rendering — GC pauses, layout thrashing, third-party scripts, or network contention. Profiler actualDuration (React-only) is likely < 16ms in prod. The 150ms includes everything.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "16.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "SearchInput responds to keystrokes — budget set tight (8ms) to leave room for browser paint within 16ms frame. DataGrid 32ms at 30fps is acceptable for non-interactive content. Sidebar Infinity acknowledges it is not performance-sensitive. Budgets vary by interaction type.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "16.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "React.memo works only if props are stable. If parent creates new object/function references each render (e.g., `<Item onClick={() => ...} />`), memo shallow comparison fails. Parent renders → creates new props → memo check fails → child re-renders. Stabilize props with useCallback/useMemo or Compiler.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "16.9",
@@ -139,9 +123,7 @@
     "answer": "D",
     "explanation": "All three catch different aspects. Lighthouse CI measures real-world user metrics (TBT, LCP). Profiler-based tests measure per-component render times programmatically. Bundle size tracking catches JS payload growth that indirectly affects parse/compile time. Use all three in CI for comprehensive coverage.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "16.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Compiler auto-memoizes (fixes A, C, D) but does not fix algorithmic/rendering inefficiency. Virtualizing large lists is a structural change, not a memoization problem. Compiler eliminates defensive useMemo/useCallback but does not reduce DOM node count or detect oversized renders.",
     "difficulty": 3,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   }
 ]

@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Standard loop: Plan (approach), Explore (understand code), Implement (write), Verify (check), Review (human inspect).",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "6.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Spec-first works when you know exactly what to do. Discovery-first is better for fuzzy or unfamiliar tasks.",
     "difficulty": 1,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "6.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "State symptom (not diagnosis), exact reproduction steps, and boundaries (what not to change). Let agent explore the code path.",
     "difficulty": 2,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   },
   {
     "id": "6.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Context is likely poisoned or approach is fundamentally wrong. Reset, restart, give much tighter scope.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "6.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Discovery-first costs more tokens upfront (exploration). Benefit: prevents wrong implementation. Tradeoff: token cost vs rework cost.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Explore is most skipped. Agent assumes it knows the patterns. Leads to code that doesn't fit the codebase. Fixing takes longer than exploring.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Growing response length and re-reading are signs of context degradation. Compress and restart fresh.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "6.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Discovery-first lets agent read code and propose approaches. You refine based on its findings. Cheaper than you reading everything.",
     "difficulty": 1,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "6.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Agent questions about requirements signal spec gaps. Switch to discovery: let agent explore and propose, then refine spec together.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "6.10",
@@ -155,8 +137,6 @@
     "answer": "C",
     "explanation": "5-minute rule: if spec fits in 5 min, write it. If not, you don't understand the task well enough → let agent explore first.",
     "difficulty": 3,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   }
 ]

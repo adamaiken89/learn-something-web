@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Each Route declares getParentRoute() returning its parent route. Tree structure enables full type inference: params, search, loader data flow down the tree with correct types.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "12.2",
@@ -27,9 +25,7 @@
     "answer": "C",
     "explanation": "catch() returns fallback for invalid values. Without catch, validation error triggers route error boundary — errorComponent renders. This prevents malformed URLs from breaking the app.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "12.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Parent route component renders <Outlet /> as placeholder. TanStack Router injects matched child route's component into Outlet. Supports arbitrary nesting depth.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "12.4",
@@ -59,9 +53,7 @@
     "answer": "C",
     "explanation": "Throwing router.navigate() from beforeLoad aborts current navigation and redirects. TanStack Router catches the navigate throw in beforeLoad and executes the redirect.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "12.5",
@@ -75,9 +67,7 @@
     "answer": "A",
     "explanation": "Route.useLoaderData() is a hook on the route instance. Return type matches loader's return type — full inference. No casting needed.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "12.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Param changes within same route pattern keep component mounted. useParams and useSearch reactively update. beforeLoad only runs on route activation, not param changes within same route.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "12.7",
@@ -107,9 +95,7 @@
     "answer": "A",
     "explanation": "loaderDeps returns a memoized object from search/params. When deps change (same route, different search), loader re-runs. Without loaderDeps, loader only runs on route activation.",
     "difficulty": 3,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "12.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Route component accepts React.lazy() result. Combine with pendingComponent for loading UI and wrapInSuspense: true for Suspense integration.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "12.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Route.useSearch() returns validated search object matching the route's validateSearch schema. TypeScript infers exact shape — no type assertions.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "12.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Context is passed to Router constructor and typed via `declare module '@tanstack/react-router' { interface Register { router: typeof router } }`. beforeLoad and loaders access context through their parameters.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

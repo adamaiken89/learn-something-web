@@ -1,17 +1,17 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import type { Course, ModuleMeta } from '../lib/types';
+import type { Course, ModuleMeta } from "../lib/types";
 
 export type View =
-  | { type: 'courseList' }
-  | { type: 'moduleList'; course: Course }
-  | { type: 'lesson'; course: Course; module: ModuleMeta; sectionID?: string }
-  | { type: 'quiz'; course: Course; module: ModuleMeta }
-  | { type: 'review'; course: Course }
-  | { type: 'userCardReview'; course: Course }
-  | { type: 'settings' }
-  | { type: 'bookmarks' }
-  | { type: 'dashboard'; courseID?: string };
+  | { type: "courseList" }
+  | { type: "moduleList"; course: Course }
+  | { type: "lesson"; course: Course; module: ModuleMeta; sectionID?: string }
+  | { type: "quiz"; course: Course; module: ModuleMeta }
+  | { type: "review"; course: Course }
+  | { type: "userCardReview"; course: Course }
+  | { type: "settings" }
+  | { type: "bookmarks" }
+  | { type: "dashboard"; courseID?: string };
 
 interface ViewState {
   views: View[];

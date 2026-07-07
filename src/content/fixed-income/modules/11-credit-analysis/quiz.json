@@ -11,10 +11,7 @@
     "answer": "C",
     "explanation": "IG: Debt/EBITDA < 2.5-3x. HY: 3-6x. 5.5x falls in HY range.",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "ratios"
-    ]
+    "tags": ["terminology", "ratios"]
   },
   {
     "id": "11.2",
@@ -28,10 +25,7 @@
     "answer": "B",
     "explanation": "IG interest coverage > 8x typically. Below 3x is distressed.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "ratios"
-    ]
+    "tags": ["terminology", "ratios"]
   },
   {
     "id": "11.3",
@@ -45,10 +39,7 @@
     "answer": "B",
     "explanation": "Fallen angel: IG to HY downgrade. Triggers forced selling by IG-only mandates.",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "credit"
-    ]
+    "tags": ["terminology", "credit"]
   },
   {
     "id": "11.4",
@@ -62,10 +53,7 @@
     "answer": "A",
     "explanation": "Cross-default: default on any debt instrument triggers default on all under same indenture.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "covenants"
-    ]
+    "tags": ["terminology", "covenants"]
   },
   {
     "id": "11.5",
@@ -79,10 +67,7 @@
     "answer": "C",
     "explanation": "$8B / $1.6B = 5.0x. High leverage — likely HY.",
     "difficulty": 1,
-    "tags": [
-      "calculation",
-      "ratios"
-    ]
+    "tags": ["calculation", "ratios"]
   },
   {
     "id": "11.6",
@@ -96,10 +81,7 @@
     "answer": "B",
     "explanation": "$1.2B / $150M = 8.0x. Borderline IG coverage.",
     "difficulty": 1,
-    "tags": [
-      "calculation",
-      "ratios"
-    ]
+    "tags": ["calculation", "ratios"]
   },
   {
     "id": "11.7",
@@ -113,10 +95,7 @@
     "answer": "B",
     "explanation": "Rising star: upgraded from HY to IG. New buyer base enters → price rally.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "credit"
-    ]
+    "tags": ["terminology", "credit"]
   },
   {
     "id": "11.8",
@@ -130,10 +109,7 @@
     "answer": "B",
     "explanation": "Senior secured: highest priority. Collateral-backed. Recovery 50-80%. Subordinated: 10-30%.",
     "difficulty": 1,
-    "tags": [
-      "scenario",
-      "private-bank"
-    ]
+    "tags": ["scenario", "private-bank"]
   },
   {
     "id": "11.9",
@@ -147,10 +123,7 @@
     "answer": "B",
     "explanation": "Distressed exchange: bondholders swap bonds at less-favorable terms. Credit event — often treated as default.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "credit-events"
-    ]
+    "tags": ["terminology", "credit-events"]
   },
   {
     "id": "11.10",
@@ -164,9 +137,6 @@
     "answer": "B",
     "explanation": "Utilities: stable cash flows, regulated returns → can support higher leverage (3-5x). Tech: low debt typically.",
     "difficulty": 3,
-    "tags": [
-      "scenario",
-      "sectors"
-    ]
+    "tags": ["scenario", "sectors"]
   }
 ]

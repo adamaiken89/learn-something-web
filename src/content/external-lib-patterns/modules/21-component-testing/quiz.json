@@ -11,10 +11,7 @@
     "answer": "C",
     "explanation": "getByRole is the most accessible query. It finds elements by ARIA role and matches how assistive technology users navigate.",
     "difficulty": 1,
-    "tags": [
-      "testing-library",
-      "queries"
-    ]
+    "tags": ["testing-library", "queries"]
   },
   {
     "id": "21.2",
@@ -28,11 +25,7 @@
     "answer": "B",
     "explanation": "Wrapper allows injecting context providers around the tested component without repeating provider setup in every test.",
     "difficulty": 1,
-    "tags": [
-      "testing-library",
-      "wrapper",
-      "providers"
-    ]
+    "tags": ["testing-library", "wrapper", "providers"]
   },
   {
     "id": "21.3",
@@ -46,11 +39,7 @@
     "answer": "B",
     "explanation": "jsdom does not implement IntersectionObserver or ResizeObserver. Tests crash without stubs for these browser APIs.",
     "difficulty": 2,
-    "tags": [
-      "vitest",
-      "jsdom",
-      "mocking"
-    ]
+    "tags": ["vitest", "jsdom", "mocking"]
   },
   {
     "id": "21.4",
@@ -64,11 +53,7 @@
     "answer": "B",
     "explanation": "Concurrent Mode batches state updates. Tests wrapping interactions in act() ensures all updates flush before assertions.",
     "difficulty": 2,
-    "tags": [
-      "react-19",
-      "concurrent-mode",
-      "testing"
-    ]
+    "tags": ["react-19", "concurrent-mode", "testing"]
   },
   {
     "id": "21.5",
@@ -82,10 +67,7 @@
     "answer": "B",
     "explanation": "Behavior testing validates actual user interactions and state changes, producing more resilient tests than snapshots.",
     "difficulty": 1,
-    "tags": [
-      "testing",
-      "best-practices"
-    ]
+    "tags": ["testing", "best-practices"]
   },
   {
     "id": "21.6",
@@ -99,11 +81,7 @@
     "answer": "B",
     "explanation": "vi.mock is hoisted by Vitest's transform pipeline, replacing module imports before test code executes.",
     "difficulty": 2,
-    "tags": [
-      "vitest",
-      "vi.mock",
-      "hoisting"
-    ]
+    "tags": ["vitest", "vi.mock", "hoisting"]
   },
   {
     "id": "21.7",
@@ -117,10 +95,7 @@
     "answer": "B",
     "explanation": "userEvent dispatches the full chain of events (focus, keyDown, keyUp, click, blur) matching real browser behavior.",
     "difficulty": 2,
-    "tags": [
-      "testing-library",
-      "user-event"
-    ]
+    "tags": ["testing-library", "user-event"]
   },
   {
     "id": "21.8",
@@ -134,11 +109,7 @@
     "answer": "B",
     "explanation": "AG Grid is a complex library with heavy DOM. Mocking the grid component isolates wrapper logic and keeps tests fast.",
     "difficulty": 2,
-    "tags": [
-      "ag-grid",
-      "mocking",
-      "component-testing"
-    ]
+    "tags": ["ag-grid", "mocking", "component-testing"]
   },
   {
     "id": "21.9",
@@ -152,11 +123,7 @@
     "answer": "B",
     "explanation": "StrictMode double-invokes effects for detecting impure logic. Tests asserting on subscription counts must account for this.",
     "difficulty": 3,
-    "tags": [
-      "react-19",
-      "strict-mode",
-      "testing"
-    ]
+    "tags": ["react-19", "strict-mode", "testing"]
   },
   {
     "id": "21.10",
@@ -170,10 +137,6 @@
     "answer": "B",
     "explanation": "React Query retries failed queries by default. Setting retry: false in test QueryClient prevents unexpected retries from interfering with assertions.",
     "difficulty": 2,
-    "tags": [
-      "react-query",
-      "vitest",
-      "testing"
-    ]
+    "tags": ["react-query", "vitest", "testing"]
   }
 ]

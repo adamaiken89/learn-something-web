@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Diff (what changed), test results (it works), decisions (why this approach). 30-second review with these artifacts.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "12.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Layers: evidence exists and coherent (30s) → diff scan for issues (2-5m) → deep spot check critical files (5-10m).",
     "difficulty": 1,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   },
   {
     "id": "12.3",
@@ -43,9 +39,7 @@
     "answer": "A",
     "explanation": "Review is for finding issues. Agent-generated praise ('good work!') adds no actionable information. Output only findings.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "12.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Trust applies to routine work. Security/auth/permissions always get full review regardless of history.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "12.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Trust degrades on: incorrect code, skipped gates, changes to files outside scope, inability to explain decisions.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "12.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Security-sensitive code always gets full read + audit. Bug fixes (clear scope), mechanical refactors, tests: scan or spot check.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "12.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Incomplete evidence = request completion. If agent can't produce coherent evidence, investigate before approving.",
     "difficulty": 2,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   },
   {
     "id": "12.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Decision log explains tradeoffs. Helps you evaluate if right call was made without re-doing the analysis.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "12.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Even high trust: summary check + security scan. Never zero review. Superhuman trust is cargo-culting.",
     "difficulty": 2,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   },
   {
     "id": "12.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "If trust is low or something feels off, verify. Ask agent to show test command and output. Evidence should be reproducible.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

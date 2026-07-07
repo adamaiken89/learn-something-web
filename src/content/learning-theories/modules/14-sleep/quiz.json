@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "NREM/deep sleep strengthens declarative memory via hippocampal replay and transfer to neocortex.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "14.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "REM sleep preferentially strengthens procedural memory — skills, patterns, and motor sequences.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "14.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Sleep spindles facilitate systems consolidation — moving temporary hippocampal storage to permanent cortical storage.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "A nap aids consolidation of material already studied. Diminishing returns on the second review hour make the nap more valuable.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "14.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "7-9 hours supports both NREM and REM cycles necessary for full consolidation.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Double impairment: poor encoding of new material + fragile consolidation of previous material.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Learning before bed means consolidation begins during sleep with minimal interference from waking activity.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "14.8",
@@ -123,9 +109,7 @@
     "answer": "C",
     "explanation": "60-90 min includes NREM sleep, enabling consolidation processes. Short naps improve alertness but not consolidation.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Late-night study has no sleep window for consolidation. The traces remain fragile and may decay before or during the exam.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "14.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Hippocampal reactivation during NREM sleep replays recent experiences, enabling transfer to neocortical storage.",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   }
 ]

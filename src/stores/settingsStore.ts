@@ -1,13 +1,13 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import i18n from '../i18n';
-import type { Theme } from '../themes';
-import { THEMES } from '../themes';
-import { getStored, store } from './storageUtils';
+import i18n from "../i18n";
+import type { Theme } from "../themes";
+import { THEMES } from "../themes";
+import { getStored, store } from "./storageUtils";
 
-export type ContentWidth = 'narrow' | 'standard' | 'wide';
-export type TransitionStyle = 'none' | 'flip' | 'slide' | 'fade';
-export type ReadingMode = 'normal' | 'active';
+export type ContentWidth = "narrow" | "standard" | "wide";
+export type TransitionStyle = "none" | "flip" | "slide" | "fade";
+export type ReadingMode = "normal" | "active";
 
 interface SettingsState {
   fontSize: number;
@@ -34,41 +34,45 @@ interface SettingsState {
 }
 
 const migrateWidth = (): ContentWidth => {
-  const saved = getStored<unknown>('coursereader-width', undefined);
-  if (saved === 'narrow' || saved === 'standard' || saved === 'wide') return saved;
-  const legacy = getStored<boolean | undefined>('coursereader-wide', undefined);
-  if (legacy === true) return 'wide';
-  if (legacy === false) return 'narrow';
-  return 'standard';
+  const saved = getStored<unknown>("coursereader-width", undefined);
+  if (saved === "narrow" || saved === "standard" || saved === "wide")
+    return saved;
+  const legacy = getStored<boolean | undefined>("coursereader-wide", undefined);
+  if (legacy === true) return "wide";
+  if (legacy === false) return "narrow";
+  return "standard";
 };
 
 export const useSettingsStore = create<SettingsState>((set) => ({
-  fontSize: getStored<number>('coursereader-fontsize', 16),
-  theme: getStored<Theme>('coursereader-theme', 'dark'),
+  fontSize: getStored<number>("coursereader-fontsize", 16),
+  theme: getStored<Theme>("coursereader-theme", "dark"),
   contentWidth: migrateWidth(),
-  showSections: getStored<boolean>('coursereader-sections', true),
-  focusMode: getStored<boolean>('coursereader-focus', false),
-  locale: getStored<string>('coursereader-locale', 'en-US'),
-  transitionStyle: getStored<TransitionStyle>('coursereader-transition', 'none'),
-  readingMode: getStored<ReadingMode>('coursereader-reading-mode', 'normal'),
+  showSections: getStored<boolean>("coursereader-sections", true),
+  focusMode: getStored<boolean>("coursereader-focus", false),
+  locale: getStored<string>("coursereader-locale", "en-US"),
+  transitionStyle: getStored<TransitionStyle>(
+    "coursereader-transition",
+    "none",
+  ),
+  readingMode: getStored<ReadingMode>("coursereader-reading-mode", "normal"),
   hasApiKey: false,
 
   incFontSize: () =>
     set((s) => {
       const next = Math.min(28, s.fontSize + 2);
-      store('coursereader-fontsize', next);
+      store("coursereader-fontsize", next);
       return { fontSize: next };
     }),
 
   decFontSize: () =>
     set((s) => {
       const next = Math.max(10, s.fontSize - 2);
-      store('coursereader-fontsize', next);
+      store("coursereader-fontsize", next);
       return { fontSize: next };
     }),
 
   setFontSize: (v) => {
-    store('coursereader-fontsize', v);
+    store("coursereader-fontsize", v);
     set({ fontSize: v });
   },
 
@@ -76,24 +80,24 @@ export const useSettingsStore = create<SettingsState>((set) => ({
     set((s) => {
       const idx = THEMES.indexOf(s.theme);
       const next = THEMES[(idx + 1) % THEMES.length];
-      store('coursereader-theme', next);
+      store("coursereader-theme", next);
       return { theme: next };
     }),
 
   setTheme: (t) => {
-    store('coursereader-theme', t);
+    store("coursereader-theme", t);
     set({ theme: t });
   },
 
   setContentWidth: (v) => {
-    store('coursereader-width', v);
+    store("coursereader-width", v);
     set({ contentWidth: v });
   },
 
   toggleSections: () =>
     set((s) => {
       const next = !s.showSections;
-      store('coursereader-sections', next);
+      store("coursereader-sections", next);
       return { showSections: next };
     }),
 
@@ -102,23 +106,23 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   toggleFocusMode: () =>
     set((s) => {
       const next = !s.focusMode;
-      store('coursereader-focus', next);
+      store("coursereader-focus", next);
       return { focusMode: next };
     }),
 
   setLocale: (l) => {
-    store('coursereader-locale', l);
+    store("coursereader-locale", l);
     void i18n.changeLanguage(l);
     set({ locale: l });
   },
 
   setTransitionStyle: (v) => {
-    store('coursereader-transition', v);
+    store("coursereader-transition", v);
     set({ transitionStyle: v });
   },
 
   setReadingMode: (v) => {
-    store('coursereader-reading-mode', v);
+    store("coursereader-reading-mode", v);
     set({ readingMode: v });
   },
 }));

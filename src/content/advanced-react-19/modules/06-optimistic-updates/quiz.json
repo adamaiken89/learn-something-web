@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "useOptimistic returns [optimisticState, addOptimisticUpdate]. The optimistic state is the source-of-truth merged with pending optimistic updates. addOptimisticUpdate triggers the optimistic update function. The hook does not return a setState-like setter — the source of truth is the first argument.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "6.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "useOptimistic is a derived overlay. When the source-of-truth (the first argument) changes, React recalculates the optimistic state by applying pending updates to the new source. If the source didn't change (error case), optimistic items are gone because they were never confirmed.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.3",
@@ -43,9 +39,7 @@
     "answer": "C",
     "explanation": "Optimistic updates are for low-risk, high-frequency actions where incorrect optimism has low cost. Social media likes are ideal. Financial transactions, medical records, and irreversible deletes should use pessimistic updates with explicit confirmation.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "6.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "useOptimistic naturally pairs with useActionState or useTransition. The action contains the async mutation. The optimistic update fires immediately, then the action's pending/error states handle the server response. This keeps optimistic + mutation logic co-located.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Default implicit rollback: the source-of-truth (comments prop) didn't change, so the optimistic item disappears when React recalculates. This is clean but can be jarring. For better UX, keep the item with error state and retry button using explicit error tracking.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "When the server responds and the new source-of-truth includes the item (which now has a server ID), the optimistic item (with temp ID) hasn't been cleared yet. React sees two items: the optimistic temp-ID version and the server-confirmed version. Use dedup or idempotency keys to prevent this.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "6.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Optimistic items often use temporary/local IDs. Navigating to /posts/optimistic-temp-id will 404 because the server hasn't confirmed the item yet. Disable non-local interactions (navigation, submission) on optimistic items. Local interactions (edit preview text) are safe.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "6.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "The update function must be pure — no side effects, no async operations. It takes (currentState, optimisticValue) and returns the new optimistic state. React calls it synchronously during the transition to compute the overlay.",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "6.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Research shows <200ms latency is perceived as instant. Between 200-500ms, users notice the delay but it's tolerable. At >500ms, users perceive lag. Pessimistic is fine below 200ms. Optimistic brings UX benefit above 500ms. Between 200-500ms, use judgment.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "useOptimistic is a client-side hook that manages a UI overlay. Server Components have no interactivity, no state, and no re-renders. Mark the component with 'use client' to use useOptimistic. The server sends the source-of-truth data as props.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   }
 ]

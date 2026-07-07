@@ -1,8 +1,8 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import { getSupabase } from '../lib/supabase';
-import type { Note } from '../lib/types';
-import { showToast } from '../toast';
+import { getSupabase } from "../lib/supabase";
+import type { Note } from "../lib/types";
+import { showToast } from "../toast";
 
 function key(courseId: string, moduleId: string) {
   return `${courseId}:${moduleId}`;
@@ -56,15 +56,15 @@ export const useNotesStore = create<NotesState>((set) => ({
     set((s) => ({ loading: { ...s.loading, [k]: true } }));
     try {
       const { data } = await sb
-        .from('notes')
-        .select('*')
-        .eq('course_id', courseId)
-        .eq('module_id', moduleId);
+        .from("notes")
+        .select("*")
+        .eq("course_id", courseId)
+        .eq("module_id", moduleId);
       set((s) => ({
         byModule: { ...s.byModule, [k]: (data ?? []).map(rowToNote) },
       }));
     } catch {
-      showToast.error('toast.loadFailed');
+      showToast.error("toast.loadFailed");
       set((s) => ({ byModule: { ...s.byModule, [k]: [] } }));
     } finally {
       set((s) => ({ loading: { ...s.loading, [k]: false } }));
@@ -76,7 +76,7 @@ export const useNotesStore = create<NotesState>((set) => ({
     if (!sb) return;
     try {
       const { data, error } = await sb
-        .from('notes')
+        .from("notes")
         .insert({
           course_id: note.courseID,
           module_id: note.moduleID,
@@ -94,7 +94,7 @@ export const useNotesStore = create<NotesState>((set) => ({
         byModule: { ...s.byModule, [k]: [...(s.byModule[k] ?? []), created] },
       }));
     } catch {
-      showToast.error('toast.saveFailed');
+      showToast.error("toast.saveFailed");
     }
   },
 
@@ -103,20 +103,22 @@ export const useNotesStore = create<NotesState>((set) => ({
     if (!sb) return;
     try {
       await sb
-        .from('notes')
+        .from("notes")
         .update({ content, updated_at: new Date().toISOString() })
-        .eq('id', id);
+        .eq("id", id);
       set((s) => {
         const byModule = { ...s.byModule };
         for (const k of Object.keys(byModule)) {
           byModule[k] = byModule[k].map((n) =>
-            n.id === id ? { ...n, content, updatedAt: new Date().toISOString() } : n,
+            n.id === id
+              ? { ...n, content, updatedAt: new Date().toISOString() }
+              : n,
           );
         }
         return { byModule };
       });
     } catch {
-      showToast.error('toast.saveFailed');
+      showToast.error("toast.saveFailed");
     }
   },
 
@@ -124,7 +126,7 @@ export const useNotesStore = create<NotesState>((set) => ({
     const sb = getSupabase();
     if (!sb) return;
     try {
-      await sb.from('notes').delete().eq('id', id);
+      await sb.from("notes").delete().eq("id", id);
       set((s) => {
         const byModule = { ...s.byModule };
         for (const k of Object.keys(byModule)) {
@@ -133,7 +135,7 @@ export const useNotesStore = create<NotesState>((set) => ({
         return { byModule };
       });
     } catch {
-      showToast.error('toast.deleteFailed');
+      showToast.error("toast.deleteFailed");
     }
   },
 }));

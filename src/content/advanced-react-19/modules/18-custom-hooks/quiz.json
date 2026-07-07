@@ -11,9 +11,7 @@
     "answer": "C",
     "explanation": "Objects with named properties are clearer for 3+ return values — destructuring by name avoids positional confusion. Tuples follow the useState convention for 2-element state+setter pairs. Single values can be returned directly.",
     "difficulty": 1,
-    "tags": [
-      "convention"
-    ]
+    "tags": ["convention"]
   },
   {
     "id": "18.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Rules of Hooks apply to custom hooks too — hooks must be called in the same order on every render. Conditional calls break React's internal hook-to-state pairing. Move the condition inside the hook or guard after all hook calls.",
     "difficulty": 1,
-    "tags": [
-      "convention"
-    ]
+    "tags": ["convention"]
   },
   {
     "id": "18.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Refs always hold the latest value without triggering re-render or re-subscription. The pattern: `const ref = useRef(value); ref.current = value;` then read `ref.current` inside the callback. The callback reference stays stable, but reads fresh values.",
     "difficulty": 2,
-    "tags": [
-      "pattern"
-    ]
+    "tags": ["pattern"]
   },
   {
     "id": "18.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "useSyncExternalStore compares getSnapshot return values with Object.is. If getSnapshot creates a new object each time (even with same data), React detects a 'change' every render and re-renders infinitely. Return primitives or memoized objects from getSnapshot.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "18.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "unmount() triggers the effect cleanup function. After unmount, assert that the subscription's unsubscribe/disconnect was called (spy on subscribe, check cleanup callback). Mount/unmount testing covers React 19's StrictMode double-invoke behavior.",
     "difficulty": 2,
-    "tags": [
-      "testing"
-    ]
+    "tags": ["testing"]
   },
   {
     "id": "18.6",
@@ -91,9 +81,7 @@
     "answer": "A",
     "explanation": "Action errors must be caught inside the action function and returned as state. ErrorBoundary does not catch action errors (they run in event handlers, not render). useEffect-based error watching adds latency. The action function is the correct single source of error state.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "18.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Server Components can only use hooks that don't depend on client state. use() (promise/context reading) works on both server and client. useState, useEffect, useRef, useSyncExternalStore all require client-side execution and need the 'use client' directive.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "18.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Each hook should be unit-tested in isolation (mount, update props, unmount, edge cases). Then test the composed hook to verify data flows correctly through the chain. Integration tests alone cannot isolate which link has a stale closure. Unit tests pinpoint the failure.",
     "difficulty": 3,
-    "tags": [
-      "testing"
-    ]
+    "tags": ["testing"]
   },
   {
     "id": "18.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "In concurrent mode, when a render is discarded, React runs cleanup for effects from that render, then re-runs effects when the render commits. This means WebSocket sees connect → disconnect → connect. The hook must handle this idempotently — tolerate brief disconnects and clean up stale connections.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "18.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Return type changes break all consumers — every call site must update destructuring. Adding optional parameters (A) is backward compatible. Adding new exports (C) is additive. Internal implementation changes (D) do not affect the public API. Follow semver: breaking changes = major, features = minor, patches = patch.",
     "difficulty": 2,
-    "tags": [
-      "convention"
-    ]
+    "tags": ["convention"]
   }
 ]

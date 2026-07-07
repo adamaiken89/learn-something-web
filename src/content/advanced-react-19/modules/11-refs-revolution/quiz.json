@@ -11,9 +11,7 @@
     "answer": "A",
     "explanation": "React 19 makes ref a regular prop. Destructure `ref` from props object. No forwardRef HOC needed.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "11.2",
@@ -27,9 +25,7 @@
     "answer": "A",
     "explanation": "The official codemod is `npx react-codemod update-ref-as-prop`. It handles ~90% of forwardRef removals automatically.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "11.3",
@@ -43,9 +39,7 @@
     "answer": "A",
     "explanation": "React.Ref<T> replaces ForwardedRef<T>. It is the union of RefCallback<T> | RefObject<T> | null. No distinction between forwarded and direct refs.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "11.4",
@@ -59,9 +53,7 @@
     "answer": "A",
     "explanation": "Ref cleanup runs when ref target changes (new element, different element, null) or component unmounts. Stable refs during re-renders do not trigger cleanup.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.5",
@@ -75,9 +67,7 @@
     "answer": "A",
     "explanation": "Callback ref with cleanup return ties observer lifecycle to element lifecycle. A single callback handles parent ref forwarding, observer setup, and cleanup. No useEffect needed.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "11.6",
@@ -91,9 +81,7 @@
     "answer": "A",
     "explanation": "Inline arrow functions create new references every render. React runs previous cleanup function, calls ref(null), then calls ref(element). Use useCallback for stable ref to avoid unnecessary re-attachment cycles.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.7",
@@ -107,10 +95,7 @@
     "answer": "A",
     "explanation": "Server Components render to JSON on server. They have no DOM nodes. Refs reference DOM nodes and are non-serializable. Server Components silently ignore ref props.",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "scenario"
-    ]
+    "tags": ["concept", "scenario"]
   },
   {
     "id": "11.8",
@@ -124,9 +109,7 @@
     "answer": "A",
     "explanation": "forwardRef is deprecated, not removed. It still works with a console warning. Libraries can ship React 18-style components and they function correctly in React 19.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "11.9",
@@ -140,9 +123,7 @@
     "answer": "A",
     "explanation": "Stable useCallback prevents unnecessary cleanup/re-attach cycles when ref callback has side effects (observers, measurements). Inline functions work but React re-runs them every render.",
     "difficulty": 3,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "11.10",
@@ -156,8 +137,6 @@
     "answer": "A",
     "explanation": "useImperativeHandle API is unchanged. The only difference is the ref source: React 18 received ref as forwardRef's second argument; React 19 destructures it from props.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   }
 ]

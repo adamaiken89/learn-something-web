@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Forethought (before), performance (during), self-reflection (after) — the complete SRL cycle.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "11.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Specific, measurable, time-bound goals provide clear targets and feedback. Vague goals don't regulate behavior.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "11.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Attributing failure to ability (fixed trait) leads to helplessness. Attributing to strategy (changeable) leads to improvement.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Performance phase is about execution AND monitoring. Without monitoring, you can't tell if strategies are working.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "11.5",
@@ -75,9 +67,7 @@
     "answer": "C",
     "explanation": "Forethought includes strategic planning — choosing the right strategy for the task. Habitual strategy use skips this step.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "11.6",
@@ -91,9 +81,7 @@
     "answer": "C",
     "explanation": "Attributing success to controllable factors (effort, strategy) motivates continued use. Ability attributions are fragile.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "11.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Without self-observation (tracking comprehension, time use), you don't know if the 3 hours were productive.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "11.8",
@@ -123,9 +109,7 @@
     "answer": "C",
     "explanation": "Weekly cycles match the natural rhythm of courses and projects. Frequent enough to adjust, long enough to see progress.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "11.9",
@@ -139,9 +123,7 @@
     "answer": "C",
     "explanation": "Self-evaluation belongs to the self-reflection phase (after learning). Forethought is before.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "11.10",
@@ -155,8 +137,6 @@
     "answer": "C",
     "explanation": "Repeated failure without strategy change indicates no adaptation. Self-reflection phase should identify failure cause and adjust.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

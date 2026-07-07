@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-import { useCompletionStore } from '../stores/completionStore';
-import { useCourseStore } from '../stores/courseStore';
+import { useCompletionStore } from "../stores/completionStore";
+import { useCourseStore } from "../stores/courseStore";
 
 export function useAppInit() {
   const loadCourses = useCourseStore((s) => s.load);

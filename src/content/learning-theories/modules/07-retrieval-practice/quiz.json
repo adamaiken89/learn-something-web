@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "The testing effect: the act of retrieval changes the memory trace itself, making it stronger.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "7.2",
@@ -27,9 +25,7 @@
     "answer": "C",
     "explanation": "Free recall (closed-book brain dump) is retrieval practice — the strongest learning strategy.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "7.3",
@@ -43,9 +39,7 @@
     "answer": "C",
     "explanation": "Retrieval practice group scored 61% vs ~40% for re-study groups — 50% better despite feeling worse during study.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "7.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Retrieval requires effortful search and reconstruction. This difficulty IS the learning signal.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "7.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Even failed retrieval attempts produce learning benefits (Kornell et al. 2009). The effort strengthens the trace.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "7.6",
@@ -91,9 +81,7 @@
     "answer": "C",
     "explanation": "Free recall has no external cues — the hardest and most effective form of retrieval practice.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "7.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Reading the answer is recognition. The learning benefit comes from recalling it before checking.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "7.8",
@@ -123,9 +109,7 @@
     "answer": "D",
     "explanation": "The benefit isn't from more time — it's from the specific cognitive operations during retrieval.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "7.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Fluency from re-reading creates illusion of learning. Difficulty from retrieval creates actual learning. Trust the data, not the feeling.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "7.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Read for initial encoding (50% of time), then spend the rest on retrieval. Never re-read when you could be retrieving.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   }
 ]

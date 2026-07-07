@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Paivio's theory: verbal system (words) and imagery system (pictures, sounds) are separate but interconnected.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "6.2",
@@ -27,9 +25,7 @@
     "answer": "D",
     "explanation": "Pictures auto-trigger dual coding (image + verbal label). Words are primarily verbal only. Pictures are also more distinctive.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.3",
@@ -43,9 +39,7 @@
     "answer": "D",
     "explanation": "Unlabeled parts violate spatial contiguity (labels not near elements) AND signaling (no highlighting of key elements).",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "6.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Coherence principle: remove material that doesn't support the learning goal. Extra content increases extraneous load.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "6.5",
@@ -75,9 +67,7 @@
     "answer": "A",
     "explanation": "Drawing from memory forces retrieval (pulling info from LTM) AND dual coding (creating visual representation of verbal info).",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "6.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Split attention: learner must hold diagram in WM while searching for legend. Integrate labels into the diagram.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Even abstract ideas benefit from visual organization. Metaphors, tree diagrams, and flowcharts convey relationships structurally.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "6.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Text = verbal. Diagram + table = imagery (structural/visual). Two systems engaged = dual coding benefit.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "6.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Transient information (video/animation) disappears. Learners can't pause and reflect. Learner-paced static diagrams allow self-regulation.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "6.10",
@@ -155,8 +137,6 @@
     "answer": "C",
     "explanation": "Labeled diagram = dual coding (visual + verbal label). Explaining in your own words = elaboration. Two powerful mechanisms combined.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

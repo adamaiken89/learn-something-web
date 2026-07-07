@@ -11,10 +11,7 @@
     "answer": "B",
     "explanation": "All components in App Router are Server Components by default. 'use client' is required to opt into client-side interactivity.",
     "difficulty": 1,
-    "tags": [
-      "nextjs",
-      "server-components"
-    ]
+    "tags": ["nextjs", "server-components"]
   },
   {
     "id": "39.2",
@@ -28,11 +25,7 @@
     "answer": "B",
     "explanation": "loading.tsx automatically wraps the page in a Suspense boundary with the loading component as fallback.",
     "difficulty": 1,
-    "tags": [
-      "nextjs",
-      "loading",
-      "suspense"
-    ]
+    "tags": ["nextjs", "loading", "suspense"]
   },
   {
     "id": "39.3",
@@ -46,11 +39,7 @@
     "answer": "B",
     "explanation": "Route Handlers serve external API consumers. Server Actions run on form submission within the app with revalidatePath for cache invalidation.",
     "difficulty": 2,
-    "tags": [
-      "nextjs",
-      "route-handlers",
-      "server-actions"
-    ]
+    "tags": ["nextjs", "route-handlers", "server-actions"]
   },
   {
     "id": "39.4",
@@ -64,11 +53,7 @@
     "answer": "A",
     "explanation": "revalidatePath purges the server cache for the specified route, causing the next request to re-fetch data and regenerate the page.",
     "difficulty": 2,
-    "tags": [
-      "nextjs",
-      "revalidatePath",
-      "server-actions"
-    ]
+    "tags": ["nextjs", "revalidatePath", "server-actions"]
   },
   {
     "id": "39.5",
@@ -82,11 +67,7 @@
     "answer": "B",
     "explanation": "ISR with revalidate tag pre-builds pages at build time and re-generates them when stale requests come in.",
     "difficulty": 2,
-    "tags": [
-      "nextjs",
-      "ISR",
-      "static-generation"
-    ]
+    "tags": ["nextjs", "ISR", "static-generation"]
   },
   {
     "id": "39.6",
@@ -100,11 +81,7 @@
     "answer": "B",
     "explanation": "useActionState (formerly useFormState) manages form pending state and return values, integrating with Server Actions.",
     "difficulty": 2,
-    "tags": [
-      "nextjs",
-      "react-19",
-      "useActionState"
-    ]
+    "tags": ["nextjs", "react-19", "useActionState"]
   },
   {
     "id": "39.7",
@@ -118,10 +95,7 @@
     "answer": "B",
     "explanation": "Next.js automatically opts into dynamic rendering when Server Components use dynamic APIs like cookies(), headers(), or searchParams.",
     "difficulty": 2,
-    "tags": [
-      "nextjs",
-      "dynamic-rendering"
-    ]
+    "tags": ["nextjs", "dynamic-rendering"]
   },
   {
     "id": "39.8",
@@ -135,11 +109,7 @@
     "answer": "B",
     "explanation": "The matcher config limits which paths execute the middleware, preventing unnecessary runs on static assets and API routes.",
     "difficulty": 2,
-    "tags": [
-      "nextjs",
-      "middleware",
-      "matcher"
-    ]
+    "tags": ["nextjs", "middleware", "matcher"]
   },
   {
     "id": "39.9",
@@ -153,11 +123,7 @@
     "answer": "A",
     "explanation": "In React 19, ref is a regular prop. Client Components use forwardRef to receive it; Server Components pass it as any other prop.",
     "difficulty": 3,
-    "tags": [
-      "nextjs",
-      "react-19",
-      "ref"
-    ]
+    "tags": ["nextjs", "react-19", "ref"]
   },
   {
     "id": "39.10",
@@ -171,10 +137,6 @@
     "answer": "B",
     "explanation": "React Compiler auto-memoizes functions and values, eliminating manual useCallback/useMemo wrappers and reducing unnecessary re-renders.",
     "difficulty": 3,
-    "tags": [
-      "nextjs",
-      "react-compiler",
-      "memoization"
-    ]
+    "tags": ["nextjs", "react-compiler", "memoization"]
   }
 ]

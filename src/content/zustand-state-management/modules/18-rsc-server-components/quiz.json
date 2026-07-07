@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "useStore depends on React context and subscription, which only exist in client components. 'use client' marks the file as a Client Component, granting access to hooks.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "18.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "The store definition (create(...)) is pure JS and needs no directive. Only components calling useStore need 'use client'. If store uses browser APIs (localStorage), it must only be imported by client components.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "18.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Server Component cannot access Zustand stores (no hooks). Data flows down as serialized props. Client Component accepts props and hydrates the store, typically via useEffect on mount.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "18.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "The store is only imported by 'use client' components, which never execute on the server in App Router. Each browser tab gets its own module execution context, so the singleton is scoped per tab.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "18.5",
@@ -75,9 +67,7 @@
     "answer": "C",
     "explanation": "Card #5 arrived and hydrated before the click. The store is independent of streaming progress. Unstreamed cards simply do not exist in the store yet.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "18.6",
@@ -91,10 +81,7 @@
     "answer": "B",
     "explanation": "Server is source of truth. After revalidation, new server props reflect the mutated state. The client store re-hydrates from those props, matching the server state.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "concept"
-    ]
+    "tags": ["scenario", "concept"]
   },
   {
     "id": "18.7",
@@ -108,9 +95,7 @@
     "answer": "B",
     "explanation": "Mismatch occurs only when server HTML differs from client first render. Both render empty store. The useEffect hydration runs after hydration completes, so React does not flag a difference.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "18.8",
@@ -124,9 +109,7 @@
     "answer": "B",
     "explanation": "Server action never reached server — cart in DB still has the item. RSC re-renders from server data. Client store re-hydrates from server props. The optimistic deletion is discarded. Server is always source of truth.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "18.9",
@@ -140,10 +123,7 @@
     "answer": "A",
     "explanation": "Root layout persists across pages — suitable for global UI state (theme, sidebar). Page-level state (search results, product filters) should re-initialize per navigation. Cart straddles both — typically layout-level because it persists across pages.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "comparison"
-    ]
+    "tags": ["scenario", "comparison"]
   },
   {
     "id": "18.10",
@@ -157,9 +137,6 @@
     "answer": "B",
     "explanation": "Static server data that never changes should not go into Zustand. Render directly from server props. Only mutable client state belongs in Zustand: cart quantities, applied filters, UI toggles. Duplicating static data wastes memory and creates sync risk.",
     "difficulty": 3,
-    "tags": [
-      "application",
-      "comparison"
-    ]
+    "tags": ["application", "comparison"]
   }
 ]

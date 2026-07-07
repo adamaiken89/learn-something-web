@@ -11,9 +11,7 @@
     "answer": "A",
     "explanation": "useActionState returns [data, formAction, isPending]. Unlike useState or useReducer which return [state, setter], useActionState includes the pending state that React manages automatically.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "2.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "\"use server\" marks functions callable from client code. React's build step compiles these into POST endpoints. \"use client\" marks the client boundary — opposite direction.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "2.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Unexpected errors (DB down, network failure) should propagate to an error boundary. The action's catch is for expected validation errors. Without an error boundary, the form stays in pending state permanently.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "2.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Server Actions compile to POST endpoints during build. With JS disabled, the browser submits the form natively to that endpoint. The server processes the action and returns HTML. This is progressive enhancement.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "2.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "useActionState requires a <form action> or formAction prop. useTransition wraps any async work. Use useActionState for forms, useTransition for buttons, links, or programmatic mutations outside forms.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "2.6",
@@ -91,9 +81,7 @@
     "answer": "A",
     "explanation": "Server Actions accept only FormData or serializable arguments. Client actions that use setState or props will capture closures. Solution: read current state via useActionState's prevState parameter instead of capturing from enclosing scope.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "2.7",
@@ -107,9 +95,7 @@
     "answer": "A",
     "explanation": "prevState returns the previous action result. This enables accumulators (append to list), undo (swap with previous), and optimistic UI rollback (revert to previous value on error).",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "2.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "revalidatePath('/path') purges the server cache for a route. revalidateTag('tag') purges cached data fetches tagged with that key. React re-renders affected components with fresh data.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "2.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Server Actions compile to POST endpoints — they have no access to client React state, props, or closures. Data must be passed via FormData or serializable arguments (strings, numbers, plain objects).",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "2.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Server Actions are designed for form submission, not real-time input. Each keystroke fires a server request. Use client-side filtering, debounced API calls, or a dedicated search endpoint — not a Server Action wrapped in useActionState.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

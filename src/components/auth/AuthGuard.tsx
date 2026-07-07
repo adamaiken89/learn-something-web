@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
-import { useAuthStore } from '../../stores/authStore';
-import { Button } from '../ui/Button';
+import type { ReactNode } from "react";
+
+import { useAuthStore } from "../../stores/authStore";
+import { Button } from "../ui/Button";
 
 interface AuthGuardProps {
   children: ReactNode;
@@ -25,7 +26,7 @@ export function AuthGuard({ children, fallback }: AuthGuardProps) {
     return (
       <div className="flex flex-col items-center justify-center py-16 gap-4">
         <p className="text-gray-400">Sign in to access this feature</p>
-        <Button onClick={login}>Sign in with GitHub</Button>
+        <Button onClick={() => void login()}>Sign in with GitHub</Button>
       </div>
     );
   }

@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-import { useCompletionStore } from '../stores/completionStore';
-import { useCourseStore } from '../stores/courseStore';
+import { useCompletionStore } from "../stores/completionStore";
+import { useCourseStore } from "../stores/courseStore";
 
-export { countCompleted } from '../stores/completionStore';
+export { countCompleted } from "../stores/completionStore";
 
 export function useCourseListPage() {
   const courses = useCourseStore((s) => s.courses);

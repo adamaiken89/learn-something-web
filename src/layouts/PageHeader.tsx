@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
-import BackToCourseList from '../components/BackToCourseList';
-import { AuthButtons } from '../components/auth/Auth';
-import { useSettingsStore } from '../stores/settingsStore';
-import { useViewStore } from '../stores/viewStore';
+import { AuthButtons } from "../components/auth/Auth";
+import BackToCourseList from "../components/BackToCourseList";
+import { useSettingsStore } from "../stores/settingsStore";
+import { useViewStore } from "../stores/viewStore";
 
 interface PageHeaderProps {
   onBack?: () => void;
@@ -46,40 +46,51 @@ export default function PageHeader({
                   onClick={onBack}
                   className="text-gray-400 hover:text-white transition-colors text-sm shrink-0"
                 >
-                  {backLabel ?? t('common.back')}
+                  {backLabel ?? t("common.back")}
                 </button>
                 <div className="h-4 w-px bg-gray-600" />
               </>
             )}
-            {title && <span className="text-sm font-medium text-gray-200 truncate">{title}</span>}
+            {title && (
+              <span className="text-sm font-medium text-gray-200 truncate">
+                {title}
+              </span>
+            )}
           </div>
 
-          {center && <div className="absolute left-1/2 -translate-x-1/2 z-50">{center}</div>}
+          {center && (
+            <div className="absolute left-1/2 -translate-x-1/2 z-50">
+              {center}
+            </div>
+          )}
 
-          {actions && <div className="ml-auto flex items-center gap-1.5">{actions}</div>}
+          {actions && (
+            <div className="ml-auto flex items-center gap-1.5">{actions}</div>
+          )}
 
           {!hideHeaderActions && !actions && (
             <div className="ml-auto flex items-center gap-1.5">
-              {(lastView?.type === 'courseList' || lastView?.type === 'moduleList') && (
+              {(lastView?.type === "courseList" ||
+                lastView?.type === "moduleList") && (
                 <button
-                  onClick={() => push({ type: 'dashboard' })}
+                  onClick={() => push({ type: "dashboard" })}
                   className="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
-                  title={t('dashboard.title')}
+                  title={t("dashboard.title")}
                 >
-                  {t('icons.stats')}
+                  {t("icons.stats")}
                 </button>
               )}
               <button
-                onClick={() => push({ type: 'bookmarks' })}
+                onClick={() => push({ type: "bookmarks" })}
                 className="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
               >
-                {t('common.bookmarks')}
+                {t("common.bookmarks")}
               </button>
               <button
-                onClick={() => push({ type: 'settings' })}
+                onClick={() => push({ type: "settings" })}
                 className="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
               >
-                {t('common.settings')}
+                {t("common.settings")}
               </button>
               <div className="h-4 w-px bg-gray-600" />
               <AuthButtons />

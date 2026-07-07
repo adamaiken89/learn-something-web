@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Chat LLM: you drive every step. Agentic: you set goals and constraints, agent drives subtasks. You become orchestrator, not operator.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Mechanical, well-defined tasks with existing patterns are ideal for agents. Novel algorithms, architecture decisions, and hotfixes are better done manually.",
     "difficulty": 1,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "1.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Forgetting already-answered questions is a sign of context degradation. Minor typos or successful completions are not restart signals.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "1.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Compress preserves decisions. Starting fresh without context means agent re-explores and misses design rationale.",
     "difficulty": 1,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   },
   {
     "id": "1.5",
@@ -75,9 +67,7 @@
     "answer": "C",
     "explanation": "Proactive compression is better than waiting until full degradation or restarting prematurely. Compress now, continue working.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "1.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Agent is a force multiplier. Delegate mechanical work, keep creative and high-stakes decisions for yourself. Knowing what NOT to delegate is key.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.7",
@@ -107,9 +95,7 @@
     "answer": "A",
     "explanation": "Existing patterns make this ideal for agents. Agent can read existing implementations, extract the pattern, and replicate for new use case.",
     "difficulty": 1,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "1.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Revisiting already-rejected approaches is a clear sign of context degradation. Compress and restart.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "1.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Without compressed summary, fresh session has no memory of design decisions. Agent wastes tokens re-discovering what was already settled.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Boilerplate is mechanical (good for agent). Architecture decisions require human judgment (good for manual).",
     "difficulty": 3,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   }
 ]

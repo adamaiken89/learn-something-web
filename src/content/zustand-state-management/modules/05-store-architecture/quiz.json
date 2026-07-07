@@ -11,9 +11,7 @@
     "answer": "C",
     "explanation": "Actions should be defined inside create() so the store owns its mutation logic. Components only call actions — they should not contain dedup, quantity rules, or data transformation.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "5.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "useBoundStore creates pre-configured selector hooks (useUser, useTheme, etc.). Components import these instead of raw useStore() — preventing accidental full-store subscriptions that cause unnecessary re-renders.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "5.3",
@@ -43,10 +39,7 @@
     "answer": "B",
     "explanation": "Zustand has no built-in encapsulation. Convention is `_` prefix for private fields + barrel exports (index.ts) that re-export only public selector hooks. Components import from barrel, never from raw store file.",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "pattern"
-    ]
+    "tags": ["concept", "pattern"]
   },
   {
     "id": "5.4",
@@ -60,9 +53,7 @@
     "answer": "C",
     "explanation": "Use .getState() for occasional cross-store reads inside actions. This avoids circular dependencies and keeps stores independent. Merging stores loses domain boundaries. Importing hooks inside create() risks circular deps.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "5.5",
@@ -76,9 +67,7 @@
     "answer": "B",
     "explanation": "At ~150+ lines, split by type: types.ts (interfaces), store.ts (create() call + middleware), actions.ts (standalone action creators), selectors.ts (bound selector hooks). Each file stays focused and testable.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "5.6",
@@ -92,10 +81,7 @@
     "answer": "B",
     "explanation": "The selector returns a new object reference each call, causing re-render. Fix: use `useStore(selector, shallow)` to compare values, or split into individual selectors (useUpCount, useDownCount) that return stable primitives.",
     "difficulty": 2,
-    "tags": [
-      "application",
-      "performance"
-    ]
+    "tags": ["application", "performance"]
   },
   {
     "id": "5.7",
@@ -109,10 +95,7 @@
     "answer": "B",
     "explanation": "The double-call `create<T>()(middleware(...))` allows the type parameter T to propagate through middleware types. Single-call loses type information when middleware transforms the store shape. It is a TypeScript design pattern, not a runtime behavior.",
     "difficulty": 3,
-    "tags": [
-      "concept",
-      "typescript"
-    ]
+    "tags": ["concept", "typescript"]
   },
   {
     "id": "5.8",
@@ -126,9 +109,7 @@
     "answer": "B",
     "explanation": "Zustand's vanilla store works outside React via getState() and setState(). Import the store module and call getState() from any JS context — WebSocket handlers, timers, Node scripts, workers.",
     "difficulty": 1,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "5.9",
@@ -142,10 +123,7 @@
     "answer": "B",
     "explanation": "Split into State, Actions, and optionally Computed interfaces. Combine with intersection types (type Store = State & Actions & Computed). This allows reusing action types in tests, generating docs from types, and maintaining clear separation.",
     "difficulty": 2,
-    "tags": [
-      "typescript",
-      "concept"
-    ]
+    "tags": ["typescript", "concept"]
   },
   {
     "id": "5.10",
@@ -159,9 +137,6 @@
     "answer": "B",
     "explanation": "UI-only state (toggle open/close, selected tab, tooltip) should stay local with useState. Only promote to Zustand when two or more unrelated components share the state. Putting every toggle in global store creates unnecessary re-renders and file bloat.",
     "difficulty": 2,
-    "tags": [
-      "application",
-      "scenario"
-    ]
+    "tags": ["application", "scenario"]
   }
 ]

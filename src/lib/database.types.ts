@@ -227,7 +227,7 @@ export interface Database {
           course_id: string;
           module_id: string | null;
           duration_seconds: number;
-          session_type: 'reading' | 'quiz' | 'review';
+          session_type: "reading" | "quiz" | "review";
           score: number | null;
           total: number | null;
           created_at: string;
@@ -238,7 +238,7 @@ export interface Database {
           course_id: string;
           module_id?: string | null;
           duration_seconds: number;
-          session_type: 'reading' | 'quiz' | 'review';
+          session_type: "reading" | "quiz" | "review";
           score?: number | null;
           total?: number | null;
           created_at?: string;
@@ -249,7 +249,7 @@ export interface Database {
           course_id?: string;
           module_id?: string | null;
           duration_seconds?: number;
-          session_type?: 'reading' | 'quiz' | 'review';
+          session_type?: "reading" | "quiz" | "review";
           score?: number | null;
           total?: number | null;
           created_at?: string;

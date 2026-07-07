@@ -11,10 +11,7 @@
     "answer": "B",
     "explanation": "Treasuries moved to T+1 in 2017. Corporates and munis followed to T+1 in 2024.",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "settlement"
-    ]
+    "tags": ["terminology", "settlement"]
   },
   {
     "id": "14.2",
@@ -28,10 +25,7 @@
     "answer": "B",
     "explanation": "DVP: both legs settle simultaneously. No principal risk.",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "settlement"
-    ]
+    "tags": ["terminology", "settlement"]
   },
   {
     "id": "14.3",
@@ -45,10 +39,7 @@
     "answer": "B",
     "explanation": "Fail: seller doesn't deliver or buyer doesn't pay on settlement date. Incurs penalty.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "settlement"
-    ]
+    "tags": ["terminology", "settlement"]
   },
   {
     "id": "14.4",
@@ -62,10 +53,7 @@
     "answer": "B",
     "explanation": "FICC (Fixed Income Clearing Corp) — subsidiary of DTCC. Clears Treasuries and agency MBS.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "clearing"
-    ]
+    "tags": ["terminology", "clearing"]
   },
   {
     "id": "14.5",
@@ -79,10 +67,7 @@
     "answer": "B",
     "explanation": "DTC (Depository Trust Company) holds corporate, muni, and agency bonds in book-entry form.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "custody"
-    ]
+    "tags": ["terminology", "custody"]
   },
   {
     "id": "14.6",
@@ -96,10 +81,7 @@
     "answer": "B",
     "explanation": "Custodians: settlement, safekeeping, coupon collection, corporate actions, FX, reporting.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "custody"
-    ]
+    "tags": ["terminology", "custody"]
   },
   {
     "id": "14.7",
@@ -113,10 +95,7 @@
     "answer": "A",
     "explanation": "Penalty = $20M × 2% × 3/360 = $20M × 0.000167 = $3,333",
     "difficulty": 2,
-    "tags": [
-      "calculation",
-      "settlement"
-    ]
+    "tags": ["calculation", "settlement"]
   },
   {
     "id": "14.8",
@@ -130,10 +109,7 @@
     "answer": "B",
     "explanation": "Principal risk: one leg settles, other doesn't. DVP eliminates this by making exchange simultaneous.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "risk"
-    ]
+    "tags": ["terminology", "risk"]
   },
   {
     "id": "14.9",
@@ -147,10 +123,7 @@
     "answer": "B",
     "explanation": "Collateral transformation: convert sub-eligible assets into required form (e.g., corporate bonds → Treasuries via repo).",
     "difficulty": 3,
-    "tags": [
-      "terminology",
-      "collateral"
-    ]
+    "tags": ["terminology", "collateral"]
   },
   {
     "id": "14.10",
@@ -164,9 +137,6 @@
     "answer": "B",
     "explanation": "Book-entry electronic is standard. Physical certificates still exist for some munis but increasingly rare.",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "settlement"
-    ]
+    "tags": ["terminology", "settlement"]
   }
 ]

@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "The React 19 compiler automatically memoizes values and components. This means useMemo, useCallback, and React.memo are mostly unnecessary for performance.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "8.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Use tests to prove which memo wrappers are unnecessary. If removing memo does not break tests, the memo was redundant. Remove with confidence.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Memoization is an optimization detail. Tests should verify rendering output (what user sees), not re-render count or reference stability. The compiler handles optimization.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "The definitive test: remove the hook and run tests. If tests pass, the hook was unnecessary. Tests verify behavior, not implementation. Use this as a safe removal strategy.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Deriving state from props with useEffect is an anti-pattern. The derived value should be computed directly. useEffect introduces unnecessary complexity and a stale dependency risk.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Test the visible behavior: type in search input, assert spinner appears. Testing isPending directly couples tests to implementation. User-facing behavior is the contract.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "8.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "When the test passes on first render but fails on rerender with new props, the useEffect likely has a missing dependency. It runs on mount but does not re-run when userId changes.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "8.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "The compiler makes some tests obsolete. Tests that assert on memoization behavior (render count, callback stability) are now testing implementation details. Remove them. Focus tests on behavior.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "The compiler handles most memoization automatically. Rare edge cases where referential stability is critical may still need useMemo. These should be the exception, not the default.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.10",
@@ -155,9 +137,7 @@
     "answer": "B",
     "explanation": "Remove each useCallback individually and run tests. If tests pass, the removal is safe. This incremental approach minimizes risk and builds confidence in test coverage.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "8.11",
@@ -171,9 +151,7 @@
     "answer": "B",
     "explanation": "React logs all errors caught by ErrorBoundary to console.error. This is for debugging, not failure. Suppress with `jest.spyOn(console, 'error').mockImplementation(() => {})` and restore in afterEach.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.12",
@@ -187,8 +165,6 @@
     "answer": "B",
     "explanation": "Rerender the ErrorBoundary with different children. First render throws (error UI), second render works (normal UI). This tests the recovery path where the error condition is resolved.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   }
 ]

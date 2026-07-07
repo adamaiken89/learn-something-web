@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "react-colorful is 3KB gzipped with zero external dependencies. This makes it the smallest React color picker library.",
     "difficulty": 1,
-    "tags": [
-      "architecture"
-    ]
+    "tags": ["architecture"]
   },
   {
     "id": "35.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "HexAlphaColorPicker outputs #rrggbbaa. RgbaStringColorPicker outputs rgba(r, g, b, a). Standard HexColorPicker does not support alpha.",
     "difficulty": 1,
-    "tags": [
-      "models"
-    ]
+    "tags": ["models"]
   },
   {
     "id": "35.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "react-colorful exposes CSS variables (--r, --g, --b, --h, --s, --l) that update live with current color. Use them in CSS selectors on picker class.",
     "difficulty": 2,
-    "tags": [
-      "styling"
-    ]
+    "tags": ["styling"]
   },
   {
     "id": "35.4",
@@ -59,10 +53,7 @@
     "answer": "B",
     "explanation": "Color picker needs pointer/mouse/touch events and DOM element measurements for saturation square and hue slider interaction. Server Components have no browser API access.",
     "difficulty": 2,
-    "tags": [
-      "react",
-      "server-components"
-    ]
+    "tags": ["react", "server-components"]
   },
   {
     "id": "35.5",
@@ -76,9 +67,7 @@
     "answer": "B",
     "explanation": "Arrow keys adjust hue (left/right) and saturation (up/down). Tab moves focus between saturation area and hue slider. ARIA labels on interactive elements.",
     "difficulty": 1,
-    "tags": [
-      "accessibility"
-    ]
+    "tags": ["accessibility"]
   },
   {
     "id": "35.6",
@@ -92,10 +81,7 @@
     "answer": "B",
     "explanation": "onChange fires many times per second during color picker drag. React Compiler automatically memoizes the handler and derived values, reducing re-render work.",
     "difficulty": 2,
-    "tags": [
-      "react",
-      "compiler"
-    ]
+    "tags": ["react", "compiler"]
   },
   {
     "id": "35.7",
@@ -109,9 +95,7 @@
     "answer": "D",
     "explanation": "RgbColorPicker directly outputs { r, g, b }. HexColorPicker output can be converted via hexToRgb utility. HslColorPicker output can be converted via hslToRgb.",
     "difficulty": 2,
-    "tags": [
-      "conversion"
-    ]
+    "tags": ["conversion"]
   },
   {
     "id": "35.8",
@@ -125,9 +109,7 @@
     "answer": "B",
     "explanation": "Wrapper composes preset selection and custom picker behind single ThemeColorPicker component with consistent value/onChange API. Consumers do not manage tab state.",
     "difficulty": 2,
-    "tags": [
-      "pattern"
-    ]
+    "tags": ["pattern"]
   },
   {
     "id": "35.9",
@@ -141,9 +123,7 @@
     "answer": "B",
     "explanation": "react-colorful provides pickers for each format but no cross-format conversion. Write small hexToRgb, rgbToHsl helpers (~10 lines each) when needed.",
     "difficulty": 2,
-    "tags": [
-      "utilities"
-    ]
+    "tags": ["utilities"]
   },
   {
     "id": "35.10",
@@ -157,8 +137,6 @@
     "answer": "B",
     "explanation": "Native input type='color' is 0KB but limited: no alpha, no HSL/HSV, no custom styling, small palette preview. react-colorful excels when app needs branded picker or specific color model.",
     "difficulty": 2,
-    "tags": [
-      "trade-off"
-    ]
+    "tags": ["trade-off"]
   }
 ]

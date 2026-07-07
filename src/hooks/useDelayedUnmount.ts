@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export function useDelayedUnmount(condition: boolean, delayMs = 200): boolean {
   const [shouldRender, setShouldRender] = useState(condition);

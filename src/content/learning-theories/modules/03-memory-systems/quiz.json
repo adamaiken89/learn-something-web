@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Memory operates in three sequential phases: encoding (input), storage (maintenance), and retrieval (access).",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "3.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Tulving's principle: the memory trace includes context cues. Matching those cues at retrieval improves access.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "3.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Encoding specificity predicts context mismatch hurts retrieval. Library cues absent in cafeteria.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "3.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Recall requires retrieval without cues — hardest test of memory. Recognition is easier (cues present).",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "3.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Maintenance rehearsal keeps info in WM without deeper encoding. It produces weak, brittle memories.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "3.6",
@@ -91,9 +81,7 @@
     "answer": "C",
     "explanation": "Self-reference and elaboration force deep processing — connecting new info to existing knowledge structures.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "3.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Faster relearning indicates storage strength survived even though retrieval strength was low.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "3.8",
@@ -123,9 +109,7 @@
     "answer": "C",
     "explanation": "State-dependent memory: internal state (mood) is part of the encoding context. Mismatch at retrieval impairs access.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "3.9",
@@ -139,9 +123,7 @@
     "answer": "C",
     "explanation": "Explaining + self-referencing forces elaboration and organization — deep processing.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "3.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Sleep plays a critical role in consolidating memories — transferring from hippocampus to neocortex for long-term storage.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

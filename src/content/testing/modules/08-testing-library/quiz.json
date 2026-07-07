@@ -11,9 +11,7 @@
     "answer": "C",
     "explanation": "getByRole is the gold standard — it queries by ARIA role and accessible name, matching what users perceive. It survives style refactors and markup changes.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "8.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "getByTestId is the last resort. Use it when no other query works — element has no semantic role, no text content, and no label association.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "8.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "getByText finds any element with matching text. getByRole('button', { name }) finds a button whose accessible name matches. getByRole is more specific and tests the interaction target.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "8.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "queryBy* returns null if the element is not found. Use it only with .not.toBeInTheDocument() to assert absence. getBy* throws, findBy* returns a rejected promise.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "8.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "findBy* is async and polls the DOM until the element appears (via waitFor). It's equivalent to await waitFor(() => getByText('x')).",
     "difficulty": 2,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "8.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "data-testid creates a contract: 'this element's test ID will not change unless behavior changes.' It's stable across style refactors where CSS-class queries would break.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "8.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "queryByText returns null if not found. expect(null).not.toBeInTheDocument() passes. getByText would throw before the assertion runs. findByText would wait and throw.",
     "difficulty": 1,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "8.8",
@@ -123,8 +109,6 @@
     "answer": "C",
     "explanation": "Accessible name is computed from ARIA attributes, associated labels, and element text content. CSS classes are visual only and don't contribute to the accessibility tree.",
     "difficulty": 3,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   }
 ]

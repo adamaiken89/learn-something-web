@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Class components used setState first. Hooks introduced useState and useReducer. Context solved prop drilling but had re-render issues. Zustand represents external stores.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "When the context value's reference changes, React marks all consumers for update regardless of which fields actually changed. This is the cascading re-render problem.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "1.3",
@@ -43,9 +39,7 @@
     "answer": "C",
     "explanation": "create() returns a React hook. Under the hood, the hook subscribes to a vanilla pub/sub store (from zustand/vanilla) and triggers re-renders when subscribed state changes.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.4",
@@ -59,10 +53,7 @@
     "answer": "B",
     "explanation": "Zustand's useStore(store, selector) subscribes only to the value returned by the selector. When that value's reference changes, only the subscribing component re-renders — not every consumer.",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "comparison"
-    ]
+    "tags": ["concept", "comparison"]
   },
   {
     "id": "1.5",
@@ -76,10 +67,7 @@
     "answer": "B",
     "explanation": "Local UI state (toggle open/closed, tooltip visible) should use useState. Adding Zustand for trivial state adds indirection, spreads logic globally, and makes testing harder — without benefit.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "application"
-    ]
+    "tags": ["scenario", "application"]
   },
   {
     "id": "1.6",
@@ -93,9 +81,7 @@
     "answer": "C",
     "explanation": "Zustand's set() mutates state via function updater — no action types needed. Redux Toolkit creates action types from slice names. Zustand is minimal API; Redux is more structured.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "1.7",
@@ -109,10 +95,7 @@
     "answer": "B",
     "explanation": "zustand/vanilla creates a store without React dependency. Use it in Web Workers, Node.js scripts, micro-frontends, or any non-React context where you need pub/sub state.",
     "difficulty": 2,
-    "tags": [
-      "application",
-      "concept"
-    ]
+    "tags": ["application", "concept"]
   },
   {
     "id": "1.8",
@@ -126,10 +109,7 @@
     "answer": "B",
     "explanation": "Jotai's atomic model maps naturally to individual form fields. Each field is an independent atom, avoiding single-store pattern where any field change could trigger broader subscriptions.",
     "difficulty": 3,
-    "tags": [
-      "scenario",
-      "comparison"
-    ]
+    "tags": ["scenario", "comparison"]
   },
   {
     "id": "1.9",
@@ -143,9 +123,7 @@
     "answer": "B",
     "explanation": "Zustand is 1.1KB gzipped. Compare to Redux core at 4.5KB and Redux Toolkit at 11KB. Zustand's small size makes it negligible for bundle-sensitive pages.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "1.10",
@@ -159,9 +137,6 @@
     "answer": "B",
     "explanation": "Context re-renders all 50 consumers on any state change. Zustand with fine-grained selectors re-renders only 3-5 components whose subscribed slices actually changed. In a 60-second window this is 3000 vs 300 re-renders.",
     "difficulty": 3,
-    "tags": [
-      "scenario",
-      "application"
-    ]
+    "tags": ["scenario", "application"]
   }
 ]

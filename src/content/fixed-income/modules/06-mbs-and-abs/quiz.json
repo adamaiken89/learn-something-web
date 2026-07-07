@@ -11,10 +11,7 @@
     "answer": "B",
     "explanation": "Agency MBS = mortgages securitized by Ginnie Mae (explicit govt guarantee) or Fannie/Freddie (implicit).",
     "difficulty": 1,
-    "tags": [
-      "terminology",
-      "mbs"
-    ]
+    "tags": ["terminology", "mbs"]
   },
   {
     "id": "6.2",
@@ -28,10 +25,7 @@
     "answer": "B",
     "explanation": "CPR = 1 - (1-0.01)^12 = 1 - 0.99^12 = 1 - 0.8864 = 11.36%. ~11.4%",
     "difficulty": 2,
-    "tags": [
-      "calculation",
-      "prepayment"
-    ]
+    "tags": ["calculation", "prepayment"]
   },
   {
     "id": "6.3",
@@ -45,10 +39,7 @@
     "answer": "B",
     "explanation": "Rate drop → refinancing wave → prepayment spikes. More borrowers refinance to lower rate.",
     "difficulty": 1,
-    "tags": [
-      "scenario",
-      "prepayment"
-    ]
+    "tags": ["scenario", "prepayment"]
   },
   {
     "id": "6.4",
@@ -62,10 +53,7 @@
     "answer": "B",
     "explanation": "Sequential A receives all principal until fully paid, then B, then C, then Z. A has shortest average life.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "cmo"
-    ]
+    "tags": ["terminology", "cmo"]
   },
   {
     "id": "6.5",
@@ -79,10 +67,7 @@
     "answer": "B",
     "explanation": "Prepayment reduces outstanding principal → less interest paid to IO. Fast prepayment kills IO cash flows.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "cmo"
-    ]
+    "tags": ["scenario", "cmo"]
   },
   {
     "id": "6.6",
@@ -96,10 +81,7 @@
     "answer": "B",
     "explanation": "Subordinate tranche absorbs first losses. This protects senior tranche from default losses up to subordination level.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "abs"
-    ]
+    "tags": ["terminology", "abs"]
   },
   {
     "id": "6.7",
@@ -113,10 +95,7 @@
     "answer": "B",
     "explanation": "Burnout: after refinancing wave, remaining borrowers are less rate-sensitive → prepayment slows even if rates stay low.",
     "difficulty": 3,
-    "tags": [
-      "terminology",
-      "prepayment"
-    ]
+    "tags": ["terminology", "prepayment"]
   },
   {
     "id": "6.8",
@@ -130,10 +109,7 @@
     "answer": "B",
     "explanation": "Prepayments return principal faster → shorter average life → shorter duration. Contraction risk for MBS investors.",
     "difficulty": 2,
-    "tags": [
-      "scenario",
-      "private-bank"
-    ]
+    "tags": ["scenario", "private-bank"]
   },
   {
     "id": "6.9",
@@ -147,10 +123,7 @@
     "answer": "C",
     "explanation": "Student loans: long amortization (10-30yr), low prepayment → long WAL. Credit card: short revolving period. Auto: 3-7yr.",
     "difficulty": 3,
-    "tags": [
-      "terminology",
-      "abs"
-    ]
+    "tags": ["terminology", "abs"]
   },
   {
     "id": "6.10",
@@ -164,9 +137,6 @@
     "answer": "B",
     "explanation": "Contraction risk: rates fall → prepayments rise → bond pays off early → reinvest at lower rates. Extension risk is opposite.",
     "difficulty": 2,
-    "tags": [
-      "terminology",
-      "risk"
-    ]
+    "tags": ["terminology", "risk"]
   }
 ]

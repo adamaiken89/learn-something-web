@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "use() must be called during render. Unlike other hooks, it works in conditionals and loops — but still only in the render phase, not in effects, handlers, or callbacks.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "3.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "use(Context) returns the current context value, identical to useContext(Context). The difference is placement: use() works in conditionals and early returns.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "3.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "use(promise) suspends when the promise is pending. React unwinds the component and renders the nearest <Suspense> fallback. When the promise resolves, React retries the render.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "3.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Each render creates a new promise argument. Without caching, every re-render suspends again because use() receives a new (different) promise. cache() or a Map ensures the same args produce the same promise reference.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "3.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "use() throws rejected promises during render. Error Boundaries catch render-phase errors. try/catch does not work because use() suspends before throwing. Error Boundary is the correct surface for use() errors.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "3.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "useContext follows Rules of Hooks: must be at top level, never after early return. use() removes this restriction. You can read context mid-component, after guards and conditions.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "3.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Each <Suspense> boundary manages its own fallback independently. Fast fetch component replaces its fallback first. The slow one remains in fallback until resolved. This enables progressive rendering.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "3.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "cache() stores the promise reference, including rejected promises. Next read returns the same rejected promise, which throws. Solution: cache wrapper that clears entry on rejection.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "3.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "use() is render-only — no side effect phase. Analytics logging after data loads is a side effect that needs useEffect. use() manages data, useEffect manages effects on that data.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "3.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "cache() creates a memoized function keyed by its arguments. Same args → same promise reference. This is crucial for use() — stable references prevent re-suspension on re-render.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

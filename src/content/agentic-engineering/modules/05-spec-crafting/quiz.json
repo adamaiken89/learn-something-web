@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Agent doesn't know which bug, which file, expected behavior, or how to verify fix. Spec must be explicit.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "5.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Scope (files), acceptance criteria (measurable), context (patterns, constraints), verification (how to confirm).",
     "difficulty": 1,
-    "tags": [
-      "procedure"
-    ]
+    "tags": ["procedure"]
   },
   {
     "id": "5.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Large tasks benefit from architecture direction and boundaries, not line-by-line specs. Agent needs room to explore and implement.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "5.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Context should include what agent cannot discover: business rules, rejected approaches, performance/security constraints.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "5.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Over-specifying constrains agent exploration and wastes tokens. If spec is longer than implementation, write the code yourself.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "5.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Measurable criteria are specific and verifiable. 'Feel fast' and 'work well' cannot be objectively checked.",
     "difficulty": 1,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "5.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Humans infer missing details from experience and context. Agents execute literally. Write with explicit gap-filling.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "5.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Specify which file contains the pattern. 'Existing pattern' is too vague — agent may look at wrong file.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "5.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Rejected approaches save tokens and prevent agent from wasting time on paths already ruled out.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "5.10",
@@ -155,8 +137,6 @@
     "answer": "A",
     "explanation": "Medium detail: references existing pattern, specifies behavior, doesn't over-specify implementation. Agent can follow useSort hook pattern.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

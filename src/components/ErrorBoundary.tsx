@@ -1,6 +1,6 @@
-import { Component } from 'react';
+import { Component } from "react";
 
-import { logger } from '../logger';
+import { logger } from "../logger";
 
 interface Props {
   children: React.ReactNode;
@@ -21,8 +21,12 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
     logger.error(
-      { err: error.message, stack: error.stack, componentStack: info.componentStack },
-      'React error boundary caught',
+      {
+        err: error.message,
+        stack: error.stack,
+        componentStack: info.componentStack,
+      },
+      "React error boundary caught",
     );
   }
 
@@ -33,7 +37,9 @@ export class ErrorBoundary extends Component<Props, State> {
           <div className="min-h-screen bg-gray-900 text-gray-400 flex items-center justify-center p-8">
             <div className="text-center">
               <p className="text-red-400 text-lg mb-2">Something went wrong</p>
-              <p className="text-sm text-gray-500">{this.state.error?.message}</p>
+              <p className="text-sm text-gray-500">
+                {this.state.error?.message}
+              </p>
             </div>
           </div>
         )

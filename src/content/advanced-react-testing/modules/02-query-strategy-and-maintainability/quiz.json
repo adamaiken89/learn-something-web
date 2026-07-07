@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Query priority exists for refactor resistance. getByRole queries the accessibility tree, not the DOM tree. It survives wrapper changes, class renames, and structural refactors.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "2.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "getByRole is the default for interactive elements. It matches the accessibility tree, which is the most stable representation of the component's purpose.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "2.3",
@@ -43,9 +39,7 @@
     "answer": "C",
     "explanation": "Queries using class names (C) or CSS selectors break on structural changes. getByRole and getByText survive because the heading text and role are unchanged.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "2.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "getByTestId is the last resort for cases where no semantic query can identify the element. This is rare. Most 'hard to query' cases are actually accessibility issues.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "2.5",
@@ -75,9 +67,7 @@
     "answer": "A",
     "explanation": "Placeholder text is not a label. It disappears on user input, making assertions unreliable. Use getByLabelText with a proper `<label>` or `aria-label` instead.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "2.6",
@@ -91,10 +81,7 @@
     "answer": "B",
     "explanation": "If buttons need getByTestId, they likely lack accessible names (inner text or aria-label). Fixing the accessibility makes getByRole('button', { name: ... }) work — and improves accessibility for all users.",
     "difficulty": 2,
-    "tags": [
-      "concept",
-      "scenario"
-    ]
+    "tags": ["concept", "scenario"]
   },
   {
     "id": "2.7",
@@ -108,9 +95,7 @@
     "answer": "D",
     "explanation": "Both getByRole and getByText survive. getByRole finds the span with role='button' and accessible name 'Submit'. getByText finds the text content. Only getByTestId would break if testId is not carried over.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "2.8",
@@ -124,9 +109,7 @@
     "answer": "B",
     "explanation": "logTestingPlaygroundURL() opens the Testing Playground to inspect roles. logRoles prints all roles in the component. Both help find the right role-based query.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "2.9",
@@ -140,9 +123,7 @@
     "answer": "B",
     "explanation": "Headings have the semantic role 'heading' with a level. Using getByRole ensures the component is accessible (screen readers navigate by headings) and the test survives structural changes.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "2.10",
@@ -156,9 +137,7 @@
     "answer": "C",
     "explanation": "getByRole with name matching aria-label is the correct query. Even without a visible label, the aria-label provides the accessible name. This is both accessible and refactor-resistant.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "2.11",
@@ -172,9 +151,7 @@
     "answer": "B",
     "explanation": "data-testid marks composition boundaries: the slot where a leaf component lives. Internals of the leaf use role/text queries from the leaf's own tests. This ensures leaf refactors do not break parent tests.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "2.12",
@@ -188,8 +165,6 @@
     "answer": "D",
     "explanation": "If you followed the discipline (test-id only at composition boundary, roles for internals), no tests break. Leaf-internal test-ids would break, but those should never exist. Roles and text survive the migration.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

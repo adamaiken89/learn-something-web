@@ -1,6 +1,6 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import type { Section } from '../lib/types';
+import type { Section } from "../lib/types";
 
 interface LessonViewState {
   content: string;
@@ -28,15 +28,15 @@ interface LessonViewState {
 }
 
 export const useLessonViewStore = create<LessonViewState>((set) => ({
-  content: '',
+  content: "",
   sections: [],
   contentRef: { current: null } as React.RefObject<HTMLDivElement | null>,
   scrollToSection: () => {},
-  h1: '',
+  h1: "",
   meta: [],
-  courseId: '',
-  moduleId: '',
-  bodyContent: '',
+  courseId: "",
+  moduleId: "",
+  bodyContent: "",
   loading: true,
   searchTrigger: 0,
   setContent: (content) => set({ content }),

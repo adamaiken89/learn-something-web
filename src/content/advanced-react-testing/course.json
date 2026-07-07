@@ -23,20 +23,13 @@
       "name": "Testing ROI & Boundaries",
       "timeHours": 2,
       "prerequisites": [],
-      "topics": [
-        "test-levels",
-        "cost-analysis",
-        "boundaries",
-        "refactoring"
-      ]
+      "topics": ["test-levels", "cost-analysis", "boundaries", "refactoring"]
     },
     {
       "id": "02",
       "name": "Query Strategy & Test Maintainability",
       "timeHours": 2,
-      "prerequisites": [
-        "01"
-      ],
+      "prerequisites": ["01"],
       "topics": [
         "queries",
         "accessibility",
@@ -49,9 +42,7 @@
       "id": "03",
       "name": "Component Contracts",
       "timeHours": 2.5,
-      "prerequisites": [
-        "02"
-      ],
+      "prerequisites": ["02"],
       "topics": [
         "composition",
         "prop-injection",
@@ -64,9 +55,7 @@
       "id": "04",
       "name": "MSW: Mock as Contract",
       "timeHours": 2,
-      "prerequisites": [
-        "03"
-      ],
+      "prerequisites": ["03"],
       "topics": [
         "msw-setup",
         "handler-contracts",
@@ -78,23 +67,14 @@
       "id": "05",
       "name": "MSW: Complex Scenarios",
       "timeHours": 2,
-      "prerequisites": [
-        "04"
-      ],
-      "topics": [
-        "auth-flows",
-        "graphql",
-        "file-uploads",
-        "dependency-mixing"
-      ]
+      "prerequisites": ["04"],
+      "topics": ["auth-flows", "graphql", "file-uploads", "dependency-mixing"]
     },
     {
       "id": "06",
       "name": "State Architecture Under Test",
       "timeHours": 2,
-      "prerequisites": [
-        "04"
-      ],
+      "prerequisites": ["04"],
       "topics": [
         "zustand",
         "store-setstate",
@@ -107,23 +87,14 @@
       "id": "07",
       "name": "Custom Hooks: Component-Integrated",
       "timeHours": 0,
-      "prerequisites": [
-        "05",
-        "06"
-      ],
-      "topics": [
-        "hooks-testing",
-        "consumer-tests",
-        "coupling-detection"
-      ]
+      "prerequisites": ["05", "06"],
+      "topics": ["hooks-testing", "consumer-tests", "coupling-detection"]
     },
     {
       "id": "08",
       "name": "React 19: Architecture Guard",
       "timeHours": 2.5,
-      "prerequisites": [
-        "07"
-      ],
+      "prerequisites": ["07"],
       "topics": [
         "react-compiler",
         "useMemo-overuse",
@@ -136,10 +107,7 @@
       "id": "09",
       "name": "Negative Case Discovery",
       "timeHours": 2.5,
-      "prerequisites": [
-        "07",
-        "08"
-      ],
+      "prerequisites": ["07", "08"],
       "topics": [
         "gap-analysis",
         "error-path-mapping",
@@ -151,10 +119,7 @@
       "id": "10",
       "name": "Snapshots as Architecture Guard",
       "timeHours": 1.5,
-      "prerequisites": [
-        "08",
-        "09"
-      ],
+      "prerequisites": ["08", "09"],
       "topics": [
         "snapshot-strategy",
         "structural-stability",
@@ -166,9 +131,7 @@
       "id": "11",
       "name": "Flaky Root Cause Elimination",
       "timeHours": 2,
-      "prerequisites": [
-        "09"
-      ],
+      "prerequisites": ["09"],
       "topics": [
         "flakiness",
         "test-isolation",
@@ -181,9 +144,7 @@
       "id": "12",
       "name": "Async & Race Conditions",
       "timeHours": 2,
-      "prerequisites": [
-        "10"
-      ],
+      "prerequisites": ["10"],
       "topics": [
         "fake-timers",
         "concurrent-react",
@@ -195,10 +156,7 @@
       "id": "13",
       "name": "Integration & Dependency Mixing",
       "timeHours": 2.5,
-      "prerequisites": [
-        "11",
-        "12"
-      ],
+      "prerequisites": ["11", "12"],
       "topics": [
         "multi-store",
         "multi-service",
@@ -211,9 +169,7 @@
       "id": "14",
       "name": "Capstone: Refactor Under Test",
       "timeHours": 3,
-      "prerequisites": [
-        "13"
-      ],
+      "prerequisites": ["13"],
       "topics": [
         "characterization-tests",
         "safe-refactor",

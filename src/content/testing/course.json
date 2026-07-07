@@ -24,116 +24,62 @@
       "name": "Mock Strategies for Zustand",
       "timeHours": 2.5,
       "prerequisites": [],
-      "topics": [
-        "zustand",
-        "mocking",
-        "store.setState",
-        "factory patterns"
-      ]
+      "topics": ["zustand", "mocking", "store.setState", "factory patterns"]
     },
     {
       "id": "02",
       "name": "MSW for Network Layer Mocking",
       "timeHours": 2.5,
-      "prerequisites": [
-        "01"
-      ],
-      "topics": [
-        "msw",
-        "network mocking",
-        "dev-reuse",
-        "handlers"
-      ]
+      "prerequisites": ["01"],
+      "topics": ["msw", "network mocking", "dev-reuse", "handlers"]
     },
     {
       "id": "03",
       "name": "Test Boundaries — Unit vs Integration",
       "timeHours": 1.5,
-      "prerequisites": [
-        "01",
-        "02"
-      ],
-      "topics": [
-        "decision tree",
-        "dependency tiers",
-        "mock cost"
-      ]
+      "prerequisites": ["01", "02"],
+      "topics": ["decision tree", "dependency tiers", "mock cost"]
     },
     {
       "id": "04",
       "name": "Integration Test Tools — userEvent, waitFor, act",
       "timeHours": 2,
-      "prerequisites": [
-        "03"
-      ],
-      "topics": [
-        "userEvent",
-        "waitFor",
-        "act",
-        "testing-library"
-      ]
+      "prerequisites": ["03"],
+      "topics": ["userEvent", "waitFor", "act", "testing-library"]
     },
     {
       "id": "05",
       "name": "Random act() Warnings — Cause and Fix",
       "timeHours": 1.5,
-      "prerequisites": [
-        "04"
-      ],
-      "topics": [
-        "act",
-        "async updates",
-        "React batching",
-        "microtasks"
-      ]
+      "prerequisites": ["04"],
+      "topics": ["act", "async updates", "React batching", "microtasks"]
     },
     {
       "id": "06",
       "name": "Refactoring for Testability — Extract Pure Logic",
       "timeHours": 2,
-      "prerequisites": [
-        "03"
-      ],
-      "topics": [
-        "pure functions",
-        "Tier 1 extraction",
-        "business logic"
-      ]
+      "prerequisites": ["03"],
+      "topics": ["pure functions", "Tier 1 extraction", "business logic"]
     },
     {
       "id": "07",
       "name": "Refactoring for Testability — Dependency Injection",
       "timeHours": 2,
-      "prerequisites": [
-        "06"
-      ],
-      "topics": [
-        "DI patterns",
-        "hooks-as-DI",
-        "breaking Tier 3"
-      ]
+      "prerequisites": ["06"],
+      "topics": ["DI patterns", "hooks-as-DI", "breaking Tier 3"]
     },
     {
       "id": "08",
       "name": "Testing Library Ecosystem — Query Best Practices",
       "timeHours": 2,
-      "prerequisites": [
-        "04"
-      ],
-      "topics": [
-        "getByRole",
-        "queries",
-        "data-testid",
-        "accessible queries"
-      ]
+      "prerequisites": ["04"],
+      "topics": ["getByRole", "queries", "data-testid", "accessible queries"]
     },
     {
       "id": "09",
       "name": "MSW Deep Dive — Advanced Patterns",
       "timeHours": 2,
-      "prerequisites": [
-        "02"
-      ],
+      "prerequisites": ["02"],
       "topics": [
         "graphql",
         "lifecycle",
@@ -145,10 +91,7 @@
       "id": "10",
       "name": "Error and Edge Path Testing",
       "timeHours": 2,
-      "prerequisites": [
-        "04",
-        "05"
-      ],
+      "prerequisites": ["04", "05"],
       "topics": [
         "expect.soft",
         "test.each",
@@ -160,73 +103,36 @@
       "id": "11",
       "name": "Snapshot Strategy",
       "timeHours": 1.5,
-      "prerequisites": [
-        "08"
-      ],
-      "topics": [
-        "page snapshots",
-        "inline vs external",
-        "when to delete"
-      ]
+      "prerequisites": ["08"],
+      "topics": ["page snapshots", "inline vs external", "when to delete"]
     },
     {
       "id": "12",
       "name": "Custom Hook Testing Patterns",
       "timeHours": 2,
-      "prerequisites": [
-        "04",
-        "05"
-      ],
-      "topics": [
-        "renderHook",
-        "state transitions",
-        "async timing"
-      ]
+      "prerequisites": ["04", "05"],
+      "topics": ["renderHook", "state transitions", "async timing"]
     },
     {
       "id": "13",
       "name": "CI Integration and Flaky Test Management",
       "timeHours": 1.5,
-      "prerequisites": [
-        "10"
-      ],
-      "topics": [
-        "parallel sharding",
-        "flaky detection",
-        "test caching"
-      ]
+      "prerequisites": ["10"],
+      "topics": ["parallel sharding", "flaky detection", "test caching"]
     },
     {
       "id": "14",
       "name": "Performance Testing in React",
       "timeHours": 2,
-      "prerequisites": [
-        "12"
-      ],
-      "topics": [
-        "render count",
-        "large lists",
-        "timers",
-        "profiling"
-      ]
+      "prerequisites": ["12"],
+      "topics": ["render count", "large lists", "timers", "profiling"]
     },
     {
       "id": "15",
       "name": "Capstone — Refactor a Real Tier-3 Component",
       "timeHours": 2.5,
-      "prerequisites": [
-        "06",
-        "07",
-        "08",
-        "09",
-        "10"
-      ],
-      "topics": [
-        "integration",
-        "full cycle",
-        "refactor",
-        "test"
-      ]
+      "prerequisites": ["06", "07", "08", "09", "10"],
+      "topics": ["integration", "full cycle", "refactor", "test"]
     }
   ],
   "displayName": "Advanced React Testing"

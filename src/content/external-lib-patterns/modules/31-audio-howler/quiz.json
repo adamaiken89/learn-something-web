@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Howl creates individual audio instances with playback control. Howler provides global state: mute, volume, listener position for spatial audio, and codec detection.",
     "difficulty": 1,
-    "tags": [
-      "architecture"
-    ]
+    "tags": ["architecture"]
   },
   {
     "id": "31.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "Sprite definition is Record<string, [number, number]> where each entry maps name to [offsetMs, durationMs] within a single audio file.",
     "difficulty": 1,
-    "tags": [
-      "syntax"
-    ]
+    "tags": ["syntax"]
   },
   {
     "id": "31.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Howl.seek(seconds, soundId) seeks specific playback instance. Without soundId, seeks first/default instance. Howler has no seek method.",
     "difficulty": 2,
-    "tags": [
-      "api"
-    ]
+    "tags": ["api"]
   },
   {
     "id": "31.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Howler detects browser codec support and selects first playable entry from src array. Pattern: [webm, ogg, mp3] for optimal coverage.",
     "difficulty": 1,
-    "tags": [
-      "cross-browser"
-    ]
+    "tags": ["cross-browser"]
   },
   {
     "id": "31.5",
@@ -75,10 +67,7 @@
     "answer": "B",
     "explanation": "Ref-as-prop in React 19 passes ref to child, which assigns handle object with play/pause/seek/volume methods. Parent calls audio.handle.play() imperatively.",
     "difficulty": 2,
-    "tags": [
-      "react",
-      "pattern"
-    ]
+    "tags": ["react", "pattern"]
   },
   {
     "id": "31.6",
@@ -92,10 +81,7 @@
     "answer": "B",
     "explanation": "useTransition marks state update as non-urgent, keeping UI responsive during rapid playlist navigation. Audio playback itself is imperative and unaffected by React render.",
     "difficulty": 2,
-    "tags": [
-      "react",
-      "performance"
-    ]
+    "tags": ["react", "performance"]
   },
   {
     "id": "31.7",
@@ -109,9 +95,7 @@
     "answer": "B",
     "explanation": "Seek position is relative to full audio buffer, not sprite. To control sprite playback position, restart the sprite or adjust sprite offset definition.",
     "difficulty": 3,
-    "tags": [
-      "edge-case"
-    ]
+    "tags": ["edge-case"]
   },
   {
     "id": "31.8",
@@ -125,10 +109,7 @@
     "answer": "A",
     "explanation": "Howl allocates AudioContext resources. useEffect cleanup must call howl.unload() to release buffers and disconnect audio graph. Without unload, memory grows per mount.",
     "difficulty": 2,
-    "tags": [
-      "memory",
-      "react"
-    ]
+    "tags": ["memory", "react"]
   },
   {
     "id": "31.9",
@@ -142,10 +123,7 @@
     "answer": "B",
     "explanation": "Browsers suspend AudioContext until user gesture. Call Howler.ctx.resume() inside click/submit handler to resume audio processing. Pattern: one-time gesture listener at app root.",
     "difficulty": 2,
-    "tags": [
-      "autoplay",
-      "browser"
-    ]
+    "tags": ["autoplay", "browser"]
   },
   {
     "id": "31.10",
@@ -159,9 +137,6 @@
     "answer": "B",
     "explanation": "Sound Pool pre-allocates multiple Howl instances and rotates play() calls. Prevents allocation overhead for rapid overlapping sounds like UI clicks or game events. Not needed for sequential playback.",
     "difficulty": 3,
-    "tags": [
-      "pattern",
-      "performance"
-    ]
+    "tags": ["pattern", "performance"]
   }
 ]

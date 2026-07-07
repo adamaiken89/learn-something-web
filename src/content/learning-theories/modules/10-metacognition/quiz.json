@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Metacognition = knowledge of cognitive processes + ability to regulate them.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "10.2",
@@ -27,9 +25,7 @@
     "answer": "B",
     "explanation": "When material is easy to process (fluent), learners mistake this for understanding. But fluency ≠ learning.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "10.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Immediate JOLs are inflated by WM familiarity. Delayed JOLs reflect actual retrieval strength.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "10.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Calibration = prediction accuracy. Large gap (90% vs 55%) = poor calibration, specifically overconfidence.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "10.5",
@@ -75,9 +67,7 @@
     "answer": "C",
     "explanation": "Free recall is both a learning strategy AND a diagnostic tool. Re-reading inflates confidence. Free recall reveals actual knowledge.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "10.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Low performers lack the metacognitive skill to recognize their own gaps, leading to overconfidence.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "10.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Re-reading creates familiarity (fluency). Familiarity feels like understanding but doesn't enable recall.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "10.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Recall is the only true test of knowledge. Recognition (seeing the answer) is easier and inflates confidence.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "10.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "Prediction logs force you to compare confidence vs reality. Repeated comparison trains calibration.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "10.10",
@@ -155,8 +137,6 @@
     "answer": "C",
     "explanation": "Underconfidence: predicted < actual. Anxiety often causes this. Calibration would mean prediction matches performance.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

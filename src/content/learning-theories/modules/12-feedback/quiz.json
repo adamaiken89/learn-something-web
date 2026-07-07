@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Prediction error signals the brain to update its model. The gap between what you expected and what happened is the learning trigger.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "12.2",
@@ -27,9 +25,7 @@
     "answer": "C",
     "explanation": "Elaborative feedback explains the why — it fixes the underlying mental model, not just the specific answer.",
     "difficulty": 1,
-    "tags": [
-      "terminology"
-    ]
+    "tags": ["terminology"]
   },
   {
     "id": "12.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Positive framing around criticism reduces the salience of the error signal. Direct, specific feedback is more effective.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "12.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Novices need immediate feedback to prevent reinforcing incorrect procedures. Delay comes later for transfer.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "12.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Reading the correct answer provides corrective feedback but not elaborative. Without analyzing the error cause, the root gap persists.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "12.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Larger prediction errors = stronger learning signals (up to a point). Surprising outcomes produce the biggest model updates.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "12.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "Error logs reveal patterns. A student might discover 70% of errors come from one specific concept — that's where to focus.",
     "difficulty": 3,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "12.8",
@@ -123,9 +109,7 @@
     "answer": "D",
     "explanation": "Immediate application links the correction to the error context and prevents the feedback itself from being forgotten.",
     "difficulty": 2,
-    "tags": [
-      "application"
-    ]
+    "tags": ["application"]
   },
   {
     "id": "12.9",
@@ -139,9 +123,7 @@
     "answer": "C",
     "explanation": "It identifies the specific issue AND provides actionable improvement strategies — elaborative feedback.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   },
   {
     "id": "12.10",
@@ -155,8 +137,6 @@
     "answer": "B",
     "explanation": "Immediate guidance prevents error practice early on. Delayed feedback forces self-detection of errors, which aids transfer.",
     "difficulty": 3,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   }
 ]

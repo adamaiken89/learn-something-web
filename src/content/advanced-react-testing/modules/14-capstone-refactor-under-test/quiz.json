@@ -11,9 +11,7 @@
     "answer": "B",
     "explanation": "Characterization tests capture current behavior (including bugs) as a baseline. They serve as a safety net during refactoring.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.2",
@@ -27,9 +25,7 @@
     "answer": "A",
     "explanation": "Characterization tests document existing behavior (warts included). Contract tests assert intended behavior. Characterization tests are scaffolding; contract tests are permanent.",
     "difficulty": 2,
-    "tags": [
-      "comparison"
-    ]
+    "tags": ["comparison"]
   },
   {
     "id": "14.3",
@@ -43,9 +39,7 @@
     "answer": "B",
     "explanation": "Characterization tests captured old behavior. After refactoring, write clean contract tests that specify the intended behavior. Add architecture guards to protect the new design.",
     "difficulty": 2,
-    "tags": [
-      "workflow"
-    ]
+    "tags": ["workflow"]
   },
   {
     "id": "14.4",
@@ -59,9 +53,7 @@
     "answer": "B",
     "explanation": "Characterization tests capture reality. Refactoring should not change behavior (even buggy behavior). Fix the bug as a separate step after the refactoring is verified.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.5",
@@ -75,9 +67,7 @@
     "answer": "B",
     "explanation": "Architecture guards enforce the new design. For example: a test that asserts UserSettingsUI stays a pure component without side effects prevents someone from mixing data fetching back into the UI.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.6",
@@ -91,9 +81,7 @@
     "answer": "B",
     "explanation": "Small steps (extract one hook, move one concern) mean characterization tests pinpoint exactly what broke. Large refactors create cascading failures.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.7",
@@ -107,9 +95,7 @@
     "answer": "B",
     "explanation": "One responsibility at a time: extract data fetching → run tests, extract form state → run tests, extract UI component → run tests. Each step is safe and reversible.",
     "difficulty": 2,
-    "tags": [
-      "workflow"
-    ]
+    "tags": ["workflow"]
   },
   {
     "id": "14.8",
@@ -123,9 +109,7 @@
     "answer": "B",
     "explanation": "Tests that enable refactoring are worth more than any coverage metric. A test suite that lets you change code with confidence is the ultimate measure of test quality.",
     "difficulty": 1,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.9",
@@ -139,9 +123,7 @@
     "answer": "B",
     "explanation": "WIP code already has changes. Tests written against it calibrate to the new behavior. Popping stash and refactoring further means tests aligned to hybrid state — dangerous. Stash first, test clean code.",
     "difficulty": 2,
-    "tags": [
-      "concept"
-    ]
+    "tags": ["concept"]
   },
   {
     "id": "14.10",
@@ -155,8 +137,6 @@
     "answer": "A",
     "explanation": "Good! The characterization tests (written against clean code) now fail because your WIP changed behavior. This is exactly what they are supposed to catch. Investigate the difference between WIP and the original contract.",
     "difficulty": 2,
-    "tags": [
-      "scenario"
-    ]
+    "tags": ["scenario"]
   }
 ]

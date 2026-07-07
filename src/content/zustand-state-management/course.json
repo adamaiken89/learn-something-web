@@ -23,267 +23,140 @@
       "name": "Why Zustand: React State Evolution",
       "timeHours": 2,
       "prerequisites": [],
-      "topics": [
-        "motivation",
-        "history",
-        "comparison"
-      ]
+      "topics": ["motivation", "history", "comparison"]
     },
     {
       "id": "02",
       "name": "Zustand vs useState: When Local State Isnt Enough",
       "timeHours": 2,
-      "prerequisites": [
-        "01"
-      ],
-      "topics": [
-        "useState",
-        "local-state",
-        "limits"
-      ]
+      "prerequisites": ["01"],
+      "topics": ["useState", "local-state", "limits"]
     },
     {
       "id": "03",
       "name": "Zustand vs useReducer: Reducers Without Boilerplate",
       "timeHours": 2,
-      "prerequisites": [
-        "01"
-      ],
-      "topics": [
-        "useReducer",
-        "reducers",
-        "simplicity"
-      ]
+      "prerequisites": ["01"],
+      "topics": ["useReducer", "reducers", "simplicity"]
     },
     {
       "id": "04",
       "name": "Zustand vs useContext: Re-Renders, Provider Hell",
       "timeHours": 2,
-      "prerequisites": [
-        "01"
-      ],
-      "topics": [
-        "useContext",
-        "providers",
-        "performance"
-      ]
+      "prerequisites": ["01"],
+      "topics": ["useContext", "providers", "performance"]
     },
     {
       "id": "05",
       "name": "Store Architecture: Separating Logic from Hooks",
       "timeHours": 2.5,
-      "prerequisites": [
-        "02",
-        "03",
-        "04"
-      ],
-      "topics": [
-        "architecture",
-        "separation",
-        "hooks"
-      ]
+      "prerequisites": ["02", "03", "04"],
+      "topics": ["architecture", "separation", "hooks"]
     },
     {
       "id": "06",
       "name": "Public API vs Internal API: Store Encapsulation",
       "timeHours": 2,
-      "prerequisites": [
-        "05"
-      ],
-      "topics": [
-        "encapsulation",
-        "api-design",
-        "privacy"
-      ]
+      "prerequisites": ["05"],
+      "topics": ["encapsulation", "api-design", "privacy"]
     },
     {
       "id": "07",
       "name": "Redux Pattern in Zustand: Reducers, Dispatch, Actions",
       "timeHours": 2.5,
-      "prerequisites": [
-        "01",
-        "03"
-      ],
-      "topics": [
-        "redux-pattern",
-        "reducers",
-        "actions"
-      ]
+      "prerequisites": ["01", "03"],
+      "topics": ["redux-pattern", "reducers", "actions"]
     },
     {
       "id": "08",
       "name": "Slices Pattern: Scalable Store Composition",
       "timeHours": 2,
-      "prerequisites": [
-        "05",
-        "07"
-      ],
-      "topics": [
-        "slices",
-        "composition",
-        "scalability"
-      ]
+      "prerequisites": ["05", "07"],
+      "topics": ["slices", "composition", "scalability"]
     },
     {
       "id": "09",
       "name": "Selector Architecture: Granular Subscriptions, Optimization",
       "timeHours": 2.5,
-      "prerequisites": [
-        "05"
-      ],
-      "topics": [
-        "selectors",
-        "subscriptions",
-        "optimization"
-      ]
+      "prerequisites": ["05"],
+      "topics": ["selectors", "subscriptions", "optimization"]
     },
     {
       "id": "10",
       "name": "Middleware: Immer, Persist, Custom Chains",
       "timeHours": 2,
-      "prerequisites": [
-        "05"
-      ],
-      "topics": [
-        "middleware",
-        "immer",
-        "persist"
-      ]
+      "prerequisites": ["05"],
+      "topics": ["middleware", "immer", "persist"]
     },
     {
       "id": "11",
       "name": "Derived State: Computed Values, Selector Composition",
       "timeHours": 2,
-      "prerequisites": [
-        "09"
-      ],
-      "topics": [
-        "derived-state",
-        "computed",
-        "composition"
-      ]
+      "prerequisites": ["09"],
+      "topics": ["derived-state", "computed", "composition"]
     },
     {
       "id": "12",
       "name": "Testing Zustand Stores: Pure Logic with useBoundStore",
       "timeHours": 2,
-      "prerequisites": [
-        "05",
-        "06"
-      ],
-      "topics": [
-        "testing",
-        "vitest",
-        "mocks"
-      ]
+      "prerequisites": ["05", "06"],
+      "topics": ["testing", "vitest", "mocks"]
     },
     {
       "id": "13",
       "name": "Zustand Weakness 1: Over-Subscription and Debugging",
       "timeHours": 2,
-      "prerequisites": [
-        "09"
-      ],
-      "topics": [
-        "weaknesses",
-        "over-subscription",
-        "debugging"
-      ]
+      "prerequisites": ["09"],
+      "topics": ["weaknesses", "over-subscription", "debugging"]
     },
     {
       "id": "14",
       "name": "Solve Weakness 1: Atomic Stores, Selector Stability",
       "timeHours": 2,
-      "prerequisites": [
-        "13"
-      ],
-      "topics": [
-        "atomic-stores",
-        "selector-stability",
-        "patterns"
-      ]
+      "prerequisites": ["13"],
+      "topics": ["atomic-stores", "selector-stability", "patterns"]
     },
     {
       "id": "15",
       "name": "Weaknesses 2 and 3: Serialization, Hydration Gotchas",
       "timeHours": 2,
-      "prerequisites": [
-        "10",
-        "13"
-      ],
-      "topics": [
-        "serialization",
-        "hydration",
-        "pitfalls"
-      ]
+      "prerequisites": ["10", "13"],
+      "topics": ["serialization", "hydration", "pitfalls"]
     },
     {
       "id": "16",
       "name": "Solve Weaknesses 2 and 3: Middleware Orchestration, Logging",
       "timeHours": 2,
-      "prerequisites": [
-        "10",
-        "15"
-      ],
-      "topics": [
-        "middleware",
-        "orchestration",
-        "logging"
-      ]
+      "prerequisites": ["10", "15"],
+      "topics": ["middleware", "orchestration", "logging"]
     },
     {
       "id": "17",
       "name": "Zustand in Microfrontends: Multiple Stores, Shared State",
       "timeHours": 2,
-      "prerequisites": [
-        "08"
-      ],
-      "topics": [
-        "microfrontends",
-        "multi-store",
-        "shared-state"
-      ]
+      "prerequisites": ["08"],
+      "topics": ["microfrontends", "multi-store", "shared-state"]
     },
     {
       "id": "18",
       "name": "Zustand with Server Components: Client Store Boundaries",
       "timeHours": 2,
-      "prerequisites": [
-        "08"
-      ],
-      "topics": [
-        "rsc",
-        "server-components",
-        "boundaries"
-      ]
+      "prerequisites": ["08"],
+      "topics": ["rsc", "server-components", "boundaries"]
     },
     {
       "id": "19",
       "name": "Migration: useReducer, Context, Redux Toolkit to Zustand",
       "timeHours": 2.5,
-      "prerequisites": [
-        "05"
-      ],
-      "topics": [
-        "migration",
-        "strategies",
-        "incremental"
-      ]
+      "prerequisites": ["05"],
+      "topics": ["migration", "strategies", "incremental"]
     },
     {
       "id": "20",
       "name": "Capstone: Architecture Decision Record",
       "timeHours": 2.5,
-      "prerequisites": [
-        "16",
-        "17",
-        "19"
-      ],
-      "topics": [
-        "adr",
-        "decision-making",
-        "architecture"
-      ]
+      "prerequisites": ["16", "17", "19"],
+      "topics": ["adr", "decision-making", "architecture"]
     }
   ],
   "displayName": "Zustand State Management"
