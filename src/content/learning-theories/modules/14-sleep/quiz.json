@@ -1,0 +1,162 @@
+[
+  {
+    "id": "14.1",
+    "question": "Which sleep stage primarily consolidates declarative (fact-based) memories?",
+    "options": {
+      "A": "REM sleep",
+      "B": "NREM sleep (deep sleep)",
+      "C": "Light sleep (Stage 1)",
+      "D": "All stages equally"
+    },
+    "answer": "B",
+    "explanation": "NREM/deep sleep strengthens declarative memory via hippocampal replay and transfer to neocortex.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "14.2",
+    "question": "A student learns a new piano piece. Which sleep stage is most important for consolidating this procedural skill?",
+    "options": {
+      "A": "NREM sleep",
+      "B": "REM sleep",
+      "C": "Stage 1 sleep",
+      "D": "Waking rest"
+    },
+    "answer": "B",
+    "explanation": "REM sleep preferentially strengthens procedural memory — skills, patterns, and motor sequences.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "14.3",
+    "question": "Sleep spindles during NREM sleep are associated with:",
+    "options": {
+      "A": "Dream recall",
+      "B": "Transfer of memories from hippocampus to neocortex",
+      "C": "Muscle relaxation",
+      "D": "Increased heart rate"
+    },
+    "answer": "B",
+    "explanation": "Sleep spindles facilitate systems consolidation — moving temporary hippocampal storage to permanent cortical storage.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "14.4",
+    "question": "A student has 2 hours before a test. They can either review for 1 hour and nap for 1 hour, or review for 2 hours. Which is better?",
+    "options": {
+      "A": "Review 2 hours — no time for sleep",
+      "B": "Review 1 hour + nap 1 hour — nap consolidates existing learning",
+      "C": "Neither — rest without review",
+      "D": "Only nap — skip review entirely"
+    },
+    "answer": "B",
+    "explanation": "A nap aids consolidation of material already studied. Diminishing returns on the second review hour make the nap more valuable.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "14.5",
+    "question": "What is the minimum recommended sleep duration during intensive learning periods?",
+    "options": {
+      "A": "4-5 hours",
+      "B": "7-9 hours",
+      "C": "10-12 hours",
+      "D": "Sleep is not important for learning"
+    },
+    "answer": "B",
+    "explanation": "7-9 hours supports both NREM and REM cycles necessary for full consolidation.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "14.6",
+    "question": "Why does sleep deprivation impair next-day learning beyond just feeling tired?",
+    "options": {
+      "A": "It causes permanent brain damage",
+      "B": "It impairs attention (encoding) AND previous material wasn't consolidated",
+      "C": "Only attention is affected",
+      "D": "No effect on learning"
+    },
+    "answer": "B",
+    "explanation": "Double impairment: poor encoding of new material + fragile consolidation of previous material.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "14.7",
+    "question": "A student learns best in the evening and reviews before bed. This strategy leverages:",
+    "options": {
+      "A": "Only evening alertness",
+      "B": "Consolidation during sleep immediately after encoding",
+      "C": "Morning retrieval",
+      "D": "REM rebound"
+    },
+    "answer": "B",
+    "explanation": "Learning before bed means consolidation begins during sleep with minimal interference from waking activity.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "14.8",
+    "question": "Which nap duration is most likely to aid memory consolidation?",
+    "options": {
+      "A": "5 minutes",
+      "B": "15 minutes",
+      "C": "60-90 minutes (includes NREM sleep)",
+      "D": "30 minutes"
+    },
+    "answer": "C",
+    "explanation": "60-90 min includes NREM sleep, enabling consolidation processes. Short naps improve alertness but not consolidation.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "14.9",
+    "question": "A student studies until 3 AM and wakes at 7 AM for an exam. What's the primary learning problem?",
+    "options": {
+      "A": "Too much study",
+      "B": "No consolidation window — traces never stabilized",
+      "C": "Study time was wasted",
+      "D": "The exam was too early"
+    },
+    "answer": "B",
+    "explanation": "Late-night study has no sleep window for consolidation. The traces remain fragile and may decay before or during the exam.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "14.10",
+    "question": "The process where the hippocampus replays recent experiences during sleep is called:",
+    "options": {
+      "A": "Dreaming",
+      "B": "Reactivation",
+      "C": "Encoding",
+      "D": "Retrieval"
+    },
+    "answer": "B",
+    "explanation": "Hippocampal reactivation during NREM sleep replays recent experiences, enabling transfer to neocortical storage.",
+    "difficulty": 2,
+    "tags": [
+      "terminology"
+    ]
+  }
+]

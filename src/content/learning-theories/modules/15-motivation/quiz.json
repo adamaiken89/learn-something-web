@@ -1,0 +1,162 @@
+[
+  {
+    "id": "15.1",
+    "question": "According to Self-Determination Theory, the three basic needs for intrinsic motivation are:",
+    "options": {
+      "A": "Autonomy, competence, relatedness",
+      "B": "Rewards, punishment, feedback",
+      "C": "Speed, accuracy, efficiency",
+      "D": "Memory, attention, focus"
+    },
+    "answer": "A",
+    "explanation": "Autonomy (choice), competence (mastery), and relatedness (connection) drive intrinsic motivation.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "15.2",
+    "question": "The overjustification effect occurs when:",
+    "options": {
+      "A": "Too much praise reduces motivation",
+      "B": "External rewards undermine existing intrinsic motivation",
+      "C": "All motivation is extrinsic",
+      "D": "Intrinsic motivation is stronger than extrinsic"
+    },
+    "answer": "B",
+    "explanation": "Rewarding an already-intrinsic activity can shift attribution from 'I do this because I enjoy it' to 'I do this for the reward.'",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "15.3",
+    "question": "According to the Yerkes-Dodson law, performance peaks at:",
+    "options": {
+      "A": "Very low arousal",
+      "B": "Moderate arousal",
+      "C": "Very high arousal",
+      "D": "Arousal level doesn't matter"
+    },
+    "answer": "B",
+    "explanation": "Moderate arousal (focused, alert) produces peak performance. Too low = bored, too high = anxious.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "15.4",
+    "question": "A student is highly anxious before a test and blanks on answers they studied. This is best explained by:",
+    "options": {
+      "A": "They didn't study enough",
+      "B": "Arousal exceeded optimal level, impairing retrieval",
+      "C": "Test anxiety is unrelated to performance",
+      "D": "They should study more"
+    },
+    "answer": "B",
+    "explanation": "High anxiety pushes arousal above optimal, impairing executive function and retrieval (Yerkes-Dodson).",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "15.5",
+    "question": "How does curiosity enhance learning at the neural level?",
+    "options": {
+      "A": "It increases blood flow",
+      "B": "Dopamine release during curiosity primes the hippocampus for encoding",
+      "C": "It reduces sleep need",
+      "D": "It only affects attention"
+    },
+    "answer": "B",
+    "explanation": "Curiosity triggers dopamine release, which enhances hippocampal encoding — including for incidental information.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "15.6",
+    "question": "Which strategy can build motivation for a topic you find uninteresting?",
+    "options": {
+      "A": "Wait until you feel inspired",
+      "B": "Connect the topic to a personal goal that matters to you",
+      "C": "Force yourself to study longer",
+      "D": "Avoid the topic entirely"
+    },
+    "answer": "B",
+    "explanation": "Connecting to personal goals creates intrinsic relevance. Waiting for inspiration is passive and unreliable.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "15.7",
+    "question": "Complex tasks have a ____ optimal arousal point compared to simple tasks.",
+    "options": {
+      "A": "Higher",
+      "B": "Lower",
+      "C": "Same",
+      "D": "Unrelated"
+    },
+    "answer": "B",
+    "explanation": "Complex cognitive tasks are more easily disrupted by high arousal. The optimal point is lower.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "15.8",
+    "question": "A student wants to build a study habit. The most evidence-based first step is:",
+    "options": {
+      "A": "Wait for motivation to strike",
+      "B": "Start with 5 minutes and build momentum",
+      "C": "Plan a 4-hour study session",
+      "D": "Buy new study materials"
+    },
+    "answer": "B",
+    "explanation": "Action precedes motivation. Starting small creates momentum and builds the habit loop.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "15.9",
+    "question": "Your study group provides accountability and shared goals. This supports which SDT need?",
+    "options": {
+      "A": "Autonomy",
+      "B": "Competence",
+      "C": "Relatedness",
+      "D": "None"
+    },
+    "answer": "C",
+    "explanation": "Relatedness — connection to others, shared learning experience, social accountability.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "15.10",
+    "question": "A student learns a dense history chapter better after watching a curiosity-provoking documentary that creates knowledge gaps. This works because:",
+    "options": {
+      "A": "Documentaries are more interesting",
+      "B": "Knowledge gaps create curiosity, which primes the brain for encoding",
+      "C": "History is easier after visuals",
+      "D": "Any video format improves learning"
+    },
+    "answer": "B",
+    "explanation": "Curiosity from knowledge gaps triggers dopamine release, enhancing encoding of subsequent information.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "13.1",
+    "question": "What is the first safety measure to set for agent sessions?",
+    "options": {
+      "A": "Disable internet access",
+      "B": "Hard limits on max tool calls per task",
+      "C": "Use a different AI model",
+      "D": "No measures needed"
+    },
+    "answer": "B",
+    "explanation": "Hard limits (e.g., 20 tool calls per task) prevent infinite loops and runaway token burn.",
+    "difficulty": 1,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "13.2",
+    "question": "What indicates an agent is in an infinite loop?",
+    "options": {
+      "A": "Agent produces correct code quickly",
+      "B": "Repeated file reads, same edits without convergence, no progress",
+      "C": "Agent asks one clarifying question",
+      "D": "Agent completes task and stops"
+    },
+    "answer": "B",
+    "explanation": "Repeated reads of same files, same type of edit without convergence, response patterns repeating = loop.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "13.3",
+    "question": "What should you do when agent has edited the same function 5+ times without fixing it?",
+    "options": {
+      "A": "Let it keep trying",
+      "B": "Stop. Context likely degraded or approach wrong. Restart.",
+      "C": "Delete and rewrite from scratch",
+      "D": "Ignore — it will converge eventually"
+    },
+    "answer": "B",
+    "explanation": "3+ attempts same issue → stop and reassess. Don't brute force. Context poisoned or approach wrong.",
+    "difficulty": 1,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "13.4",
+    "question": "Where should protected file lists be defined?",
+    "options": {
+      "A": "In a separate document",
+      "B": "In AGENTS.md — loaded every session, unambiguous",
+      "C": "Verbally agreed with the team",
+      "D": "In commit messages"
+    },
+    "answer": "B",
+    "explanation": "AGENTS.md loads every session. Specific file paths are unambiguous. Generic 'be careful' is forgotten.",
+    "difficulty": 1,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "13.5",
+    "question": "How should you rollback if agent modified 5 files but only 2 changes are good?",
+    "options": {
+      "A": "Revert all 5 files",
+      "B": "Revert only the 2 bad files, keep the 3 good ones",
+      "C": "Start a new session",
+      "D": "Manually undo each change"
+    },
+    "answer": "B",
+    "explanation": "Selective revert: revert specific bad files. Keep good changes. Agent can do this: 'Revert bad.ts to HEAD.'",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "13.6",
+    "question": "Why should you verify git status is clean BEFORE agent starts?",
+    "options": {
+      "A": "Makes git history cleaner",
+      "B": "Known good state = clear attribution of any new issues",
+      "C": "Agent cannot work on dirty tree",
+      "D": "Prevents merge conflicts"
+    },
+    "answer": "B",
+    "explanation": "Clean state before start means any new bugs are agent's fault, not pre-existing. Clear attribution.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "13.7",
+    "question": "Agent needs to modify deployment config. Protected list says READ ONLY. What should agent do?",
+    "options": {
+      "A": "Modify anyway — the task needs it",
+      "B": "Stop and ask human for per-task approval",
+      "C": "Ignore the protected list",
+      "D": "Create a new config file instead"
+    },
+    "answer": "B",
+    "explanation": "Protected means read-only unless per-task approval. Agent should request approval specific to this modification.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "13.8",
+    "question": "What is the recommended guard when agent has tried the same fix 3 times?",
+    "options": {
+      "A": "Try a 4th time — it might work",
+      "B": "Stop and report to human",
+      "C": "Undo all changes and restart",
+      "D": "Delete affected files"
+    },
+    "answer": "B",
+    "explanation": "3 attempts same approach → wrong approach or context degraded. Stop, report, get guidance.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "13.9",
+    "question": "Which rollback action is appropriate for catastrophic failure (multiple files corrupted)?",
+    "options": {
+      "A": "Revert specific files one by one",
+      "B": "git reset --hard to last known good commit",
+      "C": "Delete repository and re-clone",
+      "D": "Manual copy from backup"
+    },
+    "answer": "B",
+    "explanation": "Catastrophic = reset to last clean state. `git reset --hard` restores everything. Quick and definitive.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "13.10",
+    "question": "Pre-flight check reveals typecheck is already failing before agent starts. What to do?",
+    "options": {
+      "A": "Let agent start — it might fix typecheck",
+      "B": "Stop. Fix pre-existing issues first. Agent starts from clean state.",
+      "C": "Ignore — typecheck is optional",
+      "D": "Ask agent to work around the failures"
+    },
+    "answer": "B",
+    "explanation": "Pre-existing failures make attribution impossible. Fix first, then agent starts clean. Any new failures = agent's fault.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  }
+]

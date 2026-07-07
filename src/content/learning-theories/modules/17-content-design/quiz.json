@@ -1,0 +1,162 @@
+[
+  {
+    "id": "17.1",
+    "question": "The 'concrete first' principle means content should start with:",
+    "options": {
+      "A": "The formal definition",
+      "B": "A real-world problem the learner has likely faced",
+      "C": "The history of the concept",
+      "D": "A list of key terms"
+    },
+    "answer": "B",
+    "explanation": "Concrete scenario before abstract definition. Problem → motivation → concept.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "17.2",
+    "question": "Why should content introduce only 1-2 new concepts per ~15 minutes?",
+    "options": {
+      "A": "It makes writing easier",
+      "B": "Working memory capacity is limited to ~4 chunks",
+      "C": "Learners get bored with more",
+      "D": "It's a tradition"
+    },
+    "answer": "B",
+    "explanation": "WM capacity limits how much new information can be processed simultaneously. More concepts = overload = no encoding.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "17.3",
+    "question": "According to the module, the STRONGEST engagement mechanism is:",
+    "options": {
+      "A": "Think question",
+      "B": "Cloze (fill-in-the-blank)",
+      "C": "Generate (produce answer before seeing it)",
+      "D": "Highlighting"
+    },
+    "answer": "C",
+    "explanation": "Generation forces full retrieval with no cues — the strongest encoding mechanism.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "17.4",
+    "question": "Content should provide immediate feedback after exercises because:",
+    "options": {
+      "A": "It makes the content longer",
+      "B": "Immediate feedback links the error to the correction while the trace is active",
+      "C": "Learners prefer immediate answers",
+      "D": "It's easier to write"
+    },
+    "answer": "B",
+    "explanation": "Error-driven learning: immediate feedback strengthens the error-correction link.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "17.5",
+    "question": "Which evaluation checklist item is MOST commonly missing in typical educational content?",
+    "options": {
+      "A": "Uses correct grammar",
+      "B": "Includes active engagement (not just passive reading)",
+      "C": "Has a cover page",
+      "D": "Uses professional formatting"
+    },
+    "answer": "B",
+    "explanation": "Most content is passive (text to read). Active engagement (cloze, predict, generate) is rare but critical for learning.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "17.6",
+    "question": "A tutorial on databases starts with 'A database is a structured collection of data.' This violates which principle?",
+    "options": {
+      "A": "Feedback built-in",
+      "B": "Concrete first",
+      "C": "Structure reveals",
+      "D": "No principles violated"
+    },
+    "answer": "B",
+    "explanation": "Starts with abstract definition. Better: 'You run an online store. Customer orders arrive every minute. You need to store and query them...'",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "17.7",
+    "question": "A comparison table is an example of which content design principle?",
+    "options": {
+      "A": "Concrete first",
+      "B": "One concept at a time",
+      "C": "Structure reveals",
+      "D": "Feedback built-in"
+    },
+    "answer": "C",
+    "explanation": "Tables reveal structural relationships (similarities and differences) visually.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "17.8",
+    "question": "The 'predict' exercise pattern works by:",
+    "options": {
+      "A": "Adding more text",
+      "B": "Creating a prediction error signal when the outcome is revealed",
+      "C": "Testing prior knowledge",
+      "D": "Encouraging discussion"
+    },
+    "answer": "B",
+    "explanation": "Prediction → outcome → gap (or match) = prediction error signal, which drives learning.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "17.9",
+    "question": "A student creates study notes by copying the textbook into a notebook. This content design issue is:",
+    "options": {
+      "A": "Too long",
+      "B": "No active engagement — copying is shallow processing",
+      "C": "Too detailed",
+      "D": "Good — rewriting helps"
+    },
+    "answer": "B",
+    "explanation": "Copying is shallow encoding. Better: close book, recall from memory, check, fill gaps.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "17.10",
+    "question": "Which engagement mechanism relies on error detection and correction?",
+    "options": {
+      "A": "Cloze",
+      "B": "Predict",
+      "C": "Error-spot",
+      "D": "Think"
+    },
+    "answer": "C",
+    "explanation": "Error-spotting presents a plausible wrong solution — learner detects the error, which forces model comparison and update.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  }
+]

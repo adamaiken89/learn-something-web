@@ -1,0 +1,194 @@
+[
+  {
+    "id": "8.1",
+    "question": "What does the React 19 compiler automatically optimize?",
+    "options": {
+      "A": "Bundle size and code splitting",
+      "B": "Memoization of values and components, reducing unnecessary re-renders",
+      "C": "API call caching",
+      "D": "TypeScript type checking"
+    },
+    "answer": "B",
+    "explanation": "The React 19 compiler automatically memoizes values and components. This means useMemo, useCallback, and React.memo are mostly unnecessary for performance.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "8.2",
+    "question": "A team uses React.memo on every component. React 19 compiler ships. What should they do?",
+    "options": {
+      "A": "Keep all memo wrappers — they are harmless",
+      "B": "Remove memo wrappers where tests prove they are unnecessary",
+      "C": "React.memo is still required in React 19",
+      "D": "Rewrite all components without memo"
+    },
+    "answer": "B",
+    "explanation": "Use tests to prove which memo wrappers are unnecessary. If removing memo does not break tests, the memo was redundant. Remove with confidence.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "8.3",
+    "question": "What should you test about memoization behavior in React 19?",
+    "options": {
+      "A": "Assert that components do not re-render when props are unchanged",
+      "B": "Nothing — memoization is an implementation detail, test rendering output",
+      "C": "Assert that useCallback returns stable references",
+      "D": "Count the number of renders in a test"
+    },
+    "answer": "B",
+    "explanation": "Memoization is an optimization detail. Tests should verify rendering output (what user sees), not re-render count or reference stability. The compiler handles optimization.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "8.4",
+    "question": "How do you detect unnecessary useCallback via tests?",
+    "options": {
+      "A": "Profile component render count",
+      "B": "Remove useCallback — if all tests still pass, it was unnecessary",
+      "C": "Lint rules catch unnecessary useCallback",
+      "D": "Run a performance audit"
+    },
+    "answer": "B",
+    "explanation": "The definitive test: remove the hook and run tests. If tests pass, the hook was unnecessary. Tests verify behavior, not implementation. Use this as a safe removal strategy.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "8.5",
+    "question": "A component uses useEffect to derive total from items prop. What is the better pattern?",
+    "options": {
+      "A": "Keep useEffect — it is the standard React pattern",
+      "B": "Derive the value directly: const total = items.reduce(...)",
+      "C": "Use useMemo instead of useEffect",
+      "D": "Store total in a state manager"
+    },
+    "answer": "B",
+    "explanation": "Deriving state from props with useEffect is an anti-pattern. The derived value should be computed directly. useEffect introduces unnecessary complexity and a stale dependency risk.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "8.6",
+    "question": "How do you test useTransition behavior?",
+    "options": {
+      "A": "Assert on isPending value directly",
+      "B": "Simulate user input and assert on rendered UI (spinner appears during transition)",
+      "C": "useTransition cannot be tested",
+      "D": "Mock the transition function"
+    },
+    "answer": "B",
+    "explanation": "Test the visible behavior: type in search input, assert spinner appears. Testing isPending directly couples tests to implementation. User-facing behavior is the contract.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "8.7",
+    "question": "A test for useEffect passes when userId is '1', fails when rerendered with userId '2'. What does this reveal?",
+    "options": {
+      "A": "Test is flaky — unrelated to code",
+      "B": "useEffect is missing userId in its dependency array",
+      "C": "The mock API returns same data for both IDs",
+      "D": "Component does not accept userId prop"
+    },
+    "answer": "B",
+    "explanation": "When the test passes on first render but fails on rerender with new props, the useEffect likely has a missing dependency. It runs on mount but does not re-run when userId changes.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "8.8",
+    "question": "What is the advanced tester's approach to React 19's compiler?",
+    "options": {
+      "A": "Ignore it — tests stay the same",
+      "B": "Remove implementation-detail tests (render count, memo assertions) that the compiler makes irrelevant",
+      "C": "Add tests for compiler optimization correctness",
+      "D": "Downgrade to React 18"
+    },
+    "answer": "B",
+    "explanation": "The compiler makes some tests obsolete. Tests that assert on memoization behavior (render count, callback stability) are now testing implementation details. Remove them. Focus tests on behavior.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "8.9",
+    "question": "When should you still use useMemo in React 19?",
+    "options": {
+      "A": "Never — compiler handles everything",
+      "B": "For referential stability in specific cases the compiler cannot infer",
+      "C": "For all computed values",
+      "D": "Only in Server Components"
+    },
+    "answer": "B",
+    "explanation": "The compiler handles most memoization automatically. Rare edge cases where referential stability is critical may still need useMemo. These should be the exception, not the default.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "8.10",
+    "question": "A codebase has 50 useCallbacks. How do you determine which to remove?",
+    "options": {
+      "A": "Remove all 50 at once and run tests",
+      "B": "Remove one at a time, run tests. If tests pass, keep removal",
+      "C": "Keep all — they are harmless",
+      "D": "Use a regex to find and replace all with inline functions"
+    },
+    "answer": "B",
+    "explanation": "Remove each useCallback individually and run tests. If tests pass, the removal is safe. This incremental approach minimizes risk and builds confidence in test coverage.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "8.11",
+    "question": "Why must you suppress console.error when testing ErrorBoundary?",
+    "options": {
+      "A": "console.error crashes the test runner",
+      "B": "React logs caught errors to console.error — without suppression, test output is polluted",
+      "C": "ErrorBoundary does not work without suppression",
+      "D": "Vitest requires all console methods to be mocked"
+    },
+    "answer": "B",
+    "explanation": "React logs all errors caught by ErrorBoundary to console.error. This is for debugging, not failure. Suppress with `jest.spyOn(console, 'error').mockImplementation(() => {})` and restore in afterEach.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "8.12",
+    "question": "How do you test that an ErrorBoundary recovers after the error source is fixed?",
+    "options": {
+      "A": "Error recovery cannot be tested",
+      "B": "Render with broken child, assert error UI shown, rerender with working child, assert working UI shown",
+      "C": "Only test the fallback UI renders",
+      "D": "Use a mock ErrorBoundary that always recovers"
+    },
+    "answer": "B",
+    "explanation": "Rerender the ErrorBoundary with different children. First render throws (error UI), second render works (normal UI). This tests the recovery path where the error condition is resolved.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  }
+]

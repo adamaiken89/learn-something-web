@@ -1,0 +1,250 @@
+{
+  "id": "agentic-engineering",
+  "course": "Agentic Software Engineering with opencode",
+  "timeBudgetHours": 20,
+  "targetLevel": "intermediate",
+  "domain": "Software Engineering / AI-assisted Development",
+  "prerequisites": [
+    "Basic CLI knowledge",
+    "Familiarity with git",
+    "Some experience with LLM-based chat tools"
+  ],
+  "learningObjectives": [
+    "Decide when agentic tools add value vs when to code manually",
+    "Configure opencode modes, instructions, and skills for your workflow",
+    "Design custom modes (Reviewer, Researcher, Tester, Commiter) with tool-permission tables",
+    "Write specs agents execute reliably without over-specifying",
+    "Manage context budget and compress effectively across sessions",
+    "Build verification gates (typecheck, lint, test) into agent prompts",
+    "Optimize token economy and minimize waste",
+    "Create and maintain custom skills with quality controls"
+  ],
+  "modules": [
+    {
+      "id": "01",
+      "name": "Agentic Mindset & Session Lifecycle",
+      "timeHours": 1.5,
+      "prerequisites": [],
+      "topics": [
+        "mindset",
+        "session-management",
+        "when-to-use-agents"
+      ]
+    },
+    {
+      "id": "02",
+      "name": "opencode Architecture & Modes",
+      "timeHours": 1.5,
+      "prerequisites": [
+        "01"
+      ],
+      "topics": [
+        "architecture",
+        "tools",
+        "permissions",
+        "custom-modes",
+        "mode-catalog"
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Instructions & Knowledge Persistence",
+      "timeHours": 1.5,
+      "prerequisites": [
+        "02"
+      ],
+      "topics": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "knowledge-reuse",
+        "compression"
+      ]
+    },
+    {
+      "id": "04",
+      "name": "Skills System Deep Dive",
+      "timeHours": 2,
+      "prerequisites": [
+        "02",
+        "03"
+      ],
+      "topics": [
+        "built-in-skills",
+        "custom-skills",
+        "flexible-vs-scripted",
+        "hooks",
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "05",
+      "name": "Spec Crafting for Agent Execution",
+      "timeHours": 1.5,
+      "prerequisites": [
+        "03"
+      ],
+      "topics": [
+        "spec-writing",
+        "acceptance-criteria",
+        "granularity",
+        "technical-context"
+      ]
+    },
+    {
+      "id": "06",
+      "name": "Dev Loop Patterns",
+      "timeHours": 1.5,
+      "prerequisites": [
+        "04"
+      ],
+      "topics": [
+        "plan-explore-implement-verify-review",
+        "discovery-first",
+        "spec-first",
+        "debugging"
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Context & Compression Strategy",
+      "timeHours": 1,
+      "prerequisites": [
+        "05"
+      ],
+      "topics": [
+        "token-budget",
+        "signal-vs-noise",
+        "compression-techniques"
+      ]
+    },
+    {
+      "id": "08",
+      "name": "Planning & Style Enforcement",
+      "timeHours": 1.5,
+      "prerequisites": [
+        "06"
+      ],
+      "topics": [
+        "plan-before-code",
+        "conventions",
+        "style-guides",
+        "refactoring"
+      ]
+    },
+    {
+      "id": "09",
+      "name": "Subagent Delegation (Cavecrew)",
+      "timeHours": 1,
+      "prerequisites": [
+        "07"
+      ],
+      "topics": [
+        "subagents",
+        "delegation-patterns",
+        "investigator-builder-reviewer"
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Script Management & Quality",
+      "timeHours": 1.5,
+      "prerequisites": [
+        "08",
+        "09"
+      ],
+      "topics": [
+        "testing-skills",
+        "logging",
+        "fallbacks",
+        "idempotency",
+        "quality-checklist"
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Automated Checks & TDD",
+      "timeHours": 1.5,
+      "prerequisites": [
+        "09"
+      ],
+      "topics": [
+        "typecheck",
+        "lint",
+        "test-first",
+        "verification-in-prompts"
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Evidence & Human Review",
+      "timeHours": 1,
+      "prerequisites": [
+        "10"
+      ],
+      "topics": [
+        "diff-receipts",
+        "decision-logs",
+        "review-automation",
+        "review-skills"
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Safety, Guardrails, Rollback",
+      "timeHours": 1,
+      "prerequisites": [
+        "11"
+      ],
+      "topics": [
+        "token-limits",
+        "infinite-loops",
+        "destructive-ops",
+        "rollback-strategy"
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Token Economy",
+      "timeHours": 1,
+      "prerequisites": [
+        "12"
+      ],
+      "topics": [
+        "token-burn",
+        "waste-elimination",
+        "cost-optimization"
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Prompt Patterns Library",
+      "timeHours": 1.5,
+      "prerequisites": [
+        "13",
+        "14"
+      ],
+      "topics": [
+        "chain-of-thought",
+        "few-shot",
+        "role-prompting",
+        "anti-patterns"
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Production Pipeline & MCPs",
+      "timeHours": 1,
+      "prerequisites": [
+        "14"
+      ],
+      "topics": [
+        "CI-CD",
+        "PR-agents",
+        "MCP-servers",
+        "custom-hooks",
+        "multi-repo"
+      ]
+    }
+  ],
+  "displayName": "Agentic Software Engineering with opencode"
+}

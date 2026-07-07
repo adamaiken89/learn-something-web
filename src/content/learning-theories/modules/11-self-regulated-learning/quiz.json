@@ -1,0 +1,162 @@
+[
+  {
+    "id": "11.1",
+    "question": "Zimmerman's three phases of self-regulated learning are:",
+    "options": {
+      "A": "Study, test, repeat",
+      "B": "Forethought, performance, self-reflection",
+      "C": "Input, processing, output",
+      "D": "Plan, execute, forget"
+    },
+    "answer": "B",
+    "explanation": "Forethought (before), performance (during), self-reflection (after) — the complete SRL cycle.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "11.2",
+    "question": "Which goal is most effective for self-regulated learning?",
+    "options": {
+      "A": "Do my best this week",
+      "B": "Complete 3 retrieval practice sessions with 80% accuracy by Friday",
+      "C": "Study more",
+      "D": "Read the textbook"
+    },
+    "answer": "B",
+    "explanation": "Specific, measurable, time-bound goals provide clear targets and feedback. Vague goals don't regulate behavior.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "11.3",
+    "question": "A student fails a test and thinks 'I'm just not good at math.' This attribution is:",
+    "options": {
+      "A": "Adaptive — accepts reality",
+      "B": "Maladaptive — attributes failure to a fixed trait, reducing motivation to improve",
+      "C": "Accurate — math ability is innate",
+      "D": "Helpful — lowers expectations"
+    },
+    "answer": "B",
+    "explanation": "Attributing failure to ability (fixed trait) leads to helplessness. Attributing to strategy (changeable) leads to improvement.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "11.4",
+    "question": "In the performance phase, which activity is most important?",
+    "options": {
+      "A": "Setting goals for next week",
+      "B": "Monitoring attention and comprehension during study",
+      "C": "Reviewing last week's performance",
+      "D": "Choosing what color pen to use"
+    },
+    "answer": "B",
+    "explanation": "Performance phase is about execution AND monitoring. Without monitoring, you can't tell if strategies are working.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "11.5",
+    "question": "A student always uses the same study strategy (re-reading) regardless of the subject. This is a failure of which phase?",
+    "options": {
+      "A": "Performance — poor execution",
+      "B": "Self-reflection — no evaluation",
+      "C": "Forethought — no strategic planning",
+      "D": "All phases equally"
+    },
+    "answer": "C",
+    "explanation": "Forethought includes strategic planning — choosing the right strategy for the task. Habitual strategy use skips this step.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "11.6",
+    "question": "After a successful exam, which attribution produces the most adaptive motivation for future learning?",
+    "options": {
+      "A": "I got lucky",
+      "B": "The test was easy",
+      "C": "I used effective study strategies and put in consistent effort",
+      "D": "I'm naturally smart"
+    },
+    "answer": "C",
+    "explanation": "Attributing success to controllable factors (effort, strategy) motivates continued use. Ability attributions are fragile.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "11.7",
+    "question": "A student studies for 3 hours but can't say what they accomplished. What's missing?",
+    "options": {
+      "A": "Motivation",
+      "B": "Self-observation and progress tracking",
+      "C": "Intelligence",
+      "D": "Time"
+    },
+    "answer": "B",
+    "explanation": "Without self-observation (tracking comprehension, time use), you don't know if the 3 hours were productive.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "11.8",
+    "question": "The weekly SRL cycle frequency should be:",
+    "options": {
+      "A": "Once at the start of the course",
+      "B": "Every 6 months",
+      "C": "Every week — plan, execute, review, adjust",
+      "D": "Only when failing"
+    },
+    "answer": "C",
+    "explanation": "Weekly cycles match the natural rhythm of courses and projects. Frequent enough to adjust, long enough to see progress.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "11.9",
+    "question": "Which is NOT a component of the forethought phase?",
+    "options": {
+      "A": "Goal setting",
+      "B": "Strategic planning",
+      "C": "Self-evaluation",
+      "D": "Self-motivation beliefs"
+    },
+    "answer": "C",
+    "explanation": "Self-evaluation belongs to the self-reflection phase (after learning). Forethought is before.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "11.10",
+    "question": "A student consistently fails practice tests but keeps using the same study approach. Which phase needs attention?",
+    "options": {
+      "A": "Forethought — set better goals",
+      "B": "Performance — execute better",
+      "C": "Self-reflection — evaluate outcomes and adapt strategies",
+      "D": "All are fine — just study more"
+    },
+    "answer": "C",
+    "explanation": "Repeated failure without strategy change indicates no adaptation. Self-reflection phase should identify failure cause and adjust.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  }
+]

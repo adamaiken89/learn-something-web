@@ -1,0 +1,114 @@
+[
+  {
+    "id": "11.1",
+    "question": "What is the most common cause of flaky tests?",
+    "options": {
+      "A": "Network failures in CI",
+      "B": "Async timing issues — insufficient waiting for elements",
+      "C": "Third-party library bugs",
+      "D": "Test runner configuration"
+    },
+    "answer": "B",
+    "explanation": "Most flaky tests are timing-related: elements not rendered when assertion runs, async calls not resolved. Using findBy and waitFor instead of arbitrary timeouts fixes most cases.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "11.2",
+    "question": "What should replace `await new Promise(r => setTimeout(r, 2000))` in tests?",
+    "options": {
+      "A": "jest.useFakeTimers() with advanceTimersByTime",
+      "B": "await screen.findByText(/target/i) — wait for the actual element",
+      "C": "A longer timeout",
+      "D": "Remove the wait entirely"
+    },
+    "answer": "B",
+    "explanation": "findBy queries wait for elements to appear. They adapt to timing variations. Arbitrary setTimeout assumes a fixed time, which varies between machines and CI.",
+    "difficulty": 1,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "11.3",
+    "question": "Test A adds an item to the cart store. Test B runs next and fails because the cart is not empty. What is the root cause?",
+    "options": {
+      "A": "Test B has a bug",
+      "B": "State leakage — store not reset between tests",
+      "C": "Tests should be run in a specific order",
+      "D": "Cart store is broken"
+    },
+    "answer": "B",
+    "explanation": "Zustand stores are singletons. Test A's state persists into Test B. Reset all stores in afterEach to prevent leakage.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "11.4",
+    "question": "A test passes locally every time but fails 50% in CI. What is the likely cause?",
+    "options": {
+      "A": "CI runs faster/slower, exposing a timing race condition",
+      "B": "Test runner version mismatch",
+      "C": "Node version differs",
+      "D": "Operating system differences"
+    },
+    "answer": "A",
+    "explanation": "CI machines have different performance characteristics. A timing assumption that works locally (element renders in 200ms) may fail on slower CI. Use findBy for adaptive waits.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "11.5",
+    "question": "A test passes in isolation but fails when run with the full suite. What is the most likely cause?",
+    "options": {
+      "A": "Test order dependency — shared state modified by another test",
+      "B": "Memory issues",
+      "C": "Too many tests running in parallel",
+      "D": "CPU throttling"
+    },
+    "answer": "A",
+    "explanation": "Tests that pass in isolation but fail in a suite almost always have shared state pollution. Another test modifies a store, module mock, or global that this test depends on.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "11.6",
+    "question": "What does an act() warning indicate in a React test?",
+    "options": {
+      "A": "The test uses act() incorrectly",
+      "B": "A state update happened outside React's batching context — test may miss unflushed renders",
+      "C": "React is about to crash",
+      "D": "The component has a bug"
+    },
+    "answer": "B",
+    "explanation": "act() warnings mean a state update (setState, effect) fired outside act()'s batching. React may have unflushed renders. The test might pass today but flake when timing changes.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "11.7",
+    "question": "What is the correct response to an act() warning in a passing test?",
+    "options": {
+      "A": "Suppress console.warn — the test passes, warning is noise",
+      "B": "Fix the root cause (usually waiting for the async update with findBy/waitFor)",
+      "C": "Add jest.retryTimes(3) — it will pass eventually",
+      "D": "Ignore it — act() warnings are harmless"
+    },
+    "answer": "B",
+    "explanation": "act() warnings signal timing instability. Fixing them prevents future flakiness. The most common fix: use `await screen.findByText()` instead of `screen.getByText()` to wait for state updates.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  }
+]

@@ -86,17 +86,17 @@ Build script copies `course-content/` → `src/content/`, parses YAML, extracts 
 
 ## Commands
 
-Once package.json exists:
+Use bun everywhere (install, dev, build, test, lint, typecheck).
 
 | Command | Use |
 |---|---|
-| `npm run dev` | Vite dev server |
-| `npm run build` | Production build |
-| `npm run test` | vitest (unit) |
-| `npm run e2e` | Playwright e2e |
-| `npm run lint` | ESLint + prettier |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run migrate` | Supabase migration apply |
+| `bun run dev` | Vite dev server |
+| `bun run build` | Production build |
+| `bun run test` | vitest (unit) |
+| `bun run e2e` | Playwright e2e |
+| `bun run lint` | ESLint + prettier |
+| `bun run typecheck` | `tsc --noEmit` |
+| `bun run migrate` | Supabase migration apply |
 
 Run order: `lint → typecheck → test` before commits.
 

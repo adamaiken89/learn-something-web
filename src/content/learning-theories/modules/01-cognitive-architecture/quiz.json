@@ -1,0 +1,162 @@
+[
+  {
+    "id": "1.1",
+    "question": "What is the approximate capacity of working memory?",
+    "options": {
+      "A": "7±2 items",
+      "B": "~4 chunks",
+      "C": "~10 items",
+      "D": "Unlimited"
+    },
+    "answer": "B",
+    "explanation": "Cowan (2010) revised Miller's 7±2 to ~4 chunks. Working memory is severely limited.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "1.2",
+    "question": "What determines whether sensory information enters working memory?",
+    "options": {
+      "A": "Rehearsal",
+      "B": "Attention",
+      "C": "Emotional salience",
+      "D": "Repetition"
+    },
+    "answer": "B",
+    "explanation": "Attention is the gatekeeper. Only attended stimuli pass from sensory memory to working memory.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "1.3",
+    "question": "You learned Spanish in high school. Years later you struggle to recall words, but they come back after a week of practice. Which describes this?",
+    "options": {
+      "A": "Storage strength was low, retrieval strength was high",
+      "B": "Storage strength was high, retrieval strength was low",
+      "C": "Both strength were low",
+      "D": "Both strength were high"
+    },
+    "answer": "B",
+    "explanation": "Storage strength (encoding depth) persists. Retrieval strength (accessibility) decays with disuse but rebuilds quickly.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "1.4",
+    "question": "Listening to a podcast with spoken words while reading a textbook primarily causes interference in which subsystem?",
+    "options": {
+      "A": "Visuospatial sketchpad",
+      "B": "Episodic buffer",
+      "C": "Phonological loop",
+      "D": "Central executive"
+    },
+    "answer": "C",
+    "explanation": "Both podcast (audio words) and reading text (subvocalized) compete for the phonological loop.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "1.5",
+    "question": "A student studies 3 hours with Netflix playing. Another studies 45 minutes in silence. Who learns more and why?",
+    "options": {
+      "A": "3-hour student — more total exposure",
+      "B": "45-minute student — no task-switching, full WM capacity for encoding",
+      "C": "Both learn equally — attention is irrelevant",
+      "D": "3-hour student — background noise enhances focus"
+    },
+    "answer": "B",
+    "explanation": "Task-switching drains cognitive resources. Single-tasking maximizes WM available for encoding.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "1.6",
+    "question": "Which is an example of implicit (procedural) memory?",
+    "options": {
+      "A": "Recalling that Paris is the capital of France",
+      "B": "Remembering your 10th birthday party",
+      "C": "Typing on a keyboard without looking at the keys",
+      "D": "Knowing the definition of working memory"
+    },
+    "answer": "C",
+    "explanation": "Procedural memory is 'knowing how' — skills and habits performed automatically. Typing is procedural.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "1.7",
+    "question": "Why does studying with a labeled diagram alongside text lead to better learning than text alone?",
+    "options": {
+      "A": "Diagrams are inherently easier",
+      "B": "Dual coding engages verbal + visuospatial WM subsystems simultaneously",
+      "C": "Text alone always causes boredom",
+      "D": "Diagrams bypass working memory entirely"
+    },
+    "answer": "B",
+    "explanation": "Dual coding uses both the phonological loop (text) and visuospatial sketchpad (diagram), increasing total WM bandwidth.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "1.8",
+    "question": "What happens to information in working memory if not actively maintained?",
+    "options": {
+      "A": "It transfers to long-term memory automatically",
+      "B": "It decays within ~20 seconds",
+      "C": "It persists until replaced",
+      "D": "It moves to sensory memory"
+    },
+    "answer": "B",
+    "explanation": "WM holds information for ~20 seconds without active maintenance (rehearsal or manipulation).",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "1.9",
+    "question": "A student feels 'foggy' after 20 minutes of dense reading. What is most likely happening?",
+    "options": {
+      "A": "They are lazy",
+      "B": "Working memory is overloaded — new info enters faster than it can be encoded",
+      "C": "Long-term memory is full",
+      "D": "Sensory memory is broken"
+    },
+    "answer": "B",
+    "explanation": "Dense text fills WM rapidly. Without pauses to process and encode, new input has no workspace.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "1.10",
+    "question": "The feeling of knowing something but being unable to recall it (tip-of-the-tongue) reflects:",
+    "options": {
+      "A": "High storage strength, high retrieval strength",
+      "B": "Low storage strength, high retrieval strength",
+      "C": "High storage strength, low retrieval strength",
+      "D": "Low storage strength, low retrieval strength"
+    },
+    "answer": "C",
+    "explanation": "The fact is stored (high storage strength) but inaccessible right now (low retrieval strength).",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  }
+]

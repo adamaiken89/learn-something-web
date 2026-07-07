@@ -1,0 +1,162 @@
+[
+  {
+    "id": "9.1",
+    "question": "What is the primary benefit of subagent delegation?",
+    "options": {
+      "A": "Faster execution than inline",
+      "B": "Protects main context from exploration noise",
+      "C": "Subagents write better code",
+      "D": "No token cost for subagents"
+    },
+    "answer": "B",
+    "explanation": "Subagents run in separate context. Exploration noise doesn't pollute main thread.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "9.2",
+    "question": "Which Cavecrew subagent type is best for mapping codebase usage?",
+    "options": {
+      "A": "Builder",
+      "B": "Investigator",
+      "C": "Reviewer",
+      "D": "All three equally"
+    },
+    "answer": "B",
+    "explanation": "Investigator is read-only code locator. Finds usages, returns file:line table. No modifications.",
+    "difficulty": 1,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "9.3",
+    "question": "When should you delegate a task to a subagent?",
+    "options": {
+      "A": "Always delegate everything",
+      "B": "When task would consume >20% of remaining context budget",
+      "C": "Only for build tasks",
+      "D": "Never - always work inline"
+    },
+    "answer": "B",
+    "explanation": "If task consumes >20% remaining context, delegate. Protects budget for main task.",
+    "difficulty": 1,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "9.4",
+    "question": "What context compression ratio does subagent output typically achieve vs inline?",
+    "options": {
+      "A": "Same size",
+      "B": "~60% smaller",
+      "C": "~90% smaller",
+      "D": "~10% smaller"
+    },
+    "answer": "B",
+    "explanation": "Cavecrew output is ~60% smaller than equivalent inline exploration. Compressed summaries, no noise.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "9.5",
+    "question": "Why include 'main context' in delegation prompt?",
+    "options": {
+      "A": "Subagent has no access to main session context",
+      "B": "To make the prompt longer",
+      "C": "It's optional and rarely needed",
+      "D": "Subagent reads main context automatically"
+    },
+    "answer": "A",
+    "explanation": "Subagent starts fresh with no context. Pass relevant decisions, goals, and constraints so it doesn't make wrong assumptions.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "9.6",
+    "question": "Can you run multiple subagents in parallel?",
+    "options": {
+      "A": "Yes - independent investigations run simultaneously",
+      "B": "No - only one subagent at a time",
+      "C": "Yes, but they share context",
+      "D": "No - subagents cannot run independently"
+    },
+    "answer": "A",
+    "explanation": "Independent subagents can run in parallel. Each in its own context. Results synthesized in main thread.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "9.7",
+    "question": "Which Cavecrew subagent type would you use for post-implementation diff review?",
+    "options": {
+      "A": "Investigator",
+      "B": "Builder",
+      "C": "Reviewer",
+      "D": "None - review inline"
+    },
+    "answer": "C",
+    "explanation": "Reviewer is designed for diff/branch review. Returns severity-tagged findings without polluting main context.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "9.8",
+    "question": "What tool does a Builder subagent refuse?",
+    "options": {
+      "A": "Read",
+      "B": "Write new files",
+      "C": "3+ file scope edits",
+      "D": "Running tests"
+    },
+    "answer": "C",
+    "explanation": "Builder is for surgical 1-2 file edits. Refuses 3+ file scope by design.",
+    "difficulty": 2,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "9.9",
+    "question": "Main context is at 30%. Task is checking if a function is used. Delegate or inline?",
+    "options": {
+      "A": "Delegate - still use subagent for exploration",
+      "B": "Inline - plenty of context budget remaining",
+      "C": "Neither - do it manually",
+      "D": "Hard to say"
+    },
+    "answer": "B",
+    "explanation": "30% remaining is comfortable. Simple grep + result check is fast inline. Subagent overhead not worth it.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "9.10",
+    "question": "What is the typical overhead time for delegating to a subagent?",
+    "options": {
+      "A": "<1 second",
+      "B": "~5 seconds",
+      "C": "~30 seconds",
+      "D": "Several minutes"
+    },
+    "answer": "B",
+    "explanation": "~5 seconds for create + return. Worth it when saving hundreds of tokens of main context.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "11.1",
+    "question": "What percentage of common agent bugs are caught by typecheck + lint + test?",
+    "options": {
+      "A": "~40%",
+      "B": "~80%",
+      "C": "~100%",
+      "D": "~20%"
+    },
+    "answer": "B",
+    "explanation": "About 80%. Typecheck (~40%), lint (~10%), tests (~30%). Remaining 20% need human review (logic errors, design issues).",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "11.2",
+    "question": "What is the recommended verification gate order?",
+    "options": {
+      "A": "Tests → Lint → Typecheck → Build",
+      "B": "Typecheck → Lint → Related Tests → Build",
+      "C": "Build → Tests → Lint → Typecheck",
+      "D": "All at once"
+    },
+    "answer": "B",
+    "explanation": "Fastest gates first. Typecheck (<5s) → Lint (<5s) → Related tests (10-60s) → Build (30-120s). Fail fast, fail cheap.",
+    "difficulty": 1,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "11.3",
+    "question": "Why should you run related tests (not full suite) during agent iteration?",
+    "options": {
+      "A": "Full suite is run by CI",
+      "B": "Speed — related tests take seconds, full suite may take minutes",
+      "C": "Related tests are more accurate",
+      "D": "Full suite is not available locally"
+    },
+    "answer": "B",
+    "explanation": "Fast verification keeps agent loop tight. Full suite runs in CI. Related tests catch relevant regressions quickly.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "11.4",
+    "question": "In test-first agentic workflow, who writes the test?",
+    "options": {
+      "A": "Agent — it writes both test and implementation",
+      "B": "You — test encodes your intent as executable spec",
+      "C": "CI pipeline",
+      "D": "Either, doesn't matter"
+    },
+    "answer": "B",
+    "explanation": "You write test. Test = executable spec encoding YOUR intent. Agent implements to spec. If agent writes test too, assumptions may be wrong.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "11.5",
+    "question": "What should agent do when a gate fails repeatedly (3+ attempts)?",
+    "options": {
+      "A": "Skip the gate and continue",
+      "B": "Modify tests to match output",
+      "C": "Stop and report to human",
+      "D": "Try the same fix again"
+    },
+    "answer": "C",
+    "explanation": "After 3 failures, something is fundamentally wrong. Wrong approach, misunderstanding, or unusual setup. Investigate, don't brute force.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "11.6",
+    "question": "Which gate catches the MOST bugs?",
+    "options": {
+      "A": "Lint",
+      "B": "Typecheck",
+      "C": "Build",
+      "D": "Full test suite"
+    },
+    "answer": "B",
+    "explanation": "Typecheck catches ~40% of bugs — type mismatches, missing properties, wrong arguments. Fastest gate with highest catch rate.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "11.7",
+    "question": "What anti-pattern should you guard against in verification prompts?",
+    "options": {
+      "A": "Agent running gates automatically",
+      "B": "Agent disabling gates or applying workarounds",
+      "C": "Agent reporting gate failures",
+      "D": "Agent re-running gates after fixing"
+    },
+    "answer": "B",
+    "explanation": "Guards needed: prevent agent from skipping gates, modifying tests to match broken code, or applying superficial workarounds.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "11.8",
+    "question": "Project has no tests. What gates should be used as minimum?",
+    "options": {
+      "A": "No gates — project isn't ready",
+      "B": "Typecheck + Lint — catches ~50% of agent bugs",
+      "C": "Only build",
+      "D": "Manual review only"
+    },
+    "answer": "B",
+    "explanation": "Typecheck + lint together catch ~50% of common agent bugs. Fast, no setup overhead. Add tests gradually.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "11.9",
+    "question": "Agent writes code that fails typecheck. Error says 'Property X does not exist on type Y.' What should agent do?",
+    "options": {
+      "A": "Use // @ts-ignore",
+      "B": "Read the error, fix the actual type mismatch",
+      "C": "Ask you what to do",
+      "D": "Ignore and present diff anyway"
+    },
+    "answer": "B",
+    "explanation": "Fix root cause. 'as any' or @ts-ignore treats symptom. Understand the type and fix properly.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "11.10",
+    "question": "What makes tests better specs than natural language?",
+    "options": {
+      "A": "Tests are shorter",
+      "B": "Tests are executable, unambiguous, and permanent (regression safety)",
+      "C": "Tests run faster than reading",
+      "D": "Tests don't need review"
+    },
+    "answer": "B",
+    "explanation": "Tests = executable specs. They never misinterpret, they verify automatically, and they stay as regression protection.",
+    "difficulty": 3,
+    "tags": [
+      "concept"
+    ]
+  }
+]

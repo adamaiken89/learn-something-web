@@ -1,0 +1,162 @@
+[
+  {
+    "id": "3.1",
+    "question": "What are the three phases of memory?",
+    "options": {
+      "A": "Input, processing, output",
+      "B": "Encoding, storage, retrieval",
+      "C": "Attention, rehearsal, recall",
+      "D": "Sensory, working, long-term"
+    },
+    "answer": "B",
+    "explanation": "Memory operates in three sequential phases: encoding (input), storage (maintenance), and retrieval (access).",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "3.2",
+    "question": "The encoding specificity principle states that:",
+    "options": {
+      "A": "More encoding always equals better memory",
+      "B": "Retrieval is best when context matches between study and test",
+      "C": "Encoding happens only during sleep",
+      "D": "All encoding is equally effective"
+    },
+    "answer": "B",
+    "explanation": "Tulving's principle: the memory trace includes context cues. Matching those cues at retrieval improves access.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "3.3",
+    "question": "A student studies vocabulary in the library, then takes the test in a noisy cafeteria. They perform worse than expected. Most likely cause:",
+    "options": {
+      "A": "Interference from other students",
+      "B": "Context-dependent memory failure — mismatch between study and test environments",
+      "C": "The material was too difficult",
+      "D": "Retroactive interference"
+    },
+    "answer": "B",
+    "explanation": "Encoding specificity predicts context mismatch hurts retrieval. Library cues absent in cafeteria.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "3.4",
+    "question": "Which retrieval measure provides the STRONGEST evidence that learning has occurred?",
+    "options": {
+      "A": "Recognition (multiple choice)",
+      "B": "Recall (essay/blank page)",
+      "C": "Relearning (faster second time)",
+      "D": "Familiarity rating"
+    },
+    "answer": "B",
+    "explanation": "Recall requires retrieval without cues — hardest test of memory. Recognition is easier (cues present).",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "3.5",
+    "question": "Repeating a phone number in your head until you dial it is an example of:",
+    "options": {
+      "A": "Elaborative rehearsal",
+      "B": "Maintenance rehearsal",
+      "C": "Deep encoding",
+      "D": "Systems consolidation"
+    },
+    "answer": "B",
+    "explanation": "Maintenance rehearsal keeps info in WM without deeper encoding. It produces weak, brittle memories.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "3.6",
+    "question": "Which study strategy produces the DEEPEST encoding?",
+    "options": {
+      "A": "Re-reading a chapter",
+      "B": "Highlighting key sentences",
+      "C": "Explaining how new concepts relate to your own experience",
+      "D": "Listening to a lecture recording"
+    },
+    "answer": "C",
+    "explanation": "Self-reference and elaboration force deep processing — connecting new info to existing knowledge structures.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "3.7",
+    "question": "A student re-learns Spanish vocabulary in 2 hours that originally took 10 hours. This demonstrates:",
+    "options": {
+      "A": "Poor initial encoding",
+      "B": "Savings from relearning — storage strength persisted",
+      "C": "Encoding specificity",
+      "D": "Interference"
+    },
+    "answer": "B",
+    "explanation": "Faster relearning indicates storage strength survived even though retrieval strength was low.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "3.8",
+    "question": "You study while happy. You take the test while sad. Your memory is worse than expected. This is:",
+    "options": {
+      "A": "Decay",
+      "B": "Interference",
+      "C": "State-dependent memory",
+      "D": "Retroactive interference"
+    },
+    "answer": "C",
+    "explanation": "State-dependent memory: internal state (mood) is part of the encoding context. Mismatch at retrieval impairs access.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "3.9",
+    "question": "Which of the following would BEST strengthen encoding of a new concept?",
+    "options": {
+      "A": "Writing it 10 times",
+      "B": "Reading it aloud 5 times",
+      "C": "Explaining it to someone and giving an example from your life",
+      "D": "Highlighting the definition in yellow"
+    },
+    "answer": "C",
+    "explanation": "Explaining + self-referencing forces elaboration and organization — deep processing.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "3.10",
+    "question": "Consolidation of memories primarily occurs during:",
+    "options": {
+      "A": "Studying",
+      "B": "Sleep",
+      "C": "Exercise",
+      "D": "Eating"
+    },
+    "answer": "B",
+    "explanation": "Sleep plays a critical role in consolidating memories — transferring from hippocampus to neocortex for long-term storage.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  }
+]

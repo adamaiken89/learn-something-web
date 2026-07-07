@@ -1,0 +1,226 @@
+{
+  "id": "advanced-react-testing",
+  "course": "Advanced React Testing",
+  "timeBudgetHours": 30,
+  "targetLevel": "advanced",
+  "domain": "React frontend engineering",
+  "prerequisites": [
+    "React with hooks (useState, useEffect, useContext)",
+    "Basic Jest / Vitest experience",
+    "React Testing Library fundamentals (render, screen, fireEvent)"
+  ],
+  "learningObjectives": [
+    "Evaluate test ROI at each level to make informed testing decisions",
+    "Design test suites that enable safe refactoring of complex dependencies",
+    "Apply systematic gap analysis to discover missing negative case handling",
+    "Structure component architecture to be testable and refactor-safe",
+    "Use test feedback to detect architectural debt (hook overuse, coupling, flakiness)",
+    "Integrate testing strategy with CI to maintain evolutionary codebase"
+  ],
+  "modules": [
+    {
+      "id": "01",
+      "name": "Testing ROI & Boundaries",
+      "timeHours": 2,
+      "prerequisites": [],
+      "topics": [
+        "test-levels",
+        "cost-analysis",
+        "boundaries",
+        "refactoring"
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Query Strategy & Test Maintainability",
+      "timeHours": 2,
+      "prerequisites": [
+        "01"
+      ],
+      "topics": [
+        "queries",
+        "accessibility",
+        "refactor-resistance",
+        "selector-priority",
+        "data-testid-discipline"
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Component Contracts",
+      "timeHours": 2.5,
+      "prerequisites": [
+        "02"
+      ],
+      "topics": [
+        "composition",
+        "prop-injection",
+        "contract-tests",
+        "refactor-rules",
+        "as-prop"
+      ]
+    },
+    {
+      "id": "04",
+      "name": "MSW: Mock as Contract",
+      "timeHours": 2,
+      "prerequisites": [
+        "03"
+      ],
+      "topics": [
+        "msw-setup",
+        "handler-contracts",
+        "lifecycle",
+        "refactor-safety"
+      ]
+    },
+    {
+      "id": "05",
+      "name": "MSW: Complex Scenarios",
+      "timeHours": 2,
+      "prerequisites": [
+        "04"
+      ],
+      "topics": [
+        "auth-flows",
+        "graphql",
+        "file-uploads",
+        "dependency-mixing"
+      ]
+    },
+    {
+      "id": "06",
+      "name": "State Architecture Under Test",
+      "timeHours": 2,
+      "prerequisites": [
+        "04"
+      ],
+      "topics": [
+        "zustand",
+        "store-setstate",
+        "async-init",
+        "state-testing",
+        "multi-paradigm"
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Custom Hooks: Component-Integrated",
+      "timeHours": 0,
+      "prerequisites": [
+        "05",
+        "06"
+      ],
+      "topics": [
+        "hooks-testing",
+        "consumer-tests",
+        "coupling-detection"
+      ]
+    },
+    {
+      "id": "08",
+      "name": "React 19: Architecture Guard",
+      "timeHours": 2.5,
+      "prerequisites": [
+        "07"
+      ],
+      "topics": [
+        "react-compiler",
+        "useMemo-overuse",
+        "useEffect-detection",
+        "hook-audit",
+        "error-boundary"
+      ]
+    },
+    {
+      "id": "09",
+      "name": "Negative Case Discovery",
+      "timeHours": 2.5,
+      "prerequisites": [
+        "07",
+        "08"
+      ],
+      "topics": [
+        "gap-analysis",
+        "error-path-mapping",
+        "impl-discovery",
+        "edge-case-tooling"
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Snapshots as Architecture Guard",
+      "timeHours": 1.5,
+      "prerequisites": [
+        "08",
+        "09"
+      ],
+      "topics": [
+        "snapshot-strategy",
+        "structural-stability",
+        "random-parts",
+        "evolution"
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Flaky Root Cause Elimination",
+      "timeHours": 2,
+      "prerequisites": [
+        "09"
+      ],
+      "topics": [
+        "flakiness",
+        "test-isolation",
+        "retry",
+        "ci-integration",
+        "act-warnings"
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Async & Race Conditions",
+      "timeHours": 2,
+      "prerequisites": [
+        "10"
+      ],
+      "topics": [
+        "fake-timers",
+        "concurrent-react",
+        "race-detection",
+        "async-refactor"
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Integration & Dependency Mixing",
+      "timeHours": 2.5,
+      "prerequisites": [
+        "11",
+        "12"
+      ],
+      "topics": [
+        "multi-store",
+        "multi-service",
+        "mock-boundaries",
+        "state-machines",
+        "storybook-playwright"
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Capstone: Refactor Under Test",
+      "timeHours": 3,
+      "prerequisites": [
+        "13"
+      ],
+      "topics": [
+        "characterization-tests",
+        "safe-refactor",
+        "architecture-guard",
+        "git-stash-workflow"
+      ]
+    }
+  ],
+  "displayName": "Advanced React Testing"
+}

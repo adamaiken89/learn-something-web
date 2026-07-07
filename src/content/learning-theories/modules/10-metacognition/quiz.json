@@ -1,0 +1,162 @@
+[
+  {
+    "id": "10.1",
+    "question": "Metacognition consists of:",
+    "options": {
+      "A": "Memory and attention",
+      "B": "Knowledge about cognition and regulation of cognition",
+      "C": "Intelligence and motivation",
+      "D": "Reading and writing"
+    },
+    "answer": "B",
+    "explanation": "Metacognition = knowledge of cognitive processes + ability to regulate them.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "10.2",
+    "question": "The illusion of fluency refers to:",
+    "options": {
+      "A": "Speaking fluently about a topic",
+      "B": "Mistaking ease of processing for actual learning",
+      "C": "Fast reading speed",
+      "D": "Automatic retrieval"
+    },
+    "answer": "B",
+    "explanation": "When material is easy to process (fluent), learners mistake this for understanding. But fluency ≠ learning.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "10.3",
+    "question": "Why are delayed Judgments of Learning (JOLs) more accurate than immediate ones?",
+    "options": {
+      "A": "Memory is stronger after delay",
+      "B": "Delay eliminates short-term familiarity, reflecting only what survived consolidation",
+      "C": "Learners are more motivated after a delay",
+      "D": "Immediate JOLs are always accurate"
+    },
+    "answer": "B",
+    "explanation": "Immediate JOLs are inflated by WM familiarity. Delayed JOLs reflect actual retrieval strength.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "10.4",
+    "question": "A student predicts 90% recall but actually recalls 55%. This is:",
+    "options": {
+      "A": "Good calibration",
+      "B": "Overconfidence — prediction exceeds performance",
+      "C": "Underconfidence",
+      "D": "Normal variation"
+    },
+    "answer": "B",
+    "explanation": "Calibration = prediction accuracy. Large gap (90% vs 55%) = poor calibration, specifically overconfidence.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "10.5",
+    "question": "Which study activity provides the MOST accurate self-assessment?",
+    "options": {
+      "A": "Re-reading the chapter",
+      "B": "Rating your confidence after re-reading",
+      "C": "Free recall — trying to write everything you remember",
+      "D": "Reviewing highlighted passages"
+    },
+    "answer": "C",
+    "explanation": "Free recall is both a learning strategy AND a diagnostic tool. Re-reading inflates confidence. Free recall reveals actual knowledge.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "10.6",
+    "question": "The Dunning-Kruger effect in learning describes:",
+    "options": {
+      "A": "Experts overestimating beginners",
+      "B": "Novices overestimating their competence due to poor metacognition",
+      "C": "All learners underestimating their ability",
+      "D": "The benefit of group study"
+    },
+    "answer": "B",
+    "explanation": "Low performers lack the metacognitive skill to recognize their own gaps, leading to overconfidence.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "10.7",
+    "question": "A student re-reads a chapter and feels confident. They then take a practice test and score 40%. What happened?",
+    "options": {
+      "A": "The test was unfair",
+      "B": "Re-reading created fluency illusion, inflating confidence",
+      "C": "The student didn't try hard enough",
+      "D": "Re-reading is always ineffective"
+    },
+    "answer": "B",
+    "explanation": "Re-reading creates familiarity (fluency). Familiarity feels like understanding but doesn't enable recall.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "10.8",
+    "question": "After studying, you should ask yourself: 'Can I _____ this without looking?' The best fill-in for metacognitive calibration is:",
+    "options": {
+      "A": "recognize",
+      "B": "recall",
+      "C": "re-read",
+      "D": "highlight"
+    },
+    "answer": "B",
+    "explanation": "Recall is the only true test of knowledge. Recognition (seeing the answer) is easier and inflates confidence.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "10.9",
+    "question": "Which technique best trains metacognitive calibration over time?",
+    "options": {
+      "A": "Studying longer hours",
+      "B": "Tracking predictions vs actual test performance",
+      "C": "Reading study tips online",
+      "D": "Studying with a partner"
+    },
+    "answer": "B",
+    "explanation": "Prediction logs force you to compare confidence vs reality. Repeated comparison trains calibration.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "10.10",
+    "question": "A student performs well on a test but felt anxious and underconfident beforehand. This student shows:",
+    "options": {
+      "A": "Overconfidence",
+      "B": "Good calibration",
+      "C": "Underconfidence — performance exceeds prediction",
+      "D": "No metacognitive issues"
+    },
+    "answer": "C",
+    "explanation": "Underconfidence: predicted < actual. Anxiety often causes this. Calibration would mean prediction matches performance.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  }
+]

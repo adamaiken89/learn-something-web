@@ -1,0 +1,162 @@
+[
+  {
+    "id": "8.1",
+    "question": "What happens when you don't enforce planning before implementation?",
+    "options": {
+      "A": "Agent works faster with fewer tokens",
+      "B": "Agent starts writing immediately, often in wrong direction",
+      "C": "Agent refuses to work",
+      "D": "Agent plans anyway without being asked"
+    },
+    "answer": "B",
+    "explanation": "Without enforcement, agent optimizes for speed → starts writing immediately. Often wrong direction → rework.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "8.2",
+    "question": "How much token savings does 'plan first' typically provide?",
+    "options": {
+      "A": "10% or less",
+      "B": "30-50% by preventing rewrites",
+      "C": "100% - no tokens used",
+      "D": "Token usage increases"
+    },
+    "answer": "B",
+    "explanation": "Preventing wrong direction saves 2-3x of planning overhead. A 100-token plan prevents 1000-token rewrite.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "8.3",
+    "question": "What is the purpose of the 'approval gate' in planning?",
+    "options": {
+      "A": "Slows down the agent",
+      "B": "Ensures agent waits for human review before implementing",
+      "C": "Lets agent decide when to proceed",
+      "D": "Automatically rejects all plans"
+    },
+    "answer": "B",
+    "explanation": "Approval gate ensures agent presents plan and waits for human confirmation before writing code.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "8.4",
+    "question": "Which style enforcement method has zero overhead?",
+    "options": {
+      "A": "AGENTS.md conventions",
+      "B": "Per-task style block",
+      "C": "Verification gate",
+      "D": "Linter auto-fix"
+    },
+    "answer": "D",
+    "explanation": "Linter auto-fix runs automatically post-hoc. Agent doesn't need to think about formatting.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "8.5",
+    "question": "Why should you NOT refactor and add features in same step?",
+    "options": {
+      "A": "Agent cannot do both at once",
+      "B": "If bug appears, hard to tell if from refactor or new feature",
+      "C": "Refactoring is always unnecessary",
+      "D": "Features should never follow refactoring"
+    },
+    "answer": "B",
+    "explanation": "Bug origin becomes ambiguous. Separate refactor (behavior-preserving) from feature (behavior-changing).",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "8.6",
+    "question": "How many files should a rename step typically update at once?",
+    "options": {
+      "A": "All files at once",
+      "B": "3-5 files per step, verify after each",
+      "C": "1 file only",
+      "D": "As many as possible"
+    },
+    "answer": "B",
+    "explanation": "Small batches (3-5) with verification after each. If something breaks, you know which step caused it.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "8.7",
+    "question": "What should you verify after each refactoring step?",
+    "options": {
+      "A": "Only that files were saved",
+      "B": "Typecheck + lint + tests",
+      "C": "Only the UI looks correct",
+      "D": "Nothing - verify only at end"
+    },
+    "answer": "B",
+    "explanation": "Run typecheck (catches missed references), lint (styling), tests (behavior). Catch issues immediately.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "8.8",
+    "question": "Where should you put planning protocol to avoid repeating it every session?",
+    "options": {
+      "A": "In every task prompt",
+      "B": "In AGENTS.md",
+      "C": "In a separate chat",
+      "D": "In commit messages"
+    },
+    "answer": "B",
+    "explanation": "AGENTS.md loads every session automatically. Write planning protocol once.",
+    "difficulty": 1,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "8.9",
+    "question": "Should a 1-line bug fix require a planning step?",
+    "options": {
+      "A": "Yes - always plan",
+      "B": "No - planning overhead exceeds benefit for trivial fixes",
+      "C": "Only if the bug is in production",
+      "D": "Only if you don't know the fix"
+    },
+    "answer": "B",
+    "explanation": "Planning overhead (reading files, writing proposal) exceeds time saved for trivial fixes. Reserve for complex tasks.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "8.10",
+    "question": "Agent's grep for 'findUsers' missed files using dynamic import `import(`./services/${name}`)`. What went wrong?",
+    "options": {
+      "A": "Agent's grep was incorrect",
+      "B": "Dynamic imports and computed references are invisible to static grep",
+      "C": "The files didn't exist",
+      "D": "Agent skipped the search"
+    },
+    "answer": "B",
+    "explanation": "Static grep misses dynamic references. Run typecheck after rename to catch these. Don't trust grep alone.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  }
+]

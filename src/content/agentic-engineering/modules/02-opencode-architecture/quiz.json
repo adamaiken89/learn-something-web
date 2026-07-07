@@ -1,0 +1,162 @@
+[
+  {
+    "id": "2.1",
+    "question": "What is the key difference between Plan mode and Build mode?",
+    "options": {
+      "A": "Plan mode is faster; Build mode is slower",
+      "B": "Plan mode cannot write or edit files; Build mode can",
+      "C": "Plan mode uses a different AI model",
+      "D": "Build mode cannot read files"
+    },
+    "answer": "B",
+    "explanation": "Plan mode is read-only at system level. Agent physically cannot write or edit files. Build mode has full tool access.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "2.2",
+    "question": "What does a mode restrict at the system level?",
+    "options": {
+      "A": "Which prompts the agent receives",
+      "B": "Which tools the agent can call",
+      "C": "Which files are visible in the filesystem",
+      "D": "Which programming languages are available"
+    },
+    "answer": "B",
+    "explanation": "Modes restrict tool access permissions. This is enforced at system level, not via prompting.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "2.3",
+    "question": "Which mode should you use to investigate a bug without risking any file changes?",
+    "options": {
+      "A": "Build mode",
+      "B": "Researcher mode",
+      "C": "Commiter mode",
+      "D": "Scaffolder mode"
+    },
+    "answer": "B",
+    "explanation": "Researcher mode allows reading all files and writing only .md reports. Cannot touch source code.",
+    "difficulty": 1,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "2.4",
+    "question": "Which tools should a Reviewer mode allow?",
+    "options": {
+      "A": "Read, Glob, Grep, Question",
+      "B": "Write, Edit, Bash",
+      "C": "All tools including delete",
+      "D": "Bash only"
+    },
+    "answer": "A",
+    "explanation": "Reviewer needs read-only access plus ability to produce review output. Write/Edit/Bash are unnecessary and risky.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "2.5",
+    "question": "Why is system-level enforcement better than prompting 'don't write files'?",
+    "options": {
+      "A": "System enforcement is cheaper",
+      "B": "Prompts can be ignored or forgotten; system enforcement cannot be bypassed",
+      "C": "System enforcement is faster",
+      "D": "System enforcement uses less tokens"
+    },
+    "answer": "B",
+    "explanation": "No amount of prompting can override a blocked tool. System-level enforcement is absolute.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "2.6",
+    "question": "What is the correct sequence for a safe multi-mode workflow?",
+    "options": {
+      "A": "Build → Researcher → Commiter → Reviewer",
+      "B": "Researcher → Build → Tester → Reviewer → Commiter",
+      "C": "Commiter → Tester → Build → Reviewer",
+      "D": "Reviewer → Build → Researcher → Tester"
+    },
+    "answer": "B",
+    "explanation": "Research first (understand problem), build (implement), test (verify), review (audit), commit (ship). Each phase has appropriate restrictions.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "2.7",
+    "question": "Which mode allows creating new files but prevents editing existing ones?",
+    "options": {
+      "A": "Janitor",
+      "B": "Build",
+      "C": "Scaffolder",
+      "D": "Deployer"
+    },
+    "answer": "C",
+    "explanation": "Scaffolder allows Write (new files) but blocks Edit (existing files). Safe for generating boilerplate.",
+    "difficulty": 2,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "2.8",
+    "question": "A junior developer needs to write tests without risk to source code. Which custom mode?",
+    "options": {
+      "A": "Build mode - they need full access",
+      "B": "Tester mode - read + write test files only",
+      "C": "Commiter mode - git only",
+      "D": "Plan mode - read only"
+    },
+    "answer": "B",
+    "explanation": "Tester mode allows reading source and writing to test directories only. Source code is safe from accidental modification.",
+    "difficulty": 1,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "2.9",
+    "question": "When would the Janitor mode be most useful?",
+    "options": {
+      "A": "Writing new features",
+      "B": "Cleaning dead code, renaming, restructuring",
+      "C": "Production deployments",
+      "D": "Code review"
+    },
+    "answer": "B",
+    "explanation": "Janitor mode allows delete/rename operations but blocks new feature code. Purpose-built for cleanup tasks.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "2.10",
+    "question": "Which statement about custom modes is FALSE?",
+    "options": {
+      "A": "Custom modes can allow specific Bash commands while blocking others",
+      "B": "Custom modes are just system prompts with different instructions",
+      "C": "Custom modes can restrict Write to specific file patterns",
+      "D": "Custom modes can be used with subagents"
+    },
+    "answer": "B",
+    "explanation": "Custom modes are tool-permission configurations, not prompts. System-level enforcement is fundamentally different from instruction-based control.",
+    "difficulty": 3,
+    "tags": [
+      "comparison"
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "5.1",
+    "question": "According to the levels of processing framework, what determines memory durability?",
+    "options": {
+      "A": "Time spent studying",
+      "B": "Intention to learn",
+      "C": "Depth of encoding",
+      "D": "Number of repetitions"
+    },
+    "answer": "C",
+    "explanation": "Craik & Lockhart: depth of processing (how meaningfully you encode) predicts retention — not time, intention, or repetition count.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "5.2",
+    "question": "Which is an example of shallow processing?",
+    "options": {
+      "A": "Explaining a concept in your own words",
+      "B": "Noticing the font style of a textbook",
+      "C": "Connecting a fact to your personal experience",
+      "D": "Asking 'why is this true?'"
+    },
+    "answer": "B",
+    "explanation": "Noticing font is visual/shallow processing — it encodes appearance, not meaning.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "5.3",
+    "question": "Elaborative interrogation involves asking:",
+    "options": {
+      "A": "'What is the definition?'",
+      "B": "'Why is this true?'",
+      "C": "'When was this discovered?'",
+      "D": "'Who said this?'"
+    },
+    "answer": "B",
+    "explanation": "Asking 'why' forces you to connect new info to prior knowledge — the core of deep encoding.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "5.4",
+    "question": "A student reads a history chapter and highlights key dates. Another student reads and writes a paragraph explaining why each event happened. Who retains more and why?",
+    "options": {
+      "A": "Highlighter — visual cues aid memory",
+      "B": "Explainer — explanation forces semantic elaboration and causal reasoning",
+      "C": "Both equally — same exposure time",
+      "D": "Highlighter — less cognitive load"
+    },
+    "answer": "B",
+    "explanation": "Explaining causes deep semantic processing. Highlighting is shallow visual marking.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "5.5",
+    "question": "Why does self-explanation reveal gaps that re-reading hides?",
+    "options": {
+      "A": "Self-explanation takes longer",
+      "B": "Re-reading creates an illusion of fluency — it feels like understanding",
+      "C": "Self-explanation uses more energy",
+      "D": "Re-reading is inherently better"
+    },
+    "answer": "B",
+    "explanation": "Re-reading makes material feel familiar (fluent), but familiarity isn't understanding. Self-explanation forces you to articulate, which exposes gaps.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "5.6",
+    "question": "Organizing knowledge hierarchically benefits retrieval because:",
+    "options": {
+      "A": "It takes less space in memory",
+      "B": "Activating one node in the hierarchy primes related nodes — retrieval cues are built-in",
+      "C": "Hierarchies are visually appealing",
+      "D": "It prevents forgetting entirely"
+    },
+    "answer": "B",
+    "explanation": "Hierarchical organization creates retrieval pathways. Activating one concept spreads to related concepts.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "5.7",
+    "question": "Which study activity involves the DEEPEST level of processing?",
+    "options": {
+      "A": "Copying notes verbatim",
+      "B": "Reading a summary",
+      "C": "Creating a new example that illustrates the concept",
+      "D": "Listening to a lecture recording"
+    },
+    "answer": "C",
+    "explanation": "Generating a novel example forces elaboration, application, and connection — the deepest processing.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "5.8",
+    "question": "You study a biology chapter on cell division. Which technique would produce the deepest encoding?",
+    "options": {
+      "A": "Read it 3 times",
+      "B": "Create a mnemonic for each phase name",
+      "C": "Explain why each phase must occur before the next",
+      "D": "Draw the cell diagram from memory once"
+    },
+    "answer": "C",
+    "explanation": "Explaining causal sequence forces elaborative processing (why does this follow?). Drawing from memory is retrieval practice, but explanation deepens encoding.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "5.9",
+    "question": "The illusion that re-reading is effective arises because:",
+    "options": {
+      "A": "Re-reading always works",
+      "B": "Familiarity with the text is mistaken for understanding",
+      "C": "Deep processing is impossible while reading",
+      "D": "The brain prefers shallow processing"
+    },
+    "answer": "B",
+    "explanation": "Processing fluency (easy to read) creates a feeling of knowing. But you're recognizing the text, not recalling the content.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "5.10",
+    "question": "What is the relationship between deep processing and other learning strategies (retrieval practice, spacing)?",
+    "options": {
+      "A": "They are unrelated",
+      "B": "Deep processing is the underlying mechanism — other strategies work because they force deeper encoding",
+      "C": "Deep processing replaces other strategies",
+      "D": "Other strategies are better than deep processing"
+    },
+    "answer": "B",
+    "explanation": "Retrieval practice, spacing, and interleaving all force deeper processing. Deep processing is the common mechanism.",
+    "difficulty": 3,
+    "tags": [
+      "concept"
+    ]
+  }
+]

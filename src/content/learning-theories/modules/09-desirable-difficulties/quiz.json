@@ -1,0 +1,162 @@
+[
+  {
+    "id": "9.1",
+    "question": "Which of the following is a desirable difficulty?",
+    "options": {
+      "A": "Poor font choice in a textbook",
+      "B": "Retrieving information from memory rather than re-reading",
+      "C": "Background noise during study",
+      "D": "Disorganized lecture slides"
+    },
+    "answer": "B",
+    "explanation": "Retrieval practice is a desirable difficulty — it feels harder but enhances long-term learning. The others are undesirable obstacles.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "9.2",
+    "question": "Why do learners consistently judge desirable difficulties as ineffective?",
+    "options": {
+      "A": "They've never tried them",
+      "B": "Fluency illusion — easy processing feels like learning",
+      "C": "They are actually ineffective for most people",
+      "D": "Teachers recommend against them"
+    },
+    "answer": "B",
+    "explanation": "Learners mistake ease of processing (fluency) for mastery. Desirable difficulties feel hard = feel unproductive, even when they work.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "9.3",
+    "question": "Which is NOT one of Bjork's four main desirable difficulties?",
+    "options": {
+      "A": "Spacing",
+      "B": "Retrieval practice",
+      "C": "Highlighting",
+      "D": "Interleaving"
+    },
+    "answer": "C",
+    "explanation": "Highlighting is shallow processing, not a desirable difficulty. The four main types: spacing, retrieval, interleaving, variation.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "9.4",
+    "question": "A difficulty is 'desirable' when:",
+    "options": {
+      "A": "It's extremely hard",
+      "B": "It feels frustrating",
+      "C": "It induces productive cognitive processing that enhances long-term retention",
+      "D": "It takes more time"
+    },
+    "answer": "C",
+    "explanation": "The key is productive processing — the difficulty must engage mechanisms like retrieval, elaboration, or discrimination.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "9.5",
+    "question": "A student tries to learn calculus by jumping straight into complex integration problems. They get all answers wrong. This difficulty is:",
+    "options": {
+      "A": "Desirable — struggle builds character",
+      "B": "Undesirable — retrieval fails completely, no productive processing occurs",
+      "C": "Desirable — integration is inherently hard",
+      "D": "Neither — difficulty is irrelevant"
+    },
+    "answer": "B",
+    "explanation": "When all attempts fail, no encoding occurs. The difficulty must be calibrated so that effortful retrieval can succeed.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "9.6",
+    "question": "According to Bjork's model, what happens to storage strength over time?",
+    "options": {
+      "A": "It decays just like retrieval strength",
+      "B": "It never declines — once encoded, it persists",
+      "C": "It increases only during sleep",
+      "D": "It depends on the subject"
+    },
+    "answer": "B",
+    "explanation": "Storage strength (encoding depth) is permanent. Retrieval strength (accessibility) decays and needs maintenance.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "9.7",
+    "question": "A student studies with varied examples of the same concept rather than identical repetitions. This desirable difficulty is called:",
+    "options": {
+      "A": "Spacing",
+      "B": "Retrieval practice",
+      "C": "Variation",
+      "D": "Interleaving"
+    },
+    "answer": "C",
+    "explanation": "Variation — practicing with different examples forces abstraction of the underlying principle rather than surface pattern matching.",
+    "difficulty": 2,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "9.8",
+    "question": "What signals that a difficulty has crossed from desirable to undesirable?",
+    "options": {
+      "A": "The learner feels challenged",
+      "B": "The learner cannot retrieve or process at all",
+      "C": "The learner makes some errors",
+      "D": "The learner feels slightly frustrated"
+    },
+    "answer": "B",
+    "explanation": "Complete failure = no learning. The Goldilocks zone: effortful but achievable. If retrieval is impossible, the difficulty is too high.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "9.9",
+    "question": "Why do cramming (massed practice) sessions produce rapid retrieval strength gains but poor long-term storage?",
+    "options": {
+      "A": "Cramming triggers deeper encoding",
+      "B": "Rapid retrieval strength gains are shallow — they don't build storage strength",
+      "C": "Cramming requires less sleep",
+      "D": "Massed practice is always better"
+    },
+    "answer": "B",
+    "explanation": "Massed practice inflates retrieval strength quickly without building durable storage. Desirable difficulties sacrifice short-term gains for long-term durability.",
+    "difficulty": 3,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "9.10",
+    "question": "Which scenario involves a desirable difficulty?",
+    "options": {
+      "A": "A confusing textbook with no diagrams",
+      "B": "Mixed practice problems from 4 different chapters",
+      "C": "A flickering light during a lecture",
+      "D": "An instructor who speaks too fast"
+    },
+    "answer": "B",
+    "explanation": "Interleaving (mixed practice) is a desirable difficulty. The others are undesirable obstacles that add extraneous load.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  }
+]

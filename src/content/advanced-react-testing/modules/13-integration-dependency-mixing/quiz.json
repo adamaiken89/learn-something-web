@@ -1,0 +1,114 @@
+[
+  {
+    "id": "13.1",
+    "question": "A component uses 3 stores, 2 API endpoints, and the router. How should you set up its test?",
+    "options": {
+      "A": "Mock every dependency with jest.mock",
+      "B": "Set each at its natural boundary: setState for stores, MSW for APIs, MemoryRouter for router",
+      "C": "Only test through E2E — too complex for unit tests",
+      "D": "Refactor the component until it has fewer dependencies"
+    },
+    "answer": "B",
+    "explanation": "Each dependency has a natural boundary: setState (store), MSW (API), MemoryRouter (router). No jest.mock needed. This tests real integration between dependencies.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "13.2",
+    "question": "Which dependencies should be mocked (replaced with test doubles)?",
+    "options": {
+      "A": "Zustand stores — to control state",
+      "B": "External boundaries (analytics SDK, third-party APIs, WebSocket)",
+      "C": "React Router — to control navigation",
+      "D": "Custom hooks — they are internal"
+    },
+    "answer": "B",
+    "explanation": "External boundaries (analytics, third-party SDKs) should be mocked because they have side effects and are not under your control. Internal deps (stores, hooks) use real implementations.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "13.3",
+    "question": "How do you verify that an order action updates both cart and order stores atomically?",
+    "options": {
+      "A": "Check only the rendered output",
+      "B": "Assert store state for both stores after the action completes",
+      "C": "Mock both stores and assert the mock functions were called",
+      "D": "Use a snapshot of all store state"
+    },
+    "answer": "B",
+    "explanation": "Atomicity means both stores update together. Read store state directly after the action. Assert cart is empty AND order is created. One assertion per store.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "13.4",
+    "question": "A checkout wizard has 4 steps. How do you test that the user cannot skip the payment step?",
+    "options": {
+      "A": "Click through all steps and assert final step is correct",
+      "B": "Set store state to 'shipping', click next, assert current step is 'payment'",
+      "C": "Test each step renders — transitions are a separate concern",
+      "D": "Use E2E tests for multi-step flows"
+    },
+    "answer": "B",
+    "explanation": "Set the pre-condition (shipping step), perform action (click next), assert post-condition (payment step). This tests the state machine transition rule.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "13.5",
+    "question": "An analytics SDK is called on every page view. How should you test this?",
+    "options": {
+      "A": "Real analytics calls — use test environment",
+      "B": "Mock the analytics SDK module and assert calls",
+      "C": "Do not test analytics — it is not user-facing",
+      "D": "Use MSW to intercept analytics calls"
+    },
+    "answer": "B",
+    "explanation": "Analytics is an external service with side effects. Mock the module boundary. Assert the analytics function was called with correct parameters.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "13.6",
+    "question": "Your team uses MSW handlers in Vitest. How should they be used in Playwright E2E tests?",
+    "options": {
+      "A": "Playwright has its own mocking — do not share handlers",
+      "B": "Share the same handler definitions from a shared-mocks package",
+      "C": "MSW does not work with Playwright",
+      "D": "Duplicate the handlers — Playwright uses a different API"
+    },
+    "answer": "B",
+    "explanation": "Same handlers, same contract. A shared-mocks package exports handler definitions consumed by both Vitest and Playwright. One API change updates one file, not two mock implementations.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "13.7",
+    "question": "Which test tool is most appropriate for verifying multi-page user flows (login → dashboard → logout)?",
+    "options": {
+      "A": "Vitest — fast and simple",
+      "B": "Playwright — real browser, cookies, redirects",
+      "C": "Storybook — visual component states",
+      "D": "MSW — network-level mocking"
+    },
+    "answer": "B",
+    "explanation": "Playwright runs in a real browser with proper cookie/session handling, redirects, and navigation. Vitest is better for component logic. Storybook is better for visual variants.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  }
+]

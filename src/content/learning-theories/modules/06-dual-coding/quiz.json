@@ -1,0 +1,162 @@
+[
+  {
+    "id": "6.1",
+    "question": "Dual coding theory proposes that information can be processed in two systems:",
+    "options": {
+      "A": "Short-term and long-term",
+      "B": "Verbal and imagery",
+      "C": "Conscious and unconscious",
+      "D": "Semantic and episodic"
+    },
+    "answer": "B",
+    "explanation": "Paivio's theory: verbal system (words) and imagery system (pictures, sounds) are separate but interconnected.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "6.2",
+    "question": "Why are pictures remembered better than words?",
+    "options": {
+      "A": "Pictures are larger in memory",
+      "B": "Pictures automatically engage dual coding — the image itself plus the label",
+      "C": "Words are processed in only one system",
+      "D": "Both B and C"
+    },
+    "answer": "D",
+    "explanation": "Pictures auto-trigger dual coding (image + verbal label). Words are primarily verbal only. Pictures are also more distinctive.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "6.3",
+    "question": "A slide shows a complex diagram of a cell with 40 unlabeled parts. Which Mayer principle is violated?",
+    "options": {
+      "A": "Multimedia principle",
+      "B": "Spatial contiguity",
+      "C": "Signaling",
+      "D": "Both B and C"
+    },
+    "answer": "D",
+    "explanation": "Unlabeled parts violate spatial contiguity (labels not near elements) AND signaling (no highlighting of key elements).",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "6.4",
+    "question": "According to Mayer's coherence principle, what should be removed from instructional materials?",
+    "options": {
+      "A": "All diagrams",
+      "B": "Extraneous words, pictures, and sounds",
+      "C": "All text",
+      "D": "Everything not in bullet points"
+    },
+    "answer": "B",
+    "explanation": "Coherence principle: remove material that doesn't support the learning goal. Extra content increases extraneous load.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "6.5",
+    "question": "A student studies by drawing diagrams from memory, then checking accuracy. This technique combines:",
+    "options": {
+      "A": "Dual coding + retrieval practice",
+      "B": "Spacing + interleaving",
+      "C": "Elaboration + massed practice",
+      "D": "Highlighting + re-reading"
+    },
+    "answer": "A",
+    "explanation": "Drawing from memory forces retrieval (pulling info from LTM) AND dual coding (creating visual representation of verbal info).",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "6.6",
+    "question": "Which of the following is an example of the 'split-attention effect' in multimedia learning?",
+    "options": {
+      "A": "A diagram with labels embedded in the image",
+      "B": "A diagram on one page with its legend on another page",
+      "C": "A narrated animation",
+      "D": "A self-paced tutorial"
+    },
+    "answer": "B",
+    "explanation": "Split attention: learner must hold diagram in WM while searching for legend. Integrate labels into the diagram.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "6.7",
+    "question": "For abstract concepts that are hard to visualize, the best dual coding approach is:",
+    "options": {
+      "A": "Skip visuals — text only works better",
+      "B": "Use metaphors, hierarchies, or flowcharts to represent structure",
+      "C": "Add decorative images for visual interest",
+      "D": "Use only verbal explanations"
+    },
+    "answer": "B",
+    "explanation": "Even abstract ideas benefit from visual organization. Metaphors, tree diagrams, and flowcharts convey relationships structurally.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "6.8",
+    "question": "A student creates a study guide with: (1) text summary, (2) labeled diagram, (3) table comparing related concepts. How many encoding systems are engaged?",
+    "options": {
+      "A": "1 — all are text",
+      "B": "2 — verbal (text) and imagery (diagram, table structure)",
+      "C": "3 — one per format",
+      "D": "0 — study guides don't engage encoding"
+    },
+    "answer": "B",
+    "explanation": "Text = verbal. Diagram + table = imagery (structural/visual). Two systems engaged = dual coding benefit.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "6.9",
+    "question": "Animated diagrams are often inferior to static diagrams because:",
+    "options": {
+      "A": "Animations are harder to create",
+      "B": "Animations can be too fast, and learners can't control pacing",
+      "C": "Static diagrams are always more colorful",
+      "D": "Animations use less WM"
+    },
+    "answer": "B",
+    "explanation": "Transient information (video/animation) disappears. Learners can't pause and reflect. Learner-paced static diagrams allow self-regulation.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "6.10",
+    "question": "Which combination produces the strongest memory trace according to dual coding theory?",
+    "options": {
+      "A": "Reading text silently",
+      "B": "Listening to an audio recording",
+      "C": "Seeing a labeled diagram AND explaining it in your own words",
+      "D": "Copying text by hand"
+    },
+    "answer": "C",
+    "explanation": "Labeled diagram = dual coding (visual + verbal label). Explaining in your own words = elaboration. Two powerful mechanisms combined.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  }
+]

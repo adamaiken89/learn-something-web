@@ -1,0 +1,162 @@
+[
+  {
+    "id": "6.1",
+    "question": "What is the correct order of the standard dev loop?",
+    "options": {
+      "A": "Implement → Plan → Verify → Explore → Review",
+      "B": "Plan → Explore → Implement → Verify → Review",
+      "C": "Review → Implement → Plan → Explore → Verify",
+      "D": "Explore → Review → Plan → Implement → Verify"
+    },
+    "answer": "B",
+    "explanation": "Standard loop: Plan (approach), Explore (understand code), Implement (write), Verify (check), Review (human inspect).",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "6.2",
+    "question": "When is spec-first the better approach?",
+    "options": {
+      "A": "Task is fuzzy with multiple valid approaches",
+      "B": "Task is well-understood, requirements clear, codebase familiar",
+      "C": "You have limited time to write spec",
+      "D": "You don't know the codebase"
+    },
+    "answer": "B",
+    "explanation": "Spec-first works when you know exactly what to do. Discovery-first is better for fuzzy or unfamiliar tasks.",
+    "difficulty": 1,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "6.3",
+    "question": "When debugging with an agent, what should you provide?",
+    "options": {
+      "A": "Your diagnosis of the bug",
+      "B": "Symptom, reproduction steps, boundaries",
+      "C": "Full source code of everything",
+      "D": "Nothing - agent will figure it out"
+    },
+    "answer": "B",
+    "explanation": "State symptom (not diagnosis), exact reproduction steps, and boundaries (what not to change). Let agent explore the code path.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "6.4",
+    "question": "Agent has fixed the same bug 3 times. Each fix introduces a new bug. What to do?",
+    "options": {
+      "A": "Let it try again - 4th time might work",
+      "B": "Reset to last clean state. Restart session. Tighter spec.",
+      "C": "Fix it yourself completely",
+      "D": "Ask agent to fix faster"
+    },
+    "answer": "B",
+    "explanation": "Context is likely poisoned or approach is fundamentally wrong. Reset, restart, give much tighter scope.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "6.5",
+    "question": "What is the risk of discovery-first?",
+    "options": {
+      "A": "Agent will definitely implement wrong thing",
+      "B": "Slower first loop, uses more tokens upfront",
+      "C": "Agent cannot explore code",
+      "D": "Only works for simple tasks"
+    },
+    "answer": "B",
+    "explanation": "Discovery-first costs more tokens upfront (exploration). Benefit: prevents wrong implementation. Tradeoff: token cost vs rework cost.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "6.6",
+    "question": "What is the most commonly skipped loop step and its consequence?",
+    "options": {
+      "A": "Skip Plan → no direction",
+      "B": "Skip Explore → agent implements against wrong patterns",
+      "C": "Skip Verify → undetected bugs",
+      "D": "Skip Review → no human oversight"
+    },
+    "answer": "B",
+    "explanation": "Explore is most skipped. Agent assumes it knows the patterns. Leads to code that doesn't fit the codebase. Fixing takes longer than exploring.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "6.7",
+    "question": "Agent response length is growing, it keeps re-reading same files, and progress stalls. What's happening?",
+    "options": {
+      "A": "Agent is being thorough",
+      "B": "Context is degraded. Restart session.",
+      "C": "This is normal behavior",
+      "D": "Files are too complex"
+    },
+    "answer": "B",
+    "explanation": "Growing response length and re-reading are signs of context degradation. Compress and restart fresh.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "6.8",
+    "question": "You're unfamiliar with the codebase. Which approach is best?",
+    "options": {
+      "A": "Spec-first - you know the feature",
+      "B": "Discovery-first - agent explores, proposes plan, you refine",
+      "C": "Ask agent to implement without exploring",
+      "D": "Write full implementation yourself"
+    },
+    "answer": "B",
+    "explanation": "Discovery-first lets agent read code and propose approaches. You refine based on its findings. Cheaper than you reading everything.",
+    "difficulty": 1,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "6.9",
+    "question": "When should you switch from spec-first to discovery-first mid-task?",
+    "options": {
+      "A": "When agent implements correctly on first try",
+      "B": "When agent asks clarifying questions about unclear requirements",
+      "C": "When spec is very detailed",
+      "D": "Never - pick one and stick with it"
+    },
+    "answer": "B",
+    "explanation": "Agent questions about requirements signal spec gaps. Switch to discovery: let agent explore and propose, then refine spec together.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "6.10",
+    "question": "What is the best rule of thumb for choosing approach?",
+    "options": {
+      "A": "Always use spec-first - it's faster",
+      "B": "Always use discovery-first - it's safer",
+      "C": "If you can write complete spec <5 min → spec-first. Else → discovery-first.",
+      "D": "Let the agent decide"
+    },
+    "answer": "C",
+    "explanation": "5-minute rule: if spec fits in 5 min, write it. If not, you don't understand the task well enough → let agent explore first.",
+    "difficulty": 3,
+    "tags": [
+      "procedure"
+    ]
+  }
+]

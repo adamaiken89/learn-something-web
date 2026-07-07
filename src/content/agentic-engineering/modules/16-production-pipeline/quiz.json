@@ -1,0 +1,162 @@
+[
+  {
+    "id": "16.1",
+    "question": "When should agent verification gates run relative to commit?",
+    "options": {
+      "A": "After commit — CI catches everything",
+      "B": "Before commit — gates pass before agent presents diff",
+      "C": "Never — verification is human responsibility",
+      "D": "Only on Fridays"
+    },
+    "answer": "B",
+    "explanation": "Pre-commit verification. Agent runs typecheck → lint → tests → only then presents diff. CI should never catch what agent already verified.",
+    "difficulty": 1,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "16.2",
+    "question": "What should agent's role be in PR workflow?",
+    "options": {
+      "A": "Full write access to merge PRs autonomously",
+      "B": "Review and comment. Human merges.",
+      "C": "No involvement in PRs",
+      "D": "Only write PR descriptions, no review"
+    },
+    "answer": "B",
+    "explanation": "Agent reviews, comments, authors PRs. But merge is human responsibility. Safety boundary.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "16.3",
+    "question": "What does MCP (Model Context Protocol) provide?",
+    "options": {
+      "A": "Faster agent responses",
+      "B": "Extended tool capabilities via server plugins",
+      "C": "Better AI models",
+      "D": "Automatic code generation"
+    },
+    "answer": "B",
+    "explanation": "MCP servers add tool capabilities: GitHub API, filesystem access, database queries, browser automation.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "16.4",
+    "question": "Which MCP server enables agent to create PRs automatically?",
+    "options": {
+      "A": "Filesystem server",
+      "B": "GitHub server",
+      "C": "SQLite server",
+      "D": "Puppeteer server"
+    },
+    "answer": "B",
+    "explanation": "GitHub MCP provides PR creation, commenting, issue management, repo operations.",
+    "difficulty": 1,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "16.5",
+    "question": "What's a common anti-pattern for hooks?",
+    "options": {
+      "A": "Hooks run fast (<1s)",
+      "B": "Hooks have escape hatches",
+      "C": "Hook runs full test suite (15 min) on every pre-commit",
+      "D": "Hooks log all actions"
+    },
+    "answer": "C",
+    "explanation": "Slow hooks frustrate developers and get bypassed. Full suite is for CI. Pre-commit hook should be fast (typecheck + lint + related tests).",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "16.6",
+    "question": "What is the recommended approach for multi-repo agent workflow?",
+    "options": {
+      "A": "Load all repos in one session",
+      "B": "One repo per session. Shared patterns in cross-repo skill.",
+      "C": "Agent handles repos independently without coordination",
+      "D": "Manual only — agents can't handle multi-repo"
+    },
+    "answer": "B",
+    "explanation": "Context can't hold all repos. One per session keeps focus. Shared skill for cross-repo patterns.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "16.7",
+    "question": "CI catches a type error after agent's PR. What went wrong?",
+    "options": {
+      "A": "Normal — CI catches things agent misses",
+      "B": "Agent skipped pre-commit typecheck gate",
+      "C": "Typecheck cannot be automated",
+      "D": "CI is misconfigured"
+    },
+    "answer": "B",
+    "explanation": "Agent should have caught this with pre-commit typecheck. Either gate not enforced or skipped. Fix: enforce in AGENTS.md.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "16.8",
+    "question": "When designing a pre-commit hook, what is most important?",
+    "options": {
+      "A": "Comprehensive — check everything",
+      "B": "Fast — developers won't use slow hooks",
+      "C": "Silent — no output unless error",
+      "D": "Random — vary checks each time"
+    },
+    "answer": "B",
+    "explanation": "Speed is most important for hooks developers actually use. Fast (<1s) typecheck + lint is better than 15-min full suite that gets bypassed.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "16.9",
+    "question": "What is the purpose of a post-deploy hook?",
+    "options": {
+      "A": "Revert deploy if issues found",
+      "B": "Run smoke tests and notify team after deployment",
+      "C": "Prevent deploy during business hours",
+      "D": "Delete old deploy artifacts"
+    },
+    "answer": "B",
+    "explanation": "Post-deploy: verify deployment succeeded (smoke tests), notify team, update deployment tracking.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "16.10",
+    "question": "Agent has GitHub MCP configured. What's a reasonable permission boundary?",
+    "options": {
+      "A": "Full repo admin access",
+      "B": "Read + comment + PR creation. No merge. No admin.",
+      "C": "Only read access",
+      "D": "Only write access to main branch"
+    },
+    "answer": "B",
+    "explanation": "Agent needs read (analyze), comment (review), PR create (author). Merge and admin are human responsibilities. Restrict to minimum permissions.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  }
+]

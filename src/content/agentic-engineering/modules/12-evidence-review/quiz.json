@@ -1,0 +1,162 @@
+[
+  {
+    "id": "12.1",
+    "question": "What is the minimum evidence needed to approve agent work?",
+    "options": {
+      "A": "Agent says 'done'",
+      "B": "Diff, test results, design decisions",
+      "C": "Full log of every tool call",
+      "D": "Approval from another team member"
+    },
+    "answer": "B",
+    "explanation": "Diff (what changed), test results (it works), decisions (why this approach). 30-second review with these artifacts.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "12.2",
+    "question": "What is the recommended review order?",
+    "options": {
+      "A": "Read full modified files first",
+      "B": "Evidence check → Diff scan → Spot check",
+      "C": "Run tests first",
+      "D": "Random sampling"
+    },
+    "answer": "B",
+    "explanation": "Layers: evidence exists and coherent (30s) → diff scan for issues (2-5m) → deep spot check critical files (5-10m).",
+    "difficulty": 1,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "12.3",
+    "question": "Why should a review skill instruct 'no praise'?",
+    "options": {
+      "A": "Praise wastes tokens without adding value",
+      "B": "Praise makes agent overconfident",
+      "C": "Praise violates policy",
+      "D": "Agent cannot give genuine praise"
+    },
+    "answer": "A",
+    "explanation": "Review is for finding issues. Agent-generated praise ('good work!') adds no actionable information. Output only findings.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "12.4",
+    "question": "How should trust calibrate after 10 clean PRs followed by a complex auth change?",
+    "options": {
+      "A": "High trust — agent earned it",
+      "B": "Escalate review for auth (high-risk change)",
+      "C": "Reset trust to zero",
+      "D": "Same medium trust as before"
+    },
+    "answer": "B",
+    "explanation": "Trust applies to routine work. Security/auth/permissions always get full review regardless of history.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "12.5",
+    "question": "What causes trust to degrade?",
+    "options": {
+      "A": "Agent working too fast",
+      "B": "Incorrect code, missed verification gates, unexplained changes",
+      "C": "Agent being verbose",
+      "D": "Agent asking questions"
+    },
+    "answer": "B",
+    "explanation": "Trust degrades on: incorrect code, skipped gates, changes to files outside scope, inability to explain decisions.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "12.6",
+    "question": "For which situation should you perform a FULL read (not scan)?",
+    "options": {
+      "A": "Bug fix with clear scope",
+      "B": "Security-sensitive code change",
+      "C": "Mechanical rename",
+      "D": "Test file additions"
+    },
+    "answer": "B",
+    "explanation": "Security-sensitive code always gets full read + audit. Bug fixes (clear scope), mechanical refactors, tests: scan or spot check.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "12.7",
+    "question": "What should you do if agent provides incomplete evidence?",
+    "options": {
+      "A": "Approve anyway — agent earned trust",
+      "B": "Ask agent to provide complete evidence",
+      "C": "Assume agent is hiding something",
+      "D": "Ignore and move on"
+    },
+    "answer": "B",
+    "explanation": "Incomplete evidence = request completion. If agent can't produce coherent evidence, investigate before approving.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "12.8",
+    "question": "What is the purpose of a decision log in evidence?",
+    "options": {
+      "A": "Makes review longer",
+      "B": "Shows why agent chose approach X over Y without you re-analyzing",
+      "C": "Documents which AI model was used",
+      "D": "Logs all errors during implementation"
+    },
+    "answer": "B",
+    "explanation": "Decision log explains tradeoffs. Helps you evaluate if right call was made without re-doing the analysis.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "12.9",
+    "question": "High trust level should still require what minimum review?",
+    "options": {
+      "A": "No review needed",
+      "B": "Summary + security check of changed files",
+      "C": "Full diff read",
+      "D": "Manual testing of all features"
+    },
+    "answer": "B",
+    "explanation": "Even high trust: summary check + security scan. Never zero review. Superhuman trust is cargo-culting.",
+    "difficulty": 2,
+    "tags": [
+      "procedure"
+    ]
+  },
+  {
+    "id": "12.10",
+    "question": "An agent says 'all tests pass' but you suspect otherwise. What to do?",
+    "options": {
+      "A": "Trust the agent",
+      "B": "Run tests yourself or ask agent to show output",
+      "C": "Ignore suspicion — it's probably fine",
+      "D": "Reject all changes"
+    },
+    "answer": "B",
+    "explanation": "If trust is low or something feels off, verify. Ask agent to show test command and output. Evidence should be reproducible.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  }
+]

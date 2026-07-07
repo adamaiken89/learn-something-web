@@ -1,0 +1,194 @@
+[
+  {
+    "id": "3.1",
+    "question": "A component test asserts on a CSS class name. When the class is renamed, the test fails. What is the problem?",
+    "options": {
+      "A": "CSS was renamed incorrectly",
+      "B": "Test asserts on implementation detail, not contract",
+      "C": "Class names should be stable",
+      "D": "Test needs a CSS snapshot"
+    },
+    "answer": "B",
+    "explanation": "CSS classes are implementation details. The component contract is about visible behavior and content, not styling mechanism. Users do not see class names.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "3.2",
+    "question": "What is the primary problem with prop injection (passing props through intermediate components)?",
+    "options": {
+      "A": "Performance — more props means more re-renders",
+      "B": "Every intermediate component must change when a new feature is added",
+      "C": "TypeScript cannot type props across 3+ levels",
+      "D": "Props are harder to mock in tests"
+    },
+    "answer": "B",
+    "explanation": "Prop injection creates coupling. Adding a feature requires touching every component in the chain. Composition patterns (context, slots) eliminate this coupling.",
+    "difficulty": 1,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "3.3",
+    "question": "Which pattern isolates rendering from data fetching, making both independently testable?",
+    "options": {
+      "A": "Prop injection",
+      "B": "Container/presenter pattern",
+      "C": "Inline data fetching",
+      "D": "Higher-order components"
+    },
+    "answer": "B",
+    "explanation": "Container/presenter separates data logic (container) from rendering (presenter). Test presenter with props, test container with store mocks. Changes to data fetching do not affect presenter tests.",
+    "difficulty": 1,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "3.4",
+    "question": "A Profile component reads user data from Zustand store. A test renders it and asserts on the user name. Refactoring: the store slice is renamed from `user` to `currentUser`. What happens?",
+    "options": {
+      "A": "Test breaks — must update the store reference",
+      "B": "Test passes — the component updates its store reference, test does not care about store internals",
+      "C": "Test breaks — store state must be set differently",
+      "D": "Test must be rewritten"
+    },
+    "answer": "B",
+    "explanation": "The test sets store state via `useUserStore.setState()`. The store slice name is an implementation detail of the component. The test cares about visible output, not internal store paths.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "3.5",
+    "question": "Which test assertion style is more refactor-resistant?",
+    "options": {
+      "A": "expect(mockFetch).toHaveBeenCalledWith('/api/users/1')",
+      "B": "expect(await screen.findByRole('heading', { name: /john/i })).toBeInTheDocument()",
+      "C": "expect(container.querySelector('.user-name')).toHaveTextContent('John')",
+      "D": "expect(screen.getByTestId('user-name')).toHaveTextContent('John')"
+    },
+    "answer": "B",
+    "explanation": "B tests visible behavior (heading rendered). A tests API call (implementation), C tests CSS class (implementation), D tests testId (implementation). Only B survives refactors that change how data is fetched or styled.",
+    "difficulty": 2,
+    "tags": [
+      "comparison"
+    ]
+  },
+  {
+    "id": "3.6",
+    "question": "A component passes 8 props through 3 levels to reach a deeply nested child. Adding a 9th prop requires updating 4 components. What pattern should replace this?",
+    "options": {
+      "A": "Prop drilling with default values",
+      "B": "Context/store pattern — child reads directly from store",
+      "C": "Global variables",
+      "D": "Combine all 8 props into a single object"
+    },
+    "answer": "B",
+    "explanation": "Context/store lets the child read what it needs directly. Intermediate components do not change when new features are added. This decouples the component tree from data flow.",
+    "difficulty": 2,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "3.7",
+    "question": "A test block has 5 assertions checking name, email, avatar, role, and join date. The avatar breaks. What happens in CI?",
+    "options": {
+      "A": "All 5 assertions run, 4 pass, 1 fails",
+      "B": "Test fails on first assertion, you fix and re-run, next assertion fails — 5 CI rounds for 1 bug",
+      "C": "Only the avatar assertion runs",
+      "D": "Test runner skips the avatar assertion"
+    },
+    "answer": "B",
+    "explanation": "Assertions in the same `it` block stop at the first failure. Each CI round only reveals one failure. Separate tests catch all failures in one run, fixing them in one round.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "3.8",
+    "question": "When refactoring a component, which change SHOULD break tests?",
+    "options": {
+      "A": "Renaming a CSS class from .card to .profile-card",
+      "B": "Changing a `<div>` to `<section>` with same content",
+      "C": "Removing the user name from the rendered output",
+      "D": "Switching from class component to function component"
+    },
+    "answer": "C",
+    "explanation": "C changes the contract — the component no longer renders the user name. Tests should break to flag this spec change. A, B, D are internal refactors that preserve the contract.",
+    "difficulty": 3,
+    "tags": [
+      "scenario"
+    ]
+  },
+  {
+    "id": "3.9",
+    "question": "A Developer wants to add `useUserStore` to a test. What is the correct approach to set store state before rendering?",
+    "options": {
+      "A": "Mock the entire store module with jest.mock",
+      "B": "Call `useUserStore.setState({ user: testUser })` before render",
+      "C": "Pass user as a prop to override store",
+      "D": "Render the component and wait for store to populate"
+    },
+    "answer": "B",
+    "explanation": "setState is the direct way to pre-populate store state for a test. It avoids mocking the entire module and keeps the test focused on the component, not the store wiring.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "3.10",
+    "question": "A component test needs 3 providers (Theme, Router, Store). What is the maintainable approach?",
+    "options": {
+      "A": "Wrap each test in all 3 providers",
+      "B": "Create a single TestWrapper utility that includes all providers",
+      "C": "Mock all context values with jest.mock",
+      "D": "Use beforeEach to set up providers globally"
+    },
+    "answer": "B",
+    "explanation": "A single TestWrapper centralizes provider setup. When a new provider is added, one file changes instead of every test. Pass the wrapper via `render(<Component />, { wrapper: TestWrapper })`.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  },
+  {
+    "id": "3.11",
+    "question": "A `<Button as=\"a\" href=\"/profile\">Profile</Button>` renders as `<a>`. What should the test assert?",
+    "options": {
+      "A": "It renders an `<a>` tag",
+      "B": "It is accessible as a button role — `getByRole('button', { name: /profile/i })`",
+      "C": "It has an href attribute",
+      "D": "It does not render a `<button>` tag"
+    },
+    "answer": "B",
+    "explanation": "Polymorphic components should preserve the same accessible role regardless of rendered element. The test asserts on the role contract, not the HTML tag. The component should add role='button' when as='a'.",
+    "difficulty": 2,
+    "tags": [
+      "concept"
+    ]
+  },
+  {
+    "id": "3.12",
+    "question": "How do you test that a polymorphic component forwards refs to the underlying DOM element?",
+    "options": {
+      "A": "It cannot be tested — refs are opaque",
+      "B": "Create a React ref, pass to component with as='a', assert ref.current.tagName is 'A'",
+      "C": "Use container.querySelector to find the element",
+      "D": "Ref forwarding is guaranteed — no test needed"
+    },
+    "answer": "B",
+    "explanation": "Create a ref with `React.createRef()`, render with `as=\"a\"` and pass `ref={ref}`, then assert `ref.current.tagName === 'A'`. This validates the ref forwarding contract.",
+    "difficulty": 2,
+    "tags": [
+      "application"
+    ]
+  }
+]
