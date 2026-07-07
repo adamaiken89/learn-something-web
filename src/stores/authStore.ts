@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import type { User } from '@supabase/supabase-js';
-import { supabase, signInWithGoogle, signInWithGithub, signOut } from '../lib/supabase';
+import type { User, AuthChangeEvent, Session } from '@supabase/supabase-js';
+import { getSupabase, signInWithGoogle, signInWithGithub, signOut } from '../lib/supabase';
 
 export interface AuthState {
   user: User | null;
@@ -18,10 +18,15 @@ export const useAuthStore = create<AuthState>((set) => ({
   initialized: false,
 
   initialize: async () => {
-    const { data } = await supabase.auth.getSession();
+    const sb = getSupabase();
+    if (!sb) {
+      set({ user: null, loading: false, initialized: true });
+      return;
+    }
+    const { data } = await sb.auth.getSession();
     set({ user: data.session?.user ?? null, loading: false, initialized: true });
 
-    supabase.auth.onAuthStateChange((_event, session) => {
+    sb.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
       set({ user: session?.user ?? null, loading: false });
     });
   },

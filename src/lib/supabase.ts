@@ -1,25 +1,46 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
-export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-    detectSessionInUrl: true,
-  },
-});
+function createSupabaseClient() {
+  if (!supabaseUrl || !supabaseAnonKey) {
+    if (typeof window !== 'undefined') {
+      console.warn('Supabase env vars missing. Auth features disabled.');
+    }
+    return null;
+  }
+  return createClient<Database>(supabaseUrl, supabaseAnonKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+    },
+  });
+}
+
+let _supabase: ReturnType<typeof createSupabaseClient> | null = null;
+
+export function getSupabase() {
+  if (!_supabase) _supabase = createSupabaseClient();
+  return _supabase;
+}
 
 export function signInWithGoogle() {
-  return supabase.auth.signInWithOAuth({ provider: 'google' });
+  const sb = getSupabase();
+  if (!sb) return Promise.resolve({ error: new Error('Supabase not configured') });
+  return sb.auth.signInWithOAuth({ provider: 'google' });
 }
 
 export function signInWithGithub() {
-  return supabase.auth.signInWithOAuth({ provider: 'github' });
+  const sb = getSupabase();
+  if (!sb) return Promise.resolve({ error: new Error('Supabase not configured') });
+  return sb.auth.signInWithOAuth({ provider: 'github' });
 }
 
 export function signOut() {
-  return supabase.auth.signOut();
+  const sb = getSupabase();
+  if (!sb) return Promise.resolve({ error: new Error('Supabase not configured') });
+  return sb.auth.signOut();
 }
