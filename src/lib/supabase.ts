@@ -26,12 +26,6 @@ export function getSupabase() {
   return _supabase;
 }
 
-export function signInWithGoogle() {
-  const sb = getSupabase();
-  if (!sb) return Promise.resolve({ error: new Error('Supabase not configured') });
-  return sb.auth.signInWithOAuth({ provider: 'google' });
-}
-
 export function signInWithGithub() {
   const sb = getSupabase();
   if (!sb) return Promise.resolve({ error: new Error('Supabase not configured') });

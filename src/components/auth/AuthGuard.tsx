@@ -10,7 +10,7 @@ interface AuthGuardProps {
 export function AuthGuard({ children, fallback }: AuthGuardProps) {
   const user = useAuthStore((s) => s.user);
   const loading = useAuthStore((s) => s.loading);
-  const loginGoogle = useAuthStore((s) => s.loginGoogle);
+  const login = useAuthStore((s) => s.login);
 
   if (loading) {
     return (
@@ -25,7 +25,7 @@ export function AuthGuard({ children, fallback }: AuthGuardProps) {
     return (
       <div className="flex flex-col items-center justify-center py-16 gap-4">
         <p className="text-gray-400">Sign in to access this feature</p>
-        <Button onClick={loginGoogle}>Sign in with Google</Button>
+        <Button onClick={login}>Sign in with GitHub</Button>
       </div>
     );
   }
