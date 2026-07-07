@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "MapLibre uses WebGL for all rendering — markers, lines, polygons are drawn on GPU. Leaflet creates DOM elements per marker (performance limit with thousands of markers).",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "7.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Leaflet creates DOM elements (div or img) for each marker. 10k DOM nodes causes slow rendering, scrolling jank, and high memory usage. MapLibre's WebGL rendering avoids DOM overhead.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "7.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Map instances hold WebGL contexts, tile cache, and event listeners. Without cleanup in useEffect return, multiple map instances accumulate on re-renders, causing memory leaks.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "7.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "getNative() is escape hatch for features not in MapInstance interface (e.g., MapLibre 3D terrain, Leaflet heatmap plugin config). Document usage and limit to unavoidable cases.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "7.5",
@@ -67,7 +75,9 @@
     "answer": "D",
     "explanation": "100 markers is well within Leaflet's capability. Leaflet is lighter bundle and simpler API. MapLibre's WebGL is unnecessary. Abstraction lets you start with Leaflet, upgrade to MapLibre if data grows.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "7.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "MapLibre supports heatmap as built-in layer type via WebGL fragment shaders. Leaflet heatmap requires external plugin (Leaflet.heat). Abstraction should include plugin registration in map factory.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "7.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "MapLibre's WebGL + built-in clustering handles 50k points efficiently. Leaflet MarkerCluster would create many DOM cluster elements, causing performance issues. MapLibre clustering is native and GPU-accelerated.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "7.8",
@@ -109,7 +123,9 @@
     "answer": "A",
     "explanation": "Viewport filtering only renders data within current map bounds. Essential for 100k+ datasets where even WebGL struggles. Paired with viewport-based API queries for server-side filtering.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "7.9",
@@ -123,7 +139,9 @@
     "answer": "A",
     "explanation": "MapConfig.style abstracts tile source. MapLibre accepts GL style URL/JSON. Leaflet accepts tile URL template. Provider change = config change. Wrapper passes config to respective library's style mechanism.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "7.10",
@@ -137,6 +155,8 @@
     "answer": "A",
     "explanation": "Lowest-common-denominator abstraction misses MapLibre's advanced features (3D terrain, custom GL layers, satellite imagery). Wrapper must provide getNative() or optional advanced config for library-specific features.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

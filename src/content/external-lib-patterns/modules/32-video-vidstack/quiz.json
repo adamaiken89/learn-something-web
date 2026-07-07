@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Provider abstraction lets developers swap between video sources (mp4, HLS, YouTube, Vimeo) without changing player UI or control logic. Each provider implements MediaProviderAdapter.",
     "difficulty": 1,
-    "tags": ["architecture"]
+    "tags": [
+      "architecture"
+    ]
   },
   {
     "id": "32.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "MediaPlayer orchestrates state and tracks. MediaOutlet renders the underlying video element/iframe. Controls are optional and slot into MediaControls.",
     "difficulty": 1,
-    "tags": ["syntax"]
+    "tags": [
+      "syntax"
+    ]
   },
   {
     "id": "32.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Vidstack inspects src extension (.mp4, .m3u8) or URL pattern (youtube.com, vimeo.com) to select appropriate provider. Manual override via type prop if needed.",
     "difficulty": 1,
-    "tags": ["architecture"]
+    "tags": [
+      "architecture"
+    ]
   },
   {
     "id": "32.4",
@@ -53,7 +59,10 @@
     "answer": "B",
     "explanation": "@vidstack/hls exports HlsProvider registered via defineCustomElement. hlsConfig prop passes options like maxBufferLength, startLevel, abrEwmaDefaultEstimate.",
     "difficulty": 2,
-    "tags": ["hls", "integration"]
+    "tags": [
+      "hls",
+      "integration"
+    ]
   },
   {
     "id": "32.5",
@@ -67,7 +76,10 @@
     "answer": "B",
     "explanation": "Slot attribute (slot='play', slot='pause', slot='on', slot='off') on child elements replaces default icons while preserving accessibility and behavior.",
     "difficulty": 2,
-    "tags": ["ui", "customization"]
+    "tags": [
+      "ui",
+      "customization"
+    ]
   },
   {
     "id": "32.6",
@@ -81,7 +93,10 @@
     "answer": "B",
     "explanation": "timeupdate fires at high frequency. useTransition marks React state update as low priority to avoid frame drops during video playback. UI stays responsive.",
     "difficulty": 2,
-    "tags": ["react", "performance"]
+    "tags": [
+      "react",
+      "performance"
+    ]
   },
   {
     "id": "32.7",
@@ -95,7 +110,9 @@
     "answer": "B",
     "explanation": "Vidstack supports subtitles (VTT), chapter markers (VTT), and quality level tracks rendered via MediaQualitySlider. Track elements declared as children of MediaPlayer.",
     "difficulty": 2,
-    "tags": ["tracks"]
+    "tags": [
+      "tracks"
+    ]
   },
   {
     "id": "32.8",
@@ -109,7 +126,9 @@
     "answer": "B",
     "explanation": "aspectRatio prop locks player dimensions. src array with media condition strings enables art-direction responsive video (different source per breakpoint).",
     "difficulty": 2,
-    "tags": ["responsive"]
+    "tags": [
+      "responsive"
+    ]
   },
   {
     "id": "32.9",
@@ -123,7 +142,10 @@
     "answer": "B",
     "explanation": "React Compiler automatically memoizes callbacks and components. Vidstack onTimeUpdate fires 4-60 times/second — Compiler prevents these from causing cascading re-renders.",
     "difficulty": 3,
-    "tags": ["react", "compiler"]
+    "tags": [
+      "react",
+      "compiler"
+    ]
   },
   {
     "id": "32.10",
@@ -137,6 +159,8 @@
     "answer": "A",
     "explanation": "Vidstack adds bundle size for provider abstraction. For a single MP4 with default controls, bare <video> element with controls attribute is simpler and lighter.",
     "difficulty": 2,
-    "tags": ["trade-off"]
+    "tags": [
+      "trade-off"
+    ]
   }
 ]

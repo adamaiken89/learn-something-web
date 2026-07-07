@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Store actions with API calls are Tier 2. Mock the API layer via MSW, keep the store real. Test that state transitions (loading → loaded/error) happen correctly.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "3.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "When setup (store.setState, server.use, mock.module) is longer than the test assertions, the component has too many dependencies. Refactor into smaller pieces before testing.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "3.3",
@@ -39,7 +43,9 @@
     "answer": "C",
     "explanation": "Pure functions have no side effects, no API calls, no state dependencies. They are Tier 1 — import directly, call with inputs, assert outputs.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "3.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Pushing left means fewer mocked dependencies, less setup code, faster execution, and fewer false failures from unrelated changes. Each step right adds mock maintenance and fragility.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "3.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "One behavior = group assertions that verify the same result. Example: checking multiple fields of a returned object in one toEqual. One assertion per it would create three tests for one function call.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "3.6",
@@ -81,7 +91,9 @@
     "answer": "C",
     "explanation": "Integration tests with MSW catch the full chain: MSW returns HttpResponse → store parses with real fetch → component reads real store. If types don't match (string vs number ID), the integration test fails.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "3.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "E2E catches real browser APIs, cross-page navigation, and third-party interactions that testing-library can't simulate. Limit to 5-10 critical flows due to speed and flakiness cost.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "3.8",
@@ -109,6 +123,8 @@
     "answer": "C",
     "explanation": "Different test natures have different setup patterns. Co-locating them with distinct suffixes makes it clear what each test does and allows targeted test runs (e.g., 'vitest *.component.test.tsx').",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   }
 ]

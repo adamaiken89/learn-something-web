@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Layout primitives (Stack, Flex, Grid) encapsulate repeated CSS layout patterns into explicit component APIs.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "One-dimensional alignment across main axis. Flexbox with space-between handles this naturally. Grid would also work but overkill.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "9.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Two-dimensional layout needing both rows and columns. Grid template areas map regions explicitly. Flexbox would need nested containers.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "9.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Responsive prop maps breakpoints to column count. Base = mobile default, md = tablet, lg = desktop. Generated CSS uses media queries.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "9.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Both produce same HTML. Stack makes layout intent explicit in component name. `flex flex-col gap-4` communicates implementation, not intent.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Restricted token values enforce design system consistency. 'gap-12px' bypasses tokens. 'gap-lg' references design system spacing.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "9.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "12 items ÷ 3 columns = 4 rows (assuming grid auto-flow row). The component sets grid-template-columns: repeat(3, 1fr).",
     "difficulty": 1,
-    "tags": ["calculation"]
+    "tags": [
+      "calculation"
+    ]
   },
   {
     "id": "9.8",
@@ -109,6 +123,8 @@
     "answer": "B",
     "explanation": "Flex with flex-wrap: wrap lets items naturally flow to next line when container narrows. Grid requires explicit breakpoint column changes.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

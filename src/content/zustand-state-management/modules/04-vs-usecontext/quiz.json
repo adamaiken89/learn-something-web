@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "React compares provider value with Object.is. If reference changed (new object/array created during render), every consumer re-renders regardless of which fields changed.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.2",
@@ -25,7 +27,10 @@
     "answer": "C",
     "explanation": "Context does not track which fields consumers read. Any value reference change cascades to all consumers. React.memo only checks props, not context value changes.",
     "difficulty": 1,
-    "tags": ["concept", "scenario"]
+    "tags": [
+      "concept",
+      "scenario"
+    ]
   },
   {
     "id": "4.3",
@@ -39,7 +44,9 @@
     "answer": "B",
     "explanation": "useSyncExternalStore is the official React 18+ API for subscribing to external stores. Zustand wraps it internally — it handles subscription, snapshot comparison, and prevents tearing.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.4",
@@ -53,7 +60,9 @@
     "answer": "B",
     "explanation": "Without a selector, the identity function is used as default — useStore subscribes to the entire state object. Any set() call creates a new state reference, triggering re-render. Always provide a selector for granular subscriptions.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.5",
@@ -67,7 +76,9 @@
     "answer": "B",
     "explanation": "Provider order matters when contexts depend on each other. AuthProvider must be an ancestor of any component that reads auth — including CartProvider. Wrong order means cart cannot access auth context.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "4.6",
@@ -81,7 +92,9 @@
     "answer": "B",
     "explanation": "Leaf-to-root migration keeps the provider mounted during transition. As each component switches to useStore(), the provider still exists for unmigrated components. Delete provider only when no component imports it. This prevents stale-state bugs during migration.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "4.7",
@@ -95,7 +108,9 @@
     "answer": "B",
     "explanation": "Theme is low-frequency (changes rarely) with wide fan-out (many consumers). The re-render cost of Context is negligible for rare updates. Zustand is overkill here. Collaborative cursors (A), stock ticks (C), and large forms (D) benefit from Zustand's granular subscriptions.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "4.8",
@@ -109,7 +124,10 @@
     "answer": "C",
     "explanation": "use() is a read-side mechanism (works in conditionals, early returns). The write-side propagation — provider value change cascading to all consumers — is unchanged. use() does not eliminate re-render cascade.",
     "difficulty": 3,
-    "tags": ["comparison", "concept"]
+    "tags": [
+      "comparison",
+      "concept"
+    ]
   },
   {
     "id": "4.9",
@@ -123,7 +141,9 @@
     "answer": "A",
     "explanation": "The selector returns a new object `{ a, b }` every render. Object.is sees a new reference and triggers re-render, even though a and b are unchanged. This is a common pitfall — use shallow equality or primitive selectors for fine-grained subscriptions.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.10",
@@ -137,6 +157,9 @@
     "answer": "B",
     "explanation": "Zustand stores are plain objects with setState. Tests manipulate state directly before rendering, no provider wrappers. This eliminates the boilerplate of wrapping every test in AuthProvider (or multiple providers) and makes test setup declarative.",
     "difficulty": 1,
-    "tags": ["scenario", "concept"]
+    "tags": [
+      "scenario",
+      "concept"
+    ]
   }
 ]

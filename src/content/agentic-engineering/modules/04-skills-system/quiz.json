@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "AGENTS.md loads automatically per session. Skills load only when triggered and can contain executable scripts.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "4.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "caveman-commit produces compressed Conventional Commits messages with ≤50 char subjects.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "4.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "3x repetition rule prevents premature abstraction. First occurrence may be one-off.",
     "difficulty": 1,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "4.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Code review requires judgment about correctness, architecture, and design. Flexible (LLM-driven) is appropriate.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "4.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Hybrid splits work: script runs deterministic checks (lint, typecheck), LLM handles nuanced decisions.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "pre-tool hook fires before tool execution. Condition on file path blocks Write to protected files.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "4.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Identify need first, then prototype, formalize, test, publish, monitor, update, retire.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "4.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Starting a server is a single command. Skill overhead (creation, trigger) unnecessary. Shell alias or package.json script is better.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "4.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Scripted skills are deterministic (same input → same output) but break on unexpected input. Flexible skills handle edge cases better.",
     "difficulty": 3,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "4.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Quality checklist: dry-run, edge cases, error clarity, token cost, idempotency, override capability. Happy path alone is insufficient.",
     "difficulty": 3,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   }
 ]

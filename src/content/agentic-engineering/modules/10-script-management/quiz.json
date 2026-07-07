@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Scripts are deterministic. LLM instructions are interpreted fresh each time. Scripts for reliability, LLM for judgment.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "10.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "`|| true` suppresses the exit code. Test failures are hidden from caller. Always fail loud on check failures.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "10.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Idempotent: safe to re-run. Same starting state → same ending state. No cumulative side effects.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "10.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Good logs: prefix, inputs, step results, metrics, final status. Enables debugging without re-running.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "10.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Retry once for transient failures. If still fails, escalate (log + exit). Don't silently continue if step is critical.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "10.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Dry-run = preview mode. Shows intended changes without executing them. Essential for testing destructive operations.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "10.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Edge cases are most commonly skipped. Script works on happy path but crashes on empty directory, missing file, or network timeout.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "10.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Good error logs include what was expected, what was checked, and runtime context (cwd, permissions). Enough info to fix without re-running.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "10.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Optional file = fallback to defaults. Log warning so user knows default was used. Don't crash for optional dependencies.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "10.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Override flags let humans bypass checks in exceptional situations. Critical for production: sometimes you need to force-deploy despite warnings.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

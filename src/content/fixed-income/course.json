@@ -4,7 +4,10 @@
   "timeBudgetHours": 40,
   "targetLevel": "intermediate",
   "domain": "finance",
-  "prerequisites": ["Basic financial literacy", "High school algebra"],
+  "prerequisites": [
+    "Basic financial literacy",
+    "High school algebra"
+  ],
   "learningObjectives": [
     "Price and yield any bond type and explain inverse price-yield relationship",
     "Calculate duration and convexity, interpret as risk measures",
@@ -19,55 +22,105 @@
       "name": "Bond Fundamentals",
       "timeHours": 2,
       "prerequisites": [],
-      "topics": ["terminology", "pricing", "yield", "coupon"]
+      "topics": [
+        "terminology",
+        "pricing",
+        "yield",
+        "coupon"
+      ]
     },
     {
       "id": "02",
       "name": "Time Value of Money & Bond Pricing",
       "timeHours": 2,
-      "prerequisites": ["01"],
-      "topics": ["discounting", "present-value", "YTM", "spot-rates"]
+      "prerequisites": [
+        "01"
+      ],
+      "topics": [
+        "discounting",
+        "present-value",
+        "YTM",
+        "spot-rates"
+      ]
     },
     {
       "id": "03",
       "name": "Government Bonds",
       "timeHours": 2,
-      "prerequisites": ["02"],
-      "topics": ["treasuries", "agencies", "benchmarks", "STRIPS"]
+      "prerequisites": [
+        "02"
+      ],
+      "topics": [
+        "treasuries",
+        "agencies",
+        "benchmarks",
+        "STRIPS"
+      ]
     },
     {
       "id": "04",
       "name": "Corporate Bonds",
       "timeHours": 2.5,
-      "prerequisites": ["02"],
-      "topics": ["IG", "HY", "credit-ratings", "covenants", "recovery"]
+      "prerequisites": [
+        "02"
+      ],
+      "topics": [
+        "IG",
+        "HY",
+        "credit-ratings",
+        "covenants",
+        "recovery"
+      ]
     },
     {
       "id": "05",
       "name": "Municipal Bonds",
       "timeHours": 1.5,
-      "prerequisites": ["02"],
-      "topics": ["GO", "revenue", "tax-treatment", "muni-market"]
+      "prerequisites": [
+        "02"
+      ],
+      "topics": [
+        "GO",
+        "revenue",
+        "tax-treatment",
+        "muni-market"
+      ]
     },
     {
       "id": "06",
       "name": "MBS & ABS",
       "timeHours": 2.5,
-      "prerequisites": ["04"],
-      "topics": ["pass-through", "CMO", "prepayment", "senior-sub"]
+      "prerequisites": [
+        "04"
+      ],
+      "topics": [
+        "pass-through",
+        "CMO",
+        "prepayment",
+        "senior-sub"
+      ]
     },
     {
       "id": "07",
       "name": "Repo & Reverse Repo",
       "timeHours": 2,
-      "prerequisites": ["01"],
-      "topics": ["mechanics", "haircut", "GC", "repo-rates"]
+      "prerequisites": [
+        "01"
+      ],
+      "topics": [
+        "mechanics",
+        "haircut",
+        "GC",
+        "repo-rates"
+      ]
     },
     {
       "id": "08",
       "name": "Yield Curve Analysis",
       "timeHours": 3,
-      "prerequisites": ["02"],
+      "prerequisites": [
+        "02"
+      ],
       "topics": [
         "shapes",
         "expectations-theory",
@@ -79,14 +132,24 @@
       "id": "09",
       "name": "Duration",
       "timeHours": 3,
-      "prerequisites": ["02"],
-      "topics": ["macaulay", "modified", "dollar", "key-rate", "portfolio"]
+      "prerequisites": [
+        "02"
+      ],
+      "topics": [
+        "macaulay",
+        "modified",
+        "dollar",
+        "key-rate",
+        "portfolio"
+      ]
     },
     {
       "id": "10",
       "name": "Convexity",
       "timeHours": 2,
-      "prerequisites": ["09"],
+      "prerequisites": [
+        "09"
+      ],
       "topics": [
         "positive",
         "negative",
@@ -98,71 +161,148 @@
       "id": "11",
       "name": "Credit Analysis",
       "timeHours": 2.5,
-      "prerequisites": ["04"],
-      "topics": ["fundamentals", "ratios", "credit-events", "downgrade-risk"]
+      "prerequisites": [
+        "04"
+      ],
+      "topics": [
+        "fundamentals",
+        "ratios",
+        "credit-events",
+        "downgrade-risk"
+      ]
     },
     {
       "id": "12",
       "name": "Credit Derivatives (CDS)",
       "timeHours": 2,
-      "prerequisites": ["11"],
-      "topics": ["mechanics", "pricing", "basis-trade", "indices"]
+      "prerequisites": [
+        "11"
+      ],
+      "topics": [
+        "mechanics",
+        "pricing",
+        "basis-trade",
+        "indices"
+      ]
     },
     {
       "id": "13",
       "name": "Bond Trading & OTC Markets",
       "timeHours": 2,
-      "prerequisites": ["01", "03"],
-      "topics": ["liquidity", "bid-ask", "TRACE", "electronic-trading"]
+      "prerequisites": [
+        "01",
+        "03"
+      ],
+      "topics": [
+        "liquidity",
+        "bid-ask",
+        "TRACE",
+        "electronic-trading"
+      ]
     },
     {
       "id": "14",
       "name": "Bond Settlement & Custody",
       "timeHours": 2,
-      "prerequisites": ["01"],
-      "topics": ["DVP", "fails", "clearing", "custody", "tri-party"]
+      "prerequisites": [
+        "01"
+      ],
+      "topics": [
+        "DVP",
+        "fails",
+        "clearing",
+        "custody",
+        "tri-party"
+      ]
     },
     {
       "id": "15",
       "name": "Brokerage Operations for Fixed Income",
       "timeHours": 2.5,
-      "prerequisites": ["14"],
-      "topics": ["trade-life-cycle", "prime-brokerage", "margin", "reporting"]
+      "prerequisites": [
+        "14"
+      ],
+      "topics": [
+        "trade-life-cycle",
+        "prime-brokerage",
+        "margin",
+        "reporting"
+      ]
     },
     {
       "id": "16",
       "name": "Fixed Income Options",
       "timeHours": 2,
-      "prerequisites": ["09"],
-      "topics": ["caps", "floors", "swaptions", "embedded-options"]
+      "prerequisites": [
+        "09"
+      ],
+      "topics": [
+        "caps",
+        "floors",
+        "swaptions",
+        "embedded-options"
+      ]
     },
     {
       "id": "17",
       "name": "FI Portfolio Strategies",
       "timeHours": 2,
-      "prerequisites": ["08", "09", "10"],
-      "topics": ["ladder", "barbell", "bullet", "immunization", "indexing"]
+      "prerequisites": [
+        "08",
+        "09",
+        "10"
+      ],
+      "topics": [
+        "ladder",
+        "barbell",
+        "bullet",
+        "immunization",
+        "indexing"
+      ]
     },
     {
       "id": "18",
       "name": "Regulatory Environment",
       "timeHours": 2,
-      "prerequisites": ["15"],
-      "topics": ["Basel", "SEC", "MSRB", "Volcker", "margin-rules"]
+      "prerequisites": [
+        "15"
+      ],
+      "topics": [
+        "Basel",
+        "SEC",
+        "MSRB",
+        "Volcker",
+        "margin-rules"
+      ]
     },
     {
       "id": "19",
       "name": "Private Bank Wealth Management & FI",
       "timeHours": 2,
-      "prerequisites": ["17", "18"],
-      "topics": ["wealth-strategies", "SMA", "tax-aware", "client-reporting"]
+      "prerequisites": [
+        "17",
+        "18"
+      ],
+      "topics": [
+        "wealth-strategies",
+        "SMA",
+        "tax-aware",
+        "client-reporting"
+      ]
     },
     {
       "id": "20",
       "name": "Capstone: Bond Portfolio Construction",
       "timeHours": 2.5,
-      "prerequisites": ["17", "19"],
-      "topics": ["integration", "risk-budgeting", "case-study"]
+      "prerequisites": [
+        "17",
+        "19"
+      ],
+      "topics": [
+        "integration",
+        "risk-budgeting",
+        "case-study"
+      ]
     }
   ],
   "displayName": "Fixed Income Fundamentals"

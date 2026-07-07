@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "MSW uses @mswjs/interceptors to patch globalThis.fetch and http.request at the JavaScript runtime level. The interceptor checks the handler registry before deciding whether to respond or pass through.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "2.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "In test mode, MSW should never pass requests to real network. 'error' makes unmocked requests throw immediately, failing the test at the line that made the unmocked call. This prevents silent fake-success scenarios.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "2.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "server.use() adds a handler to the top of the handler stack, taking priority over shared defaults. server.resetHandlers() in afterEach removes all runtime-added handlers, restoring only the shared ones.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "2.4",
@@ -53,7 +59,9 @@
     "answer": "C",
     "explanation": "HttpResponse.error() creates a TypeError indistinguishable from real network failure (offline, DNS failure, connection refused). This exercises the error handling code path, not the HTTP error path.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "2.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "The primary advantage is cross-environment reuse. Define handlers once in handlers.ts, use them in dev (browser Service Worker) and test (Node interceptor). Custom proxies only work in test.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "2.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Shared handlers in a single file are imported by both browser.ts (dev) and server.ts (test). This ensures consistent mock behavior across environments and reduces duplication.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "2.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "MSW defaults to throwing for unhandled requests in test mode. This is intentional: tests must never accidentally hit real APIs. The error message includes the request method and URL, making it easy to identify missing handlers.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "2.8",
@@ -109,6 +123,8 @@
     "answer": "B",
     "explanation": "MSW-mocked requests appear in the Network tab with full request/response details including headers, timing, and response body. They're marked with an (MSW) badge. Ad-hoc proxies are invisible to dev tools, making debugging harder.",
     "difficulty": 3,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   }
 ]

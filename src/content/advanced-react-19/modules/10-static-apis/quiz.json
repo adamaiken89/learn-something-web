@@ -11,7 +11,9 @@
     "answer": "C",
     "explanation": "prerender is the React 19 async static generation API. It supports Suspense boundaries, waiting for their content to resolve before emitting final HTML. renderToString and renderToStaticMarkup are synchronous and cannot resolve Suspense content.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "10.2",
@@ -25,7 +27,9 @@
     "answer": "C",
     "explanation": "Unlike SSR streaming APIs that emit fallback HTML first, prerender waits for all Suspense content to resolve before producing final HTML. The fallback is only used if the Suspense data fetch errors or times out.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "10.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "renderToStaticMarkup omits React internal markers (data-reactroot, etc.), producing 5-10% smaller HTML than renderToString. For a fully static page with no hydration, renderToStaticMarkup (or prerender in React 19) is correct.",
     "difficulty": 1,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "10.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Static generation produces HTML with no React runtime on the client — no hydration step, no mismatch. SSR and CSR both involve React running on the client and reconciling with server output, which can produce hydration mismatches.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "10.5",
@@ -67,7 +75,9 @@
     "answer": "C",
     "explanation": "renderToStaticNodeStream streams HTML in chunks without buffering the full page in memory. renderToStaticMarkup and prerender load the complete HTML string into memory. For large-scale generation (10,000+ pages), streaming avoids OOM and keeps memory flat.",
     "difficulty": 3,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "10.6",
@@ -81,7 +91,9 @@
     "answer": "A",
     "explanation": "prerender supports Suspense — it waits for async content (including fetch) inside Suspense boundaries to resolve. This is the key advantage over renderToStaticMarkup. However, best practice is to pre-fetch data before rendering and pass it as props.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "10.7",
@@ -95,7 +107,9 @@
     "answer": "C",
     "explanation": "Per-request data (inventory, pricing, user-specific content) requires SSR — content cannot be pre-built. Marketing sites, blogs, and docs are ideal for static generation because content does not change per request.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "10.8",
@@ -109,7 +123,9 @@
     "answer": "A",
     "explanation": "Static generation requires data to be pre-fetched and cached before rendering — fetch-then-render. SSR renders immediately and data streams in as it resolves — render-while-fetch. This is a fundamental architectural difference affecting component design.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "10.9",
@@ -123,7 +139,9 @@
     "answer": "A",
     "explanation": "prerender produces HTML without React internal markers (smaller output) and resolves Suspense content instead of rendering fallbacks. Hydration, client navigation, and server bundle size are unrelated to this migration.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "10.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Loading interactive components via dynamic imports with ssr: false keeps the static shell JS-free. The static HTML loads instantly; React hydrates only the interactive island. hydrating the full page (A) reintroduces the React runtime cost. renderToString (C) loses static benefits entirely. Inline scripts (D) work but lose React's component model.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   }
 ]

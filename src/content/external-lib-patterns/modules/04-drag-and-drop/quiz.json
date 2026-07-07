@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "dnd-kit is actively maintained, modular, accessible, and supports complex DnD (tree, kanban). react-beautiful-dnd is deprecated. jQuery UI is legacy. HTML Drag and Drop API has inconsistent browser support and poor accessibility.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "4.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "DragOverlay renders a copy of the dragged item via portal, tracking cursor position. This lets the original item remain in place (or show placeholder) while dragged copy floats above everything.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "4.3",
@@ -39,7 +43,9 @@
     "answer": "A",
     "explanation": "dnd-kit's KeyboardSensor lets users activate drag with Space/Enter, move with arrow keys, cancel with Escape. UseSensors composes PointerSensor + KeyboardSensor.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.4",
@@ -53,7 +59,9 @@
     "answer": "A",
     "explanation": "Collision detection (closestCenter, closestCorners, pointerWithin) identifies target container based on pointer position relative to droppable areas. Multiple SortableContexts share one DndContext for cross-container moves.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "DndContext.announcements is a map of lifecycle events to screen reader messages. Customize per app context (e.g., 'Moved column 3 to position 5').",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "4.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Exposing library-specific event types couples consumer to dnd-kit. Better: normalize to app-level shape like `{ activeId, overId, sourceIndex, destIndex }`. Library change then only affects wrapper internals.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "dnd-kit measures item layout. Virtualizer also measures. Conflicting measurements cause jumpy drag. Use `MeasuringStrategy.Always` in dnd-kit and ensure both use same item size calculations.",
     "difficulty": 3,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "4.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "One DndContext wraps entire drag region. Multiple SortableContexts inside define sortable groups (lists/columns). DndContext handles sensors, collision detection, lifecycle. SortableContext handles item ordering strategy.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "4.9",
@@ -123,7 +139,9 @@
     "answer": "C",
     "explanation": "For simple reordering (short lists, admin CRUD), up/down buttons are simpler to implement and fully accessible. DnD's overhead is justified for: visual canvas, kanban, resizable panels, or user expectation of drag.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Keyboard sensor enables keyboard operation. Announcements provide feedback ('dragging item X', 'dropped at position Y'). Without announcements, screen reader users do not know what happened during drag.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

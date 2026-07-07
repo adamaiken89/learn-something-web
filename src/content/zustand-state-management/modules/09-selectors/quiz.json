@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "A selector receives the full store state and returns a slice. useStore subscribes to that slice — component re-renders only when returned value changes.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.2",
@@ -25,7 +27,9 @@
     "answer": "C",
     "explanation": "Zustand uses Object.is (same-value-zero equality) by default. Use shallow for object/array selectors.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.3",
@@ -39,7 +43,9 @@
     "answer": "C",
     "explanation": "A's selector returns name (unchanged) → Object.is passes → skip. B's selector returns email (changed) → Object.is fails → re-render. Each subscription is independent.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.4",
@@ -53,7 +59,10 @@
     "answer": "B",
     "explanation": "Every call creates a new {} object. Object.is compares references → always different → always re-render. Fix: add shallow equality as second argument or use per-field selectors.",
     "difficulty": 2,
-    "tags": ["application", "concept"]
+    "tags": [
+      "application",
+      "concept"
+    ]
   },
   {
     "id": "9.5",
@@ -67,7 +76,9 @@
     "answer": "B",
     "explanation": "shallow compares each key/value pair with Object.is. If all values equal, returns true → skip re-render. Import from 'zustand/shallow'.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.6",
@@ -81,7 +92,10 @@
     "answer": "B",
     "explanation": "Directly select the deep property. Option A and C subscribe to entire user object — any user field change re-renders. Option D creates unnecessary object. Option B is minimal: subscribes only to theme.",
     "difficulty": 2,
-    "tags": ["application", "comparison"]
+    "tags": [
+      "application",
+      "comparison"
+    ]
   },
   {
     "id": "9.7",
@@ -95,7 +109,10 @@
     "answer": "A",
     "explanation": "useShallow wraps selector with useMemo to stabilize selector reference across renders. This prevents unnecessary re-subscriptions when inline arrow functions create new references each render. Both behave identically for stable selector references.",
     "difficulty": 2,
-    "tags": ["comparison", "concept"]
+    "tags": [
+      "comparison",
+      "concept"
+    ]
   },
   {
     "id": "9.8",
@@ -109,7 +126,10 @@
     "answer": "A",
     "explanation": "Zustand iterates all subscribers on each state change, runs each selector, compares result via Object.is. For 50 simple selectors this completes in < 0.05ms. The bottleneck is React re-render, not selector eval.",
     "difficulty": 2,
-    "tags": ["concept", "application"]
+    "tags": [
+      "concept",
+      "application"
+    ]
   },
   {
     "id": "9.9",
@@ -123,7 +143,10 @@
     "answer": "B",
     "explanation": "Memoized selectors cache results and recompute only when inputs change. Implement via useMemo in component, createSelector from reselect, or manual caching wrapper. Option A recomputes every state change — defeats memoization.",
     "difficulty": 3,
-    "tags": ["application", "concept"]
+    "tags": [
+      "application",
+      "concept"
+    ]
   },
   {
     "id": "9.10",
@@ -137,6 +160,9 @@
     "answer": "A",
     "explanation": "Coarse selectors (extracting objects) negate Zustand's advantage. Every change creates new object reference → Object.is fails → re-render. Same symptom as Context cascade. Selectors only help when used with fine granularity or shallow equality.",
     "difficulty": 3,
-    "tags": ["scenario", "application"]
+    "tags": [
+      "scenario",
+      "application"
+    ]
   }
 ]

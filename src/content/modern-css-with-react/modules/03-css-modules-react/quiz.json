@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "CSS Modules compile each file to an exports object: { originalName: 'File_originalName_hash' }. React uses this object for scoped class references.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "3.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "CSS Modules export strings. Combine with clsx for conditional class composition — same pattern as plain CSS but using scoped class names.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "3.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "CSS Modules work in both Server and Client components because they are build-time only — no JavaScript runtime needed, no 'use client' required.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "3.4",
@@ -53,7 +59,9 @@
     "answer": "C",
     "explanation": "CSS Modules generate unique class names per file. .base in Button → .Button_base_hash1. .base in Card → .Card_base_hash2. No cascade conflict.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "3.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "CSS Modules are build-time static. Dynamic runtime values (position, size, color from data) belong in inline style prop. CSS Modules for structural/static classes.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "3.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "composes: heading; in .headingLarge adds .heading class alongside .headingLarge in the DOM. In-file reuse only — avoid cross-file composes.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "3.7",
@@ -95,7 +107,9 @@
     "answer": "A",
     "explanation": "Plain CSS import adds global rules. CSS Module import returns scoped class mapping object. Different syntax, different scoping behavior.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "3.8",
@@ -109,7 +123,9 @@
     "answer": "D",
     "explanation": "(A) :global(.child-class) targets child's class globally. (B) Passing className as prop is the React-recommended composition approach. (C) composes only works within same file. A and B are practical.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "3.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Shared CSS Module base files with composes for reuse — keeps zero runtime, stays within CSS Modules paradigm. Avoids dependency on CSS-in-JS runtime.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "3.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "CSS Modules compile to static CSS at build time. No JavaScript executes for style resolution. Fully compatible with RSC in any framework.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

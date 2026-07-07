@@ -11,7 +11,9 @@
     "answer": "C",
     "explanation": "getByRole and getByLabel match how users and assistive tech interact. Resilient to DOM structure changes. CSS/XPath tied to implementation. Prefer role/label, then text, then test-id.",
     "difficulty": 1,
-    "tags": ["pattern"]
+    "tags": [
+      "pattern"
+    ]
   },
   {
     "id": "29.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "page.route() intercepts HTTP requests matching URL pattern. Supports fulfill (mock response), abort (block), fetch (pass through and modify). Used for offline testing, error states, slow responses.",
     "difficulty": 1,
-    "tags": ["api"]
+    "tags": [
+      "api"
+    ]
   },
   {
     "id": "29.3",
@@ -39,7 +43,9 @@
     "answer": "A",
     "explanation": "Playwright assertions (toHaveText, toBeVisible) auto-retry with configurable timeout. No manual sleep/wait. Waits disappear with each retry — test stays as fast as content loads.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "29.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "BrowserContext is isolated browser session. Each context has separate cookies, localStorage, and cache. Enables parallel tests with different auth states. storageState persists context.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "29.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "toHaveScreenshot compares current render against stored baseline image in snapshotDir (default __snapshots__/). maxDiffPixelRatio allows small tolerance. Fails if diff exceeds threshold.",
     "difficulty": 2,
-    "tags": ["api"]
+    "tags": [
+      "api"
+    ]
   },
   {
     "id": "29.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Server Components render HTML server-side, visible in page source. Use data attributes for resilience or text-based assertions. getByRole/getByText work on server-rendered content.",
     "difficulty": 2,
-    "tags": ["react19"]
+    "tags": [
+      "react19"
+    ]
   },
   {
     "id": "29.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Page Object Model creates class per page (LoginPage, CheckoutPage). Exposes locators and methods (login(), fillShippingInfo()). Reduces duplication when same interaction used across tests.",
     "difficulty": 2,
-    "tags": ["pattern"]
+    "tags": [
+      "pattern"
+    ]
   },
   {
     "id": "29.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Mock API responses with page.route() to control rendered data. Same mock each run produces identical snapshots. Works for any component fetching data.",
     "difficulty": 2,
-    "tags": ["pattern"]
+    "tags": [
+      "pattern"
+    ]
   },
   {
     "id": "29.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Trace records full execution: timeline, DOM snapshots before/after each action, network requests, console logs. Opened via npx playwright show-trace. Enabled with trace: 'on' or 'on-first-retry'.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "29.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "storageState loads saved cookies and localStorage into BrowserContext. Tests start already authenticated. Commonly created by first test (login → save context) then reused by remaining suite.",
     "difficulty": 1,
-    "tags": ["api"]
+    "tags": [
+      "api"
+    ]
   }
 ]

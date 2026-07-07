@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Runtime CSS-in-JS parses template literals, generates unique class names, and injects corresponding <style> rules into the document head.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "4.2",
@@ -25,7 +27,9 @@
     "answer": "C",
     "explanation": "styled-components runtime is ~14 kB gzip. This is the style injection engine — not styles themselves. Ships with the app regardless of how many styled components exist.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Runtime CSS-in-JS uses createContext, hooks, and DOM APIs — unavailable in RSC. Every styled component requires 'use client', forcing it into the client bundle.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Server generates different class names than client (no StyleSheetManager). Initial HTML has no styles → flash until client JS injects them.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "ThemeProvider wraps React Context. Theme object accessible via props.theme in styled components. Changing theme re-renders all consumers via Context.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "4.6",
@@ -81,7 +91,9 @@
     "answer": "D",
     "explanation": "styled-components creates new classes per unique prop combination. Old classes remain in the style tag — never removed or deduplicated. Accumulates over session.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "~14 kB for runtime library. CSS strings per component add more. With CSS Modules, those strings would be in separate CSS files at zero JS cost.",
     "difficulty": 2,
-    "tags": ["calculation"]
+    "tags": [
+      "calculation"
+    ]
   },
   {
     "id": "4.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Migration cost of rewriting 500 components outweighs runtime tax. New projects (A, C, D) benefit from zero-cost approaches (CSS Modules, Tailwind, Vanilla Extract).",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "4.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Emotion is slightly smaller (~11 kB gzip) than styled-components (~14 kB). Both face same fundamental runtime cost and RSC incompatibility.",
     "difficulty": 1,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "4.10",
@@ -137,7 +155,9 @@
     "answer": "B",
     "explanation": "Library consumers must install styled-components as a peer dependency. ThemeProvider must wrap their app. This is the main argument against runtime CSS-in-JS for shared libraries.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "4.11",
@@ -151,7 +171,9 @@
     "answer": "B",
     "explanation": "At 800 components, incremental migration is the only practical path. Stop new styled-components usage. Replace leaf components first during feature work. Extract design tokens to CSS custom properties as a bridge.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "4.12",
@@ -165,6 +187,8 @@
     "answer": "C",
     "explanation": "Runtime CSS-in-JS forces 'use client' on every styled component, defeating RSC benefits. In a new App Router app, choose zero-runtime approaches (Tailwind, CSS Modules, Vanilla Extract).",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "asChild merges Radix' behavior (events, ARIA attributes, refs) onto the child element. Child must be a valid React element that accepts forwarded props.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "19.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "FocusScope handles focus containment. Used internally by Dialog. Supports loop (cycle through focusable elements) and trapped (prevent focus leaving) modes.",
     "difficulty": 1,
-    "tags": ["api"]
+    "tags": [
+      "api"
+    ]
   },
   {
     "id": "19.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "DropdownMenu.Item.onSelect fires on click/Enter. Menu closes automatically after onSelect handler runs. Prevent default to keep menu open.",
     "difficulty": 2,
-    "tags": ["behavior"]
+    "tags": [
+      "behavior"
+    ]
   },
   {
     "id": "19.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Unstyled means Radix provides behavior (keyboard nav, focus, ARIA) without assumptions about appearance. Developers style freely while getting battle-tested accessibility.",
     "difficulty": 2,
-    "tags": ["philosophy"]
+    "tags": [
+      "philosophy"
+    ]
   },
   {
     "id": "19.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Tabs uses roving tabindex: only active tab is in tab order. Arrow keys move focus between tabs. Tab key moves focus from active tab into tab panel content.",
     "difficulty": 2,
-    "tags": ["accessibility"]
+    "tags": [
+      "accessibility"
+    ]
   },
   {
     "id": "19.6",
@@ -81,7 +91,9 @@
     "answer": "C",
     "explanation": "Radix uses data-[state=open] and data-[state=closed] on elements that toggle visibility. CSS targets these for transitions: `.overlay[data-state=open] { opacity: 1 }`",
     "difficulty": 2,
-    "tags": ["styling"]
+    "tags": [
+      "styling"
+    ]
   },
   {
     "id": "19.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Simple toggle buttons or static lists do not need Radix overhead. Radix valuable for complex interactive components: modals, menus, selects, comboboxes.",
     "difficulty": 2,
-    "tags": ["decision"]
+    "tags": [
+      "decision"
+    ]
   },
   {
     "id": "19.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Radix Select implements ARIA listbox pattern: role=listbox on content, role=option on items, aria-selected for current value, aria-activedescendant for focus.",
     "difficulty": 2,
-    "tags": ["accessibility"]
+    "tags": [
+      "accessibility"
+    ]
   },
   {
     "id": "19.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Popover.Content inside AnimatePresence with key based on open state. Variants use data-[state=open] and data-[state=closed] for enter/exit animations.",
     "difficulty": 3,
-    "tags": ["integration"]
+    "tags": [
+      "integration"
+    ]
   },
   {
     "id": "19.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "delayDuration (ms) on Tooltip.Provider sets hover-to-show delay. Default 700ms. Also supports skipDelayDuration for rapid re-triggering.",
     "difficulty": 2,
-    "tags": ["api"]
+    "tags": [
+      "api"
+    ]
   }
 ]

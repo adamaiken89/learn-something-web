@@ -11,7 +11,9 @@
     "answer": "A",
     "explanation": "Autonomy (choice), competence (mastery), and relatedness (connection) drive intrinsic motivation.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "15.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Rewarding an already-intrinsic activity can shift attribution from 'I do this because I enjoy it' to 'I do this for the reward.'",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "15.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Moderate arousal (focused, alert) produces peak performance. Too low = bored, too high = anxious.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "15.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "High anxiety pushes arousal above optimal, impairing executive function and retrieval (Yerkes-Dodson).",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "15.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Curiosity triggers dopamine release, which enhances hippocampal encoding — including for incidental information.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "15.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Connecting to personal goals creates intrinsic relevance. Waiting for inspiration is passive and unreliable.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "15.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Complex cognitive tasks are more easily disrupted by high arousal. The optimal point is lower.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "15.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Action precedes motivation. Starting small creates momentum and builds the habit loop.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "15.9",
@@ -123,7 +139,9 @@
     "answer": "C",
     "explanation": "Relatedness — connection to others, shared learning experience, social accountability.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "15.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Curiosity from knowledge gaps triggers dopamine release, enhancing encoding of subsequent information.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

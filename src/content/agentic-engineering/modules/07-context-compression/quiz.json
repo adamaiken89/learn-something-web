@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Tool outputs ~40% of budget. Be precise with file reads and search results.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "7.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "50-70% is proactive zone. Don't wait until 90% when quality is already degrading.",
     "difficulty": 1,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "7.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Keep design decisions, rejected alternatives, file paths, patterns, pending steps. Drop raw traces and noise.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "7.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Over-aggressive compression drops signal. Agent re-explores what was lost. When uncertain, keep more.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "7.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "If flowing well, no need to compress immediately. But if large reads coming, compress first to make room.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "7.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "30-50 turns or phase boundaries. Not too frequent (waste) and not too rare (degradation).",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "7.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Compression lives in session. If session dies, decisions die. Also save to external memory (AGENTS.md, CLAUDE.md).",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "7.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Exact line ranges minimize token waste. Full reads are the biggest token consumer.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "7.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Specific state, files, next steps, and known issues. Agent can continue without re-exploring.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "7.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Re-reading is a sign of context degradation. The content was likely in earlier context that's now compressed or pushed out.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

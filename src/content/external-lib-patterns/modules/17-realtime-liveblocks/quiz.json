@@ -11,7 +11,9 @@
     "answer": "A",
     "explanation": "useStorage reads Live structures (LiveList, LiveObject, LiveMap) and re-renders component when any observed property changes.",
     "difficulty": 1,
-    "tags": ["api"]
+    "tags": [
+      "api"
+    ]
   },
   {
     "id": "17.2",
@@ -25,7 +27,9 @@
     "answer": "A",
     "explanation": "Storage holds durable shared state (documents, blocks). Presence holds ephemeral state (cursor position, focus) not persisted after disconnect.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "17.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Each client has independent undo stack. Undoing Alice's own mutation reverts that change from shared storage. Bob sees the block disappear. No per-user isolated history.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "17.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "LiveList is ordered sequence supporting insert, move, delete, and push operations. Children are LiveObject or other Live structures.",
     "difficulty": 1,
-    "tags": ["api"]
+    "tags": [
+      "api"
+    ]
   },
   {
     "id": "17.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Sending every pointer-move event generates excessive WebSocket messages. Throttle to ~30fps. For 100+ concurrent users, consider throttling further or limiting to visible users.",
     "difficulty": 2,
-    "tags": ["pattern"]
+    "tags": [
+      "pattern"
+    ]
   },
   {
     "id": "17.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "useThreads returns all threads in current room. useCreateThread creates new thread with body content and metadata (position, resolved status).",
     "difficulty": 2,
-    "tags": ["api"]
+    "tags": [
+      "api"
+    ]
   },
   {
     "id": "17.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Liveblocks CRDT uses last-write-wins for scalar values. Concurrent operations ordered by vector clock converge deterministically. Both clients see same final state.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "17.8",
@@ -109,7 +123,9 @@
     "answer": "A",
     "explanation": "Each useMutation invocation is one undoable history entry. Multiple storage.set() calls inside same mutation are grouped as one undo step.",
     "difficulty": 2,
-    "tags": ["api"]
+    "tags": [
+      "api"
+    ]
   },
   {
     "id": "17.9",
@@ -123,7 +139,9 @@
     "answer": "A",
     "explanation": "Liveblocks holds CRDT state in memory for active rooms. State lost when all clients disconnect or room idle. Use REST API to read state and persist to database on save events.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "17.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "useSuspenseStorage triggers Suspense boundary during room connection and initial storage synchronization. Component renders only after storage is available.",
     "difficulty": 2,
-    "tags": ["react19"]
+    "tags": [
+      "react19"
+    ]
   }
 ]

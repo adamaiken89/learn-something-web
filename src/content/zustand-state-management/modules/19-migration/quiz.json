@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Big bang rewrites create risk proportional to codebase size. Testing impossible. Rollback impossible. Incremental migration (strangler fig, module-by-module) limits risk per step.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "19.2",
@@ -25,7 +27,9 @@
     "answer": "C",
     "explanation": "Feature flags wrap old and new implementations behind a boolean. Flip flag to switch per feature. Rollback flips flag back. Replaces code at runtime, not at deployment.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "19.3",
@@ -39,7 +43,9 @@
     "answer": "C",
     "explanation": "Each reducer case becomes a store method. The switch statement and action types are replaced by individual functions like addTodo, toggleTodo, removeTodo. The logic stays identical, only the container changes.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "19.4",
@@ -53,7 +59,9 @@
     "answer": "C",
     "explanation": "Context and Zustand store are independent copies. Mutating one does not update the other. A component reading both may see stale data from one system. Prevent with lint rules or by hydrating Zustand store from context on init.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "19.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Zustand has no createAsyncThunk. The lifecycle is explicit: set({ loading: true }) before API call, set({ loading: false, data }) on success, set({ loading: false, error }) on failure. More code but more control. Named third parameter to set() enables DevTools tracing per lifecycle phase.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "19.6",
@@ -81,7 +91,9 @@
     "answer": "C",
     "explanation": "Start small. First module: low risk, teaches team the pattern, builds confidence. Auth is high-risk (every component depends on it). Complex reducers increase migration surface. Theme toggle or notification preferences are independent and safe.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "19.7",
@@ -95,7 +107,9 @@
     "answer": "C",
     "explanation": "Dual-write sends the same action to both Redux and Zustand stores, then compares resulting state. Divergence indicates logic mismatch. Used in staging to build confidence before cutover. Not suitable for production due to double-processing overhead.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "19.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Bridge via subscription: Redux store subscribes to changes, Zustand store.setState() on auth token change. This prevents divergence without requiring immediate full migration of auth. Redux remains owner during migration; Zustand is read-only replica.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "19.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Parity tests confirm old and new produce same outputs for same inputs. After confidence builds (2 weeks without divergence), reduce to ~50 meaningful integration tests. Redundant tests are maintenance burden. Deleting without parity validation risks undiscovered logic differences.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "19.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Mixed patterns (a component using both useContext and useStore) cause state divergence, bugs, and confused developers. Code review checklist explicitly catches this. Other concerns (performance, types, tests) are important but secondary. Mixed access is the most common and dangerous migration bug.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

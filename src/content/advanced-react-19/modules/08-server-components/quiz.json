@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "'use client' marks boundary. Server renders tree until boundary, inserts placeholder. Client bundle hydrates subtree. Component retains all interactivity via client-side hooks.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Only serializable values cross boundary: strings, numbers, booleans, plain objects, arrays, Date, Map, Set, BigInt. Functions, class instances, Symbols, and React elements (except children) cannot serialize.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "'use server' at file top makes all exports Server Actions. Inline actions use 'use server' as first statement in function body. File-level 'use server' is preferred for reusable actions.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "8.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Promise.all parallelizes independent fetches. Server Component awaits once for all results. Sequential awaits cause waterfall (total = sum). useEffect not available in Server Components. Server Actions for mutations, not data fetching.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "8.5",
@@ -67,7 +75,9 @@
     "answer": "C",
     "explanation": "Client Component files ship to browser. Server Component files cannot execute in browser (no server APIs). React throws error. Correct pattern: pass Server Component as children prop to Client Component.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Module-level ('use server' at file level) exports reusable actions importable by any component. Inline actions scoped to one component. Both access server APIs. Both must be async. Latency identical — compile to same RPC mechanism.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "8.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Each Suspense boundary streams independently. Fast resolved promises flush immediately. Slow sibling does not block fast ones. Client sees progressive enhancement—skeletons replaced as data arrives.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "8.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Mock DB module with vitest/jest, call component as async function, use renderToString or Testing Library to assert output. Server Components are deterministic — given same data, produce same output. No browser needed.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "8.9",
@@ -123,7 +139,9 @@
     "answer": "A",
     "explanation": "Correct pattern: Server wrapper page → Server Component fetches user → Client Sidebar receives user as serializable prop. Server content can also be passed as children to Client Component. Option B causes runtime error. Option C impossible (no hooks in Server). Option D regresses to client-side fetch.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "8.10",
@@ -137,6 +155,8 @@
     "answer": "C",
     "explanation": "Critical distinction: SSR renders to HTML on server, ships JS bundle, hydrates — every component eventually runs in browser. Server Components never hydrate, never ship code. They produce serialized output consumed by client rendering. They complement SSR but are different architectural models.",
     "difficulty": 1,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   }
 ]

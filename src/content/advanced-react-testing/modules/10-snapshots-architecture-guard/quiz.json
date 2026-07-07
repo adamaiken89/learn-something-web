@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Snapshots excel at detecting unintended changes in stable output. Error pages, empty states, and loading skeletons rarely change — a snapshot diff signals an intentional or accidental change.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "10.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Large snapshots create 'update fatigue' — developers approve without reviewing. The snapshot becomes noise. Targeted assertions on specific elements provide more value.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "10.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Mocking Math.random (or Date.now, etc.) makes the output deterministic. The snapshot captures the structure without random elements changing each run.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "10.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Targeted assertions on specific elements (button text, heading content) are more maintainable than large snapshots. They fail on specific elements, not the entire output.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "10.5",
@@ -67,6 +75,8 @@
     "answer": "B",
     "explanation": "CSS-in-JS class hashes are volatile — they change with library updates, build tool changes, or version bumps. Snapshots should not include these implementation details.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

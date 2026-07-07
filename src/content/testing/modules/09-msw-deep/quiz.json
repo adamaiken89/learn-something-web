@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "MSW parses the request body to extract the operationName field from GraphQL queries/mutations. Handlers match by this name, not the query string.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Split by domain for maintainability. Each domain file exports its handlers array. A central handlers.ts aggregates with spread operators. Tests use server.use for per-test overrides.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Handlers have access to the full Request object including headers. Check request.headers.get('Authorization') and return 401 if missing/invalid.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "9.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Declare a let callCount = 0 outside the handler, increment inside. Assert callCount after the interaction. This pattern catches duplicate fetches and missing deduplication.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "9.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "HttpResponse.error() creates a TypeError indistinguishable from network failure. This tests the catch branch of fetch, not the HTTP error handling.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "await delay('infinite') hangs the handler forever. The request never completes, simulating a timeout. Test that your code's timeout mechanism fires correctly.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "9.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "MSW's graphql handler returns errors in GraphQL spec format: { data: null, errors: [{ message, locations, path }] }. This matches what Apollo, urql, and relay expect.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.8",
@@ -109,6 +123,8 @@
     "answer": "B",
     "explanation": "MSW intercepts the actual fetch call made by the queryFn. This tests the full HTTP flow including headers, error handling, and serialization. Mocking the queryFn bypasses the network entirely.",
     "difficulty": 3,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   }
 ]

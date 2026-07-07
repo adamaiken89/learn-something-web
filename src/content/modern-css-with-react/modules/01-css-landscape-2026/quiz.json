@@ -11,7 +11,9 @@
     "answer": "C",
     "explanation": "CSS Modules are compiled at build time. Generated CSS file is loaded as static asset — no JavaScript runtime executes to apply styles.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "1.2",
@@ -25,7 +27,9 @@
     "answer": "C",
     "explanation": "Runtime CSS-in-JS (styled-components, Emotion) injects styles via JavaScript in browser — incompatible with RSC's server-only execution. Must use 'use client'.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "1.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Dynamic styles in React = conditional class toggling. clsx(styles.base, props.variant && styles[props.variant]) works with any CSS approach and costs zero runtime.",
     "difficulty": 2,
-    "tags": ["misconception"]
+    "tags": [
+      "misconception"
+    ]
   },
   {
     "id": "1.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Incremental migration preserves existing Sass work. New RSC components use CSS Modules (zero-cost, RSC-compatible). Avoids full rewrite risk.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "1.5",
@@ -67,7 +75,9 @@
     "answer": "C",
     "explanation": "Vanilla Extract reads .css.ts files at build time and outputs static CSS. TypeScript-first, zero runtime, RSC-compatible.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "1.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "@scope(.card) { ... } limits CSS rules to elements matching the scope root and its descendants — native scoping without CSS Modules or naming conventions.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "1.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Both have zero runtime. Plain CSS lacks auto-scoping (global by default). CSS Modules auto-generate unique class names. Tailwind has ~0.5 kB runtime for resets.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "1.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "RSC compatibility cascades into runtime cost, bundle strategy, and component architecture. 2026 React is server-first; approaches that require client JS for styling lose most RSC benefits.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "1.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Runtime CSS-in-JS keeps style strings in JS bundle and injects via script. Zero-runtime generates static .css files during build, loaded separately — styles never touch JS bundle.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "1.10",
@@ -137,7 +155,9 @@
     "answer": "C",
     "explanation": "Component libraries should impose zero runtime cost on consumers. Vanilla Extract extracts at build time, enforces type safety, and CSS custom properties let consumers theme without dependency on a specific JS library.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "1.11",
@@ -151,7 +171,9 @@
     "answer": "B",
     "explanation": "Each component file uses exactly one CSS approach. Mixing happens at the architecture level: a Tailwind page imports CSS Module components. Never combine styled-components + CSS Modules + inline styles in one file.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "1.12",
@@ -165,6 +187,8 @@
     "answer": "B",
     "explanation": "Layer model: global foundation (plain CSS) → layout (Tailwind) → component (CSS Modules) → override (className). Each layer's approach is chosen for its specific needs. Tailwind for speed, CSS Modules for isolation.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

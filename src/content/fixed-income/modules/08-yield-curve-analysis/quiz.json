@@ -11,7 +11,10 @@
     "answer": "A",
     "explanation": "Inverted: short rates > long rates. Historically precedes recession.",
     "difficulty": 1,
-    "tags": ["terminology", "yield-curve"]
+    "tags": [
+      "terminology",
+      "yield-curve"
+    ]
   },
   {
     "id": "8.2",
@@ -25,7 +28,10 @@
     "answer": "A",
     "explanation": "Long-term yield = average of expected future short-term rates over same period.",
     "difficulty": 2,
-    "tags": ["terminology", "theory"]
+    "tags": [
+      "terminology",
+      "theory"
+    ]
   },
   {
     "id": "8.3",
@@ -39,7 +45,10 @@
     "answer": "B",
     "explanation": "Investors prefer shorter bonds (no price risk). Must pay premium to hold longer bonds → upward slope.",
     "difficulty": 2,
-    "tags": ["terminology", "theory"]
+    "tags": [
+      "terminology",
+      "theory"
+    ]
   },
   {
     "id": "8.4",
@@ -53,7 +62,10 @@
     "answer": "B",
     "explanation": "(1.03)^2 / (1.02) - 1 = 1.0609/1.02 - 1 = 1.0401 - 1 = 4.01%",
     "difficulty": 2,
-    "tags": ["calculation", "forward-rates"]
+    "tags": [
+      "calculation",
+      "forward-rates"
+    ]
   },
   {
     "id": "8.5",
@@ -67,7 +79,10 @@
     "answer": "B",
     "explanation": "Steepening: gap between long and short yields widens. Long up more / short down more.",
     "difficulty": 2,
-    "tags": ["terminology", "yield-curve"]
+    "tags": [
+      "terminology",
+      "yield-curve"
+    ]
   },
   {
     "id": "8.6",
@@ -81,7 +96,10 @@
     "answer": "B",
     "explanation": "Flat curve = markets uncertain about direction. Often between normal and inversion. Transition phase.",
     "difficulty": 2,
-    "tags": ["scenario", "yield-curve"]
+    "tags": [
+      "scenario",
+      "yield-curve"
+    ]
   },
   {
     "id": "8.7",
@@ -95,7 +113,10 @@
     "answer": "B",
     "explanation": "Inversion (2yr > 10yr) = historically reliable recession indicator. Client should consider defensive positioning.",
     "difficulty": 2,
-    "tags": ["scenario", "private-bank"]
+    "tags": [
+      "scenario",
+      "private-bank"
+    ]
   },
   {
     "id": "8.8",
@@ -109,7 +130,10 @@
     "answer": "B",
     "explanation": "Different investor types operate in different maturities. Supply/demand within each segment determines rates there.",
     "difficulty": 2,
-    "tags": ["terminology", "theory"]
+    "tags": [
+      "terminology",
+      "theory"
+    ]
   },
   {
     "id": "8.9",
@@ -123,7 +147,10 @@
     "answer": "B",
     "explanation": "Swap spread = swap rate - Treasury rate. Positive because swap includes bank credit risk. Treasury = risk-free.",
     "difficulty": 3,
-    "tags": ["terminology", "swaps"]
+    "tags": [
+      "terminology",
+      "swaps"
+    ]
   },
   {
     "id": "8.10",
@@ -137,6 +164,9 @@
     "answer": "B",
     "explanation": "Liquidity premium: investor requires extra yield (term premium) to hold longer bond vs rolling short-term investments.",
     "difficulty": 2,
-    "tags": ["scenario", "theory"]
+    "tags": [
+      "scenario",
+      "theory"
+    ]
   }
 ]

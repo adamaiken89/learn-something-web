@@ -11,7 +11,9 @@
     "answer": "C",
     "explanation": "CSS custom properties resolve in the browser via cascade. The value depends on the nearest ancestor that sets the property. No build step or JS needed.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "8.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Only the wrapping div's className re-renders. CSS custom properties cascade natively — child components see new values without re-rendering. This is the performance advantage over runtime CSS-in-JS.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.3",
@@ -39,7 +43,9 @@
     "answer": "C",
     "explanation": "CSS custom properties impose zero dependencies. Consumers override them in their own CSS. No Context wrapping, no library import — just CSS. Standard for library theming in 2026.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "8.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "`@scope(.card)` creates a cascade boundary. `.title` inside only matches elements descendant from an element with class `card`. No tooling involved — native CSS feature.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "8.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Theme variant (.theme-dark) overrides base color variables. Component styles reference var(--color-*) and update automatically. Don't change component CSS per theme.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.6",
@@ -81,7 +91,9 @@
     "answer": "A",
     "explanation": "var(--card-bg, var(--color-surface, white)) uses nested fallbacks. If --card-bg is not set, tries --color-surface. If neither is set, uses white.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "CSS variables cascade: .theme-dark sets --button-bg on root, all children inherit the new value. Browser's style engine updates without React reconciliation.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "CSS custom properties are the API. Consumers override --ds-color-primary: #purple; in their CSS. No import, no Context, no build step.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "8.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "@scope was added in Chrome 118, Safari 17.4, Firefox 128 (2024). Widely supported in modern browsers but not in older versions. Safe for internal tools or consumer-facing apps targeting modern browsers.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.10",
@@ -137,6 +155,8 @@
     "answer": "A",
     "explanation": "Override the CSS custom property. If design system uses --ds-radius-md: 8px, consumer sets :root { --ds-radius-md: 4px; } in their CSS. No component code changes.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   }
 ]

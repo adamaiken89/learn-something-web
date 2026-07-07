@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "MSW intercepts each HTTP request independently. An auth flow (login → API call → 401 → refresh → retry) is exercised as real HTTP requests, not as mock function calls. The sequence is natural.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "5.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "MSW's graphql utility matches operations by name (e.g., graphql.query('GetUser')). The handler receives variables and can return data or errors in standard GraphQL format.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "5.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "MSW passes variables to the handler. If the handler ignores them and always returns the same data, the test passes. But the component is sending wrong variable names — a real API would return wrong data. Add variable assertions in handlers to catch this.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "5.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "delay('infinite') causes the handler to never respond, simulating a timeout. HttpResponse.error() simulates a network error (request failed entirely). These are different scenarios.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "5.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Create a File object: `new File(['content'], 'file.jpg', { type: 'image/jpeg' })`. Use userEvent.upload to simulate selection. MSW handler reads via `request.formData()`.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "5.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "HttpResponse.error() returns a network-level error that simulates the browser being unable to reach the server. This is different from a 500 server error.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "5.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Handler pagination logic is a simplified version of the real API. If they diverge (different page sizes, different sorting), tests pass against the handler but fail against the real API. Keep handler logic minimal.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "5.8",
@@ -109,7 +123,9 @@
     "answer": "A",
     "explanation": "MSW only intercepts HTTP (fetch/XMLHttpRequest). Non-HTTP protocols like WebSocket and WebRTC cannot be mocked with MSW. For those, extract logic into testable abstractions or use real servers.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "5.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Shared handlers ensure components render the same data in tests and Storybook. This prevents discrepancies where a component looks correct in Storybook but fails in tests due to different mock data.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "5.10",
@@ -137,6 +155,8 @@
     "answer": "A",
     "explanation": "A shared in-memory store (e.g., Map or plain object) between mutation and query handlers enables realistic state changes. Mutation updates the store, query reads from it — just like a real backend.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

@@ -8,9 +8,10 @@ import {
 } from "react";
 
 import type { SearchResult } from "../lib/types";
+import { search, initIndex, indexedCourses } from "../lib/search";
+import { loadSearchIndex } from "../api";
 import { useCourseStore } from "../stores/courseStore";
 import { useViewStore } from "../stores/viewStore";
-import { showToast } from "../toast";
 
 interface UseSearchOverlayProps {
   initialCourseIDs?: string[];
@@ -37,38 +38,12 @@ export interface UseSearchOverlayReturn {
   >;
 }
 
-function basicSearch(query: string): SearchResult[] {
-  const q = query.toLowerCase();
-  const { courses } = useCourseStore.getState();
-  const results: SearchResult[] = [];
-  for (const c of courses) {
-    if (
-      c.displayName.toLowerCase().includes(q) ||
-      c.course.toLowerCase().includes(q)
-    ) {
-      results.push({
-        type: "lesson",
-        courseID: c.id,
-        courseName: c.displayName,
-        moduleID: "",
-        moduleName: "",
-        snippet: c.displayName,
-      });
-    }
-    for (const m of c.modules) {
-      if (m.name.toLowerCase().includes(q)) {
-        results.push({
-          type: "lesson",
-          courseID: c.id,
-          courseName: c.displayName,
-          moduleID: m.id,
-          moduleName: m.name,
-          snippet: m.name,
-        });
-      }
-    }
+async function ensureIndex(courseId: string, courseName: string) {
+  if (indexedCourses().includes(courseId)) return;
+  const docs = await loadSearchIndex(courseId);
+  if (docs && docs.length > 0) {
+    initIndex(courseId, courseName, docs);
   }
-  return results;
 }
 
 export function useSearchOverlay({
@@ -124,6 +99,11 @@ export function useSearchOverlay({
     inputRef.current?.focus();
   }, []);
 
+  // Initialize indices for all courses on first mount
+  useEffect(() => {
+    void Promise.all(courses.map((c) => ensureIndex(c.id, c.displayName)));
+  }, [courses]);
+
   useEffect(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
     if (!query.trim()) {
@@ -133,11 +113,11 @@ export function useSearchOverlay({
     setLoading(true);
     timerRef.current = setTimeout(() => {
       try {
-        const res = basicSearch(query);
+        const opts = courseFilters.length > 0 ? { courseIDs: courseFilters } : undefined;
+        const res = search(query, opts);
         setAllResults(res);
         setSelectedIdx(-1);
       } catch {
-        showToast.error("toast.loadFailed");
         setAllResults([]);
       } finally {
         setLoading(false);
@@ -146,7 +126,7 @@ export function useSearchOverlay({
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [query]);
+  }, [query, courseFilters]);
 
   const handleSelectionChange = useCallback((ids: string[]) => {
     setCourseFilters(ids);

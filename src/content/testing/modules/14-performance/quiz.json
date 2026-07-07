@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Render count detects unnecessary re-renders. After optimization (useMemo, React.memo), assert count decreased. Before optimization, assert baseline.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "14.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Create a render spy in the component. Mount with props, then rerender with same props (same reference). Assert spy called only once — memo prevented second render.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "14.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Large list tests verify the app handles realistic data volumes without crashing, excessive memory use, or unacceptable render times.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "14.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Fake timers persist beyond the test. Always restore with vi.useRealTimers() in afterEach to prevent polluting subsequent tests with non-functional timers.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "14.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "advanceTimersByTime fires all timers (setTimeout, setInterval) that are due within the specified time. Timers fire synchronously in order.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "14.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Setup fake timers. Type characters rapidly (without advancing time). Advance time past the debounce delay. Assert API was called once, not N times.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "14.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Performance tests add maintenance cost. Preemptive performance testing is wasteful. Add them after identifying a real bottleneck to prevent regression.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "14.8",
@@ -109,6 +123,8 @@
     "answer": "B",
     "explanation": "actualDuration is the time React spent rendering the profiled component and all its children during that commit. Compare mount vs update durations.",
     "difficulty": 3,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   }
 ]

@@ -11,7 +11,10 @@
     "answer": "B",
     "explanation": "Barbell has short and long maturities, no intermediate. Higher convexity than bullet at same duration.",
     "difficulty": 1,
-    "tags": ["strategies", "barbell"]
+    "tags": [
+      "strategies",
+      "barbell"
+    ]
   },
   {
     "id": "17.2",
@@ -25,7 +28,10 @@
     "answer": "A",
     "explanation": "Funding ratio = Assets / PV(Liabilities). >1 means overfunded, <1 means underfunded.",
     "difficulty": 1,
-    "tags": ["strategies", "LDI"]
+    "tags": [
+      "strategies",
+      "LDI"
+    ]
   },
   {
     "id": "17.3",
@@ -39,7 +45,10 @@
     "answer": "B",
     "explanation": "Bullet concentrated in intermediate range avoids both short end (falling yield = price gain missed) and long end (rising yield = price loss). Preferred when curve steepening expected.",
     "difficulty": 2,
-    "tags": ["strategies", "curve positioning"]
+    "tags": [
+      "strategies",
+      "curve positioning"
+    ]
   },
   {
     "id": "17.4",
@@ -53,7 +62,10 @@
     "answer": "B",
     "explanation": "Bonds constantly mature and are replaced, creating ongoing turnover not present in equity indices.",
     "difficulty": 2,
-    "tags": ["strategies", "indexing"]
+    "tags": [
+      "strategies",
+      "indexing"
+    ]
   },
   {
     "id": "17.5",
@@ -67,7 +79,10 @@
     "answer": "A",
     "explanation": "Immunization sets portfolio duration = liability horizon so price risk and reinvestment risk offset.",
     "difficulty": 2,
-    "tags": ["strategies", "immunization"]
+    "tags": [
+      "strategies",
+      "immunization"
+    ]
   },
   {
     "id": "17.6",
@@ -81,7 +96,10 @@
     "answer": "B",
     "explanation": "Ladder provides predictable cash flows as bonds mature at regular intervals, with constant reinvestment at current rates.",
     "difficulty": 1,
-    "tags": ["strategies", "ladder"]
+    "tags": [
+      "strategies",
+      "ladder"
+    ]
   },
   {
     "id": "17.7",
@@ -95,7 +113,11 @@
     "answer": "B",
     "explanation": "Municipal bonds are tax-exempt at federal level, ideal for taxable accounts of high-tax-bracket investors.",
     "difficulty": 2,
-    "tags": ["strategies", "private bank", "tax"]
+    "tags": [
+      "strategies",
+      "private bank",
+      "tax"
+    ]
   },
   {
     "id": "17.8",
@@ -109,7 +131,10 @@
     "answer": "B",
     "explanation": "Carry trade = borrow short (low rate), lend long (higher yield), profit from positive carry if curve upward sloping.",
     "difficulty": 2,
-    "tags": ["strategies", "carry"]
+    "tags": [
+      "strategies",
+      "carry"
+    ]
   },
   {
     "id": "17.9",
@@ -123,7 +148,11 @@
     "answer": "B",
     "explanation": "Interest rates affect both bond asset values and PV of liabilities (discount rate). Surplus = Assets - PV(Liabilities).",
     "difficulty": 2,
-    "tags": ["strategies", "LDI", "pension"]
+    "tags": [
+      "strategies",
+      "LDI",
+      "pension"
+    ]
   },
   {
     "id": "17.10",
@@ -137,6 +166,10 @@
     "answer": "B",
     "explanation": "Convexity increases with maturity squared. Long maturity bond in barbell contributes outsized convexity relative to its weight.",
     "difficulty": 3,
-    "tags": ["strategies", "convexity", "barbell"]
+    "tags": [
+      "strategies",
+      "convexity",
+      "barbell"
+    ]
   }
 ]

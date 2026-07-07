@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "State change → conditional className → element gets new class → CSS transition interpolates between old/new property values.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "11.2",
@@ -25,7 +27,9 @@
     "answer": "A",
     "explanation": "CSS transitions require numeric start/end values. auto is not numeric. Use max-height: 500px (larger than actual content) or grid-template-rows transition.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "11.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "React removes elements immediately — exit animation never plays. Pattern: set 'exiting' state → apply exit className → onAnimationEnd/delayed cleanup removes element.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "11.4",
@@ -53,7 +59,9 @@
     "answer": "A",
     "explanation": "onAnimationEnd fires when a CSS animation (@keyframes) finishes. onTransitionEnd fires for CSS transitions. Don't confuse them.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "11.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "transform and opacity are composited on GPU — no layout recalc. Width/height/margin/padding trigger layout reflow every frame.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "11.6",
@@ -81,6 +91,8 @@
     "answer": "B",
     "explanation": "CSS for declarative motion (transitions, keyframes). Framer Motion for gesture-driven, physics-based, or shared layout animations that need JavaScript coordination.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

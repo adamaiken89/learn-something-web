@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "CSS classes are implementation details. The component contract is about visible behavior and content, not styling mechanism. Users do not see class names.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "3.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Prop injection creates coupling. Adding a feature requires touching every component in the chain. Composition patterns (context, slots) eliminate this coupling.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "3.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Container/presenter separates data logic (container) from rendering (presenter). Test presenter with props, test container with store mocks. Changes to data fetching do not affect presenter tests.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "3.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "The test sets store state via `useUserStore.setState()`. The store slice name is an implementation detail of the component. The test cares about visible output, not internal store paths.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "3.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "B tests visible behavior (heading rendered). A tests API call (implementation), C tests CSS class (implementation), D tests testId (implementation). Only B survives refactors that change how data is fetched or styled.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "3.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Context/store lets the child read what it needs directly. Intermediate components do not change when new features are added. This decouples the component tree from data flow.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "3.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Assertions in the same `it` block stop at the first failure. Each CI round only reveals one failure. Separate tests catch all failures in one run, fixing them in one round.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "3.8",
@@ -109,7 +123,9 @@
     "answer": "C",
     "explanation": "C changes the contract — the component no longer renders the user name. Tests should break to flag this spec change. A, B, D are internal refactors that preserve the contract.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "3.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "setState is the direct way to pre-populate store state for a test. It avoids mocking the entire module and keeps the test focused on the component, not the store wiring.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "3.10",
@@ -137,7 +155,9 @@
     "answer": "B",
     "explanation": "A single TestWrapper centralizes provider setup. When a new provider is added, one file changes instead of every test. Pass the wrapper via `render(<Component />, { wrapper: TestWrapper })`.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "3.11",
@@ -151,7 +171,9 @@
     "answer": "B",
     "explanation": "Polymorphic components should preserve the same accessible role regardless of rendered element. The test asserts on the role contract, not the HTML tag. The component should add role='button' when as='a'.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "3.12",
@@ -165,6 +187,8 @@
     "answer": "B",
     "explanation": "Create a ref with `React.createRef()`, render with `as=\"a\"` and pass `ref={ref}`, then assert `ref.current.tagName === 'A'`. This validates the ref forwarding contract.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   }
 ]

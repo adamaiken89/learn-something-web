@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "VRT captures screenshots of components and compares to stored baselines. Any pixel difference fails the test.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "12.2",
@@ -25,7 +27,9 @@
     "answer": "A",
     "explanation": "Review the diff. If intentional (design change), update baseline. If unintentional (bug caused visual change), fix the code.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "12.3",
@@ -39,7 +43,9 @@
     "answer": "C",
     "explanation": "Trust the browser's CSS engine. Testing that display: flex works is testing the browser, not your code. Test your component's variant logic and class merging.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "12.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "axe-core automates accessibility checks: contrast ratios, ARIA roles, keyboard navigation, focus indicators. Integrates with Playwright or Cypress.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "12.5",
@@ -67,7 +75,9 @@
     "answer": "A",
     "explanation": "Set viewport size with page.setViewportSize(), assert CSS property values like grid-template-columns or flex-direction at each breakpoint.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "12.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "VRT catches the visual change automatically. Unit test testing specific color values would need manual update — VRT surfaces ALL visual diffs regardless of which property changed.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "12.7",
@@ -95,6 +107,8 @@
     "answer": "A",
     "explanation": "CSS Module class names include content hashes that change when CSS changes. Testing the exact hash is brittle. Test behavior or visual output instead.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

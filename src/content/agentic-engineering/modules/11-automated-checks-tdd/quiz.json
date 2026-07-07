@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "About 80%. Typecheck (~40%), lint (~10%), tests (~30%). Remaining 20% need human review (logic errors, design issues).",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "11.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Fastest gates first. Typecheck (<5s) → Lint (<5s) → Related tests (10-60s) → Build (30-120s). Fail fast, fail cheap.",
     "difficulty": 1,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "11.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Fast verification keeps agent loop tight. Full suite runs in CI. Related tests catch relevant regressions quickly.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "11.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "You write test. Test = executable spec encoding YOUR intent. Agent implements to spec. If agent writes test too, assumptions may be wrong.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "11.5",
@@ -67,7 +75,9 @@
     "answer": "C",
     "explanation": "After 3 failures, something is fundamentally wrong. Wrong approach, misunderstanding, or unusual setup. Investigate, don't brute force.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "11.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Typecheck catches ~40% of bugs — type mismatches, missing properties, wrong arguments. Fastest gate with highest catch rate.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "11.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Guards needed: prevent agent from skipping gates, modifying tests to match broken code, or applying superficial workarounds.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "11.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Typecheck + lint together catch ~50% of common agent bugs. Fast, no setup overhead. Add tests gradually.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "11.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Fix root cause. 'as any' or @ts-ignore treats symptom. Understand the type and fix properly.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "11.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Tests = executable specs. They never misinterpret, they verify automatically, and they stay as regression protection.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

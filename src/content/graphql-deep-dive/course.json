@@ -39,7 +39,9 @@
       "id": "02",
       "name": "Resolvers Deep Dive",
       "timeHours": 2,
-      "prerequisites": ["01"],
+      "prerequisites": [
+        "01"
+      ],
       "topics": [
         "resolver-signature",
         "context",
@@ -53,7 +55,9 @@
       "id": "03",
       "name": "Queries",
       "timeHours": 2,
-      "prerequisites": ["01"],
+      "prerequisites": [
+        "01"
+      ],
       "topics": [
         "fields",
         "arguments",
@@ -68,7 +72,10 @@
       "id": "04",
       "name": "Mutations",
       "timeHours": 2,
-      "prerequisites": ["01", "03"],
+      "prerequisites": [
+        "01",
+        "03"
+      ],
       "topics": [
         "input-types",
         "mutation-payloads",
@@ -81,7 +88,10 @@
       "id": "05",
       "name": "Subscriptions",
       "timeHours": 2,
-      "prerequisites": ["01", "03"],
+      "prerequisites": [
+        "01",
+        "03"
+      ],
       "topics": [
         "websocket-transport",
         "event-sourcing",
@@ -94,7 +104,10 @@
       "id": "06",
       "name": "N+1 & DataLoader",
       "timeHours": 2.5,
-      "prerequisites": ["02", "03"],
+      "prerequisites": [
+        "02",
+        "03"
+      ],
       "topics": [
         "n-plus-one",
         "dataloader-batching",
@@ -107,7 +120,9 @@
       "id": "07",
       "name": "Query Cost Analysis",
       "timeHours": 2,
-      "prerequisites": ["03"],
+      "prerequisites": [
+        "03"
+      ],
       "topics": [
         "depth-limiting",
         "complexity-scoring",
@@ -120,7 +135,10 @@
       "id": "08",
       "name": "Connection Pattern",
       "timeHours": 2,
-      "prerequisites": ["03", "06"],
+      "prerequisites": [
+        "03",
+        "06"
+      ],
       "topics": [
         "cursor-pagination",
         "relay-spec",
@@ -132,7 +150,9 @@
       "id": "09",
       "name": "Client Normalized Cache",
       "timeHours": 2.5,
-      "prerequisites": ["03"],
+      "prerequisites": [
+        "03"
+      ],
       "topics": [
         "normalized-store",
         "type-policies",
@@ -145,7 +165,9 @@
       "id": "10",
       "name": "Client Cache Policies",
       "timeHours": 2,
-      "prerequisites": ["09"],
+      "prerequisites": [
+        "09"
+      ],
       "topics": [
         "cache-first",
         "cache-and-network",
@@ -158,7 +180,10 @@
       "id": "11",
       "name": "Server Cache",
       "timeHours": 2.5,
-      "prerequisites": ["07", "08"],
+      "prerequisites": [
+        "07",
+        "08"
+      ],
       "topics": [
         "cdn-caching",
         "automatic-persisted-queries",
@@ -171,7 +196,9 @@
       "id": "12",
       "name": "Cache Invalidation",
       "timeHours": 2,
-      "prerequisites": ["11"],
+      "prerequisites": [
+        "11"
+      ],
       "topics": [
         "webhooks",
         "ttl-strategies",
@@ -184,7 +211,11 @@
       "id": "13",
       "name": "Federation Design",
       "timeHours": 2,
-      "prerequisites": ["01", "02", "03"],
+      "prerequisites": [
+        "01",
+        "02",
+        "03"
+      ],
       "topics": [
         "supergraph-topology",
         "subgraph-boundaries",
@@ -196,7 +227,9 @@
       "id": "14",
       "name": "Federation Entity Composition",
       "timeHours": 2.5,
-      "prerequisites": ["13"],
+      "prerequisites": [
+        "13"
+      ],
       "topics": [
         "key",
         "external",
@@ -210,7 +243,9 @@
       "id": "15",
       "name": "Federation Cross-Cutting",
       "timeHours": 2,
-      "prerequisites": ["14"],
+      "prerequisites": [
+        "14"
+      ],
       "topics": [
         "auth-propagation",
         "error-handling",
@@ -223,7 +258,10 @@
       "id": "16",
       "name": "REST vs GraphQL vs RPC: Data Fetching",
       "timeHours": 2,
-      "prerequisites": ["01", "02"],
+      "prerequisites": [
+        "01",
+        "02"
+      ],
       "topics": [
         "over-fetching",
         "under-fetching",
@@ -236,7 +274,9 @@
       "id": "17",
       "name": "REST vs GraphQL vs RPC: Error & Caching",
       "timeHours": 2,
-      "prerequisites": ["16"],
+      "prerequisites": [
+        "16"
+      ],
       "topics": [
         "http-status-codes",
         "graphql-errors",
@@ -248,7 +288,9 @@
       "id": "18",
       "name": "REST vs GraphQL vs RPC: Migration & TCO",
       "timeHours": 2,
-      "prerequisites": ["17"],
+      "prerequisites": [
+        "17"
+      ],
       "topics": [
         "rest-to-graphql-migration",
         "polyglot-apis",
@@ -261,7 +303,10 @@
       "id": "19",
       "name": "Observability",
       "timeHours": 2,
-      "prerequisites": ["02", "03"],
+      "prerequisites": [
+        "02",
+        "03"
+      ],
       "topics": [
         "tracing",
         "apollo-studio",
@@ -275,7 +320,10 @@
       "id": "20",
       "name": "Security",
       "timeHours": 2,
-      "prerequisites": ["07", "19"],
+      "prerequisites": [
+        "07",
+        "19"
+      ],
       "topics": [
         "depth-limiting",
         "authz-field-level",

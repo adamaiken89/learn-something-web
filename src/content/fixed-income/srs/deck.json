@@ -15,7 +15,10 @@
       "answer_text": "$60",
       "explanation": "Annual coupon = coupon rate \u00d7 face value = 0.06 \u00d7 $1,000 = $60",
       "difficulty": 1,
-      "tags": ["terminology", "calculation"],
+      "tags": [
+        "terminology",
+        "calculation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -30,7 +33,9 @@
       "answer_text": "",
       "explanation": "Premium bond: market price > face value. Yield < coupon rate.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -45,7 +50,10 @@
       "answer_text": "",
       "explanation": "Inverse relationship. New bonds pay higher coupons \u2192 old bonds less attractive \u2192 price falls to match yield.",
       "difficulty": 1,
-      "tags": ["pricing", "core"],
+      "tags": [
+        "pricing",
+        "core"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -60,7 +68,9 @@
       "answer_text": "",
       "explanation": "$50/$950 = 0.0526 = 5.26%. Current yield ignores maturity gain/loss.",
       "difficulty": 2,
-      "tags": ["calculation"],
+      "tags": [
+        "calculation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -75,7 +85,9 @@
       "answer_text": "",
       "explanation": "Discount bond: price < par. Buyer gets coupon + price appreciation to par \u2192 YTM > coupon rate.",
       "difficulty": 2,
-      "tags": ["pricing"],
+      "tags": [
+        "pricing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -90,7 +102,10 @@
       "answer_text": "",
       "explanation": "Market yields (4%) > coupon (3%) \u2192 bonds must sell below par to be competitive. Client holds discount bonds.",
       "difficulty": 2,
-      "tags": ["scenario", "pricing"],
+      "tags": [
+        "scenario",
+        "pricing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -105,7 +120,10 @@
       "answer_text": "",
       "explanation": "YTM = total return assuming held to maturity: coupons + price convergence to par. Current yield ignores price gain/loss.",
       "difficulty": 2,
-      "tags": ["terminology", "yield"],
+      "tags": [
+        "terminology",
+        "yield"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -120,7 +138,10 @@
       "answer_text": "",
       "explanation": "Premium bond price gradually declines to par as maturity approaches. Buyer loses premium over time, offset by higher coupon.",
       "difficulty": 3,
-      "tags": ["scenario", "pricing"],
+      "tags": [
+        "scenario",
+        "pricing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -135,7 +156,11 @@
       "answer_text": "",
       "explanation": "Longer maturity = more future cash flows discounted at new higher rate. Price impact greater for longer bonds.",
       "difficulty": 3,
-      "tags": ["scenario", "pricing", "duration-intro"],
+      "tags": [
+        "scenario",
+        "pricing",
+        "duration-intro"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -150,7 +175,10 @@
       "answer_text": "",
       "explanation": "Monthly bond fund value changes are overwhelmingly driven by interest rate moves (via inverse price relationship). Default is rare for IG.",
       "difficulty": 2,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -170,7 +198,10 @@
       "answer_text": "$3,960.47",
       "explanation": "PV = 5,000 / (1.06)^4 = 5,000 / 1.2625 = $3,960.47",
       "difficulty": 1,
-      "tags": ["calculation", "tvm"],
+      "tags": [
+        "calculation",
+        "tvm"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -190,7 +221,10 @@
       "answer_text": "Sum of present value of all future cash flows",
       "explanation": "Bond price = PV(coupons) + PV(face value). Bond is series of future cash flows discounted at market yield.",
       "difficulty": 1,
-      "tags": ["terminology", "pricing"],
+      "tags": [
+        "terminology",
+        "pricing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -210,7 +244,10 @@
       "answer_text": "10 periods, 3% periodic yield",
       "explanation": "Semi-annual: periods = 5 \u00d7 2 = 10. Periodic yield = 6%/2 = 3%. Periodic coupon = 8%/2 \u00d7 $1,000 = $40.",
       "difficulty": 1,
-      "tags": ["calculation", "semi-annual"],
+      "tags": [
+        "calculation",
+        "semi-annual"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -230,7 +267,10 @@
       "answer_text": "$1,027.57",
       "explanation": "Periodic coupon = $25, periods = 6, periodic yield = 2%. PV coupons = 25 \u00d7 [1-1.02^-6]/0.02 = 25 \u00d7 5.601 = $140.03. PV principal = 1000/1.02^6 = $887.54. Total = $1,027.57",
       "difficulty": 2,
-      "tags": ["calculation", "pricing"],
+      "tags": [
+        "calculation",
+        "pricing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -250,7 +290,10 @@
       "answer_text": "$992.50",
       "explanation": "Dirty price = clean + accrued = $980 + $12.50 = $992.50. Buyer pays dirty price.",
       "difficulty": 2,
-      "tags": ["terminology", "settlement"],
+      "tags": [
+        "terminology",
+        "settlement"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -270,7 +313,10 @@
       "answer_text": "Coupons reinvested at same YTM",
       "explanation": "YTM assumes all coupons reinvested at same YTM rate. If reinvestment rates differ, realized return differs from YTM.",
       "difficulty": 2,
-      "tags": ["terminology", "ytm"],
+      "tags": [
+        "terminology",
+        "ytm"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -290,7 +336,10 @@
       "answer_text": "$1,022.39",
       "explanation": "Clean = $1,012.50. Accrued = (4%/2) \u00d7 (90/182) \u00d7 $1,000 = 2% \u00d7 0.495 \u00d7 $1,000 = $9.89. Dirty = $1,012.50 + $9.89 = $1,022.39",
       "difficulty": 2,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -310,7 +359,10 @@
       "answer_text": "Spot rate applies a unique rate per maturity, YTM applies one rate to all cash flows",
       "explanation": "Spot rates are unique zero-coupon rates per maturity. YTM is single flat rate applied to all cash flows of a bond.",
       "difficulty": 3,
-      "tags": ["terminology", "spot-rates"],
+      "tags": [
+        "terminology",
+        "spot-rates"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -330,7 +382,10 @@
       "answer_text": "6.47%",
       "explanation": "Approx YTM = [60 + (1000-980)/4] / [(1000+980)/2] = [60+5]/990 = 65/990 = 6.57%. Closest: 6.47% using more precise calc.",
       "difficulty": 3,
-      "tags": ["calculation", "ytm"],
+      "tags": [
+        "calculation",
+        "ytm"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -350,7 +405,11 @@
       "answer_text": "Bond held to maturity, reinvestment rates fall sharply",
       "explanation": "YTM assumes reinvestment at same rate. If rates fall, reinvested coupons earn less \u2192 realized return < YTM. This reinvestment risk is greatest when coupons are large and rates volatile.",
       "difficulty": 3,
-      "tags": ["scenario", "ytm", "risk"],
+      "tags": [
+        "scenario",
+        "ytm",
+        "risk"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -370,7 +429,10 @@
       "answer_text": "$982,500",
       "explanation": "Price = 1,000,000 \u00d7 (1 - 0.035 \u00d7 180/360) = 1,000,000 \u00d7 0.9825 = $982,500",
       "difficulty": 1,
-      "tags": ["calculation", "treasuries"],
+      "tags": [
+        "calculation",
+        "treasuries"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -390,7 +452,10 @@
       "answer_text": "T-Note",
       "explanation": "T-Notes: 2-10yr, semi-annual coupon. T-Bills \u22641yr zero. T-Bonds 20-30yr. STRIPS are zero-coupon.",
       "difficulty": 1,
-      "tags": ["terminology", "treasuries"],
+      "tags": [
+        "terminology",
+        "treasuries"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -410,7 +475,10 @@
       "answer_text": "lower than",
       "explanation": "On-the-run most liquid \u2192 investors accept lower yield (higher price). Off-the-run less liquid \u2192 higher yield compensation.",
       "difficulty": 2,
-      "tags": ["terminology", "liquidity"],
+      "tags": [
+        "terminology",
+        "liquidity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -430,7 +498,10 @@
       "answer_text": "21",
       "explanation": "20 semi-annual coupons + 1 principal repayment = 21 separate zero-coupon securities.",
       "difficulty": 2,
-      "tags": ["terminology", "strips"],
+      "tags": [
+        "terminology",
+        "strips"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -450,7 +521,10 @@
       "answer_text": "Known future value with no reinvestment risk",
       "explanation": "STRIPS = zero-coupon \u2192 known maturity value. No coupon reinvestment risk. Price volatile (long duration).",
       "difficulty": 2,
-      "tags": ["scenario", "strips"],
+      "tags": [
+        "scenario",
+        "strips"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -470,7 +544,10 @@
       "answer_text": "Credit risk premium (no explicit government guarantee)",
       "explanation": "Agencies have implicit but not explicit government backing \u2192 credit premium over Treasuries. Also liquidity premium.",
       "difficulty": 2,
-      "tags": ["terminology", "agencies"],
+      "tags": [
+        "terminology",
+        "agencies"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -490,7 +567,10 @@
       "answer_text": "Corporate bonds priced as spread over Treasury benchmark",
       "explanation": "Corporate bond yield = Treasury benchmark + credit spread. Treasury move directly impacts corporate yields even if spread unchanged.",
       "difficulty": 2,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -510,7 +590,10 @@
       "answer_text": "No, total return = coupon + inflation adjustment. Nominal return includes both",
       "explanation": "TIPS total return = real coupon + inflation adjustment to principal. The 2% CPI adjustment is part of return, not total return.",
       "difficulty": 3,
-      "tags": ["scenario", "tips"],
+      "tags": [
+        "scenario",
+        "tips"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -530,7 +613,10 @@
       "answer_text": "Credit default risk",
       "explanation": "Treasuries considered free of credit/default risk (full faith of US govt). Interest rate, reinvestment, and inflation risks remain.",
       "difficulty": 1,
-      "tags": ["terminology", "risk"],
+      "tags": [
+        "terminology",
+        "risk"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -550,7 +636,10 @@
       "answer_text": "4.08%",
       "explanation": "BEY = (1,000,000-980,000)/980,000 \u00d7 365/180 = 20,000/980,000 \u00d7 2.028 = 2.04% \u00d7 2.028 = 4.08%",
       "difficulty": 3,
-      "tags": ["calculation", "treasuries"],
+      "tags": [
+        "calculation",
+        "treasuries"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -570,7 +659,10 @@
       "answer_text": "BBB-",
       "explanation": "Baa3 (Moody's) = BBB- (S&P). Both lowest IG tier.",
       "difficulty": 1,
-      "tags": ["terminology", "ratings"],
+      "tags": [
+        "terminology",
+        "ratings"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -590,7 +682,10 @@
       "answer_text": "BBB-",
       "explanation": "BBB- = lowest IG. BB+ and below = high yield.",
       "difficulty": 1,
-      "tags": ["terminology", "ratings"],
+      "tags": [
+        "terminology",
+        "ratings"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -610,7 +705,10 @@
       "answer_text": "Negative pledge covenant",
       "explanation": "Negative pledge: issuer cannot pledge assets as collateral for new debt without equally securing existing bondholders.",
       "difficulty": 2,
-      "tags": ["terminology", "covenants"],
+      "tags": [
+        "terminology",
+        "covenants"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -630,7 +728,10 @@
       "answer_text": "30-50%",
       "explanation": "Senior unsecured typically recovers 30-50% of face. Senior secured higher (collateral), subordinated lower.",
       "difficulty": 2,
-      "tags": ["terminology", "recovery"],
+      "tags": [
+        "terminology",
+        "recovery"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -650,7 +751,10 @@
       "answer_text": "Recession fears",
       "explanation": "Recession fears \u2192 risk aversion \u2192 investors demand higher premium for credit risk \u2192 spreads widen.",
       "difficulty": 2,
-      "tags": ["scenario", "spreads"],
+      "tags": [
+        "scenario",
+        "spreads"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -670,7 +774,10 @@
       "answer_text": "2.3%",
       "explanation": "6.5% - 4.2% = 2.3% = 230bp. Spread reflects credit + liquidity premium.",
       "difficulty": 1,
-      "tags": ["calculation", "spreads"],
+      "tags": [
+        "calculation",
+        "spreads"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -690,7 +797,10 @@
       "answer_text": "Credit spreads widened due to market stress",
       "explanation": "Spread widening = higher yield = lower price, even without defaults. Common in market stress.",
       "difficulty": 2,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -710,7 +820,10 @@
       "answer_text": "Must pay PV of remaining cash flows if called early",
       "explanation": "Make-whole: issuer pays PV of remaining coupons + principal at Treasury rate + spread. Expensive for issuer.",
       "difficulty": 2,
-      "tags": ["terminology", "corporate"],
+      "tags": [
+        "terminology",
+        "corporate"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -730,7 +843,10 @@
       "answer_text": "Price likely falls (many IG mandates forced to sell)",
       "explanation": "Fallen angel: forced selling by IG-only mandates \u2192 price drops. Often overshoots \u2192 opportunity for HY buyers.",
       "difficulty": 3,
-      "tags": ["scenario", "ratings"],
+      "tags": [
+        "scenario",
+        "ratings"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -750,7 +866,10 @@
       "answer_text": "Senior secured notes",
       "explanation": "Senior secured = first claim on collateral assets. Highest recovery. Subordinated = last among bonds.",
       "difficulty": 2,
-      "tags": ["terminology", "capital-structure"],
+      "tags": [
+        "terminology",
+        "capital-structure"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -770,7 +889,10 @@
       "answer_text": "Issuer's full taxing power and credit",
       "explanation": "GO bonds = full faith & credit, backed by issuer's taxing authority. Revenue bonds backed by specific project cash flows.",
       "difficulty": 1,
-      "tags": ["terminology", "muni"],
+      "tags": [
+        "terminology",
+        "muni"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -790,7 +912,10 @@
       "answer_text": "5.43%",
       "explanation": "TEY = 3.8% / (1 - 0.30) = 3.8% / 0.70 = 5.43%",
       "difficulty": 2,
-      "tags": ["calculation", "tax"],
+      "tags": [
+        "calculation",
+        "tax"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -810,7 +935,10 @@
       "answer_text": "Munis less liquid than corporates",
       "explanation": "Muni market = many small/single-state issuers, fewer trades, less transparency. Less liquid than corporates.",
       "difficulty": 2,
-      "tags": ["terminology", "market"],
+      "tags": [
+        "terminology",
+        "market"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -830,7 +958,10 @@
       "answer_text": "Alternative Minimum Tax",
       "explanation": "Private activity bonds (airports, housing, student loans) are AMT-preferenced. Interest taxable under AMT.",
       "difficulty": 2,
-      "tags": ["terminology", "tax"],
+      "tags": [
+        "terminology",
+        "tax"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -850,7 +981,10 @@
       "answer_text": "Guarantees timely payment of principal and interest",
       "explanation": "Insurance wraps bond with insurer's guarantee. Bond rating = insurer rating. But insurer can be downgraded (post-2008).",
       "difficulty": 2,
-      "tags": ["terminology", "insurance"],
+      "tags": [
+        "terminology",
+        "insurance"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -870,7 +1004,10 @@
       "answer_text": "5.83%",
       "explanation": "Muni exempt from federal + state (in-state). Combined rate = 1 - (1-0.35)(1-0.05) = 1 - 0.6175 = 38.25%. TEY = 3.5% / 0.6175 = 5.67%. Closest: 5.83% if state fully deductible on federal.",
       "difficulty": 3,
-      "tags": ["calculation", "private-bank"],
+      "tags": [
+        "calculation",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -890,7 +1027,10 @@
       "answer_text": "Revenue bonds (healthcare, housing)",
       "explanation": "Revenue bonds (especially healthcare, housing, industrial development) have higher default rates than GO bonds.",
       "difficulty": 2,
-      "tags": ["terminology", "credit"],
+      "tags": [
+        "terminology",
+        "credit"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -910,7 +1050,10 @@
       "answer_text": "Taxable munis with federal subsidy to issuer",
       "explanation": "BABs (2009-10): taxable munis. Federal govt paid 35% of coupon to issuer. Attracted pension/401k demand.",
       "difficulty": 2,
-      "tags": ["terminology", "history"],
+      "tags": [
+        "terminology",
+        "history"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -930,7 +1073,10 @@
       "answer_text": "Corporate (after-tax = 4.5% \u00d7 0.76 = 3.42% > 3.2%)",
       "explanation": "Corporate after-tax = 4.5% \u00d7 (1-0.24) = 3.42%. Muni = 3.2%. Corporate better at this bracket. Muni advantage grows with bracket.",
       "difficulty": 3,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -950,7 +1096,10 @@
       "answer_text": "Tax base, economic conditions, debt burden, budget management",
       "explanation": "GO analysis: economy, tax base diversity, debt metrics, budgetary discipline, pension obligations. Revenue analysis: project cash flows.",
       "difficulty": 2,
-      "tags": ["terminology", "credit"],
+      "tags": [
+        "terminology",
+        "credit"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -970,7 +1119,10 @@
       "answer_text": "Mortgage pools guaranteed by Fannie/Freddie/Ginnie",
       "explanation": "Agency MBS = mortgages securitized by Ginnie Mae (explicit govt guarantee) or Fannie/Freddie (implicit).",
       "difficulty": 1,
-      "tags": ["terminology", "mbs"],
+      "tags": [
+        "terminology",
+        "mbs"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -990,7 +1142,10 @@
       "answer_text": "11.4%",
       "explanation": "CPR = 1 - (1-0.01)^12 = 1 - 0.99^12 = 1 - 0.8864 = 11.36%. ~11.4%",
       "difficulty": 2,
-      "tags": ["calculation", "prepayment"],
+      "tags": [
+        "calculation",
+        "prepayment"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1010,7 +1165,10 @@
       "answer_text": "Prepayment increases significantly",
       "explanation": "Rate drop \u2192 refinancing wave \u2192 prepayment spikes. More borrowers refinance to lower rate.",
       "difficulty": 1,
-      "tags": ["scenario", "prepayment"],
+      "tags": [
+        "scenario",
+        "prepayment"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1030,7 +1188,10 @@
       "answer_text": "Sequential A",
       "explanation": "Sequential A receives all principal until fully paid, then B, then C, then Z. A has shortest average life.",
       "difficulty": 2,
-      "tags": ["terminology", "cmo"],
+      "tags": [
+        "terminology",
+        "cmo"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1050,7 +1211,10 @@
       "answer_text": "Fast prepayments",
       "explanation": "Prepayment reduces outstanding principal \u2192 less interest paid to IO. Fast prepayment kills IO cash flows.",
       "difficulty": 2,
-      "tags": ["scenario", "cmo"],
+      "tags": [
+        "scenario",
+        "cmo"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1070,7 +1234,10 @@
       "answer_text": "Subordinate (first loss) tranche",
       "explanation": "Subordinate tranche absorbs first losses. This protects senior tranche from default losses up to subordination level.",
       "difficulty": 2,
-      "tags": ["terminology", "abs"],
+      "tags": [
+        "terminology",
+        "abs"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1090,7 +1257,10 @@
       "answer_text": "Prepayment slows as rate-sensitive borrowers have already refinanced",
       "explanation": "Burnout: after refinancing wave, remaining borrowers are less rate-sensitive \u2192 prepayment slows even if rates stay low.",
       "difficulty": 3,
-      "tags": ["terminology", "prepayment"],
+      "tags": [
+        "terminology",
+        "prepayment"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1110,7 +1280,10 @@
       "answer_text": "Prepayments increased (refinancing wave)",
       "explanation": "Prepayments return principal faster \u2192 shorter average life \u2192 shorter duration. Contraction risk for MBS investors.",
       "difficulty": 2,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1130,7 +1303,10 @@
       "answer_text": "Student loan ABS",
       "explanation": "Student loans: long amortization (10-30yr), low prepayment \u2192 long WAL. Credit card: short revolving period. Auto: 3-7yr.",
       "difficulty": 3,
-      "tags": ["terminology", "abs"],
+      "tags": [
+        "terminology",
+        "abs"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1150,7 +1326,10 @@
       "answer_text": "Prepayment shortens bond life when rates fall",
       "explanation": "Contraction risk: rates fall \u2192 prepayments rise \u2192 bond pays off early \u2192 reinvest at lower rates. Extension risk is opposite.",
       "difficulty": 2,
-      "tags": ["terminology", "risk"],
+      "tags": [
+        "terminology",
+        "risk"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1170,7 +1349,10 @@
       "answer_text": "Receives cash and delivers collateral",
       "explanation": "Repo borrower sells security today (delivers collateral), receives cash, repurchases later at higher price.",
       "difficulty": 1,
-      "tags": ["terminology", "repo"],
+      "tags": [
+        "terminology",
+        "repo"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1190,7 +1372,10 @@
       "answer_text": "$47.5M",
       "explanation": "Haircut = (collateral - cash) / collateral. Cash = 50M \u00d7 (1-0.05) = $47.5M.",
       "difficulty": 1,
-      "tags": ["calculation", "repo"],
+      "tags": [
+        "calculation",
+        "repo"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1210,7 +1395,10 @@
       "answer_text": "Specific security in high demand (short sellers)",
       "explanation": "Special rate: short-sellers need specific bond \u2192 lend cash at below-GC rate to borrow that bond.",
       "difficulty": 2,
-      "tags": ["terminology", "repo"],
+      "tags": [
+        "terminology",
+        "repo"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1230,7 +1418,10 @@
       "answer_text": "High yield corporate bonds",
       "explanation": "HY corporates: higher price volatility, lower liquidity \u2192 higher haircut (10-20%). Treasuries: lowest (0.5-2%).",
       "difficulty": 2,
-      "tags": ["terminology", "risk"],
+      "tags": [
+        "terminology",
+        "risk"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1250,7 +1441,10 @@
       "answer_text": "Third-party agent managing collateral and settlement",
       "explanation": "Tri-party: bank (BNY/JPM) handles collateral valuation, margin, settlement. Reduces operational friction.",
       "difficulty": 2,
-      "tags": ["terminology", "mechanics"],
+      "tags": [
+        "terminology",
+        "mechanics"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1270,7 +1464,10 @@
       "answer_text": "$20M",
       "explanation": "Borrower equity = collateral \u00d7 haircut = $200M \u00d7 10% = $20M. Borrows $180M, puts up $20M.",
       "difficulty": 2,
-      "tags": ["calculation", "leverage"],
+      "tags": [
+        "calculation",
+        "leverage"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1290,7 +1487,10 @@
       "answer_text": "Margin call: borrower must post additional collateral or cash",
       "explanation": "Repo marked to market daily. Collateral decline \u2192 margin call. Borrower adds cash/securities or faces default.",
       "difficulty": 2,
-      "tags": ["scenario", "mechanics"],
+      "tags": [
+        "scenario",
+        "mechanics"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1310,7 +1510,10 @@
       "answer_text": "20%",
       "explanation": "Haircut = (100-80)/100 = 20%. Fund puts up $20M equity.",
       "difficulty": 2,
-      "tags": ["calculation", "leverage"],
+      "tags": [
+        "calculation",
+        "leverage"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1330,7 +1533,10 @@
       "answer_text": "GC repo rate spiked due to quarter-end reserve shortage",
       "explanation": "Quarter-end: bank balance sheet constraints \u2192 repo rates spike (e.g., 2019 repo spike). GC rate directly impacts financing cost.",
       "difficulty": 3,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1350,7 +1556,10 @@
       "answer_text": "SOFR is based on actual repo transactions (not estimated)",
       "explanation": "SOFR = Secured Overnight Financing Rate. Based on actual Treasury repo transactions. LIBOR was estimated and manipulation-prone.",
       "difficulty": 2,
-      "tags": ["terminology", "benchmarks"],
+      "tags": [
+        "terminology",
+        "benchmarks"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1370,7 +1579,10 @@
       "answer_text": "Short-term yields > long-term yields",
       "explanation": "Inverted: short rates > long rates. Historically precedes recession.",
       "difficulty": 1,
-      "tags": ["terminology", "yield-curve"],
+      "tags": [
+        "terminology",
+        "yield-curve"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1390,7 +1602,10 @@
       "answer_text": "Average of expected future short rates over 10 years",
       "explanation": "Long-term yield = average of expected future short-term rates over same period.",
       "difficulty": 2,
-      "tags": ["terminology", "theory"],
+      "tags": [
+        "terminology",
+        "theory"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1410,7 +1625,10 @@
       "answer_text": "Investors require term premium for longer bonds",
       "explanation": "Investors prefer shorter bonds (no price risk). Must pay premium to hold longer bonds \u2192 upward slope.",
       "difficulty": 2,
-      "tags": ["terminology", "theory"],
+      "tags": [
+        "terminology",
+        "theory"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1430,7 +1648,10 @@
       "answer_text": "4.01%",
       "explanation": "(1.03)^2 / (1.02) - 1 = 1.0609/1.02 - 1 = 1.0401 - 1 = 4.01%",
       "difficulty": 2,
-      "tags": ["calculation", "forward-rates"],
+      "tags": [
+        "calculation",
+        "forward-rates"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1450,7 +1671,10 @@
       "answer_text": "Long rates rise relative to short rates",
       "explanation": "Steepening: gap between long and short yields widens. Long up more / short down more.",
       "difficulty": 2,
-      "tags": ["terminology", "yield-curve"],
+      "tags": [
+        "terminology",
+        "yield-curve"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1470,7 +1694,10 @@
       "answer_text": "Transition or uncertainty period",
       "explanation": "Flat curve = markets uncertain about direction. Often between normal and inversion. Transition phase.",
       "difficulty": 2,
-      "tags": ["scenario", "yield-curve"],
+      "tags": [
+        "scenario",
+        "yield-curve"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1490,7 +1717,10 @@
       "answer_text": "Recession warning \u2014 yield curve inverted",
       "explanation": "Inversion (2yr > 10yr) = historically reliable recession indicator. Client should consider defensive positioning.",
       "difficulty": 2,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1510,7 +1740,10 @@
       "answer_text": "Supply/demand within each maturity segment independently",
       "explanation": "Different investor types operate in different maturities. Supply/demand within each segment determines rates there.",
       "difficulty": 2,
-      "tags": ["terminology", "theory"],
+      "tags": [
+        "terminology",
+        "theory"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1530,7 +1763,10 @@
       "answer_text": "Swap rate reflects AA bank credit, Treasury rate reflects risk-free",
       "explanation": "Swap spread = swap rate - Treasury rate. Positive because swap includes bank credit risk. Treasury = risk-free.",
       "difficulty": 3,
-      "tags": ["terminology", "swaps"],
+      "tags": [
+        "terminology",
+        "swaps"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1550,7 +1786,10 @@
       "answer_text": "Liquidity preference theory",
       "explanation": "Liquidity premium: investor requires extra yield (term premium) to hold longer bond vs rolling short-term investments.",
       "difficulty": 2,
-      "tags": ["scenario", "theory"],
+      "tags": [
+        "scenario",
+        "theory"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1570,7 +1809,10 @@
       "answer_text": "Its maturity",
       "explanation": "Zero-coupon: single cash flow at maturity. Weighted avg time = maturity.",
       "difficulty": 1,
-      "tags": ["terminology", "duration"],
+      "tags": [
+        "terminology",
+        "duration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1590,7 +1832,10 @@
       "answer_text": "-1.63%",
       "explanation": "\u0394P \u2248 -Modified D \u00d7 \u0394yield = -6.5 \u00d7 0.0025 = -0.01625 = -1.63%",
       "difficulty": 1,
-      "tags": ["calculation", "duration"],
+      "tags": [
+        "calculation",
+        "duration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1610,7 +1855,10 @@
       "answer_text": "Bond B",
       "explanation": "Lower coupon \u2192 more weight on distant principal \u2192 higher duration. Bond B has higher duration.",
       "difficulty": 2,
-      "tags": ["scenario", "duration"],
+      "tags": [
+        "scenario",
+        "duration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1630,7 +1878,10 @@
       "answer_text": "$2,250",
       "explanation": "$450 per bp \u00d7 5bp = $2,250",
       "difficulty": 2,
-      "tags": ["calculation", "pvbp"],
+      "tags": [
+        "calculation",
+        "pvbp"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1650,7 +1901,10 @@
       "answer_text": "Analyzing sensitivity to specific maturity points on curve",
       "explanation": "Key-rate D measures sensitivity to 1bp change at specific maturity (e.g., 2yr, 10yr). Useful for non-parallel shifts.",
       "difficulty": 2,
-      "tags": ["terminology", "key-rate"],
+      "tags": [
+        "terminology",
+        "key-rate"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1670,7 +1924,10 @@
       "answer_text": "9.95",
       "explanation": "Portfolio D = 0.5 \u00d7 1.9 + 0.5 \u00d7 18 = 0.95 + 9 = 9.95",
       "difficulty": 2,
-      "tags": ["calculation", "portfolio"],
+      "tags": [
+        "calculation",
+        "portfolio"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1690,7 +1947,10 @@
       "answer_text": "-$210,000",
       "explanation": "\u0394P \u2248 -D \u00d7 \u0394y \u00d7 P = -7.0 \u00d7 0.003 \u00d7 $10M = -$210,000",
       "difficulty": 2,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1710,7 +1970,10 @@
       "answer_text": "Periods per year",
       "explanation": "k = payment periods per year (2 for semi-annual). Adjusts Macaulay D to periodic yield.",
       "difficulty": 2,
-      "tags": ["terminology", "calculation"],
+      "tags": [
+        "terminology",
+        "calculation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1730,7 +1993,10 @@
       "answer_text": "Parallel",
       "explanation": "Duration is linear approximation for parallel yield shifts. For non-parallel, key-rate duration needed.",
       "difficulty": 2,
-      "tags": ["terminology", "limitation"],
+      "tags": [
+        "terminology",
+        "limitation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1750,7 +2016,10 @@
       "answer_text": "Falling interest rates",
       "explanation": "High duration \u2192 greater sensitivity to rate moves. Rates fall \u2192 price rises more for high-duration bond.",
       "difficulty": 1,
-      "tags": ["scenario", "duration"],
+      "tags": [
+        "scenario",
+        "duration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1770,7 +2039,10 @@
       "answer_text": "A squared term (\u0394y)^2",
       "explanation": "Convexity adjustment = 0.5 \u00d7 C \u00d7 (\u0394y)^2. Squared term corrects duration's linear approximation.",
       "difficulty": 1,
-      "tags": ["terminology", "convexity"],
+      "tags": [
+        "terminology",
+        "convexity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1790,7 +2062,10 @@
       "answer_text": "Positive",
       "explanation": "Straight bonds: positive convexity. Price-yield curve curved upward. Convexity benefits holder.",
       "difficulty": 1,
-      "tags": ["terminology", "convexity"],
+      "tags": [
+        "terminology",
+        "convexity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1810,7 +2085,10 @@
       "answer_text": "-14.0% vs -13.2%",
       "explanation": "Duration: -7 \u00d7 0.02 = -14%. Convexity: 0.5 \u00d7 40 \u00d7 0.0004 = 0.8%. Total: -13.2%. Convexity reduces loss.",
       "difficulty": 2,
-      "tags": ["calculation", "convexity"],
+      "tags": [
+        "calculation",
+        "convexity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1830,7 +2108,10 @@
       "answer_text": "Callable corporate bond",
       "explanation": "Callable bond: price capped near call price \u2192 negative convexity. Rates fall \u2192 price appreciation limited.",
       "difficulty": 2,
-      "tags": ["terminology", "convexity"],
+      "tags": [
+        "terminology",
+        "convexity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1850,7 +2131,10 @@
       "answer_text": "Higher convexity",
       "explanation": "Barbell (short + long) has higher convexity than bullet (intermediate) at same duration. You pay for convexity via lower yield.",
       "difficulty": 2,
-      "tags": ["terminology", "barbell-bullet"],
+      "tags": [
+        "terminology",
+        "barbell-bullet"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1870,7 +2154,10 @@
       "answer_text": "Prepayment risk (borrowers refinance when rates fall)",
       "explanation": "Rates fall \u2192 prepayments rise \u2192 principal returned early \u2192 duration shortens \u2192 price gain limited. Negative convexity.",
       "difficulty": 2,
-      "tags": ["scenario", "mbs"],
+      "tags": [
+        "scenario",
+        "mbs"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1890,7 +2177,10 @@
       "answer_text": "Larger",
       "explanation": "Convexity term uses (\u0394y)^2. Large \u0394y \u2192 squared term grows faster. More important for big moves.",
       "difficulty": 2,
-      "tags": ["terminology", "convexity"],
+      "tags": [
+        "terminology",
+        "convexity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1910,7 +2200,10 @@
       "answer_text": "+7.84%",
       "explanation": "Duration: -5 \u00d7 (-0.015) = +7.5%. Convexity: 0.5 \u00d7 30 \u00d7 0.000225 = 0.34%. Total: +7.84%",
       "difficulty": 3,
-      "tags": ["calculation", "convexity"],
+      "tags": [
+        "calculation",
+        "convexity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1930,7 +2223,10 @@
       "answer_text": "Negative convexity from callable bonds limits upside",
       "explanation": "Callable bonds: negative convexity. Rates fall \u2192 price capped at call price \u2192 gains less than non-callable bonds.",
       "difficulty": 2,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1950,7 +2246,10 @@
       "answer_text": "10bp rate move",
       "explanation": "Small rate moves (10bp): duration approximation accurate enough. Convexity matters for large moves (>50-100bp).",
       "difficulty": 3,
-      "tags": ["scenario", "convexity"],
+      "tags": [
+        "scenario",
+        "convexity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1970,7 +2269,10 @@
       "answer_text": "High yield",
       "explanation": "IG: Debt/EBITDA < 2.5-3x. HY: 3-6x. 5.5x falls in HY range.",
       "difficulty": 1,
-      "tags": ["terminology", "ratios"],
+      "tags": [
+        "terminology",
+        "ratios"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1990,7 +2292,10 @@
       "answer_text": "8x",
       "explanation": "IG interest coverage > 8x typically. Below 3x is distressed.",
       "difficulty": 2,
-      "tags": ["terminology", "ratios"],
+      "tags": [
+        "terminology",
+        "ratios"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2010,7 +2315,10 @@
       "answer_text": "Downgraded from IG to HY",
       "explanation": "Fallen angel: IG to HY downgrade. Triggers forced selling by IG-only mandates.",
       "difficulty": 1,
-      "tags": ["terminology", "credit"],
+      "tags": [
+        "terminology",
+        "credit"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2030,7 +2338,10 @@
       "answer_text": "Default on one obligation is default on all",
       "explanation": "Cross-default: default on any debt instrument triggers default on all under same indenture.",
       "difficulty": 2,
-      "tags": ["terminology", "covenants"],
+      "tags": [
+        "terminology",
+        "covenants"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2050,7 +2361,10 @@
       "answer_text": "5.0x",
       "explanation": "$8B / $1.6B = 5.0x. High leverage \u2014 likely HY.",
       "difficulty": 1,
-      "tags": ["calculation", "ratios"],
+      "tags": [
+        "calculation",
+        "ratios"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2070,7 +2384,10 @@
       "answer_text": "8x",
       "explanation": "$1.2B / $150M = 8.0x. Borderline IG coverage.",
       "difficulty": 1,
-      "tags": ["calculation", "ratios"],
+      "tags": [
+        "calculation",
+        "ratios"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2090,7 +2407,10 @@
       "answer_text": "HY to IG upgrade",
       "explanation": "Rising star: upgraded from HY to IG. New buyer base enters \u2192 price rally.",
       "difficulty": 2,
-      "tags": ["terminology", "credit"],
+      "tags": [
+        "terminology",
+        "credit"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2110,7 +2430,10 @@
       "answer_text": "Senior secured bond",
       "explanation": "Senior secured: highest priority. Collateral-backed. Recovery 50-80%. Subordinated: 10-30%.",
       "difficulty": 1,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2130,7 +2453,10 @@
       "answer_text": "Technical default (bondholders accept worse terms)",
       "explanation": "Distressed exchange: bondholders swap bonds at less-favorable terms. Credit event \u2014 often treated as default.",
       "difficulty": 2,
-      "tags": ["terminology", "credit-events"],
+      "tags": [
+        "terminology",
+        "credit-events"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2150,7 +2476,10 @@
       "answer_text": "Utilities",
       "explanation": "Utilities: stable cash flows, regulated returns \u2192 can support higher leverage (3-5x). Tech: low debt typically.",
       "difficulty": 3,
-      "tags": ["scenario", "sectors"],
+      "tags": [
+        "scenario",
+        "sectors"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2170,7 +2499,10 @@
       "answer_text": "Makes periodic payments to seller",
       "explanation": "Protection buyer pays periodic premium (CDS spread) to seller. In return, seller compensates if credit event occurs.",
       "difficulty": 1,
-      "tags": ["terminology", "cds"],
+      "tags": [
+        "terminology",
+        "cds"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2190,7 +2522,10 @@
       "answer_text": "100bp",
       "explanation": "IG standard coupon = 100bp. HY = 500bp. Upfront payment adjusts for difference vs market spread.",
       "difficulty": 1,
-      "tags": ["terminology", "cds"],
+      "tags": [
+        "terminology",
+        "cds"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2210,7 +2545,10 @@
       "answer_text": "Bankruptcy",
       "explanation": "Bankruptcy is corporate-specific. Repudiation/moratorium is sovereign-specific. Failure to pay and restructuring apply to both.",
       "difficulty": 2,
-      "tags": ["terminology", "credit-events"],
+      "tags": [
+        "terminology",
+        "credit-events"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2230,7 +2568,10 @@
       "answer_text": "210bp",
       "explanation": "Spread \u2248 (1-0.30) \u00d7 3% = 0.70 \u00d7 3% = 2.1% = 210bp",
       "difficulty": 2,
-      "tags": ["calculation", "cds"],
+      "tags": [
+        "calculation",
+        "cds"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2250,7 +2591,10 @@
       "answer_text": "CDS spread < bond spread by 40bp",
       "explanation": "Basis = CDS - bond spread. Negative: CDS cheaper than cash bond. Buy bond, buy CDS \u2192 arb profit.",
       "difficulty": 2,
-      "tags": ["terminology", "basis"],
+      "tags": [
+        "terminology",
+        "basis"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2270,7 +2614,10 @@
       "answer_text": "125",
       "explanation": "CDX.NA.IG = 125 IG names. CDX.NA.HY = 100 HY names. iTraxx Europe = 125 names.",
       "difficulty": 2,
-      "tags": ["terminology", "indices"],
+      "tags": [
+        "terminology",
+        "indices"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2290,7 +2637,10 @@
       "answer_text": "Protection seller pays protection buyer (par - recovery)",
       "explanation": "Credit event \u2192 auction determines recovery price. Seller pays buyer (par - recovery) \u00d7 notional.",
       "difficulty": 2,
-      "tags": ["scenario", "cds"],
+      "tags": [
+        "scenario",
+        "cds"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2310,7 +2660,10 @@
       "answer_text": "Buy bond, buy CDS",
       "explanation": "Negative basis = CDS cheap vs cash. Buy bond (earn spread), buy CDS (pay cheap premium). Net positive carry + hedged.",
       "difficulty": 3,
-      "tags": ["scenario", "basis"],
+      "tags": [
+        "scenario",
+        "basis"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2330,7 +2683,10 @@
       "answer_text": "CDS",
       "explanation": "",
       "difficulty": 2,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2350,7 +2706,10 @@
       "answer_text": "Every 6 months",
       "explanation": "CDX and iTraxx roll every 6 months (March/September). New series issued with updated constituent list.",
       "difficulty": 2,
-      "tags": ["terminology", "indices"],
+      "tags": [
+        "terminology",
+        "indices"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2370,7 +2729,10 @@
       "answer_text": "Over-the-counter (dealer network)",
       "explanation": "Bonds trade OTC. Dealers quote prices to customers. No centralized exchange like equities.",
       "difficulty": 1,
-      "tags": ["terminology", "market"],
+      "tags": [
+        "terminology",
+        "market"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2390,7 +2752,10 @@
       "answer_text": "0.5-1bp",
       "explanation": "On-the-run Treasuries: most liquid instrument globally. 0.5-1bp typical.",
       "difficulty": 1,
-      "tags": ["terminology", "liquidity"],
+      "tags": [
+        "terminology",
+        "liquidity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2410,7 +2775,10 @@
       "answer_text": "Post-trade transparency for corporate bonds",
       "explanation": "TRACE (FINRA): all corporate bond trades reported publicly. Price, volume, yield.",
       "difficulty": 1,
-      "tags": ["terminology", "transparency"],
+      "tags": [
+        "terminology",
+        "transparency"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2430,7 +2798,10 @@
       "answer_text": "25-100bp",
       "explanation": "HY bonds: less liquid, higher credit risk \u2192 wider spreads. Typically 25-100bp depending on rating and size.",
       "difficulty": 2,
-      "tags": ["terminology", "liquidity"],
+      "tags": [
+        "terminology",
+        "liquidity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2450,7 +2821,10 @@
       "answer_text": "Deteriorated sharply (spreads blew out)",
       "explanation": "COVID stress: liquidity evaporated. IG spreads jumped from 10bp to 100bp+. Fed intervention restored function.",
       "difficulty": 2,
-      "tags": ["scenario", "liquidity"],
+      "tags": [
+        "scenario",
+        "liquidity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2470,7 +2844,10 @@
       "answer_text": "Trading entire bond portfolio in single block",
       "explanation": "Portfolio trading: list of bonds traded as single risk transfer. Growing trend, especially for IG.",
       "difficulty": 2,
-      "tags": ["terminology", "trading"],
+      "tags": [
+        "terminology",
+        "trading"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2490,7 +2867,10 @@
       "answer_text": "Illiquid \u2014 wide spreads, hard to find natural seller",
       "explanation": "Small muni issues: infrequent trading, limited dealer inventory \u2192 wide spreads, difficult execution for size.",
       "difficulty": 2,
-      "tags": ["scenario", "private-bank"],
+      "tags": [
+        "scenario",
+        "private-bank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2510,7 +2890,10 @@
       "answer_text": "Any market participant can trade with any other",
       "explanation": "All-to-all: platforms allow investors to trade directly with each other, not just through dealers.",
       "difficulty": 2,
-      "tags": ["terminology", "electronic"],
+      "tags": [
+        "terminology",
+        "electronic"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2530,7 +2913,10 @@
       "answer_text": "Liquidity (trade frequency, issue size)",
       "explanation": "Liquidity dominates: frequent trading + large issue size \u2192 tight spreads. Illiquid bonds have wide spreads.",
       "difficulty": 2,
-      "tags": ["terminology", "liquidity"],
+      "tags": [
+        "terminology",
+        "liquidity"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2550,7 +2936,10 @@
       "answer_text": "Inventory risk increases \u2014 harder to hedge, capital constrained",
       "explanation": "Stress: dealer inventory risk rises, bid-ask hedging cost increases, balance sheet constraints bind. Wider spreads compensate.",
       "difficulty": 3,
-      "tags": ["scenario", "dealer"],
+      "tags": [
+        "scenario",
+        "dealer"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2570,7 +2959,10 @@
       "answer_text": "T+1",
       "explanation": "Treasuries moved to T+1 in 2017. Corporates and munis followed to T+1 in 2024.",
       "difficulty": 1,
-      "tags": ["terminology", "settlement"],
+      "tags": [
+        "terminology",
+        "settlement"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2590,7 +2982,10 @@
       "answer_text": "Simultaneous exchange of securities and cash",
       "explanation": "DVP: both legs settle simultaneously. No principal risk.",
       "difficulty": 1,
-      "tags": ["terminology", "settlement"],
+      "tags": [
+        "terminology",
+        "settlement"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2610,7 +3005,10 @@
       "answer_text": "Failure to deliver securities or cash on settlement date",
       "explanation": "Fail: seller doesn't deliver or buyer doesn't pay on settlement date. Incurs penalty.",
       "difficulty": 2,
-      "tags": ["terminology", "settlement"],
+      "tags": [
+        "terminology",
+        "settlement"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2630,7 +3028,10 @@
       "answer_text": "FICC",
       "explanation": "FICC (Fixed Income Clearing Corp) \u2014 subsidiary of DTCC. Clears Treasuries and agency MBS.",
       "difficulty": 2,
-      "tags": ["terminology", "clearing"],
+      "tags": [
+        "terminology",
+        "clearing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2650,7 +3051,10 @@
       "answer_text": "DTC",
       "explanation": "DTC (Depository Trust Company) holds corporate, muni, and agency bonds in book-entry form.",
       "difficulty": 2,
-      "tags": ["terminology", "custody"],
+      "tags": [
+        "terminology",
+        "custody"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2670,7 +3074,10 @@
       "answer_text": "Settlement, safekeeping, income collection, FX",
       "explanation": "Custodians: settlement, safekeeping, coupon collection, corporate actions, FX, reporting.",
       "difficulty": 2,
-      "tags": ["terminology", "custody"],
+      "tags": [
+        "terminology",
+        "custody"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2690,7 +3097,10 @@
       "answer_text": "$3,333",
       "explanation": "Penalty = $20M \u00d7 2% \u00d7 3/360 = $20M \u00d7 0.000167 = $3,333",
       "difficulty": 2,
-      "tags": ["calculation", "settlement"],
+      "tags": [
+        "calculation",
+        "settlement"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2710,7 +3120,10 @@
       "answer_text": "One party delivers but counterparty does not",
       "explanation": "Principal risk: one leg settles, other doesn't. DVP eliminates this by making exchange simultaneous.",
       "difficulty": 2,
-      "tags": ["terminology", "risk"],
+      "tags": [
+        "terminology",
+        "risk"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2730,7 +3143,10 @@
       "answer_text": "Converting available assets into acceptable collateral type via swap/repo",
       "explanation": "Collateral transformation: convert sub-eligible assets into required form (e.g., corporate bonds \u2192 Treasuries via repo).",
       "difficulty": 3,
-      "tags": ["terminology", "collateral"],
+      "tags": [
+        "terminology",
+        "collateral"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2750,7 +3166,10 @@
       "answer_text": "Rare \u2014 mostly book-entry electronic",
       "explanation": "Book-entry electronic is standard. Physical certificates still exist for some munis but increasingly rare.",
       "difficulty": 1,
-      "tags": ["terminology", "settlement"],
+      "tags": [
+        "terminology",
+        "settlement"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2770,7 +3189,10 @@
       "answer_text": "Trade capture and confirmation",
       "explanation": "Execution \u2192 capture \u2192 confirmation/affirmation \u2192 clearing \u2192 settlement.",
       "difficulty": 1,
-      "tags": ["terminology", "trade-life-cycle"],
+      "tags": [
+        "terminology",
+        "trade-life-cycle"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2790,7 +3212,10 @@
       "answer_text": "Credit rating",
       "explanation": "Prime brokers provide financing, lending, custody, execution. Credit ratings are from rating agencies.",
       "difficulty": 1,
-      "tags": ["terminology", "prime-brokerage"],
+      "tags": [
+        "terminology",
+        "prime-brokerage"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2810,7 +3235,10 @@
       "answer_text": "2-10%",
       "explanation": "Treasuries: low volatility, high liquidity \u2192 low margin (2-10%). HY corporates: 10-30%.",
       "difficulty": 2,
-      "tags": ["terminology", "margin"],
+      "tags": [
+        "terminology",
+        "margin"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2830,7 +3258,10 @@
       "answer_text": "Equity falls below maintenance margin requirement",
       "explanation": "If equity/position value drops below maintenance requirement \u2192 broker demands more cash/securities.",
       "difficulty": 2,
-      "tags": ["scenario", "margin"],
+      "tags": [
+        "scenario",
+        "margin"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2850,7 +3281,10 @@
       "answer_text": "15 minutes",
       "explanation": "TRACE: report within 15 minutes of trade execution. Dramatically increased post-trade transparency.",
       "difficulty": 2,
-      "tags": ["terminology", "reporting"],
+      "tags": [
+        "terminology",
+        "reporting"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2870,7 +3304,10 @@
       "answer_text": "Criminals changing settlement instructions to divert payments",
       "explanation": "SSI fraud: hackers send fake instructions \u2192 settlement payment goes to attacker's account. Major operational risk.",
       "difficulty": 2,
-      "tags": ["terminology", "risk"],
+      "tags": [
+        "terminology",
+        "risk"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2890,7 +3327,10 @@
       "answer_text": "5x",
       "explanation": "Leverage = total position / equity = $50M / $10M = 5x",
       "difficulty": 1,
-      "tags": ["calculation", "leverage"],
+      "tags": [
+        "calculation",
+        "leverage"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2910,7 +3350,10 @@
       "answer_text": "5.26x",
       "explanation": "New position = $47.5M. Loss = $2.5M. Equity = $10M - $2.5M = $7.5M. Leverage = $47.5M / $7.5M = 5.26x",
       "difficulty": 2,
-      "tags": ["calculation", "leverage"],
+      "tags": [
+        "calculation",
+        "leverage"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2930,7 +3373,10 @@
       "answer_text": "Operational risk (manual errors, delays)",
       "explanation": "STP automates trade processing end-to-end. Reduces manual intervention, errors, settlement fails.",
       "difficulty": 2,
-      "tags": ["terminology", "operations"],
+      "tags": [
+        "terminology",
+        "operations"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2950,7 +3396,10 @@
       "answer_text": "Concentrated leverage through prime brokers without proper risk controls",
       "explanation": "Archegos: concentrated, levered total return swaps. Prime brokers failed to monitor aggregate exposure \u2192 forced liquidation.",
       "difficulty": 3,
-      "tags": ["scenario", "risk"],
+      "tags": [
+        "scenario",
+        "risk"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2965,7 +3414,10 @@
       "answer_text": "",
       "explanation": "Callable bond gives issuer right to call (redeem early). Put option gives investor right to sell back.",
       "difficulty": 1,
-      "tags": ["options", "terminology"],
+      "tags": [
+        "options",
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2980,7 +3432,10 @@
       "answer_text": "",
       "explanation": "Putable bond lets investor sell back at par when rates rise and bond price falls \u2014 puts floor on price.",
       "difficulty": 2,
-      "tags": ["options", "putable bonds"],
+      "tags": [
+        "options",
+        "putable bonds"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2995,7 +3450,11 @@
       "answer_text": "",
       "explanation": "Conversion value = stock price \u00d7 conversion ratio = $30 \u00d7 25 = $750",
       "difficulty": 2,
-      "tags": ["options", "convertible", "calculation"],
+      "tags": [
+        "options",
+        "convertible",
+        "calculation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3010,7 +3469,11 @@
       "answer_text": "",
       "explanation": "Cap = call on rates. Pays when reference rate exceeds strike: max(R - K, 0) \u00d7 notional \u00d7 period.",
       "difficulty": 1,
-      "tags": ["options", "caps", "floors"],
+      "tags": [
+        "options",
+        "caps",
+        "floors"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3025,7 +3488,11 @@
       "answer_text": "",
       "explanation": "As rates fall, probability of call increases, capping price upside \u2014 creates negative convexity.",
       "difficulty": 2,
-      "tags": ["options", "convexity", "callable"],
+      "tags": [
+        "options",
+        "convexity",
+        "callable"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3040,7 +3507,10 @@
       "answer_text": "",
       "explanation": "Payer swaption = right to enter swap where you pay fixed (like having fixed-rate liability hedged).",
       "difficulty": 2,
-      "tags": ["options", "swaptions"],
+      "tags": [
+        "options",
+        "swaptions"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3055,7 +3525,11 @@
       "answer_text": "",
       "explanation": "Cap sets ceiling on floating rate payments. Protects borrower from rising rates.",
       "difficulty": 2,
-      "tags": ["options", "private bank", "hedging"],
+      "tags": [
+        "options",
+        "private bank",
+        "hedging"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3070,7 +3544,11 @@
       "answer_text": "",
       "explanation": "Black model treats bond price as lognormal, but bond price actually converges to par at maturity (pull-to-par), violating assumption.",
       "difficulty": 3,
-      "tags": ["options", "pricing", "limitations"],
+      "tags": [
+        "options",
+        "pricing",
+        "limitations"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3085,7 +3563,10 @@
       "answer_text": "",
       "explanation": "Range accrual notes pay coupon for each day reference rate (e.g., SOFR) stays within specified range.",
       "difficulty": 2,
-      "tags": ["options", "structured products"],
+      "tags": [
+        "options",
+        "structured products"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3100,7 +3581,10 @@
       "answer_text": "",
       "explanation": "Sinkable bond requires partial redemptions via sinking fund; some allow issuer to accelerate payments.",
       "difficulty": 1,
-      "tags": ["options", "sinkable"],
+      "tags": [
+        "options",
+        "sinkable"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3115,7 +3599,10 @@
       "answer_text": "",
       "explanation": "Barbell has short and long maturities, no intermediate. Higher convexity than bullet at same duration.",
       "difficulty": 1,
-      "tags": ["strategies", "barbell"],
+      "tags": [
+        "strategies",
+        "barbell"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3130,7 +3617,10 @@
       "answer_text": "",
       "explanation": "Funding ratio = Assets / PV(Liabilities). >1 means overfunded, <1 means underfunded.",
       "difficulty": 1,
-      "tags": ["strategies", "LDI"],
+      "tags": [
+        "strategies",
+        "LDI"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3145,7 +3635,10 @@
       "answer_text": "",
       "explanation": "Bullet concentrated in intermediate range avoids both short end (falling yield = price gain missed) and long end (rising yield = price loss). Preferred when curve steepening expected.",
       "difficulty": 2,
-      "tags": ["strategies", "curve positioning"],
+      "tags": [
+        "strategies",
+        "curve positioning"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3160,7 +3653,10 @@
       "answer_text": "",
       "explanation": "Bonds constantly mature and are replaced, creating ongoing turnover not present in equity indices.",
       "difficulty": 2,
-      "tags": ["strategies", "indexing"],
+      "tags": [
+        "strategies",
+        "indexing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3175,7 +3671,10 @@
       "answer_text": "",
       "explanation": "Immunization sets portfolio duration = liability horizon so price risk and reinvestment risk offset.",
       "difficulty": 2,
-      "tags": ["strategies", "immunization"],
+      "tags": [
+        "strategies",
+        "immunization"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3190,7 +3689,10 @@
       "answer_text": "",
       "explanation": "Ladder provides predictable cash flows as bonds mature at regular intervals, with constant reinvestment at current rates.",
       "difficulty": 1,
-      "tags": ["strategies", "ladder"],
+      "tags": [
+        "strategies",
+        "ladder"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3205,7 +3707,11 @@
       "answer_text": "",
       "explanation": "Municipal bonds are tax-exempt at federal level, ideal for taxable accounts of high-tax-bracket investors.",
       "difficulty": 2,
-      "tags": ["strategies", "private bank", "tax"],
+      "tags": [
+        "strategies",
+        "private bank",
+        "tax"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3220,7 +3726,10 @@
       "answer_text": "",
       "explanation": "Carry trade = borrow short (low rate), lend long (higher yield), profit from positive carry if curve upward sloping.",
       "difficulty": 2,
-      "tags": ["strategies", "carry"],
+      "tags": [
+        "strategies",
+        "carry"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3235,7 +3744,11 @@
       "answer_text": "",
       "explanation": "Interest rates affect both bond asset values and PV of liabilities (discount rate). Surplus = Assets - PV(Liabilities).",
       "difficulty": 2,
-      "tags": ["strategies", "LDI", "pension"],
+      "tags": [
+        "strategies",
+        "LDI",
+        "pension"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3250,7 +3763,11 @@
       "answer_text": "",
       "explanation": "Convexity increases with maturity squared. Long maturity bond in barbell contributes outsized convexity relative to its weight.",
       "difficulty": 3,
-      "tags": ["strategies", "convexity", "barbell"],
+      "tags": [
+        "strategies",
+        "convexity",
+        "barbell"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3265,7 +3782,10 @@
       "answer_text": "",
       "explanation": "Dodd-Frank Title VII requires standardized OTC derivatives to clear through CCPs and trade on SEFs.",
       "difficulty": 1,
-      "tags": ["regulation", "dodd-frank"],
+      "tags": [
+        "regulation",
+        "dodd-frank"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3280,7 +3800,11 @@
       "answer_text": "",
       "explanation": "LCR = High Quality Liquid Assets / 30-day net cash outflows \u2265 100%. Created structural demand for Treasuries.",
       "difficulty": 1,
-      "tags": ["regulation", "basel", "LCR"],
+      "tags": [
+        "regulation",
+        "basel",
+        "LCR"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3295,7 +3819,10 @@
       "answer_text": "",
       "explanation": "MiFID II requires post-trade transparency within 15 minutes for corporate bonds (deferrals available for large trades).",
       "difficulty": 2,
-      "tags": ["regulation", "mifid"],
+      "tags": [
+        "regulation",
+        "mifid"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3310,7 +3837,10 @@
       "answer_text": "",
       "explanation": "Reform required prime institutional MMFs to abandon $1 constant NAV for floating NAV.",
       "difficulty": 2,
-      "tags": ["regulation", "MMF"],
+      "tags": [
+        "regulation",
+        "MMF"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3325,7 +3855,11 @@
       "answer_text": "",
       "explanation": "SLR limits bank leverage including repo book; banks reduce repo activity (especially at quarter-end) to stay under SLR constraints.",
       "difficulty": 2,
-      "tags": ["regulation", "repo", "basel"],
+      "tags": [
+        "regulation",
+        "repo",
+        "basel"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3340,7 +3874,10 @@
       "answer_text": "",
       "explanation": "MSRB (Municipal Securities Rulemaking Board) regulates municipal securities market.",
       "difficulty": 1,
-      "tags": ["regulation", "muni"],
+      "tags": [
+        "regulation",
+        "muni"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3355,7 +3892,10 @@
       "answer_text": "",
       "explanation": "EMIR requires all OTC and exchange-traded derivatives to be reported to trade repositories.",
       "difficulty": 1,
-      "tags": ["regulation", "EMIR"],
+      "tags": [
+        "regulation",
+        "EMIR"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3370,7 +3910,11 @@
       "answer_text": "",
       "explanation": "SI = firm dealing on own account in organized/frequent/systematic way. Must publish firm quotes and be executable.",
       "difficulty": 3,
-      "tags": ["regulation", "mifid", "SI"],
+      "tags": [
+        "regulation",
+        "mifid",
+        "SI"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3385,7 +3929,11 @@
       "answer_text": "",
       "explanation": "MiFID II requires suitability assessment: match investment recommendation to client knowledge, experience, risk tolerance.",
       "difficulty": 2,
-      "tags": ["regulation", "private bank", "suitability"],
+      "tags": [
+        "regulation",
+        "private bank",
+        "suitability"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3400,7 +3948,11 @@
       "answer_text": "",
       "explanation": "FATCA (US) and CRS (global/OECD) both require automatic exchange of client financial account information for tax compliance.",
       "difficulty": 2,
-      "tags": ["regulation", "cross-border", "tax"],
+      "tags": [
+        "regulation",
+        "cross-border",
+        "tax"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3415,7 +3967,11 @@
       "answer_text": "",
       "explanation": "TEY = 3% / (1 - 0.40 - 0.05) = 3% / 0.55 = 5.45%",
       "difficulty": 2,
-      "tags": ["private bank", "tax", "calculation"],
+      "tags": [
+        "private bank",
+        "tax",
+        "calculation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3430,7 +3986,11 @@
       "answer_text": "",
       "explanation": "Corporate bonds fully taxable; best in tax-deferred accounts. Munis tax-exempt, better in taxable accounts.",
       "difficulty": 2,
-      "tags": ["private bank", "tax", "allocation"],
+      "tags": [
+        "private bank",
+        "tax",
+        "allocation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3445,7 +4005,11 @@
       "answer_text": "",
       "explanation": "Treasuries are highest quality collateral, typically 90-95% LTV in securities-based lending.",
       "difficulty": 1,
-      "tags": ["private bank", "lending", "LTV"],
+      "tags": [
+        "private bank",
+        "lending",
+        "LTV"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3460,7 +4024,10 @@
       "answer_text": "",
       "explanation": "Zero-coupon bond purchased at discount, matures at par = principal guarantee. Remainder invested in options.",
       "difficulty": 2,
-      "tags": ["private bank", "structured products"],
+      "tags": [
+        "private bank",
+        "structured products"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3475,7 +4042,10 @@
       "answer_text": "",
       "explanation": "Mass affluent clients typically access bonds via funds/ETFs for cost-effective diversification.",
       "difficulty": 1,
-      "tags": ["private bank", "segmentation"],
+      "tags": [
+        "private bank",
+        "segmentation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3490,7 +4060,11 @@
       "answer_text": "",
       "explanation": "Wash sale rule: cannot repurchase substantially identical security 30 days before or after sale at loss.",
       "difficulty": 2,
-      "tags": ["private bank", "tax", "harvesting"],
+      "tags": [
+        "private bank",
+        "tax",
+        "harvesting"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3505,7 +4079,11 @@
       "answer_text": "",
       "explanation": "Private bank bond portfolio loan typically offers lower rates (SOFR + small spread) than margin loans, with customized terms.",
       "difficulty": 2,
-      "tags": ["private bank", "lending", "margin"],
+      "tags": [
+        "private bank",
+        "lending",
+        "margin"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3520,7 +4098,11 @@
       "answer_text": "",
       "explanation": "I Bonds offer inflation protection with tax-deferred interest, ideal for taxable accounts. TIPS create phantom income (tax on inflation adjustment).",
       "difficulty": 3,
-      "tags": ["private bank", "inflation", "tax"],
+      "tags": [
+        "private bank",
+        "inflation",
+        "tax"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3535,7 +4117,11 @@
       "answer_text": "",
       "explanation": "Rule 144A bonds are private placements sold to QIBs, offering access to issues not available in public markets.",
       "difficulty": 2,
-      "tags": ["private bank", "UHNW", "private placements"],
+      "tags": [
+        "private bank",
+        "UHNW",
+        "private placements"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3550,7 +4136,11 @@
       "answer_text": "",
       "explanation": "Multi-jurisdiction clients trigger cross-border reporting obligations (FATCA, CRS) and each jurisdiction's suitability/advisory rules.",
       "difficulty": 2,
-      "tags": ["private bank", "cross-border", "regulation"],
+      "tags": [
+        "private bank",
+        "cross-border",
+        "regulation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3565,7 +4155,11 @@
       "answer_text": "",
       "explanation": "Shorter duration = less sensitivity to rate increases. If yields rise 50bps, 4.5yr duration portfolio falls ~2.25% vs 3% for 6yr duration.",
       "difficulty": 2,
-      "tags": ["capstone", "duration", "rate view"],
+      "tags": [
+        "capstone",
+        "duration",
+        "rate view"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3580,7 +4174,12 @@
       "answer_text": "",
       "explanation": "TEY = 2.7% / (1 - 0.484) = 2.7% / 0.516 = 5.23%. Munis highly valuable for this client.",
       "difficulty": 2,
-      "tags": ["capstone", "muni", "tax", "calculation"],
+      "tags": [
+        "capstone",
+        "muni",
+        "tax",
+        "calculation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3595,7 +4194,11 @@
       "answer_text": "",
       "explanation": "Bond portfolio covers ~$255K incl. tax benefit. Remaining income from existing equity dividends ($5M, ~1.5-2% = $75-100K) and real estate ($3M, ~3-5% = $90-150K) closes gap.",
       "difficulty": 2,
-      "tags": ["capstone", "income", "portfolio construction"],
+      "tags": [
+        "capstone",
+        "income",
+        "portfolio construction"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3610,7 +4213,11 @@
       "answer_text": "",
       "explanation": "Short Treasuries and cash provide predictable liquidity without forced sale losses. Total: $750K Treasuries + $250K cash = $1M.",
       "difficulty": 2,
-      "tags": ["capstone", "liquidity", "allocation"],
+      "tags": [
+        "capstone",
+        "liquidity",
+        "allocation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3625,7 +4232,11 @@
       "answer_text": "",
       "explanation": "Max 3% per issuer limits single-name default risk across the $5M portfolio.",
       "difficulty": 2,
-      "tags": ["capstone", "diversification", "risk"],
+      "tags": [
+        "capstone",
+        "diversification",
+        "risk"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3640,7 +4251,12 @@
       "answer_text": "",
       "explanation": "Duration effect = -4.5 \u00d7 0.75 = -3.375%. Convexity = 0.5 \u00d7 0.4 \u00d7 (0.0075)^2 = +0.1125%. Net = -3.26%. Note convexity formula: 0.5 \u00d7 C \u00d7 (\u0394y)^2.",
       "difficulty": 3,
-      "tags": ["capstone", "duration", "convexity", "calculation"],
+      "tags": [
+        "capstone",
+        "duration",
+        "convexity",
+        "calculation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3655,7 +4271,11 @@
       "answer_text": "",
       "explanation": "Bearish rate view + long duration = maximum price decline. Also long corporate bonds less liquid than short/intermediate.",
       "difficulty": 2,
-      "tags": ["capstone", "corporate bonds", "duration"],
+      "tags": [
+        "capstone",
+        "corporate bonds",
+        "duration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3670,7 +4290,12 @@
       "answer_text": "",
       "explanation": "Agency MBS have negative convexity from prepayment risk. Limiting to 10% controls convexity exposure that could distort portfolio duration.",
       "difficulty": 3,
-      "tags": ["capstone", "MBS", "convexity", "risk"],
+      "tags": [
+        "capstone",
+        "MBS",
+        "convexity",
+        "risk"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3685,7 +4310,12 @@
       "answer_text": "",
       "explanation": "TIPS generate phantom income (inflation adjustment taxed yearly even though not received as cash). Interest exempt from state/local but taxable federally. For high-tax client, this creates cash-flow mismatch.",
       "difficulty": 3,
-      "tags": ["capstone", "TIPS", "tax", "phantom income"],
+      "tags": [
+        "capstone",
+        "TIPS",
+        "tax",
+        "phantom income"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3700,7 +4330,11 @@
       "answer_text": "",
       "explanation": "Duration drifts naturally as bonds age and rates move, changing portfolio risk profile. Semi-annual duration rebalancing keeps risk consistent with IPS.",
       "difficulty": 2,
-      "tags": ["capstone", "rebalancing", "risk"],
+      "tags": [
+        "capstone",
+        "rebalancing",
+        "risk"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,

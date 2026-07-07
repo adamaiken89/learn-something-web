@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "QRCodeCanvas renders to <canvas> — use for export (toDataURL, toBlob). QRCodeSVG renders to <svg> — use for inline display, copy, embedding, scaling.",
     "difficulty": 1,
-    "tags": ["rendering"]
+    "tags": [
+      "rendering"
+    ]
   },
   {
     "id": "33.2",
@@ -25,7 +27,10 @@
     "answer": "C",
     "explanation": "Logo covers 15-25% of QR modules. Need Q (25%) or H (30%) recovery to ensure scan succeeds. L or M will fail with typical logo sizes.",
     "difficulty": 1,
-    "tags": ["qr", "error-correction"]
+    "tags": [
+      "qr",
+      "error-correction"
+    ]
   },
   {
     "id": "33.3",
@@ -39,7 +44,10 @@
     "answer": "B",
     "explanation": "excate=true tells renderer to clear QR data modules in logo area. Without this, logo overlay creates contrast issues that degrade scanning.",
     "difficulty": 2,
-    "tags": ["qr", "customization"]
+    "tags": [
+      "qr",
+      "customization"
+    ]
   },
   {
     "id": "33.4",
@@ -53,7 +61,10 @@
     "answer": "B",
     "explanation": "EAN-13 is the international retail product barcode standard. CODE128 is general alphanumeric. CODE39 is logistics. DataMatrix is for small electronics.",
     "difficulty": 1,
-    "tags": ["barcode", "formats"]
+    "tags": [
+      "barcode",
+      "formats"
+    ]
   },
   {
     "id": "33.5",
@@ -67,7 +78,10 @@
     "answer": "B",
     "explanation": "Rendering hundreds of QR/barcode DOM nodes simultaneously causes layout thrashing and jank. Virtual scroll renders only visible items, recycling DOM nodes.",
     "difficulty": 2,
-    "tags": ["performance", "batch"]
+    "tags": [
+      "performance",
+      "batch"
+    ]
   },
   {
     "id": "33.6",
@@ -81,7 +95,10 @@
     "answer": "B",
     "explanation": "Canvas ref via ref-as-prop gives imperative access to underlying <canvas>. Call canvas.toDataURL('image/png') or canvas.toBlob() to trigger PNG download.",
     "difficulty": 2,
-    "tags": ["react", "export"]
+    "tags": [
+      "react",
+      "export"
+    ]
   },
   {
     "id": "33.7",
@@ -95,7 +112,10 @@
     "answer": "B",
     "explanation": "Server Components pre-render QR to SVG string deterministically. No QR library JS sent to client. Wrap in Suspense for streaming delivery.",
     "difficulty": 2,
-    "tags": ["react", "server-components"]
+    "tags": [
+      "react",
+      "server-components"
+    ]
   },
   {
     "id": "33.8",
@@ -109,7 +129,10 @@
     "answer": "C",
     "explanation": "CODE128 supports full ASCII character set (alphanumeric + symbols) with variable length. EAN-13/UPC-A are fixed-length numeric. ITF is numeric only.",
     "difficulty": 2,
-    "tags": ["barcode", "formats"]
+    "tags": [
+      "barcode",
+      "formats"
+    ]
   },
   {
     "id": "33.9",
@@ -123,7 +146,9 @@
     "answer": "B",
     "explanation": "react-qrcode specializes in QR codes with better customization, error correction levels, and React component API. jsbarcode supports QR but is focused on linear barcodes.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "33.10",
@@ -137,6 +162,9 @@
     "answer": "B",
     "explanation": "Screen canvas resolution is limited. For print, draw canvas to offscreen canvas at 4x scale via drawImage with scale transform, then export via toDataURL at quality 1.",
     "difficulty": 3,
-    "tags": ["export", "print"]
+    "tags": [
+      "export",
+      "print"
+    ]
   }
 ]

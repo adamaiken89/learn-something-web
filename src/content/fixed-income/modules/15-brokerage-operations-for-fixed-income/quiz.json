@@ -11,7 +11,10 @@
     "answer": "B",
     "explanation": "Execution → capture → confirmation/affirmation → clearing → settlement.",
     "difficulty": 1,
-    "tags": ["terminology", "trade-life-cycle"]
+    "tags": [
+      "terminology",
+      "trade-life-cycle"
+    ]
   },
   {
     "id": "15.2",
@@ -25,7 +28,10 @@
     "answer": "C",
     "explanation": "Prime brokers provide financing, lending, custody, execution. Credit ratings are from rating agencies.",
     "difficulty": 1,
-    "tags": ["terminology", "prime-brokerage"]
+    "tags": [
+      "terminology",
+      "prime-brokerage"
+    ]
   },
   {
     "id": "15.3",
@@ -39,7 +45,10 @@
     "answer": "B",
     "explanation": "Treasuries: low volatility, high liquidity → low margin (2-10%). HY corporates: 10-30%.",
     "difficulty": 2,
-    "tags": ["terminology", "margin"]
+    "tags": [
+      "terminology",
+      "margin"
+    ]
   },
   {
     "id": "15.4",
@@ -53,7 +62,10 @@
     "answer": "B",
     "explanation": "If equity/position value drops below maintenance requirement → broker demands more cash/securities.",
     "difficulty": 2,
-    "tags": ["scenario", "margin"]
+    "tags": [
+      "scenario",
+      "margin"
+    ]
   },
   {
     "id": "15.5",
@@ -67,7 +79,10 @@
     "answer": "B",
     "explanation": "TRACE: report within 15 minutes of trade execution. Dramatically increased post-trade transparency.",
     "difficulty": 2,
-    "tags": ["terminology", "reporting"]
+    "tags": [
+      "terminology",
+      "reporting"
+    ]
   },
   {
     "id": "15.6",
@@ -81,7 +96,10 @@
     "answer": "B",
     "explanation": "SSI fraud: hackers send fake instructions → settlement payment goes to attacker's account. Major operational risk.",
     "difficulty": 2,
-    "tags": ["terminology", "risk"]
+    "tags": [
+      "terminology",
+      "risk"
+    ]
   },
   {
     "id": "15.7",
@@ -95,7 +113,10 @@
     "answer": "B",
     "explanation": "Leverage = total position / equity = $50M / $10M = 5x",
     "difficulty": 1,
-    "tags": ["calculation", "leverage"]
+    "tags": [
+      "calculation",
+      "leverage"
+    ]
   },
   {
     "id": "15.8",
@@ -109,7 +130,10 @@
     "answer": "B",
     "explanation": "New position = $47.5M. Loss = $2.5M. Equity = $10M - $2.5M = $7.5M. Leverage = $47.5M / $7.5M = 5.26x",
     "difficulty": 2,
-    "tags": ["calculation", "leverage"]
+    "tags": [
+      "calculation",
+      "leverage"
+    ]
   },
   {
     "id": "15.9",
@@ -123,7 +147,10 @@
     "answer": "B",
     "explanation": "STP automates trade processing end-to-end. Reduces manual intervention, errors, settlement fails.",
     "difficulty": 2,
-    "tags": ["terminology", "operations"]
+    "tags": [
+      "terminology",
+      "operations"
+    ]
   },
   {
     "id": "15.10",
@@ -137,6 +164,9 @@
     "answer": "B",
     "explanation": "Archegos: concentrated, levered total return swaps. Prime brokers failed to monitor aggregate exposure → forced liquidation.",
     "difficulty": 3,
-    "tags": ["scenario", "risk"]
+    "tags": [
+      "scenario",
+      "risk"
+    ]
   }
 ]

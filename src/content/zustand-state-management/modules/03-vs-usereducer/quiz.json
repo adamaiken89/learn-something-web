@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Each action requires: type definition (union member), reducer logic (case in switch), and any dispatch call sites. Minimum 2 files (types + reducer, possibly more if action constants separate). Zustand: add one method to store, update call sites.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "3.2",
@@ -25,7 +27,10 @@
     "answer": "B",
     "explanation": "Zustand stores expose methods that mutate state via set(). `store.increment(1)` replaces `dispatch({ type: 'INCREMENT', payload: 1 })`. No action types, no switch, no reducer.",
     "difficulty": 1,
-    "tags": ["concept", "comparison"]
+    "tags": [
+      "concept",
+      "comparison"
+    ]
   },
   {
     "id": "3.3",
@@ -39,7 +44,10 @@
     "answer": "B",
     "explanation": "Zustand requires immutable style updates. Without Immer, nested level-3 update needs triple spread. Option A would mutate state directly (invalid). Option C uses dot-path syntax (not supported by default). Option D is useReducer pattern.",
     "difficulty": 2,
-    "tags": ["concept", "application"]
+    "tags": [
+      "concept",
+      "application"
+    ]
   },
   {
     "id": "3.4",
@@ -53,7 +61,10 @@
     "answer": "B",
     "explanation": "Checkout state is local to one component/page and should reset on unmount. useReducer inside the checkout component is correct. Zustand would persist state globally across navigations, risking stale data. Context adds unnecessary provider nesting for single-page state.",
     "difficulty": 2,
-    "tags": ["scenario", "application"]
+    "tags": [
+      "scenario",
+      "application"
+    ]
   },
   {
     "id": "3.5",
@@ -67,7 +78,10 @@
     "answer": "B",
     "explanation": "Context re-renders all consumers when value reference changes, regardless of which fields they read. Zustand with selectors would re-render Avatar only when avatarUrl changes, and ProfilePanel only when bio changes. This is the primary performance advantage of Zustand over Context.",
     "difficulty": 2,
-    "tags": ["concept", "performance"]
+    "tags": [
+      "concept",
+      "performance"
+    ]
   },
   {
     "id": "3.6",
@@ -81,7 +95,9 @@
     "answer": "B",
     "explanation": "Create the store first — no breaking changes. Then update leaf components one by one to use store selectors instead of dispatch calls. Then remove Context provider and reducer. Incremental migration allows partial adoption without breaking the app at any step.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "3.7",
@@ -95,7 +111,9 @@
     "answer": "B",
     "explanation": "Zustand compares selector return value using Object.is. If s.count returned same value as previous call, component skips re-render. Only components whose selector output changed re-render. This is the key performance feature — subscribe to minimum state slice.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "3.8",
@@ -109,7 +127,10 @@
     "answer": "B",
     "explanation": "Zustand includes devtools middleware. Import from `zustand/middleware`, wrap store creator. Third argument to set() provides action name. No additional packages or store enhancer setup required. Same DevTools interface as useReducer + extension.",
     "difficulty": 1,
-    "tags": ["concept", "comparison"]
+    "tags": [
+      "concept",
+      "comparison"
+    ]
   },
   {
     "id": "3.9",
@@ -123,7 +144,10 @@
     "answer": "B",
     "explanation": "The state should reset when editor unmounts and is not shared elsewhere. useReducer correctly scopes to component lifecycle. Zustand stores are global — state persists across component mounts and would require manual cleanup. Testing argument is neutral (both testable). Performance diff is negligible. Zustand handles complex state fine.",
     "difficulty": 3,
-    "tags": ["scenario", "comparison"]
+    "tags": [
+      "scenario",
+      "comparison"
+    ]
   },
   {
     "id": "3.10",
@@ -137,6 +161,10 @@
     "answer": "B",
     "explanation": "Splitting Context by concern approximates Zustand selectors. NavBar subscribes to CountContext, Sidebar subscribes to ListContext. This limits re-render scope but increases provider count. Zustand achieves same with a single store and granular selectors, without multiple providers.",
     "difficulty": 3,
-    "tags": ["scenario", "comparison", "application"]
+    "tags": [
+      "scenario",
+      "comparison",
+      "application"
+    ]
   }
 ]

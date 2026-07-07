@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Extraneous load is caused by poor presentation and serves no learning purpose. Minimize it.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "2.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Split attention forces WM to hold diagram in memory while searching for explanation. Integrate them.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "2.3",
@@ -39,7 +43,9 @@
     "answer": "C",
     "explanation": "Germane load is the productive mental work of constructing and automating schemas.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "2.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Novices lack schemas. Problem-solving without guidance triggers means-ends search — high extraneous load, low learning. Worked examples build schemas first.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "2.5",
@@ -67,7 +75,9 @@
     "answer": "C",
     "explanation": "Redundancy effect: presenting the same information through two channels forces WM to process duplicate input.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "2.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "As expertise grows, worked examples become unnecessary and even interfere. Experts benefit from problem-solving.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "2.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Intrinsic load cannot be reduced without removing content, but it can be sequenced — break complex material into smaller, learnable chunks.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "2.8",
@@ -109,7 +123,9 @@
     "answer": "C",
     "explanation": "Self-explanation forces deep processing and schema construction — the essence of germane load.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "2.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Fading gradually removes scaffolding: full example → partial → independent. Transitions from high support to autonomy.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "2.10",
@@ -137,6 +155,8 @@
     "answer": "C",
     "explanation": "If total load (intrinsic + extraneous + germane) exceeds WM capacity, learning fails regardless of effort.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

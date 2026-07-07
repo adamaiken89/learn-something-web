@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import SearchFab from "./components/SearchFab";
+import SearchOverlay from "./components/SearchOverlay";
 import { useAppInit } from "./hooks/useAppInit";
 import { useShortcuts } from "./hooks/useShortcuts";
 import BookmarksPage from "./pages/BookmarksPage";
@@ -25,6 +27,7 @@ export default function App() {
   const authInitialized = useAuthStore((s) => s.initialized);
 
   const [loading, setLoading] = useState(true);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   useAppInit();
 
@@ -42,8 +45,10 @@ export default function App() {
     setLoading(false);
   }, [currentView, replace, authInitialized]);
 
+  const handleCloseSearch = useCallback(() => setSearchOpen(false), []);
+
   useShortcuts("global", {
-    search: () => {},
+    search: () => setSearchOpen((o) => !o),
   });
 
   if (loading || !currentView) {
@@ -95,5 +100,11 @@ export default function App() {
     }
   })();
 
-  return <>{viewContent}</>;
+  return (
+    <>
+      {viewContent}
+      <SearchFab onClick={() => setSearchOpen(true)} />
+      {searchOpen && <SearchOverlay onClose={handleCloseSearch} />}
+    </>
+  );
 }

@@ -11,7 +11,10 @@
     "answer": "B",
     "explanation": "useChat manages message history, streaming, abort, and regenerate for conversational interfaces.",
     "difficulty": 1,
-    "tags": ["ai-sdk", "useChat"]
+    "tags": [
+      "ai-sdk",
+      "useChat"
+    ]
   },
   {
     "id": "38.2",
@@ -25,7 +28,10 @@
     "answer": "B",
     "explanation": "The AI SDK uses provider packages (@ai-sdk/openai, @ai-sdk/anthropic). Just install the provider and pass its model to streamText.",
     "difficulty": 1,
-    "tags": ["ai-sdk", "providers"]
+    "tags": [
+      "ai-sdk",
+      "providers"
+    ]
   },
   {
     "id": "38.3",
@@ -39,7 +45,11 @@
     "answer": "B",
     "explanation": "useActionState manages form submission state and pending status, replacing manual handleSubmit + useState for loading.",
     "difficulty": 2,
-    "tags": ["react-19", "useActionState", "chat"]
+    "tags": [
+      "react-19",
+      "useActionState",
+      "chat"
+    ]
   },
   {
     "id": "38.4",
@@ -53,7 +63,10 @@
     "answer": "B",
     "explanation": "The model calls a registered tool (function). The tool returns data. The client maps the data to a React component.",
     "difficulty": 2,
-    "tags": ["generative-ui", "tools"]
+    "tags": [
+      "generative-ui",
+      "tools"
+    ]
   },
   {
     "id": "38.5",
@@ -67,7 +80,11 @@
     "answer": "B",
     "explanation": "createStreamableValue creates a stream that the client reads with for-await-of, enabling progressive UI updates.",
     "difficulty": 2,
-    "tags": ["ai-sdk", "streaming", "server-actions"]
+    "tags": [
+      "ai-sdk",
+      "streaming",
+      "server-actions"
+    ]
   },
   {
     "id": "38.6",
@@ -81,7 +98,11 @@
     "answer": "B",
     "explanation": "react-markdown integrates as a React component that re-renders when content updates, ideal for streaming text.",
     "difficulty": 1,
-    "tags": ["markdown", "streaming", "react-markdown"]
+    "tags": [
+      "markdown",
+      "streaming",
+      "react-markdown"
+    ]
   },
   {
     "id": "38.7",
@@ -95,7 +116,10 @@
     "answer": "B",
     "explanation": "useChat uses AbortController internally. stop() aborts the current fetch, halting the stream on the server.",
     "difficulty": 2,
-    "tags": ["useChat", "abort"]
+    "tags": [
+      "useChat",
+      "abort"
+    ]
   },
   {
     "id": "38.8",
@@ -109,7 +133,10 @@
     "answer": "B",
     "explanation": "useCompletion is for single-turn completion tasks. useChat manages a conversation array with multiple exchanges.",
     "difficulty": 2,
-    "tags": ["useCompletion", "useChat"]
+    "tags": [
+      "useCompletion",
+      "useChat"
+    ]
   },
   {
     "id": "38.9",
@@ -123,7 +150,11 @@
     "answer": "B",
     "explanation": "React 19's use() hook reads a promise within a Suspense boundary, suspending the component until the promise resolves.",
     "difficulty": 3,
-    "tags": ["react-19", "Suspense", "use"]
+    "tags": [
+      "react-19",
+      "Suspense",
+      "use"
+    ]
   },
   {
     "id": "38.10",
@@ -137,6 +168,10 @@
     "answer": "B",
     "explanation": "The stream contains structured tool invocation data (name, args, result). The client reads these and renders corresponding React components.",
     "difficulty": 3,
-    "tags": ["ai-sdk", "tools", "serialization"]
+    "tags": [
+      "ai-sdk",
+      "tools",
+      "serialization"
+    ]
   }
 ]

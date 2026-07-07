@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Virtual scroll renders only visible viewport items plus overscan (items just above/below). With 100k items, typically 10-30 DOM nodes. Significantly reduces render time and memory.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Overscan renders extra items beyond viewport so fast scrolling does not show blank space while new items load. Higher overscan = smoother scroll but more DOM nodes.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "8.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "estimateSize gives initial guess. measureElement reads actual DOM height after render. Cached per index. Re-measure on content change.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "endReached fires when scroll position is within threshold px of total content bottom. Virtual scroll's total size includes loaded items; endReached detects when user approaches loaded boundary.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "8.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Prepending shifts all items down. Adjust scrollTop by sum of new item heights (from estimate or measure). Virtualizer re-indexes. User stays at same logical position.",
     "difficulty": 3,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "8.6",
@@ -81,7 +91,9 @@
     "answer": "A",
     "explanation": "Virtual scrolling needs scrollable container with defined height. Height: auto means container grows with content — cannot virtualize. Set explicit height or use flex-basis + overflow.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "onVirtualizerReady callback provides controlled access to virtualizer for advanced operations (scrollToIndex, getTotalSize). Used in conjunction with imperative handle (useImperativeHandle).",
     "difficulty": 3,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "8.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Save scrollRef.current.scrollTop to sessionStorage/navigation state before unmount. On mount, read saved value and set scrollRef.current.scrollTop = saved. browser History API scrollRestoration = 'manual' to prevent conflict.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "8.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Virtual scroll overhead (measurement, re-renders, scroll synchronization) is unnecessary for small lists. For <100 items, rendering all is simpler and performant.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "8.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Animation that changes item height (collapse, expand, fade-out with height change) breaks virtualizer's measurement. Solution: overlay animations on top of virtualized container using absolute positioning, outside virtualized items.",
     "difficulty": 3,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   }
 ]

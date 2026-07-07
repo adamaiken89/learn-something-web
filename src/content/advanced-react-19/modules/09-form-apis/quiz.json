@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "useFormStatus reads the nearest parent <form>'s pending state. Outside a <form>, it returns default values (pending: false, data: null). It does not need to be in the same component as useActionState — only inside the same <form> element.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "useFormStatus exposes data (the FormData object of the current submission). useActionState does not provide this — it gives you [state, actionFn, pending]. Use useFormStatus if your child component needs to read the form data mid-submission for optimistic preview.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "9.3",
@@ -39,7 +43,10 @@
     "answer": "C",
     "explanation": "Hidden inputs are visible in DevTools and can be changed via curl/DevTools. Never put sensitive data (auth tokens, secrets) in hidden inputs. Always validate authorization server-side — the Server Action must verify the session user matches the submitted data.",
     "difficulty": 2,
-    "tags": ["concept", "security"]
+    "tags": [
+      "concept",
+      "security"
+    ]
   },
   {
     "id": "9.4",
@@ -53,7 +60,9 @@
     "answer": "C",
     "explanation": "Use one useActionState at form root. Each button sets a discriminator (name=\"__action\" with different value). The action function reads the discriminator from FormData and delegates. Multiple useActionState hooks on one form create conflicting state. The formAction attribute on buttons works but for different URLs — for different actions on same server, dispatcher pattern is cleanest.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "9.5",
@@ -67,7 +76,9 @@
     "answer": "B",
     "explanation": "Server Actions create a POST endpoint at build time. When JS is disabled, the <form action> resolves to that URL. Native HTML submission sends form data via POST. Server processes the action and returns full HTML (or redirects). Progressive enhancement works because the action prop compiles to a URL string.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.6",
@@ -81,7 +92,10 @@
     "answer": "C",
     "explanation": "Server Actions receive the full FormData as a single payload. For files >5-10MB, this causes memory pressure on the server and no upload progress tracking. Use dedicated upload endpoints with streaming for large files. Server Actions work well for profile images and document attachments under ~5MB.",
     "difficulty": 3,
-    "tags": ["scenario", "concept"]
+    "tags": [
+      "scenario",
+      "concept"
+    ]
   },
   {
     "id": "9.7",
@@ -95,7 +109,9 @@
     "answer": "A",
     "explanation": "React auto-resets controlled inputs inside <form action={action}> when the action returns a defined value that differs from initialState. Returning null means 'no update' — React does not reset. Thrown errors are caught by error boundaries and do not trigger reset. For explicit control, use formRef.current.reset() in a useEffect watching state.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.8",
@@ -109,7 +125,9 @@
     "answer": "B",
     "explanation": "useFormStatus is for child components that need to read parent form state without prop drilling (disabling button, showing spinner). useActionState is for the form root: managing submission, reading return values, displaying errors. They are complementary — useActionState at root, useFormStatus in children.",
     "difficulty": 1,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "9.9",
@@ -123,7 +141,10 @@
     "answer": "B",
     "explanation": "Both validation layers should return the same error shape. Server Action returns expected validation errors as return values, not thrown exceptions. Throw only for unexpected failures (DB crash, network error). Same error shape means the UI renders errors identically regardless of which layer caught them.",
     "difficulty": 2,
-    "tags": ["application", "concept"]
+    "tags": [
+      "application",
+      "concept"
+    ]
   },
   {
     "id": "9.10",
@@ -137,6 +158,9 @@
     "answer": "B",
     "explanation": "startTransition marks the action and subsequent state updates as non-urgent. React can interrupt them for urgent user input (typing, scrolling). Without startTransition, the pending state update and router navigation are urgent — they block the main thread. startTransition prevents jank and layout shift during form submission.",
     "difficulty": 2,
-    "tags": ["concept", "comparison"]
+    "tags": [
+      "concept",
+      "comparison"
+    ]
   }
 ]

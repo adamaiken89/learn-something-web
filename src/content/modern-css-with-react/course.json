@@ -34,7 +34,9 @@
       "id": "02",
       "name": "Plain CSS & Sass in React",
       "timeHours": 2,
-      "prerequisites": ["01"],
+      "prerequisites": [
+        "01"
+      ],
       "topics": [
         "global-stylesheets",
         "BEM",
@@ -47,7 +49,10 @@
       "id": "03",
       "name": "CSS Modules in React",
       "timeHours": 2.5,
-      "prerequisites": ["01", "02"],
+      "prerequisites": [
+        "01",
+        "02"
+      ],
       "topics": [
         "css-modules",
         "scoped-classes",
@@ -61,7 +66,10 @@
       "id": "04",
       "name": "Runtime CSS-in-JS (styled-components) in React",
       "timeHours": 2.5,
-      "prerequisites": ["01", "03"],
+      "prerequisites": [
+        "01",
+        "03"
+      ],
       "topics": [
         "styled-components",
         "emotion",
@@ -75,7 +83,10 @@
       "id": "05",
       "name": "Zero-Runtime CSS-in-JS in React",
       "timeHours": 2,
-      "prerequisites": ["01", "04"],
+      "prerequisites": [
+        "01",
+        "04"
+      ],
       "topics": [
         "vanilla-extract",
         "linaria",
@@ -88,7 +99,10 @@
       "id": "06",
       "name": "Tailwind CSS with React",
       "timeHours": 3,
-      "prerequisites": ["01", "03"],
+      "prerequisites": [
+        "01",
+        "03"
+      ],
       "topics": [
         "tailwind-config",
         "jsx-classnames",
@@ -102,7 +116,12 @@
       "id": "07",
       "name": "Anti-Patterns — Override in React Component Model",
       "timeHours": 2.5,
-      "prerequisites": ["02", "03", "04", "06"],
+      "prerequisites": [
+        "02",
+        "03",
+        "04",
+        "06"
+      ],
       "topics": [
         "specificity-wars",
         "styled-override",
@@ -114,7 +133,9 @@
       "id": "08",
       "name": "Theming React Components with CSS",
       "timeHours": 3,
-      "prerequisites": ["07"],
+      "prerequisites": [
+        "07"
+      ],
       "topics": [
         "css-custom-properties",
         "react-context",
@@ -127,7 +148,10 @@
       "id": "09",
       "name": "Layout Components with Flexbox & Grid",
       "timeHours": 2,
-      "prerequisites": ["01", "03"],
+      "prerequisites": [
+        "01",
+        "03"
+      ],
       "topics": [
         "flex",
         "grid",
@@ -140,7 +164,9 @@
       "id": "10",
       "name": "Container Queries & Responsive React Components",
       "timeHours": 2,
-      "prerequisites": ["09"],
+      "prerequisites": [
+        "09"
+      ],
       "topics": [
         "container-type",
         "container-queries",
@@ -152,7 +178,10 @@
       "id": "11",
       "name": "Animations in React with CSS",
       "timeHours": 2,
-      "prerequisites": ["03", "04"],
+      "prerequisites": [
+        "03",
+        "04"
+      ],
       "topics": [
         "keyframes",
         "transition",
@@ -164,7 +193,10 @@
       "id": "12",
       "name": "CSS Testing in React Apps",
       "timeHours": 2.5,
-      "prerequisites": ["07", "08"],
+      "prerequisites": [
+        "07",
+        "08"
+      ],
       "topics": [
         "visual-regression",
         "playwright",
@@ -177,7 +209,10 @@
       "id": "13",
       "name": "Utility Libraries for React CSS",
       "timeHours": 2,
-      "prerequisites": ["03", "06"],
+      "prerequisites": [
+        "03",
+        "06"
+      ],
       "topics": [
         "clsx",
         "classnames",
@@ -191,7 +226,11 @@
       "id": "14",
       "name": "Performance & CSS Bundle in React",
       "timeHours": 2,
-      "prerequisites": ["05", "06", "13"],
+      "prerequisites": [
+        "05",
+        "06",
+        "13"
+      ],
       "topics": [
         "critical-css",
         "code-split",
@@ -204,14 +243,30 @@
       "id": "15",
       "name": "Capstone — Production React Component Library",
       "timeHours": 3,
-      "prerequisites": ["08", "12", "13", "14"],
-      "topics": ["integration", "themed-components", "testing", "performance"]
+      "prerequisites": [
+        "08",
+        "12",
+        "13",
+        "14"
+      ],
+      "topics": [
+        "integration",
+        "themed-components",
+        "testing",
+        "performance"
+      ]
     },
     {
       "id": "16",
       "name": "Hybrid CSS Architecture — Combining Approaches",
       "timeHours": 3,
-      "prerequisites": ["02", "03", "04", "05", "06"],
+      "prerequisites": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
       "topics": [
         "layer-architecture",
         "compatibility-matrix",
@@ -224,7 +279,9 @@
       "id": "17",
       "name": "Migration & Gradual Adoption Strategies",
       "timeHours": 2,
-      "prerequisites": ["16"],
+      "prerequisites": [
+        "16"
+      ],
       "topics": [
         "incremental-migration",
         "coexistence-patterns",

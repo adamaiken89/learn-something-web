@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "CSS is a render-blocking resource. Browser won't paint until all CSS is loaded and parsed. Delaying first paint directly increases FCP.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "14.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Extracts styles needed for initial viewport content, inlines them in <head> for immediate paint. Remaining CSS loads asynchronously.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "14.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "CSS Modules bundle tools generate separate CSS per component/lazy chunk. Loads only when component loads. Runtime CSS-in-JS and Tailwind single file load all at once.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "14.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Browser only renders elements near viewport. Off-screen elements skip rendering until scrolled near. contain-intrinsic-size reserves placeholder space.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "14.5",
@@ -67,7 +75,9 @@
     "answer": "A",
     "explanation": "Plain CSS, CSS Modules, Tailwind, and Vanilla Extract all output separate .css files. Runtime CSS-in-JS keeps CSS strings in the JS bundle.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "14.6",
@@ -81,7 +91,9 @@
     "answer": "A",
     "explanation": "Set width and height attributes or CSS aspect-ratio. Browser reserves the space before image loads, preventing layout shift when image arrives.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "14.7",
@@ -95,6 +107,8 @@
     "answer": "B",
     "explanation": "JIT generates only utilities found in source files. 5-15 kB gzip is typical for most apps. Much smaller than hand-written CSS with similar coverage.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

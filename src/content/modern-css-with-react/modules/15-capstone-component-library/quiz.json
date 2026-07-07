@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "CSS Modules scope styles, CSS custom properties enable theming. Zero dependencies on consumer. Works with React, Vue, Angular — any framework that supports CSS.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "15.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Library exposes --ds-color-* variables. Consumer overrides: :root { --ds-color-primary: #purple; }. No React code changes.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "15.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "cva handles variant selection. twMerge merges variant class string with consumer's className, resolving conflicts predictably.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "15.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "container-type: inline-size on .card + @container (max-width: 300px) reduces padding. No JavaScript, no prop — native CSS responsiveness.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "15.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Internal single-framework library removes cross-compatibility constraint. Tailwind, Vanilla Extract, or styled-components all viable.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "15.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "VRT (Playwright/Chromatic) for visual diffs. axe-core for a11y. Unit tests for variant/class merging. Integration tests for responsive behavior.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "15.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "CSS Modules produce static CSS files. No runtime style injection, no hooks, no context. Components can be Server or Client components freely.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "15.8",
@@ -109,6 +123,8 @@
     "answer": "C",
     "explanation": "cva is a JavaScript library — only available in JS/TS projects. CSS Modules and custom properties work universally. Container queries are CSS-native.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

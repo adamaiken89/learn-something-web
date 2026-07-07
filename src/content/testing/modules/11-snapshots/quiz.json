@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Snapshots excel at detecting layout shifts, missing sections, and accidental component removal during refactors. They verify structure, not behavior.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "11.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Without behavior assertions (like find by text), a snapshot-only test doesn't verify data loaded or interactions work. A refactor could change output and developer auto-updates without understanding.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "11.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Assert data appeared or state is correct first (behavior check). Then snapshot (structural check). This prevents empty loading-state snapshots and ensures the snapshot captures meaningful UI.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "11.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Large snapshots with dynamic content (dates, random IDs) generate noise every run. Developers auto-accept updates. The snapshot stops protecting against real regressions.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "11.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Always review the snapshot diff before updating. An unexpected change could be a real regression. Auto-update without review makes snapshots useless.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "11.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Leaf layouts (PageLayout, PageHeader) imported by exactly one test file are safe mock targets. Never mock shared modules — use MSW for API and store.setState for stores.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "11.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Inline snapshots embed the expected output in the test file. Good for small focused outputs. External snapshots go in a __snapshots__/ directory. Better for larger page layouts.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "11.8",
@@ -109,6 +123,8 @@
     "answer": "B",
     "explanation": "Run vitest with file filter + --update flag. Updating all snapshots risks accidentally accepting unexpected changes from other files.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   }
 ]

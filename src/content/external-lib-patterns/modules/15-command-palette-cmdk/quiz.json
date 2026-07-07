@@ -11,7 +11,9 @@
     "answer": "A",
     "explanation": "CommandInput renders a search input that automatically filters CommandItem children by their value and keywords props. onValueChange callback provides custom filtering alternative.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "15.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "cmdk's built-in filter ranks: exact value match highest, then prefix match, then substring, then keyword match. Helps users find common actions quickly.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "15.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "CommandRegistry singleton accepts register() calls from any module. Each module calls register() during initialization. Registry aggregates and provides commands to CommandMenu component.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "15.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Submenus are separate Command trees rendered conditionally. Parent item's onSelect sets state to show submenu. Submenu includes back button to return to main menu.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "15.5",
@@ -67,7 +75,9 @@
     "answer": "A",
     "explanation": "CommandDialog wraps Command in a modal dialog (overlay, backdrop, focus trap). Inline mode renders Command directly in DOM for embedded use cases.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "15.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "shouldFilter={false} disables cmdk's built-in filtering. Use when: fetch-as-you-type with debounce, server-side search, or custom ranking algorithm. You control what renders in CommandList.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "15.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "react-hotkey detects OS and maps 'meta' to command key ⌘ on macOS and ctrl on Windows/Linux. useHotkeys('meta+k') works on both platforms without conditional logic.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "15.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "CommandShortcut renders styled keyboard shortcut text inside CommandItem. Visual only — does not register key bindings. Pair with useHotkeys for actual key handling.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "15.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "CommandEmpty renders when no CommandItem matches current search query. Typically shows 'No results found' or 'No results for {query}'. Only visible when its parent CommandList has no visible CommandItems.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "15.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Implement async fetch in useEffect. Use query state as deps. Abort previous fetch on new query via AbortController. Map results to CommandItems. Show loading state during fetch.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   }
 ]

@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "mock.module() is process-global with no cleanup mechanism. Unlike jest.mock(), it can't be auto-unmocked between files. Once applied to a shared module like a store, every subsequent test file in the same process sees the mock.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "1.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "store.setState() merges provided defaults into current state. Called in beforeEach, it gives each test a clean slate without touching module resolution or creating new store instances.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "1.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "When a new field is added to the store, the factory function's default value automatically applies to every test. Without a factory, each test's spread object must be updated individually — some get missed, causing inconsistent failures.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "1.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "waitFor is from testing-library and depends on React's async context. Pure store tests don't have that. A single microtask tick (setTimeout 0) resolves zustand's async thunks deterministically.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "1.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "store.setState() triggers React re-renders for subscribed components. Direct property assignment bypasses zustand's subscription mechanism. Components won't re-render.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "1.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "store.setState() avoids test order dependency on localStorage state and doesn't require setting up localStorage contents before store creation. It's simpler and more reliable.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "1.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "mock.module() is process-global with no cleanup. Once applied, every subsequent test file sees the mock. The second file's mock replaces the first's, and the first file's tests will fail when run after the second file.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "1.8",
@@ -109,6 +123,8 @@
     "answer": "B",
     "explanation": "The reader project uses __setRPC Proxy pattern (custom) or MSW (recommended) for API mocking. Both inject mock responses at runtime without modifying module resolution, avoiding pollution.",
     "difficulty": 3,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   }
 ]

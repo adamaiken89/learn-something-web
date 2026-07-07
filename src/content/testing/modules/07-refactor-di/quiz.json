@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Prop injection is the simplest: instead of reading useStore inside the component, the parent passes data as props. The component becomes a pure rendering unit with zero mocks.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "7.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Wrap all store reads in one custom hook. Test the hook with renderHook (store mocks). Mock the hook at module boundary for the component test. Two testable units instead of one untestable.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "7.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "mock.module is process-global. If useCoursePageData is used by 3 test files and one mocks it with mock.module, the other 2 files see the mock. This causes cascading failures.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "7.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Prop injection is simpler and avoids mock.module entirely. Use it when the component primarily displays data (doesn't need to fetch it) and dependencies are manageable.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "7.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Store composition creates a selector function that reads from multiple stores (e.g., useAuthStore + useCourseStore) and returns derived data. This selector is tested independently.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "7.6",
@@ -81,7 +91,9 @@
     "answer": "C",
     "explanation": "The hook gets tested with renderHook and store mocks. The component gets tested with the hook mocked. The pure logic extracted from both gets tested with zero mocks.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "7.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Hook-as-DI creates a boundary that can be mocked (safer with mock.module since it's per-test-file). Store composition merges stores into a selector that's always tested directly, never mocked.",
     "difficulty": 3,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "7.8",
@@ -109,6 +123,8 @@
     "answer": "B",
     "explanation": "Extract pure logic first (filtering, sorting, validation). This removes Tier 1-worthy code from the Tier 3 component. Then apply DI patterns to the remaining store/routing dependencies.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

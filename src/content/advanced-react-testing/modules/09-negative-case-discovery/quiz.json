@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Coverage measures execution, not verification. A line can execute with a value that happens to work but misses edge cases. NaN, null, empty, and boundary values exist on already-covered lines.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Every documented API error code implies a frontend behavior. 401 → redirect to login. 404 → show not found. 500 → show generic error. Each missing test is a potential production bug.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.3",
@@ -39,7 +43,9 @@
     "answer": "A",
     "explanation": "NaN <= 0 is false. This means the guard does not catch NaN. A test with value NaN would reveal this missing guard and lead to adding `!Number.isFinite(value)` check.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.4",
@@ -53,7 +59,9 @@
     "answer": "D",
     "explanation": "Implementation review shows the `!user` branch (often untested). Contract review shows `User | null` return type — null is a valid response that needs testing.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.5",
@@ -67,7 +75,9 @@
     "answer": "C",
     "explanation": "Machine state analysis tests each state AND each transition. 3 states × transitions = 7 cases. Missing transitions (e.g., error → retry → loading → success) are common bug sources.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.6",
@@ -81,7 +91,9 @@
     "answer": "A",
     "explanation": "Type number includes many invalid values. Test: 0 (often means 'no results'), -1 (negative boundary), 1.5 (non-integer), NaN, very large (overflow/performance), and the valid positive range.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Systematic negative test discovery finds missing guards by testing inputs the developer did not anticipate (NaN, null, empty, boundary values). TypeScript and lint catch different categories of errors.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "test.each tables group related scenarios (all API errors, all input validations) into readable tables. They make gaps visible — missing rows are clearly missing test cases.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "9.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "The test discovered a missing implementation guard. This is the highest value outcome of negative testing. The test reveals what should be built. Fix the component, then the test validates the fix.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "9.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "A typical component has 10-20 negative test cases (error paths, boundaries, state transitions). 5 negative tests across an entire suite suggests most edge cases are untested.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

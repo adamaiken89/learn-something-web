@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "CI machines run on shared hardware with less CPU and more I/O contention. Same test can take 3x longer in CI. Longer timeouts prevent false-positive failures.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "13.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Sharding divides test files across N workers. Shard 2/4 runs 25% of test files. All shards combined give full coverage with 4x speed.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "13.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "High retry counts hide intermittent failures. A test that fails 50% of the time passes via retries, but the unfixed root cause could cause production issues.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "13.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Global state modifications without cleanup cause test pollution in parallel runs. Prefer fixing cleanup over disabling parallelism.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "13.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Tagging makes flakiness visible. Tracking issue ensures it's fixed. Same-sprint fix prevents accumulation of permanently-flaky tests.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "13.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Unmocked calls hit real network (fails in CI without network). Hardcoded delays (Bun.sleep(500)) are either too short (CI is slower) or too long (waste time). Always use waitFor for async assertions.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "13.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "--changed HEAD~1 runs tests in files that changed since the previous commit. Useful for PR checks. Run full suite on main branch merge.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "13.8",
@@ -109,6 +123,8 @@
     "answer": "B",
     "explanation": "200 files × 2s = 400s. 4 shards = ~100s each (plus overhead). Beyond 4-8 shards, overhead (worker startup) outweighs parallelism gains. Rule: 2-4 shards for 100 files, 6-8 for 500+.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

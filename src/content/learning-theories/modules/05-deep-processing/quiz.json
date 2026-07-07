@@ -11,7 +11,9 @@
     "answer": "C",
     "explanation": "Craik & Lockhart: depth of processing (how meaningfully you encode) predicts retention — not time, intention, or repetition count.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "5.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Noticing font is visual/shallow processing — it encodes appearance, not meaning.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "5.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Asking 'why' forces you to connect new info to prior knowledge — the core of deep encoding.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "5.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Explaining causes deep semantic processing. Highlighting is shallow visual marking.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "5.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Re-reading makes material feel familiar (fluent), but familiarity isn't understanding. Self-explanation forces you to articulate, which exposes gaps.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "5.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Hierarchical organization creates retrieval pathways. Activating one concept spreads to related concepts.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "5.7",
@@ -95,7 +107,9 @@
     "answer": "C",
     "explanation": "Generating a novel example forces elaboration, application, and connection — the deepest processing.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "5.8",
@@ -109,7 +123,9 @@
     "answer": "C",
     "explanation": "Explaining causal sequence forces elaborative processing (why does this follow?). Drawing from memory is retrieval practice, but explanation deepens encoding.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "5.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Processing fluency (easy to read) creates a feeling of knowing. But you're recognizing the text, not recalling the content.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "5.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Retrieval practice, spacing, and interleaving all force deeper processing. Deep processing is the common mechanism.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

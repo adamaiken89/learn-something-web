@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Fake timers give deterministic control. Tests do not wait for real time. advanceTimersByTime moves time forward exactly and instantly.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "12.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Fake timers advance instantly. The debounce runs its full logic (300ms timer), but the test moves time forward without real waiting.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "12.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "MSW can delay responses. Make the old response resolve after the new one. Assert the component shows only the new result — proving it discarded the stale old result.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "12.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "findByText retries until the element appears or times out. getByText throws immediately if not found. setTimeout is unreliable.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "12.5",
@@ -67,6 +75,8 @@
     "answer": "B",
     "explanation": "Wrap the lazy component in Suspense in the test, render, and assert the fallback content. This tests the actual Suspense behavior.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   }
 ]

@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Plan mode is read-only at system level. Agent physically cannot write or edit files. Build mode has full tool access.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "2.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Modes restrict tool access permissions. This is enforced at system level, not via prompting.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "2.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Researcher mode allows reading all files and writing only .md reports. Cannot touch source code.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "2.4",
@@ -53,7 +59,9 @@
     "answer": "A",
     "explanation": "Reviewer needs read-only access plus ability to produce review output. Write/Edit/Bash are unnecessary and risky.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "2.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "No amount of prompting can override a blocked tool. System-level enforcement is absolute.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "2.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Research first (understand problem), build (implement), test (verify), review (audit), commit (ship). Each phase has appropriate restrictions.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "2.7",
@@ -95,7 +107,9 @@
     "answer": "C",
     "explanation": "Scaffolder allows Write (new files) but blocks Edit (existing files). Safe for generating boilerplate.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "2.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Tester mode allows reading source and writing to test directories only. Source code is safe from accidental modification.",
     "difficulty": 1,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "2.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Janitor mode allows delete/rename operations but blocks new feature code. Purpose-built for cleanup tasks.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "2.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Custom modes are tool-permission configurations, not prompts. System-level enforcement is fundamentally different from instruction-based control.",
     "difficulty": 3,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   }
 ]

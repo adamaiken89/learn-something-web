@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "expect.soft marks the failure but doesn't stop test execution. All failures are reported at the end. Useful for multi-field state validation.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "10.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "HTTP 500 triggers the response.ok check (code path: if (!res.ok) throw...). Network error triggers the catch block directly (fetch rejects). Different code paths, both need testing.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "10.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Empty (no items), single (boundary), null/undefined (type check), large (performance/bounds). These four cases cover the most common failure modes.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "10.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "test.each runs the same test body with multiple parameter sets. Essential for edge case matrix coverage without code duplication.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "10.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Error handlers often forget to reset loading state. Happy path tests always see loading=false (the action completes). Error path tests catch the loading=true-stuck bug.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "10.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Track call count in a closure. First call → error response. Second call (after retry click) → success response. Assert the UI transitions from error to success.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "10.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Recovery tests verify the app isn't stuck in an error state. After a transient failure, subsequent operations should succeed. This catches bugs where error state prevents future actions.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "10.8",
@@ -109,6 +123,8 @@
     "answer": "B",
     "explanation": "The server returns non-JSON body with JSON content-type header. This exercises the app's JSON.parse error handling. HttpResponse.error() simulates network failure, not malformed response.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   }
 ]

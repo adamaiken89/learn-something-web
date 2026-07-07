@@ -11,7 +11,10 @@
     "answer": "B",
     "explanation": "Convexity adjustment = 0.5 × C × (Δy)^2. Squared term corrects duration's linear approximation.",
     "difficulty": 1,
-    "tags": ["terminology", "convexity"]
+    "tags": [
+      "terminology",
+      "convexity"
+    ]
   },
   {
     "id": "10.2",
@@ -25,7 +28,10 @@
     "answer": "C",
     "explanation": "Straight bonds: positive convexity. Price-yield curve curved upward. Convexity benefits holder.",
     "difficulty": 1,
-    "tags": ["terminology", "convexity"]
+    "tags": [
+      "terminology",
+      "convexity"
+    ]
   },
   {
     "id": "10.3",
@@ -39,7 +45,10 @@
     "answer": "A",
     "explanation": "Duration: -7 × 0.02 = -14%. Convexity: 0.5 × 40 × 0.0004 = 0.8%. Total: -13.2%. Convexity reduces loss.",
     "difficulty": 2,
-    "tags": ["calculation", "convexity"]
+    "tags": [
+      "calculation",
+      "convexity"
+    ]
   },
   {
     "id": "10.4",
@@ -53,7 +62,10 @@
     "answer": "C",
     "explanation": "Callable bond: price capped near call price → negative convexity. Rates fall → price appreciation limited.",
     "difficulty": 2,
-    "tags": ["terminology", "convexity"]
+    "tags": [
+      "terminology",
+      "convexity"
+    ]
   },
   {
     "id": "10.5",
@@ -67,7 +79,10 @@
     "answer": "B",
     "explanation": "Barbell (short + long) has higher convexity than bullet (intermediate) at same duration. You pay for convexity via lower yield.",
     "difficulty": 2,
-    "tags": ["terminology", "barbell-bullet"]
+    "tags": [
+      "terminology",
+      "barbell-bullet"
+    ]
   },
   {
     "id": "10.6",
@@ -81,7 +96,10 @@
     "answer": "B",
     "explanation": "Rates fall → prepayments rise → principal returned early → duration shortens → price gain limited. Negative convexity.",
     "difficulty": 2,
-    "tags": ["scenario", "mbs"]
+    "tags": [
+      "scenario",
+      "mbs"
+    ]
   },
   {
     "id": "10.7",
@@ -95,7 +113,10 @@
     "answer": "B",
     "explanation": "Convexity term uses (Δy)^2. Large Δy → squared term grows faster. More important for big moves.",
     "difficulty": 2,
-    "tags": ["terminology", "convexity"]
+    "tags": [
+      "terminology",
+      "convexity"
+    ]
   },
   {
     "id": "10.8",
@@ -109,7 +130,10 @@
     "answer": "B",
     "explanation": "Duration: -5 × (-0.015) = +7.5%. Convexity: 0.5 × 30 × 0.000225 = 0.34%. Total: +7.84%",
     "difficulty": 3,
-    "tags": ["calculation", "convexity"]
+    "tags": [
+      "calculation",
+      "convexity"
+    ]
   },
   {
     "id": "10.9",
@@ -123,7 +147,10 @@
     "answer": "B",
     "explanation": "Callable bonds: negative convexity. Rates fall → price capped at call price → gains less than non-callable bonds.",
     "difficulty": 2,
-    "tags": ["scenario", "private-bank"]
+    "tags": [
+      "scenario",
+      "private-bank"
+    ]
   },
   {
     "id": "10.10",
@@ -137,6 +164,9 @@
     "answer": "B",
     "explanation": "Small rate moves (10bp): duration approximation accurate enough. Convexity matters for large moves (>50-100bp).",
     "difficulty": 3,
-    "tags": ["scenario", "convexity"]
+    "tags": [
+      "scenario",
+      "convexity"
+    ]
   }
 ]

@@ -3,6 +3,13 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import * as yaml from 'js-yaml';
 
+interface SearchIndexDoc {
+  moduleId: string;
+  moduleName: string;
+  lessonOrder: number;
+  lessonMd: string;
+}
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SRC = process.env.COURSE_CONTENT_PATH || join(__dirname, '..', 'content-source');
 const OUT = join(__dirname, '..', 'src', 'content');
@@ -138,6 +145,7 @@ function main() {
 
     // Process modules
     const modulesDir = join(topicDir, 'modules');
+    const searchDocs: SearchIndexDoc[] = [];
     if (existsSync(modulesDir)) {
       const modEntries = readdirSync(modulesDir, { withFileTypes: true });
       for (const modEntry of modEntries) {
@@ -150,7 +158,14 @@ function main() {
         // Copy lesson.md
         const lessonSrc = join(modDir, 'lesson.md');
         if (existsSync(lessonSrc)) {
+          const mdContent = readFileSync(lessonSrc, 'utf-8');
           copyFileSync(lessonSrc, join(modOutDir, 'lesson.md'));
+          searchDocs.push({
+            moduleId: modEntry.name,
+            moduleName: '',
+            lessonOrder: searchDocs.length,
+            lessonMd: mdContent,
+          });
         }
 
         // Parse and write quiz.json
@@ -173,6 +188,15 @@ function main() {
         copyFileSync(deckPath, join(outSrsDir, 'deck.json'));
       }
     }
+
+    // Build search index
+    const moduleNameMap = new Map(course.modules.map((m) => [m.id, m.name]));
+    for (const doc of searchDocs) {
+      const modId = doc.moduleId.replace(/^(\d+).*$/, '$1').padStart(2, '0');
+      doc.moduleName = moduleNameMap.get(modId) || doc.moduleId;
+    }
+    const searchIdxPath = join(OUT, entry.name, 'search-index.json');
+    writeFileSync(searchIdxPath, JSON.stringify(searchDocs, null, 2));
 
     ingested++;
     console.log(`Ingested: ${entry.name} (${course.modules.length} modules)`);

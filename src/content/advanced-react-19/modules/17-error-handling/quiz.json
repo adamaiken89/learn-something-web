@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "getDerivedStateFromError runs during render phase and must be pure. componentDidCatch runs during commit phase where side effects (logging, telemetry) are allowed. render must also be pure, but getDerivedStateFromError is the dedicated method for transitioning to error state.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "17.2",
@@ -25,7 +27,9 @@
     "answer": "C",
     "explanation": "ErrorBoundary only catches errors during render phase and lifecycle methods (constructor, componentDidMount). Event handler errors (onClick) run outside React's error boundary scope — they must be handled with try-catch or other mechanisms.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "17.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Incrementing key on children forces React to destroy the crashed subtree and mount fresh. This clears any stale state causing the crash. setState alone only toggles fallback visibility — children retain corrupted state. componentDidCatch cannot trigger recovery. forceUpdate does not reset child state.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "17.4",
@@ -53,7 +59,9 @@
     "answer": "C",
     "explanation": "Server Action errors must be caught inside the action function. ErrorBoundary does not catch Action errors (they run in event scope, not render). Use try-catch in the action and return error state. React 19 does not auto-display server errors.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "17.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "use() rejection behaves identically to a thrown error during render. It propagates up to the nearest ErrorBoundary. Wrap use() calls with Suspense + ErrorBoundary for loading and error states respectively.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "17.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Per-widget boundaries isolate failures. One widget crash should not take down the other 11. A single global boundary would replace the entire dashboard with a fallback. Per-section boundaries are the standard for dashboard, feed, and grid layouts.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "17.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "info.componentStack shows the component hierarchy (which component in the tree threw). This is more actionable than a JS stack trace — it tells you the React component path, not just the function call stack. React does not expose crashed component's props or state for security reasons.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "17.8",
@@ -109,7 +123,9 @@
     "answer": "C",
     "explanation": "Uncaught exceptions in Actions propagate to the event handler scope, not render. ErrorBoundary does not catch them. In development, React logs the error. In production, the error is swallowed — the action fails silently, the form never transitions out of pending state. Always wrap action bodies in try-catch and return error state.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "17.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Errors in ErrorBoundary lifecycle methods cascade up to the nearest parent ErrorBoundary. componentDidCatch is not self-catching. If all parent boundaries also fail, React's crash recovery takes over. Wrap logging in try-catch to prevent telemetry from becoming a crash vector.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "17.10",
@@ -137,6 +155,8 @@
     "answer": "C",
     "explanation": "Different error locations need different handlers. Global + feature boundaries cover render errors. try-catch covers event handler errors. Action states cover mutation errors. unhandledrejection covers async errors. No single mechanism covers all cases. Option A misses events and actions. Option B misses events and actions. Option D misses events and unhandled rejections.",
     "difficulty": 3,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   }
 ]

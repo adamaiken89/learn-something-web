@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Pre-commit verification. Agent runs typecheck → lint → tests → only then presents diff. CI should never catch what agent already verified.",
     "difficulty": 1,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "16.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Agent reviews, comments, authors PRs. But merge is human responsibility. Safety boundary.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "16.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "MCP servers add tool capabilities: GitHub API, filesystem access, database queries, browser automation.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "16.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "GitHub MCP provides PR creation, commenting, issue management, repo operations.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "16.5",
@@ -67,7 +75,9 @@
     "answer": "C",
     "explanation": "Slow hooks frustrate developers and get bypassed. Full suite is for CI. Pre-commit hook should be fast (typecheck + lint + related tests).",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "16.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Context can't hold all repos. One per session keeps focus. Shared skill for cross-repo patterns.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "16.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Agent should have caught this with pre-commit typecheck. Either gate not enforced or skipped. Fix: enforce in AGENTS.md.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "16.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Speed is most important for hooks developers actually use. Fast (<1s) typecheck + lint is better than 15-min full suite that gets bypassed.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "16.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Post-deploy: verify deployment succeeded (smoke tests), notify team, update deployment tracking.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "16.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Agent needs read (analyze), comment (review), PR create (author). Merge and admin are human responsibilities. Restrict to minimum permissions.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

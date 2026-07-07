@@ -15,7 +15,9 @@
       "answer_text": "Adapter",
       "explanation": "Adapter converts interface A to interface B so consumers depend on target interface. Facade simplifies complex subsystem. Wrapper composes component with app defaults. Decorator extends behavior.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -35,7 +37,9 @@
       "answer_text": "Adapter per library — each implements a common IChart interface",
       "explanation": "Adapter converts each library's API to common IChart interface. Facade would hide too much. Wrapper per chart type duplicates effort. No abstraction makes migration impossible.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -55,7 +59,9 @@
       "answer_text": "Wrapper passes every prop through without transformation",
       "explanation": "Thin wrapper passes all props unchanged — adds indirection without value. Defaults, constraints, and escape hatches are useful additions. Usage count does not determine thickness.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -75,7 +81,9 @@
       "answer_text": "Library is a de-facto standard like React itself",
       "explanation": "De-facto standards with near-zero migration probability (React, TypeScript) do not need wrapping. Libraries with broad usage, complex lifecycle, or potential replacement candidates should be wrapped.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -95,7 +103,9 @@
       "answer_text": "Document that escape hatch voids abstraction guarantees and track usage in code review",
       "explanation": "Documenting and tracking escape hatch usage is pragmatic. Removing it hurts power users. Proxying/logging adds complexity. Dev-only breaks production edge cases.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -115,7 +125,9 @@
       "answer_text": "Library has high migration likelihood and is used across modules",
       "explanation": "Abstraction pays off when library has realistic replacement candidates AND broad usage. Single-file usage: refactor when migration happens. Simple libs: direct dependency fine.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -135,7 +147,9 @@
       "answer_text": "Leaky abstraction",
       "explanation": "Leaky abstraction exposes library-specific concepts to consumers. FreezeColumns is AG Grid concept. Clean abstraction would expose 'columns: { frozen: boolean }' or similar app-level concept.",
       "difficulty": 2,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -155,7 +169,9 @@
       "answer_text": "You discover needed API surface only mid-migration, leading to adapter that mimics old API",
       "explanation": "Adding abstraction during migration is reactive — you build interface based on old library's quirks instead of clean domain interface. Create abstraction when library usage stabilizes.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -175,7 +191,9 @@
       "answer_text": "Facade simplifies complex subsystem, Adapter converts one interface to another",
       "explanation": "Facade provides simplified view of complex subsystem (reducing surface area). Adapter converts one interface to another (preserving intent, changing shape). Both are structural patterns with different intents.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -195,7 +213,9 @@
       "answer_text": "God abstraction — handles too many libraries in one component",
       "explanation": "God abstraction tries to cover every library's capabilities in one component. Better: adapter per library (each implements IChart interface). Simpler, testable, independently migratable.",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -215,7 +235,9 @@
       "answer_text": "Switching grid libraries changes only the mapper functions",
       "explanation": "AppColumnDef provides library-agnostic column schema. Mapper functions convert to library-specific format. Migration changes mappers, not every column usage.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -235,7 +257,9 @@
       "answer_text": "External state enables URL sync, undo, and multi-grid coordination",
       "explanation": "External state enables URL deep linking, undo/redo, sharing sort/filter between grids, and cross-tab synchronization. Library internal state is isolated.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -255,7 +279,9 @@
       "answer_text": "Abstract only the intersection of features across supported libraries",
       "explanation": "Abstract the intersection. For library-specific features, provide optional escape hatch (e.g., `extra` prop typed as `Record<string, unknown>`). This prevents feature lock-in while allowing full library use.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -275,7 +301,9 @@
       "answer_text": "TanStack Virtual (or similar virtualizer)",
       "explanation": "Headless table provides logic (sort, filter, pagination) but no rendering. Virtualizer handles windowed rendering so only visible rows are in DOM. Required for performance with large datasets.",
       "difficulty": 1,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -295,7 +323,9 @@
       "answer_text": "Design IEnterpriseFeature interface, implement with community stubs, swap for enterprise implementation later",
       "explanation": "IEnterpriseFeature adapter pattern. Community stub throws 'not implemented' or returns unsupported. Enterprise implementation delegates to AG Grid enterprise. Conditional import via dynamic import or build flag.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -315,7 +345,9 @@
       "answer_text": "When wrapper re-renders all rows on every sort change instead of delegating to grid's virtual DOM",
       "explanation": "Controlled state is fine if wrapper passes state to grid library's optimized internal mechanisms. Problematic if wrapper triggers full React re-render of visible rows on every state mutation. Use React.memo and library-specific batch updates.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -335,7 +367,9 @@
       "answer_text": "Leaky abstraction — app-level concerns coupled to library feature",
       "explanation": "Pivot is a library-specific concept, not an app-level grid concern. Exposing it in wrapper API couples abstraction to AG Grid enterprise. Better: abstract feature behind generic concept like 'aggregate' or 'cross-tab'.",
       "difficulty": 2,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -355,7 +389,9 @@
       "answer_text": "Define GridEditConfig with validate function — wrapper maps to library validation API",
       "explanation": "GridEditConfig provides uniform validation model. Mapper converts to library-specific validation mechanism (AG Grid cellClassRules, TanStack custom editor with validation). Consumer writes validation once.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -375,7 +411,9 @@
       "answer_text": "AG Grid virtualizes internally; TanStack Table requires external virtualizer",
       "explanation": "AG Grid handles virtual scrolling internally — you get it for free. TanStack Table is headless — you pair it with TanStack Virtual or react-window. Wrapper should hide this difference.",
       "difficulty": 2,
-      "tags": ["comparison"],
+      "tags": [
+        "comparison"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -395,7 +433,9 @@
       "answer_text": "Use AG Grid aggregation when available, manual reduce for TanStack — both behind same aggregation interface",
       "explanation": "Abstract concept ('aggregation') maps to library-specific implementation. AG Grid uses built-in aggregate functions. TanStack uses reduce over row model. Both implement the same interface. Consumer gets aggregation without knowing which strategy runs.",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -415,7 +455,9 @@
       "answer_text": "Headless (React Hook Form, Formik)",
       "explanation": "Headless form libraries manage state only. Consumer renders every field, controls layout, styling, and behavior. Schema-driven libraries auto-render from JSON schema, limiting layout control.",
       "difficulty": 1,
-      "tags": ["comparison"],
+      "tags": [
+        "comparison"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -435,7 +477,9 @@
       "answer_text": "When forms are schema-driven, stored in DB, or configured by non-developers",
       "explanation": "Formio excels at dynamic forms rendered from persisted schemas — admin panels, surveys, user-configurable forms. RHF excels at lightweight, custom-layout forms.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -455,7 +499,9 @@
       "answer_text": "Define validation as pure functions with typed input/output, adapt to form library via resolver",
       "explanation": "Pure validation functions (Zod schema, custom validator) have no form library dependency. Adapter converts result to library-specific format (RHF resolver, Formio custom validation). Swap adapter when library changes.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -475,7 +521,9 @@
       "answer_text": "Single useForm instance shared across all steps — each step renders subset of fields",
       "explanation": "Single useForm instance holds all fields. Each step calls register() for its subset of fields. trigger() validates current step. Final submit calls handleSubmit() with all fields.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -495,7 +543,9 @@
       "answer_text": "Limited layout control and larger bundle size",
       "explanation": "Schema-driven forms trade layout flexibility for automation. Formio bundle is ~200KB. Custom layouts require renderer customization or component overrides. Accessibility depends on renderer quality.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -515,7 +565,9 @@
       "answer_text": "Define cross-field rule in Zod/yup schema — both RHF resolver and Formio custom validation can call it",
       "explanation": "Pure validation function (Zod refine, yup.test) works in both. RHF calls via resolver. Formio calls via onSubmit custom validation handler. Write once, adapt twice.",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -535,7 +587,9 @@
       "answer_text": "Lets consumers switch form library without changing form interaction code",
       "explanation": "FormContext<T> standardizes form operations (setValue, submit, errors, isValid). Components depend on context interface, not library-specific hooks. Change library: provide new FormContext implementation.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -555,7 +609,9 @@
       "answer_text": "Two-tier validation: client-side Zod per step + server validation on step POST, merge errors back",
       "explanation": "Client-side validation provides instant feedback. Server validation per step catches business rule violations. Merged errors let user fix per-step issues before proceeding. Both validations must pass for step to advance.",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -575,7 +631,9 @@
       "answer_text": "Wrap both behind same FormContext interface",
       "explanation": "FormContext abstraction hides implementation. RHF and Formio both implement FormContext. Consumer components use FormContext regardless of which library runs which form.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -595,7 +653,9 @@
       "answer_text": "Headless — consumer renders fields in CSS Grid with full layout control",
       "explanation": "Headless forms give consumer full layout control (CSS Grid, Flexbox, custom breakpoints). Schema-driven forms have opinionated layout engines that make pixel-perfect multi-column layouts difficult without customization.",
       "difficulty": 2,
-      "tags": ["comparison"],
+      "tags": [
+        "comparison"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -615,7 +675,9 @@
       "answer_text": "dnd-kit",
       "explanation": "dnd-kit is actively maintained, modular, accessible, and supports complex DnD (tree, kanban). react-beautiful-dnd is deprecated. jQuery UI is legacy. HTML Drag and Drop API has inconsistent browser support and poor accessibility.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -635,7 +697,9 @@
       "answer_text": "Renders a portal-based preview of dragged item on top of all content",
       "explanation": "DragOverlay renders a copy of the dragged item via portal, tracking cursor position. This lets the original item remain in place (or show placeholder) while dragged copy floats above everything.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -655,7 +719,9 @@
       "answer_text": "KeyboardSensor — maps arrow keys to drag movement",
       "explanation": "dnd-kit's KeyboardSensor lets users activate drag with Space/Enter, move with arrow keys, cancel with Escape. UseSensors composes PointerSensor + KeyboardSensor.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -675,7 +741,9 @@
       "answer_text": "Uses collision detection algorithms (closestCenter, closestCorners, pointerWithin)",
       "explanation": "Collision detection (closestCenter, closestCorners, pointerWithin) identifies target container based on pointer position relative to droppable areas. Multiple SortableContexts share one DndContext for cross-container moves.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -695,7 +763,9 @@
       "answer_text": "Via DndContext.announcements prop — maps dragStart/dragOver/dragEnd/dragCancel to messages",
       "explanation": "DndContext.announcements is a map of lifecycle events to screen reader messages. Customize per app context (e.g., 'Moved column 3 to position 5').",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -715,7 +785,9 @@
       "answer_text": "Leaky abstraction — consumer depends on library types",
       "explanation": "Exposing library-specific event types couples consumer to dnd-kit. Better: normalize to app-level shape like `{ activeId, overId, sourceIndex, destIndex }`. Library change then only affects wrapper internals.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -735,7 +807,9 @@
       "answer_text": "Align dnd-kit's MeasuringStrategy with virtualizer's measurement. Use Always strategy for dynamic heights",
       "explanation": "dnd-kit measures item layout. Virtualizer also measures. Conflicting measurements cause jumpy drag. Use `MeasuringStrategy.Always` in dnd-kit and ensure both use same item size calculations.",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -755,7 +829,9 @@
       "answer_text": "DndContext provides drag infrastructure; SortableContext configures sortable behavior for a group of items",
       "explanation": "One DndContext wraps entire drag region. Multiple SortableContexts inside define sortable groups (lists/columns). DndContext handles sensors, collision detection, lifecycle. SortableContext handles item ordering strategy.",
       "difficulty": 2,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -775,7 +851,9 @@
       "answer_text": "For simple lists where DnD's overhead (drag overlay, sensor config, collision detection) is not justified",
       "explanation": "For simple reordering (short lists, admin CRUD), up/down buttons are simpler to implement and fully accessible. DnD's overhead is justified for: visual canvas, kanban, resizable panels, or user expectation of drag.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -795,7 +873,9 @@
       "answer_text": "Keyboard sensor without announcements means screen reader users get no feedback on drag state changes",
       "explanation": "Keyboard sensor enables keyboard operation. Announcements provide feedback ('dragging item X', 'dropped at position Y'). Without announcements, screen reader users do not know what happened during drag.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -815,7 +895,9 @@
       "answer_text": "TipTap (ProseMirror) — mature Y.js integration and complex node support",
       "explanation": "TipTap's ProseMirror foundation has most mature Y.js collaboration, custom node support (tables, embeds, code blocks), and battle-tested in production editors (Notion-style apps). Lexical collab is newer.",
       "difficulty": 1,
-      "tags": ["comparison"],
+      "tags": [
+        "comparison"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -835,7 +917,9 @@
       "answer_text": "HTML loses semantic structure (e.g., cannot distinguish bold-in-heading from bold-in-paragraph)",
       "explanation": "HTML is a rendering format — it loses structural semantics. JSON preserves node types, marks, attributes. HTML storage also risks XSS. Store JSON, render to HTML for display.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -855,7 +939,9 @@
       "answer_text": "App — editor calls onChange on every mutation, app feeds value prop back",
       "explanation": "Controlled mode: app stores document state (e.g., useState). Editor is passive — receives value prop, fires onChange. App filters, debounces, or saves onChange as needed.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -875,7 +961,9 @@
       "answer_text": "MentionProvider interface — wrapper wires to editor-specific mechanism",
       "explanation": "MentionProvider defines search/format contract. TipTap adapter uses Suggestion plugin. Lexical adapter uses MentionNode + custom logic. Consumer implements MentionProvider once.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -895,7 +983,9 @@
       "answer_text": "TipTap extensions can modify ProseMirror schema, input rules, paste rules, and keymaps — full ProseMirror power",
       "explanation": "TipTap extensions are ProseMirror plugins with schema, input rules, paste rules, keymaps, commands, shortcuts, and lifecycle hooks. Lexical nodes/plugins are simpler but less extensible for complex document behavior.",
       "difficulty": 2,
-      "tags": ["comparison"],
+      "tags": [
+        "comparison"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -915,7 +1005,9 @@
       "answer_text": "When app stores documents in DB and may migrate editors later",
       "explanation": "Lossy normalization is acceptable for storage portability. Features unique to current editor (custom node types, plugin data) can be stored in an 'extra' field on the normalized schema. Trade precision for migration flexibility.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -935,7 +1027,9 @@
       "answer_text": "Both TipTap and Lexical (Lexical >=0.12)",
       "explanation": "TipTap uses @tiptap/y for Y.js integration. Lexical v0.12+ has @lexical/yjs for Y.js. Collaboration config (provider, room, awareness) can be abstracted across both.",
       "difficulty": 2,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -955,7 +1049,9 @@
       "answer_text": "Outside wrapper in app code — extension definition is app concern, wrapper provides registration interface",
       "explanation": "Extension definition (what it does) is app logic. Wrapper provides registerExtension(type, adapter) interface. Adapter (how editor registers it) is wrapper concern. Clear separation.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -975,7 +1071,9 @@
       "answer_text": "No — UploadHandler interface injected into wrapper; upload implementation is app concern",
       "explanation": "UploadHandler interface isolates upload destination, auth, and progress tracking from editor logic. App implements handler (S3, Cloudinary, local server). Wrapper calls handler during image insertion.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -995,7 +1093,9 @@
       "answer_text": "Both B and C — rich text complexity unjustified for simple text input or mobile editing",
       "explanation": "Rich text editors are complex and hard to use on mobile. If app only needs simple text input or targets mobile users, Markdown or plain textarea is better. Rich text justified for: document creation, formatted content, collaborative writing.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1015,7 +1115,9 @@
       "answer_text": "Imperative (D3)",
       "explanation": "D3 gives full imperative control over every SVG element. Recharts abstracts SVG. visx sits between — composable but still built on D3 primitives.",
       "difficulty": 1,
-      "tags": ["comparison"],
+      "tags": [
+        "comparison"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1035,7 +1137,9 @@
       "answer_text": "Separate pipeline function — chart wrapper accepts ready-to-render data",
       "explanation": "Separate data pipeline keeps transformation testable and reusable across charts. Wrapper remains a pure renderer. Pipeline can be shared between chart and non-chart views (table, export).",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1055,7 +1159,9 @@
       "answer_text": "Provides consistent colors, fonts, and grid styles across chart libraries",
       "explanation": "ChartTheme defines uniform visual properties mapped to library-specific theme structures. Swap library, map same theme to new structure — charts look identical.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1075,7 +1181,9 @@
       "answer_text": "For novel visualizations (force-directed graph, chord diagram, custom cartography)",
       "explanation": "D3 for novel visualizations that declarative libraries cannot express. Recharts/visx for standard business charts. D3 for custom; declarative for standard.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1095,7 +1203,9 @@
       "answer_text": "Single ResizeObserver wrapper that provides width/height to any chart library",
       "explanation": "Single ResizeObserver wrapper normalizes responsive behavior. All chart libraries receive same width/height. Avoids library-specific responsive quirks and provides uniform API.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1115,7 +1225,9 @@
       "answer_text": "Only wrapper internals change — ChartConfig API stays",
       "explanation": "With ChartConfig abstraction, library swap changes wrapper internals (config-to-JSX mapping). ChartConfig interface, data pipeline, and theme definitions remain unchanged.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1135,7 +1247,9 @@
       "answer_text": "Too flexible — every chart becomes unique, losing abstraction benefit",
       "explanation": "If every chart uses extra for different features, wrapper adds no value. Better: promote commonly-used extra features to first-class ChartConfig props. Extra is escape hatch, not primary API.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1155,7 +1269,9 @@
       "answer_text": "ChartExport interface: toImage(), toSVG() implemented per library",
       "explanation": "ChartExport interface wraps library-specific export. Recharts uses html2canvas. visx uses SVG serialization. D3 uses XMLSerializer. Consumer calls export.toImage() regardless of library.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1175,7 +1291,9 @@
       "answer_text": "Recharts or visx — standard chart types well-covered, less code than D3",
       "explanation": "Standard chart types are well-covered by declarative/composable libraries. Recharts or visx produce correct charts with 80% less code than D3. Only switch to D3 for non-standard visualizations.",
       "difficulty": 1,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1195,7 +1313,9 @@
       "answer_text": "Abstract as { duration: number, easing: string, type: 'fade' | 'scale' | 'slide' } — wrapper maps to library animation",
       "explanation": "Common animation properties (duration, easing, type) abstract across libraries. Mapper converts to Recharts animationDuration/easing, visx animationTiming, D3 transition duration/ease. Library-specific animation details stay in wrapper.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1215,7 +1335,9 @@
       "answer_text": "MapLibre GL JS",
       "explanation": "MapLibre uses WebGL for all rendering — markers, lines, polygons are drawn on GPU. Leaflet creates DOM elements per marker (performance limit with thousands of markers).",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1235,7 +1357,9 @@
       "answer_text": "10k+ DOM elements cause scroll jank and memory pressure",
       "explanation": "Leaflet creates DOM elements (div or img) for each marker. 10k DOM nodes causes slow rendering, scrolling jank, and high memory usage. MapLibre's WebGL rendering avoids DOM overhead.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1255,7 +1379,9 @@
       "answer_text": "In useEffect cleanup — before component unmount",
       "explanation": "Map instances hold WebGL contexts, tile cache, and event listeners. Without cleanup in useEffect return, multiple map instances accumulate on re-renders, causing memory leaks.",
       "difficulty": 1,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1275,7 +1401,9 @@
       "answer_text": "For library-specific features not covered by MapInstance interface, with clear documentation that it is migration liability",
       "explanation": "getNative() is escape hatch for features not in MapInstance interface (e.g., MapLibre 3D terrain, Leaflet heatmap plugin config). Document usage and limit to unavoidable cases.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1295,7 +1423,9 @@
       "answer_text": "Both A and B work; Leaflet is simpler for this scale",
       "explanation": "100 markers is well within Leaflet's capability. Leaflet is lighter bundle and simpler API. MapLibre's WebGL is unnecessary. Abstraction lets you start with Leaflet, upgrade to MapLibre if data grows.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1315,7 +1445,9 @@
       "answer_text": "MapLibre has native heatmap layer type (WebGL); Leaflet requires a third-party plugin",
       "explanation": "MapLibre supports heatmap as built-in layer type via WebGL fragment shaders. Leaflet heatmap requires external plugin (Leaflet.heat). Abstraction should include plugin registration in map factory.",
       "difficulty": 2,
-      "tags": ["comparison"],
+      "tags": [
+        "comparison"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1335,7 +1467,9 @@
       "answer_text": "MapLibre with built-in GeoJSON clustering",
       "explanation": "MapLibre's WebGL + built-in clustering handles 50k points efficiently. Leaflet MarkerCluster would create many DOM cluster elements, causing performance issues. MapLibre clustering is native and GPU-accelerated.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1355,7 +1489,9 @@
       "answer_text": "Filtering data points that are outside current map view, reducing render load",
       "explanation": "Viewport filtering only renders data within current map bounds. Essential for 100k+ datasets where even WebGL struggles. Paired with viewport-based API queries for server-side filtering.",
       "difficulty": 2,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1375,7 +1511,9 @@
       "answer_text": "Change in MapConfig.style — MapLibre uses GL JSON, Leaflet uses tile URL template",
       "explanation": "MapConfig.style abstracts tile source. MapLibre accepts GL style URL/JSON. Leaflet accepts tile URL template. Provider change = config change. Wrapper passes config to respective library's style mechanism.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1395,7 +1533,9 @@
       "answer_text": "Cannot use MapLibre 3D terrain, heatmap, or custom GL layers through wrapper",
       "explanation": "Lowest-common-denominator abstraction misses MapLibre's advanced features (3D terrain, custom GL layers, satellite imagery). Wrapper must provide getNative() or optional advanced config for library-specific features.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1415,7 +1555,9 @@
       "answer_text": "Only visible items + overscan buffer (typically 10-30 nodes)",
       "explanation": "Virtual scroll renders only visible viewport items plus overscan (items just above/below). With 100k items, typically 10-30 DOM nodes. Significantly reduces render time and memory.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1435,7 +1577,9 @@
       "answer_text": "Extra items rendered above and below viewport to reduce blank areas during fast scroll",
       "explanation": "Overscan renders extra items beyond viewport so fast scrolling does not show blank space while new items load. Higher overscan = smoother scroll but more DOM nodes.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1455,7 +1599,9 @@
       "answer_text": "estimateSize provides initial estimate; measureElement callback measures actual height after render",
       "explanation": "estimateSize gives initial guess. measureElement reads actual DOM height after render. Cached per index. Re-measure on content change.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1475,7 +1621,9 @@
       "answer_text": "When virtual scroll's last item enters viewport minus threshold distance",
       "explanation": "endReached fires when scroll position is within threshold px of total content bottom. Virtual scroll's total size includes loaded items; endReached detects when user approaches loaded boundary.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1495,7 +1643,9 @@
       "answer_text": "After prepend, increase scrollTop by total height of new items",
       "explanation": "Prepending shifts all items down. Adjust scrollTop by sum of new item heights (from estimate or measure). Virtualizer re-indexes. User stays at same logical position.",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1515,7 +1665,9 @@
       "answer_text": "Container must have a fixed or computed height (not auto)",
       "explanation": "Virtual scrolling needs scrollable container with defined height. Height: auto means container grows with content — cannot virtualize. Set explicit height or use flex-basis + overflow.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1535,7 +1687,9 @@
       "answer_text": "Provide onVirtualizerReady callback that gives consumer access to virtualizer",
       "explanation": "onVirtualizerReady callback provides controlled access to virtualizer for advanced operations (scrollToIndex, getTotalSize). Used in conjunction with imperative handle (useImperativeHandle).",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1555,7 +1709,9 @@
       "answer_text": "Save scrollTop to sessionStorage on unmount, restore on mount",
       "explanation": "Save scrollRef.current.scrollTop to sessionStorage/navigation state before unmount. On mount, read saved value and set scrollRef.current.scrollTop = saved. browser History API scrollRestoration = 'manual' to prevent conflict.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1575,7 +1731,9 @@
       "answer_text": "When list has <100 items and rendering all is performant",
       "explanation": "Virtual scroll overhead (measurement, re-renders, scroll synchronization) is unnecessary for small lists. For <100 items, rendering all is simpler and performant.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1595,7 +1753,9 @@
       "answer_text": "Animated enter/exit changes item height dynamically, causing layout shift and measurement issues",
       "explanation": "Animation that changes item height (collapse, expand, fade-out with height change) breaks virtualizer's measurement. Solution: overlay animations on top of virtualized container using absolute positioning, outside virtualized items.",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1615,7 +1775,9 @@
       "answer_text": "date-fns",
       "explanation": "date-fns is tree-shakable (import only functions you use), TypeScript-native, immutable, and stable. Moment.js is deprecated. Day.js is mutable and not tree-shakable. Luxon is larger bundle.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1635,7 +1797,9 @@
       "answer_text": "Use date-fns now with adapter; add Temporal adapter when native browser support ships (ES2025+)",
       "explanation": "Temporal is stage 4 and shipping in browsers 2025+. Start with date-fns adapter. When Temporal is available, add Temporal adapter implementation. Polyfill is too large for production.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1655,7 +1819,9 @@
       "answer_text": "IANA timezone string (e.g., Asia/Kolkata)",
       "explanation": "IANA timezone string accounts for DST changes and historical timezone changes. UTC offset does not handle DST. Detect via `Intl.DateTimeFormat().resolvedOptions().timeZone`.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1675,7 +1841,9 @@
       "answer_text": "toString(), getHours(), getDate() use local timezone, not UTC — same Date shows different times in different timezones",
       "explanation": "Date.getTime() is UTC. But Date.toString(), getHours(), getDate() use runtime local timezone. User in Tokyo sees different display than user in New York for same Date object. Use timezone-aware formatting.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1695,7 +1863,9 @@
       "answer_text": "No — each library uses different pattern tokens (date-fns: yyyy-MM-dd, Day.js: YYYY-MM-DD, Temporal: Intl)",
       "explanation": "date-fns uses Unicode token format (yyyy-MM-dd). Day.js uses Moment-style tokens (YYYY-MM-DD). Temporal uses Intl.DateTimeFormat options. Adapter hides these differences — consumers use adapter.format() with app-defined token format.",
       "difficulty": 3,
-      "tags": ["comparison"],
+      "tags": [
+        "comparison"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1715,7 +1885,9 @@
       "answer_text": "Intl and Temporal use system timezone — mocking timezone requires environment-level changes",
       "explanation": "Timezone formatting depends on system locale and timezone. Use libraries with injectable timezone (date-fns-tz formatInTimeZone, Temporal.TimeZone.from). Tests set explicit timezone in function calls, not system timezone.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1735,7 +1907,9 @@
       "answer_text": "Date pickers accept different date objects (Dayjs, Moment, Luxon DateTime)",
       "explanation": "MUI X DatePicker accepts Dayjs or date-fns date. AntD DatePicker accepts Moment. React DatePicker accepts Date. DatePickerAdapter converts app's Date to picker-specific type.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1755,7 +1929,9 @@
       "answer_text": "UTC timestamp + IANA timezone (America/New_York)",
       "explanation": "Store UTC timestamp (absolute point in time) + IANA timezone (original context). Timezone is needed to display '3 PM ET' and to convert to other timezones. UTC alone loses original timezone context.",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1775,7 +1951,9 @@
       "answer_text": "Libraries produce different output ('2 hours 30 minutes' vs '2h 30m' vs '150 minutes') — need locale-appropriate humanization",
       "explanation": "formatDuration output varies by library and locale. date-fns formatDuration returns '2 hours 30 minutes'. Day.js humanize returns '2 hours'. Temporal with Intl returns locale-specific. Adapter standardizes output format.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1795,7 +1973,9 @@
       "answer_text": "When app uses only Date.now() and simple toString()",
       "explanation": "If app only uses Date.now() and toISOString() (no formatting, no timezone, no calendar operations), abstraction is overhead. Add adapter when you call format, add, diff, or timezone functions.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1815,7 +1995,9 @@
       "answer_text": "Embed — direct dependency, no wrapper",
       "explanation": "Embed when library is stable, single-use, and unlikely to change. Wrapping adds unnecessary indirection. Example: a utility like uuid or clsx.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1835,7 +2017,9 @@
       "answer_text": "Strangler Fig",
       "explanation": "Strangler Fig gradually replaces library usage module by module while both libraries coexist behind feature flags. Big Bang replaces all at once.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1855,7 +2039,9 @@
       "answer_text": "Different modules using different library versions — adapter provides uniform API regardless of underlying version",
       "explanation": "Adapter hides library version behind common interface. Module A uses date-fns v2 adapter, Module B uses date-fns v3 adapter — both expose same DateAdapter. Version conflicts isolated inside adapter files.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1875,7 +2061,9 @@
       "answer_text": "Higher chance of regressions across entire app simultaneously",
       "explanation": "Big Bang replaces all at once. If migration has bugs, entire app is affected. Strangler Fig limits blast radius to one module at a time.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1895,7 +2083,9 @@
       "answer_text": "Consolidate to one library; audit purpose of each, remove duplicates",
       "explanation": "5 date libraries indicate governance failure. Audit each library's usage. Keep only those with distinct, justified purpose (e.g., date-fns for general, Temporal for calendar math). Remove duplicates.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1915,7 +2105,9 @@
       "answer_text": "When teams use Recharts for custom viz and D3 for dashboards — no clear boundaries",
       "explanation": "Polyglot works if each library has clear, documented context. Problems arise when boundaries blur — teams use wrong library for wrong task. Document: 'Recharts for standard business charts. D3 for custom visualizations only.'",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1935,7 +2127,9 @@
       "answer_text": "Dynamic import of new library when feature flag enabled; code-split old library removal",
       "explanation": "Dynamic import (`await import('new-lib')`) ensures old and new libraries are not loaded together unless flag is toggled. When migration completes, remove old library dynamic import is removed.",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1955,7 +2149,9 @@
       "answer_text": "When wrapper adds no constraints, defaults, or transformations — thin wrapper indirection",
       "explanation": "Thin wrapper that passes every prop through adds indirection without value. Wrap when you enforce constraints, set app defaults, or transform types. Otherwise, embed directly.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1975,7 +2171,9 @@
       "answer_text": "Count files importing library A × average effort per file (based on integration depth)",
       "explanation": "Files × integration depth (simple import = 1h, complex component = 4h, deep lifecycle integration = 8h). API surface comparison helps but actual effort depends on integration complexity.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -1995,7 +2193,9 @@
       "answer_text": "Abstract — expected growth to 15 charts across multiple modules justifies adapter now",
       "explanation": "With expected growth to 15 charts across 5 modules, adding abstraction early pays off. Adding it later requires retrofitting. Write adapter now, use it for initial 2 charts. When migration happens, only adapter changes.",
       "difficulty": 3,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2015,7 +2215,10 @@
       "answer_text": "",
       "explanation": "getByRole is the most accessible query. It finds elements by ARIA role and matches how assistive technology users navigate.",
       "difficulty": 1,
-      "tags": ["testing-library", "queries"],
+      "tags": [
+        "testing-library",
+        "queries"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2035,7 +2238,11 @@
       "answer_text": "",
       "explanation": "Wrapper allows injecting context providers around the tested component without repeating provider setup in every test.",
       "difficulty": 1,
-      "tags": ["testing-library", "wrapper", "providers"],
+      "tags": [
+        "testing-library",
+        "wrapper",
+        "providers"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2055,7 +2262,11 @@
       "answer_text": "",
       "explanation": "jsdom does not implement IntersectionObserver or ResizeObserver. Tests crash without stubs for these browser APIs.",
       "difficulty": 2,
-      "tags": ["vitest", "jsdom", "mocking"],
+      "tags": [
+        "vitest",
+        "jsdom",
+        "mocking"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2075,7 +2286,11 @@
       "answer_text": "",
       "explanation": "Concurrent Mode batches state updates. Tests wrapping interactions in act() ensures all updates flush before assertions.",
       "difficulty": 2,
-      "tags": ["react-19", "concurrent-mode", "testing"],
+      "tags": [
+        "react-19",
+        "concurrent-mode",
+        "testing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2095,7 +2310,10 @@
       "answer_text": "",
       "explanation": "Behavior testing validates actual user interactions and state changes, producing more resilient tests than snapshots.",
       "difficulty": 1,
-      "tags": ["testing", "best-practices"],
+      "tags": [
+        "testing",
+        "best-practices"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2115,7 +2333,11 @@
       "answer_text": "",
       "explanation": "vi.mock is hoisted by Vitest's transform pipeline, replacing module imports before test code executes.",
       "difficulty": 2,
-      "tags": ["vitest", "vi.mock", "hoisting"],
+      "tags": [
+        "vitest",
+        "vi.mock",
+        "hoisting"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2135,7 +2357,10 @@
       "answer_text": "",
       "explanation": "userEvent dispatches the full chain of events (focus, keyDown, keyUp, click, blur) matching real browser behavior.",
       "difficulty": 2,
-      "tags": ["testing-library", "user-event"],
+      "tags": [
+        "testing-library",
+        "user-event"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2155,7 +2380,11 @@
       "answer_text": "",
       "explanation": "AG Grid is a complex library with heavy DOM. Mocking the grid component isolates wrapper logic and keeps tests fast.",
       "difficulty": 2,
-      "tags": ["ag-grid", "mocking", "component-testing"],
+      "tags": [
+        "ag-grid",
+        "mocking",
+        "component-testing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2175,7 +2404,11 @@
       "answer_text": "",
       "explanation": "StrictMode double-invokes effects for detecting impure logic. Tests asserting on subscription counts must account for this.",
       "difficulty": 3,
-      "tags": ["react-19", "strict-mode", "testing"],
+      "tags": [
+        "react-19",
+        "strict-mode",
+        "testing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2195,7 +2428,11 @@
       "answer_text": "",
       "explanation": "React Query retries failed queries by default. Setting retry: false in test QueryClient prevents unexpected retries from interfering with assertions.",
       "difficulty": 2,
-      "tags": ["react-query", "vitest", "testing"],
+      "tags": [
+        "react-query",
+        "vitest",
+        "testing"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2215,7 +2452,11 @@
       "answer_text": "",
       "explanation": "twMerge resolves specificity conflicts between Tailwind utilities (e.g., px-4 vs px-6), keeping the last defined class.",
       "difficulty": 1,
-      "tags": ["tailwind", "tailwind-merge", "utilities"],
+      "tags": [
+        "tailwind",
+        "tailwind-merge",
+        "utilities"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2235,7 +2476,11 @@
       "answer_text": "",
       "explanation": "React 19 Compiler memoizes components automatically. Tailwind's static class names need no runtime style computation, so no migration effort is needed.",
       "difficulty": 2,
-      "tags": ["react-19", "compiler", "tailwind"],
+      "tags": [
+        "react-19",
+        "compiler",
+        "tailwind"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2255,7 +2500,11 @@
       "answer_text": "",
       "explanation": "Accepting className and merging with cn() allows consumers to override or extend styles while preserving internal component styles.",
       "difficulty": 1,
-      "tags": ["tailwind", "component-patterns", "className"],
+      "tags": [
+        "tailwind",
+        "component-patterns",
+        "className"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2275,7 +2524,11 @@
       "answer_text": "",
       "explanation": "darkMode: 'class' enables toggling dark mode by adding/removing the 'dark' class on the HTML element. 'media' follows system preference.",
       "difficulty": 1,
-      "tags": ["tailwind", "dark-mode", "configuration"],
+      "tags": [
+        "tailwind",
+        "dark-mode",
+        "configuration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2295,7 +2548,11 @@
       "answer_text": "",
       "explanation": "CSS variables can be toggled at runtime for theme switching. Tailing config references them, so utility classes automatically reflect the current theme.",
       "difficulty": 2,
-      "tags": ["tailwind", "design-tokens", "CSS-variables"],
+      "tags": [
+        "tailwind",
+        "design-tokens",
+        "CSS-variables"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2315,7 +2572,11 @@
       "answer_text": "",
       "explanation": "Radix UI components expose data-state attribute (e.g., data-[state=open], data-[state=closed]) for styling via Tailwind's data-* variant.",
       "difficulty": 2,
-      "tags": ["radix", "tailwind", "data-attributes"],
+      "tags": [
+        "radix",
+        "tailwind",
+        "data-attributes"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2335,7 +2596,11 @@
       "answer_text": "",
       "explanation": "Tailwind uses PostCSS to generate CSS at build time. CSS-in-JS libraries may generate styles at runtime or use compile-time extraction.",
       "difficulty": 1,
-      "tags": ["tailwind", "css-in-js", "architecture"],
+      "tags": [
+        "tailwind",
+        "css-in-js",
+        "architecture"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2355,7 +2620,11 @@
       "answer_text": "",
       "explanation": "In Tailwind mobile-first breakpoints, lg: overrides the default (mobile) grid. grid-cols-2 default becomes lg:grid-cols-4 on large screens.",
       "difficulty": 1,
-      "tags": ["tailwind", "responsive", "grid"],
+      "tags": [
+        "tailwind",
+        "responsive",
+        "grid"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2375,7 +2644,11 @@
       "answer_text": "",
       "explanation": "Reusable components encapsulate utility patterns. className prop allows consumer customization while reducing duplication.",
       "difficulty": 2,
-      "tags": ["tailwind", "component-extraction", "patterns"],
+      "tags": [
+        "tailwind",
+        "component-extraction",
+        "patterns"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2395,7 +2668,11 @@
       "answer_text": "",
       "explanation": "clsx handles conditional class name joining (e.g., clsx('base', condition && 'extra')) returning a single string.",
       "difficulty": 1,
-      "tags": ["tailwind", "clsx", "utilities"],
+      "tags": [
+        "tailwind",
+        "clsx",
+        "utilities"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2415,7 +2692,11 @@
       "answer_text": "",
       "explanation": "Zod schemas define runtime validation rules and TypeScript infers static types from them via z.infer().",
       "difficulty": 1,
-      "tags": ["trpc", "zod", "validation"],
+      "tags": [
+        "trpc",
+        "zod",
+        "validation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2435,7 +2716,11 @@
       "answer_text": "",
       "explanation": "The AppRouter type is exported from the server. The client imports it as a generic parameter, and TypeScript infers all input/output types.",
       "difficulty": 1,
-      "tags": ["trpc", "type-safety", "inference"],
+      "tags": [
+        "trpc",
+        "type-safety",
+        "inference"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2455,7 +2740,11 @@
       "answer_text": "",
       "explanation": "createCaller creates a server-side caller that invokes procedures directly in-process, bypassing HTTP. Used in Server Components.",
       "difficulty": 2,
-      "tags": ["trpc", "server-components", "react-19"],
+      "tags": [
+        "trpc",
+        "server-components",
+        "react-19"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2475,7 +2764,11 @@
       "answer_text": "",
       "explanation": "Middleware intercepts procedure execution for cross-cutting logic. Multiple middleware compose in order, sharing context via next({ ctx: ... }).",
       "difficulty": 1,
-      "tags": ["trpc", "middleware", "patterns"],
+      "tags": [
+        "trpc",
+        "middleware",
+        "patterns"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2495,7 +2788,11 @@
       "answer_text": "",
       "explanation": "tRPC provides useUtils() returning helpers per procedure. Invalidate refetches the query with matching input keys.",
       "difficulty": 2,
-      "tags": ["trpc", "react-query", "cache-invalidation"],
+      "tags": [
+        "trpc",
+        "react-query",
+        "cache-invalidation"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2515,7 +2812,11 @@
       "answer_text": "",
       "explanation": "z.infer extracts the static TypeScript type that a Zod schema validates against, enabling single-source-of-truth typing.",
       "difficulty": 1,
-      "tags": ["zod", "typescript", "inference"],
+      "tags": [
+        "zod",
+        "typescript",
+        "inference"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2535,7 +2836,11 @@
       "answer_text": "",
       "explanation": "useActionState handles form submission state and progressive enhancement. It pairs with tRPC mutateAsync for server mutations.",
       "difficulty": 2,
-      "tags": ["react-19", "useActionState", "trpc"],
+      "tags": [
+        "react-19",
+        "useActionState",
+        "trpc"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2555,7 +2860,11 @@
       "answer_text": "",
       "explanation": "tRPC maps TRPCError codes to HTTP status codes. UNAUTHORIZED maps to 401. FORBIDDEN (403) is for insufficient permissions despite authentication.",
       "difficulty": 1,
-      "tags": ["trpc", "errors", "authentication"],
+      "tags": [
+        "trpc",
+        "errors",
+        "authentication"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2575,7 +2884,11 @@
       "answer_text": "",
       "explanation": "tRPC React Query adapter (createTRPCReact) generates typed hooks that internally use React Query's useQuery and useMutation.",
       "difficulty": 2,
-      "tags": ["trpc", "react-query", "integration"],
+      "tags": [
+        "trpc",
+        "react-query",
+        "integration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2595,7 +2908,11 @@
       "answer_text": "",
       "explanation": "TRPCError propagates through the middleware chain to the client. The errorFormatter can add context like Zod validation errors.",
       "difficulty": 2,
-      "tags": ["trpc", "error-handling", "middleware"],
+      "tags": [
+        "trpc",
+        "error-handling",
+        "middleware"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2615,7 +2932,11 @@
       "answer_text": "",
       "explanation": "priority adds a preload link in the document head, telling the browser to start loading the image immediately rather than waiting for discovery.",
       "difficulty": 1,
-      "tags": ["nextjs", "image", "optimization"],
+      "tags": [
+        "nextjs",
+        "image",
+        "optimization"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2635,7 +2956,11 @@
       "answer_text": "",
       "explanation": "Sharp provides format-specific methods (.webp(), .avif(), .jpeg()) accepting an options object with quality and other format-specific settings.",
       "difficulty": 1,
-      "tags": ["sharp", "image-processing", "webp"],
+      "tags": [
+        "sharp",
+        "image-processing",
+        "webp"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2655,7 +2980,11 @@
       "answer_text": "",
       "explanation": "blurDataURL is a tiny base64-encoded image shown as placeholder. placeholder='blur' must be set alongside blurDataURL for this effect.",
       "difficulty": 1,
-      "tags": ["nextjs", "image", "placeholder"],
+      "tags": [
+        "nextjs",
+        "image",
+        "placeholder"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2675,7 +3004,11 @@
       "answer_text": "",
       "explanation": "Server Components can read file system, process images with Sharp, and pass metadata (dimensions, blurDataURL) to client components as props.",
       "difficulty": 2,
-      "tags": ["react-19", "server-components", "image-metadata"],
+      "tags": [
+        "react-19",
+        "server-components",
+        "image-metadata"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2695,7 +3028,11 @@
       "answer_text": "",
       "explanation": "The sizes attribute tells the browser what width the image will display at each breakpoint. Mobile gets 100vw, desktop gets 50vw.",
       "difficulty": 2,
-      "tags": ["responsive-images", "sizes", "nextjs"],
+      "tags": [
+        "responsive-images",
+        "sizes",
+        "nextjs"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2715,7 +3052,11 @@
       "answer_text": "",
       "explanation": "withoutEnlargement ensures small images aren't scaled up (which would degrade quality). The image stays at its original dimensions if smaller than target.",
       "difficulty": 2,
-      "tags": ["sharp", "resize", "best-practices"],
+      "tags": [
+        "sharp",
+        "resize",
+        "best-practices"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2735,7 +3076,12 @@
       "answer_text": "",
       "explanation": "AVIF (AV1 Image File Format) provides better compression ratios than WebP but has lower browser support (~92% vs ~97%).",
       "difficulty": 1,
-      "tags": ["formats", "webp", "avif", "compression"],
+      "tags": [
+        "formats",
+        "webp",
+        "avif",
+        "compression"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2755,7 +3101,11 @@
       "answer_text": "",
       "explanation": "fill requires a parent with position: relative (or absolute/fixed) and defined dimensions. Without it, the image has no container to fill.",
       "difficulty": 2,
-      "tags": ["nextjs", "image", "fill"],
+      "tags": [
+        "nextjs",
+        "image",
+        "fill"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2775,7 +3125,11 @@
       "answer_text": "",
       "explanation": "loading='lazy' defers loading until the image approaches the viewport (browser-defined distance). decoding='async' is complementary but unrelated to loading timing.",
       "difficulty": 1,
-      "tags": ["lazy-loading", "native", "performance"],
+      "tags": [
+        "lazy-loading",
+        "native",
+        "performance"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2795,7 +3149,11 @@
       "answer_text": "",
       "explanation": "remotePatterns tells next/image which external hosts are safe to optimize. Optimized images are served through Next.js's optimization endpoint.",
       "difficulty": 1,
-      "tags": ["nextjs", "cdn", "configuration"],
+      "tags": [
+        "nextjs",
+        "cdn",
+        "configuration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2815,7 +3173,11 @@
       "answer_text": "",
       "explanation": "Document is the root component that wraps one or more Page components. It receives global style and metadata props.",
       "difficulty": 1,
-      "tags": ["react-pdf", "components", "architecture"],
+      "tags": [
+        "react-pdf",
+        "components",
+        "architecture"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2835,7 +3197,11 @@
       "answer_text": "",
       "explanation": "@react-pdf/renderer uses Flexbox for layout. Properties like flexDirection, justifyContent, alignItems, and flex work similarly to CSS Flexbox.",
       "difficulty": 1,
-      "tags": ["react-pdf", "layout", "flexbox"],
+      "tags": [
+        "react-pdf",
+        "layout",
+        "flexbox"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2855,7 +3221,11 @@
       "answer_text": "",
       "explanation": "Font.register registers fonts before rendering. It accepts a family name and array of font variants (weight, style, src).",
       "difficulty": 1,
-      "tags": ["react-pdf", "fonts", "configuration"],
+      "tags": [
+        "react-pdf",
+        "fonts",
+        "configuration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2875,7 +3245,11 @@
       "answer_text": "",
       "explanation": "pdf(document).toBlob() asynchronously renders the document and returns a Blob object suitable for download or URL creation.",
       "difficulty": 2,
-      "tags": ["react-pdf", "download", "blob"],
+      "tags": [
+        "react-pdf",
+        "download",
+        "blob"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2895,7 +3269,11 @@
       "answer_text": "",
       "explanation": "useTransition marks the state update as non-urgent, allowing the browser to remain responsive during the PDF generation process.",
       "difficulty": 2,
-      "tags": ["react-19", "useTransition", "performance"],
+      "tags": [
+        "react-19",
+        "useTransition",
+        "performance"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2915,7 +3293,11 @@
       "answer_text": "",
       "explanation": "The Image component accepts src (local path, remote URL, or base64 data URI), width, height, and objectFit props.",
       "difficulty": 1,
-      "tags": ["react-pdf", "images", "components"],
+      "tags": [
+        "react-pdf",
+        "images",
+        "components"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2935,7 +3317,11 @@
       "answer_text": "",
       "explanation": "View is the generic layout container, equivalent to a div in HTML. Use it for grouping elements and applying layout styles.",
       "difficulty": 1,
-      "tags": ["react-pdf", "components", "layout"],
+      "tags": [
+        "react-pdf",
+        "components",
+        "layout"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2955,7 +3341,11 @@
       "answer_text": "",
       "explanation": "For large PDFs, use toBuffer() on the server and stream the response with Content-Length header for efficient delivery.",
       "difficulty": 2,
-      "tags": ["react-pdf", "streaming", "performance"],
+      "tags": [
+        "react-pdf",
+        "streaming",
+        "performance"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2975,7 +3365,11 @@
       "answer_text": "",
       "explanation": "Suspense wraps async data fetching for PDF content. The PDF component tree renders once data resolves, showing a fallback during loading.",
       "difficulty": 2,
-      "tags": ["react-19", "suspense", "async"],
+      "tags": [
+        "react-19",
+        "suspense",
+        "async"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -2995,7 +3389,11 @@
       "answer_text": "",
       "explanation": "@react-pdf/renderer only understands its own components (Document, Page, View, Text, Image). HTML elements are not supported and cause errors or blank output.",
       "difficulty": 2,
-      "tags": ["react-pdf", "limitations", "components"],
+      "tags": [
+        "react-pdf",
+        "limitations",
+        "components"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3015,7 +3413,9 @@
       "answer_text": "",
       "explanation": "Pipeline order: remarkParse (mdast) → remarkPlugins (transform mdast) → remarkRehype (mdast→hast) → rehypePlugins (transform hast) → render to React elements.",
       "difficulty": 1,
-      "tags": ["architecture"],
+      "tags": [
+        "architecture"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3035,7 +3435,9 @@
       "answer_text": "",
       "explanation": "rehype-sanitize strips dangerous HTML elements and attributes. Prevents XSS vectors like <script> tags, javascript: URLs in links, onerror handlers, and other injection attacks.",
       "difficulty": 1,
-      "tags": ["security"],
+      "tags": [
+        "security"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3055,7 +3457,9 @@
       "answer_text": "",
       "explanation": "Override pre element renderer via components prop. Wrap children with div containing Clipboard API button. Rehype plugin approach also works but component override is simpler.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3075,7 +3479,9 @@
       "answer_text": "",
       "explanation": "GitHub Flavored Markdown adds tables (| col | col |), strikethrough (~~text~~), task lists (- [x]), URL autolinks, and footnotes. Base commonmark does not include these.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3095,7 +3501,9 @@
       "answer_text": "",
       "explanation": "Server Component renders markdown on server, sends HTML. Client never downloads react-markdown or its plugin dependencies. Smaller bundle, faster initial render.",
       "difficulty": 2,
-      "tags": ["react19"],
+      "tags": [
+        "react19"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3115,7 +3523,9 @@
       "answer_text": "",
       "explanation": "unist-util-visit visits nodes matching a type. Pattern: visit(tree, 'heading', (node) => { ... }). Used in custom remark plugins to extract, modify, or annotate AST nodes.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3135,7 +3545,9 @@
       "answer_text": "",
       "explanation": "rehype-raw parses HTML tags embedded in markdown into hast. Without rehype-sanitize, <script>, onerror, and javascript: URLs render. Always pair rehype-raw with rehype-sanitize.",
       "difficulty": 2,
-      "tags": ["security"],
+      "tags": [
+        "security"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3155,7 +3567,9 @@
       "answer_text": "",
       "explanation": "Fetch markdown as promise, pass to component using use() hook. Suspense boundary handles loading state. Pattern: const content = use(markdownPromise); return <ReactMarkdown>{content}</ReactMarkdown>.",
       "difficulty": 2,
-      "tags": ["react19"],
+      "tags": [
+        "react19"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3175,7 +3589,9 @@
       "answer_text": "",
       "explanation": "components prop maps HTML tag names to custom React components. Example: components={{ pre: CustomPre, a: CustomLink, code: CustomCode }}.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3195,7 +3611,9 @@
       "answer_text": "",
       "explanation": "remarkRehype bridges remark and rehype ecosystems. Converts mdast (Markdown AST) to hast (HTML AST) so rehype plugins can process the tree before React rendering.",
       "difficulty": 1,
-      "tags": ["architecture"],
+      "tags": [
+        "architecture"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3215,7 +3633,9 @@
       "answer_text": "",
       "explanation": "Searchable attributes define which record fields Algolia scans for text matches. Only these fields contribute to relevance ranking. Non-searchable attributes are returned but not searched.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3235,7 +3655,9 @@
       "answer_text": "",
       "explanation": "useSearchBox returns { query, refine, clear }. query is current search string. refine updates query and triggers search. clear resets to empty.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3255,7 +3677,9 @@
       "answer_text": "",
       "explanation": "useTransition marks state update as non-urgent. React processes input update first, then search refinement. No magic number delay — adapts to device speed naturally.",
       "difficulty": 2,
-      "tags": ["react19"],
+      "tags": [
+        "react19"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3275,7 +3699,9 @@
       "answer_text": "",
       "explanation": "Generate Secured API Key on server with user-specific filter: client.generateSecuredApiKey(key, { filters: 'user_id:123' }). Client receives scoped key and cannot access other users' data.",
       "difficulty": 2,
-      "tags": ["security"],
+      "tags": [
+        "security"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3295,7 +3721,9 @@
       "answer_text": "",
       "explanation": "Highlight component wraps matching query terms in <mark> tags for visual emphasis. Usage: <Highlight attribute=",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3315,7 +3743,9 @@
       "answer_text": "",
       "explanation": "Highlight shows full attribute value with matched words in <mark>. Snippet truncates to relevant portion around matches (configure snippet size in Algolia dashboard).",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3335,7 +3765,9 @@
       "answer_text": "",
       "explanation": "Hooks return { items, refine, currentRefinement } etc. Build any UI layout. Prebuilt components are optional convenience wrappers around hooks.",
       "difficulty": 1,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3355,7 +3787,9 @@
       "answer_text": "",
       "explanation": "Admin API key has full CRUD access to indices. Only search-only API key (limited to search queries) should be on client. Admin key used server-side for indexing.",
       "difficulty": 1,
-      "tags": ["security"],
+      "tags": [
+        "security"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3375,7 +3809,9 @@
       "answer_text": "",
       "explanation": "Server Component fetches Algolia on server, renders HTML. Client hydrates with InstantSearch for subsequent interactive searches. Eliminates flash of empty results on page load.",
       "difficulty": 2,
-      "tags": ["react19"],
+      "tags": [
+        "react19"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3395,7 +3831,9 @@
       "answer_text": "",
       "explanation": "Each item: value (raw facet value for refine()), label (display text), count (matching result count), isRefined (currently selected). Pattern: { value, label, count, isRefined }.",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3415,7 +3853,9 @@
       "answer_text": "",
       "explanation": "^ prefix indicates upstream dependencies. '^build' means this package's build waits for its dependencies' build tasks to complete first. Ensures compiled dependencies are available.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3435,7 +3875,9 @@
       "answer_text": "",
       "explanation": "Cache key = hash(task definition, input glob hashes, globalDependencies hashes, env vars, lockfile). Any change invalidates cache. Consistent across machines.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3455,7 +3897,9 @@
       "answer_text": "",
       "explanation": "Shared config package (e.g., config-typescript/base.json) defines base compiler options. Consumer tsconfig uses extends: 'config-typescript/nextjs.json'. Updating shared config updates all consumers.",
       "difficulty": 1,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3475,7 +3919,9 @@
       "answer_text": "",
       "explanation": "Remote cache stores build outputs in cloud (Vercel, S3). CI pipeline and developers share cache. PR build skips if main branch already built same inputs.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3495,7 +3941,9 @@
       "answer_text": "",
       "explanation": "Peer dependency: 'react': '^18.0.0 || ^19.0.0'. Ensures consumer app controls React version. Monorepo's single React instance shared across all packages. Avoids duplicate React installation.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3515,7 +3963,9 @@
       "answer_text": "",
       "explanation": "Empty outputs array means task produces no cacheable artifacts. Examples: lint, typecheck, test. These tasks always execute because caching them provides no benefit.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3535,7 +3985,9 @@
       "answer_text": "",
       "explanation": "--filter flag targets specific workspace. Example: turbo run build --filter=@myorg/ui. Builds only that package and its dependencies. Other workspaces unaffected.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3555,7 +4007,9 @@
       "answer_text": "",
       "explanation": "Gradual rollout: canary package variants with React 19, separate canary app workspace, peer dependency range '^18.0.0 || ^19.0.0'. Test in CI with both versions before full migration.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3575,7 +4029,9 @@
       "answer_text": "",
       "explanation": "turbo.json at project root defines pipeline (tasks, dependsOn, outputs, inputs, env), globalDependencies, remoteCache configuration. Schema at https://turbo.build/schema.json.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3595,7 +4051,9 @@
       "answer_text": "",
       "explanation": "globalDependencies lists files whose content contributes to cache key for all tasks. .env changes invalidate all caches. Prevents stale builds when environment variables change.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3615,7 +4073,9 @@
       "answer_text": "",
       "explanation": "getByRole and getByLabel match how users and assistive tech interact. Resilient to DOM structure changes. CSS/XPath tied to implementation. Prefer role/label, then text, then test-id.",
       "difficulty": 1,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3635,7 +4095,9 @@
       "answer_text": "",
       "explanation": "page.route() intercepts HTTP requests matching URL pattern. Supports fulfill (mock response), abort (block), fetch (pass through and modify). Used for offline testing, error states, slow responses.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3655,7 +4117,9 @@
       "answer_text": "",
       "explanation": "Playwright assertions (toHaveText, toBeVisible) auto-retry with configurable timeout. No manual sleep/wait. Waits disappear with each retry — test stays as fast as content loads.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3675,7 +4139,9 @@
       "answer_text": "",
       "explanation": "BrowserContext is isolated browser session. Each context has separate cookies, localStorage, and cache. Enables parallel tests with different auth states. storageState persists context.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3695,7 +4161,9 @@
       "answer_text": "",
       "explanation": "toHaveScreenshot compares current render against stored baseline image in snapshotDir (default __snapshots__/). maxDiffPixelRatio allows small tolerance. Fails if diff exceeds threshold.",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3715,7 +4183,9 @@
       "answer_text": "",
       "explanation": "Server Components render HTML server-side, visible in page source. Use data attributes for resilience or text-based assertions. getByRole/getByText work on server-rendered content.",
       "difficulty": 2,
-      "tags": ["react19"],
+      "tags": [
+        "react19"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3735,7 +4205,9 @@
       "answer_text": "",
       "explanation": "Page Object Model creates class per page (LoginPage, CheckoutPage). Exposes locators and methods (login(), fillShippingInfo()). Reduces duplication when same interaction used across tests.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3755,7 +4227,9 @@
       "answer_text": "",
       "explanation": "Mock API responses with page.route() to control rendered data. Same mock each run produces identical snapshots. Works for any component fetching data.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3775,7 +4249,9 @@
       "answer_text": "",
       "explanation": "Trace records full execution: timeline, DOM snapshots before/after each action, network requests, console logs. Opened via npx playwright show-trace. Enabled with trace: 'on' or 'on-first-retry'.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3795,7 +4271,9 @@
       "answer_text": "",
       "explanation": "storageState loads saved cookies and localStorage into BrowserContext. Tests start already authenticated. Commonly created by first test (login → save context) then reused by remaining suite.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3815,7 +4293,9 @@
       "answer_text": "",
       "explanation": "typePolicies configure per-type cache behavior. keyFields defines custom cache ID (default __typename:id). merge controls how incoming data merges with cached data (critical for pagination). read computes derived fields.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3835,7 +4315,9 @@
       "answer_text": "",
       "explanation": "Normalized cache: entities normalized by ID (User:123 stored once). Two queries returning same user update single cache entry. Document cache: each query response cached as blob — same user data duplicated across queries.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3855,7 +4337,9 @@
       "answer_text": "",
       "explanation": "useSuspenseQuery throws promise during fetch, caught by parent Suspense boundary. Component renders only when data available. No loading state in component.",
       "difficulty": 2,
-      "tags": ["react19"],
+      "tags": [
+        "react19"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3875,7 +4359,9 @@
       "answer_text": "",
       "explanation": "onError link intercepts all GraphQL and network errors. Check err.extensions.code === 'UNAUTHENTICATED' in onError link handler. Redirect to login page or refresh token.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3895,7 +4381,9 @@
       "answer_text": "",
       "explanation": "typePolicies field merge function controls list merging. Example: merge(existing = [], incoming) => [...existing, ...incoming]. Without custom merge, Apollo replaces existing data with incoming.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3915,7 +4403,9 @@
       "answer_text": "",
       "explanation": "Fragments define reusable field sets. Query includes fragment with ...spread syntax. Change fragment definition → all queries using it update. Improves maintainability of GraphQL document colocation.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3935,7 +4425,9 @@
       "answer_text": "",
       "explanation": "React Query is protocol-agnostic. Works with any async function (REST, GraphQL, tRPC). Apollo Client is GraphQL-only. Use React Query for mixed or non-GraphQL APIs. Use Apollo Client for GraphQL-heavy apps.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3955,7 +4447,9 @@
       "answer_text": "",
       "explanation": "useSubscription listens to GraphQL subscription via WebSocket. Server pushes data when events occur. Requires GraphQLWsLink or WebSocketLink for transport. Built-in, no external library needed.",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3975,7 +4469,9 @@
       "answer_text": "",
       "explanation": "cache.modify() updates specific cached fields directly. Pattern: cache.modify({ id: cache.identify(user), fields: { name: () => newName } }). Avoids refetch when mutation result already known.",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -3995,7 +4491,9 @@
       "answer_text": "",
       "explanation": "useTransition wraps page state update as non-urgent. React renders stale page content while next page loads. Suspense handles loading. User sees previous page until next page ready.",
       "difficulty": 2,
-      "tags": ["react19"],
+      "tags": [
+        "react19"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4015,7 +4513,9 @@
       "answer_text": "",
       "explanation": "Howl creates individual audio instances with playback control. Howler provides global state: mute, volume, listener position for spatial audio, and codec detection.",
       "difficulty": 1,
-      "tags": ["architecture"],
+      "tags": [
+        "architecture"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4035,7 +4535,9 @@
       "answer_text": "",
       "explanation": "Sprite definition is Record<string, [number, number]> where each entry maps name to [offsetMs, durationMs] within a single audio file.",
       "difficulty": 1,
-      "tags": ["syntax"],
+      "tags": [
+        "syntax"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4055,7 +4557,9 @@
       "answer_text": "",
       "explanation": "Howl.seek(seconds, soundId) seeks specific playback instance. Without soundId, seeks first/default instance. Howler has no seek method.",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4075,7 +4579,9 @@
       "answer_text": "",
       "explanation": "Howler detects browser codec support and selects first playable entry from src array. Pattern: [webm, ogg, mp3] for optimal coverage.",
       "difficulty": 1,
-      "tags": ["cross-browser"],
+      "tags": [
+        "cross-browser"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4095,7 +4601,10 @@
       "answer_text": "",
       "explanation": "Ref-as-prop in React 19 passes ref to child, which assigns handle object with play/pause/seek/volume methods. Parent calls audio.handle.play() imperatively.",
       "difficulty": 2,
-      "tags": ["react", "pattern"],
+      "tags": [
+        "react",
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4115,7 +4624,10 @@
       "answer_text": "",
       "explanation": "useTransition marks state update as non-urgent, keeping UI responsive during rapid playlist navigation. Audio playback itself is imperative and unaffected by React render.",
       "difficulty": 2,
-      "tags": ["react", "performance"],
+      "tags": [
+        "react",
+        "performance"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4135,7 +4647,9 @@
       "answer_text": "",
       "explanation": "Seek position is relative to full audio buffer, not sprite. To control sprite playback position, restart the sprite or adjust sprite offset definition.",
       "difficulty": 3,
-      "tags": ["edge-case"],
+      "tags": [
+        "edge-case"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4155,7 +4669,10 @@
       "answer_text": "",
       "explanation": "Howl allocates AudioContext resources. useEffect cleanup must call howl.unload() to release buffers and disconnect audio graph. Without unload, memory grows per mount.",
       "difficulty": 2,
-      "tags": ["memory", "react"],
+      "tags": [
+        "memory",
+        "react"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4175,7 +4692,10 @@
       "answer_text": "",
       "explanation": "Browsers suspend AudioContext until user gesture. Call Howler.ctx.resume() inside click/submit handler to resume audio processing. Pattern: one-time gesture listener at app root.",
       "difficulty": 2,
-      "tags": ["autoplay", "browser"],
+      "tags": [
+        "autoplay",
+        "browser"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4195,7 +4715,10 @@
       "answer_text": "",
       "explanation": "Sound Pool pre-allocates multiple Howl instances and rotates play() calls. Prevents allocation overhead for rapid overlapping sounds like UI clicks or game events. Not needed for sequential playback.",
       "difficulty": 3,
-      "tags": ["pattern", "performance"],
+      "tags": [
+        "pattern",
+        "performance"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4215,7 +4738,9 @@
       "answer_text": "",
       "explanation": "Provider abstraction lets developers swap between video sources (mp4, HLS, YouTube, Vimeo) without changing player UI or control logic. Each provider implements MediaProviderAdapter.",
       "difficulty": 1,
-      "tags": ["architecture"],
+      "tags": [
+        "architecture"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4235,7 +4760,9 @@
       "answer_text": "",
       "explanation": "MediaPlayer orchestrates state and tracks. MediaOutlet renders the underlying video element/iframe. Controls are optional and slot into MediaControls.",
       "difficulty": 1,
-      "tags": ["syntax"],
+      "tags": [
+        "syntax"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4255,7 +4782,9 @@
       "answer_text": "",
       "explanation": "Vidstack inspects src extension (.mp4, .m3u8) or URL pattern (youtube.com, vimeo.com) to select appropriate provider. Manual override via type prop if needed.",
       "difficulty": 1,
-      "tags": ["architecture"],
+      "tags": [
+        "architecture"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4275,7 +4804,10 @@
       "answer_text": "",
       "explanation": "@vidstack/hls exports HlsProvider registered via defineCustomElement. hlsConfig prop passes options like maxBufferLength, startLevel, abrEwmaDefaultEstimate.",
       "difficulty": 2,
-      "tags": ["hls", "integration"],
+      "tags": [
+        "hls",
+        "integration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4295,7 +4827,10 @@
       "answer_text": "",
       "explanation": "Slot attribute (slot='play', slot='pause', slot='on', slot='off') on child elements replaces default icons while preserving accessibility and behavior.",
       "difficulty": 2,
-      "tags": ["ui", "customization"],
+      "tags": [
+        "ui",
+        "customization"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4315,7 +4850,10 @@
       "answer_text": "",
       "explanation": "timeupdate fires at high frequency. useTransition marks React state update as low priority to avoid frame drops during video playback. UI stays responsive.",
       "difficulty": 2,
-      "tags": ["react", "performance"],
+      "tags": [
+        "react",
+        "performance"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4335,7 +4873,9 @@
       "answer_text": "",
       "explanation": "Vidstack supports subtitles (VTT), chapter markers (VTT), and quality level tracks rendered via MediaQualitySlider. Track elements declared as children of MediaPlayer.",
       "difficulty": 2,
-      "tags": ["tracks"],
+      "tags": [
+        "tracks"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4355,7 +4895,9 @@
       "answer_text": "",
       "explanation": "aspectRatio prop locks player dimensions. src array with media condition strings enables art-direction responsive video (different source per breakpoint).",
       "difficulty": 2,
-      "tags": ["responsive"],
+      "tags": [
+        "responsive"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4375,7 +4917,10 @@
       "answer_text": "",
       "explanation": "React Compiler automatically memoizes callbacks and components. Vidstack onTimeUpdate fires 4-60 times/second — Compiler prevents these from causing cascading re-renders.",
       "difficulty": 3,
-      "tags": ["react", "compiler"],
+      "tags": [
+        "react",
+        "compiler"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4395,7 +4940,9 @@
       "answer_text": "",
       "explanation": "Vidstack adds bundle size for provider abstraction. For a single MP4 with default controls, bare <video> element with controls attribute is simpler and lighter.",
       "difficulty": 2,
-      "tags": ["trade-off"],
+      "tags": [
+        "trade-off"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4415,7 +4962,9 @@
       "answer_text": "",
       "explanation": "QRCodeCanvas renders to <canvas> — use for export (toDataURL, toBlob). QRCodeSVG renders to <svg> — use for inline display, copy, embedding, scaling.",
       "difficulty": 1,
-      "tags": ["rendering"],
+      "tags": [
+        "rendering"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4435,7 +4984,10 @@
       "answer_text": "",
       "explanation": "Logo covers 15-25% of QR modules. Need Q (25%) or H (30%) recovery to ensure scan succeeds. L or M will fail with typical logo sizes.",
       "difficulty": 1,
-      "tags": ["qr", "error-correction"],
+      "tags": [
+        "qr",
+        "error-correction"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4455,7 +5007,10 @@
       "answer_text": "",
       "explanation": "excate=true tells renderer to clear QR data modules in logo area. Without this, logo overlay creates contrast issues that degrade scanning.",
       "difficulty": 2,
-      "tags": ["qr", "customization"],
+      "tags": [
+        "qr",
+        "customization"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4475,7 +5030,10 @@
       "answer_text": "",
       "explanation": "EAN-13 is the international retail product barcode standard. CODE128 is general alphanumeric. CODE39 is logistics. DataMatrix is for small electronics.",
       "difficulty": 1,
-      "tags": ["barcode", "formats"],
+      "tags": [
+        "barcode",
+        "formats"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4495,7 +5053,10 @@
       "answer_text": "",
       "explanation": "Rendering hundreds of QR/barcode DOM nodes simultaneously causes layout thrashing and jank. Virtual scroll renders only visible items, recycling DOM nodes.",
       "difficulty": 2,
-      "tags": ["performance", "batch"],
+      "tags": [
+        "performance",
+        "batch"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4515,7 +5076,10 @@
       "answer_text": "",
       "explanation": "Canvas ref via ref-as-prop gives imperative access to underlying <canvas>. Call canvas.toDataURL('image/png') or canvas.toBlob() to trigger PNG download.",
       "difficulty": 2,
-      "tags": ["react", "export"],
+      "tags": [
+        "react",
+        "export"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4535,7 +5099,10 @@
       "answer_text": "",
       "explanation": "Server Components pre-render QR to SVG string deterministically. No QR library JS sent to client. Wrap in Suspense for streaming delivery.",
       "difficulty": 2,
-      "tags": ["react", "server-components"],
+      "tags": [
+        "react",
+        "server-components"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4555,7 +5122,10 @@
       "answer_text": "",
       "explanation": "CODE128 supports full ASCII character set (alphanumeric + symbols) with variable length. EAN-13/UPC-A are fixed-length numeric. ITF is numeric only.",
       "difficulty": 2,
-      "tags": ["barcode", "formats"],
+      "tags": [
+        "barcode",
+        "formats"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4575,7 +5145,9 @@
       "answer_text": "",
       "explanation": "react-qrcode specializes in QR codes with better customization, error correction levels, and React component API. jsbarcode supports QR but is focused on linear barcodes.",
       "difficulty": 2,
-      "tags": ["comparison"],
+      "tags": [
+        "comparison"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4595,7 +5167,10 @@
       "answer_text": "",
       "explanation": "Screen canvas resolution is limited. For print, draw canvas to offscreen canvas at 4x scale via drawImage with scale transform, then export via toDataURL at quality 1.",
       "difficulty": 3,
-      "tags": ["export", "print"],
+      "tags": [
+        "export",
+        "print"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4615,7 +5190,9 @@
       "answer_text": "",
       "explanation": "PanelGroup wraps the layout (direction). Panel defines resizable regions with min/max/collapse. PanelResizeHandle is the draggable separator between panels.",
       "difficulty": 1,
-      "tags": ["architecture"],
+      "tags": [
+        "architecture"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4635,7 +5212,9 @@
       "answer_text": "",
       "explanation": "Controlled mode: parent manages sizes via size prop and receives updates via onLayout. Uncontrolled mode: panel manages own size via defaultSize without external state.",
       "difficulty": 1,
-      "tags": ["control"],
+      "tags": [
+        "control"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4655,7 +5234,9 @@
       "answer_text": "",
       "explanation": "PanelGroup auto-normalizes sizes. If panels sum > 100%, each scales down proportionally. Use onLayout output (always normalized) for persistence.",
       "difficulty": 2,
-      "tags": ["behavior"],
+      "tags": [
+        "behavior"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4675,7 +5256,9 @@
       "answer_text": "",
       "explanation": "onLayout fires number[] of percentage sizes. Save to localStorage. On mount, read saved array and pass as size prop to each Panel in controlled mode.",
       "difficulty": 2,
-      "tags": ["persistence"],
+      "tags": [
+        "persistence"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4695,7 +5278,10 @@
       "answer_text": "",
       "explanation": "onLayout fires during every pixel of drag at high frequency. useTransition marks localStorage write as low priority, keeping resize responsive.",
       "difficulty": 2,
-      "tags": ["react", "performance"],
+      "tags": [
+        "react",
+        "performance"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4715,7 +5301,10 @@
       "answer_text": "",
       "explanation": "Each Panel wraps its content in <Suspense> so lazy-loaded panel sections stream independently. One panel's loading state does not block adjacent panels.",
       "difficulty": 2,
-      "tags": ["react", "suspense"],
+      "tags": [
+        "react",
+        "suspense"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4735,7 +5324,9 @@
       "answer_text": "",
       "explanation": "Arrow keys adjust size incrementally. Home/End minimize/maximize panel. Enter toggles collapse. Enabled without extra configuration.",
       "difficulty": 1,
-      "tags": ["accessibility"],
+      "tags": [
+        "accessibility"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4755,7 +5346,9 @@
       "answer_text": "",
       "explanation": "collapsible=true enables collapse. collapsedSize=0 hides panel completely. onCollapse/onExpand callbacks notify parent of state change.",
       "difficulty": 2,
-      "tags": ["collapse"],
+      "tags": [
+        "collapse"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4775,7 +5368,9 @@
       "answer_text": "",
       "explanation": "dir='rtl' on PanelGroup reverses resize behavior — dragging handle left increases right panel. Arrow keys also reverse accordingly.",
       "difficulty": 2,
-      "tags": ["rtl"],
+      "tags": [
+        "rtl"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4795,7 +5390,10 @@
       "answer_text": "",
       "explanation": "Panels expose imperative API via ref: resize(percentage), collapse(), expand(). Pass ref as prop (React 19 pattern) for parent-controlled imperative operations.",
       "difficulty": 3,
-      "tags": ["react", "imperative"],
+      "tags": [
+        "react",
+        "imperative"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4815,7 +5413,9 @@
       "answer_text": "",
       "explanation": "react-colorful is 3KB gzipped with zero external dependencies. This makes it the smallest React color picker library.",
       "difficulty": 1,
-      "tags": ["architecture"],
+      "tags": [
+        "architecture"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4835,7 +5435,9 @@
       "answer_text": "",
       "explanation": "HexAlphaColorPicker outputs #rrggbbaa. RgbaStringColorPicker outputs rgba(r, g, b, a). Standard HexColorPicker does not support alpha.",
       "difficulty": 1,
-      "tags": ["models"],
+      "tags": [
+        "models"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4855,7 +5457,9 @@
       "answer_text": "",
       "explanation": "react-colorful exposes CSS variables (--r, --g, --b, --h, --s, --l) that update live with current color. Use them in CSS selectors on picker class.",
       "difficulty": 2,
-      "tags": ["styling"],
+      "tags": [
+        "styling"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4875,7 +5479,10 @@
       "answer_text": "",
       "explanation": "Color picker needs pointer/mouse/touch events and DOM element measurements for saturation square and hue slider interaction. Server Components have no browser API access.",
       "difficulty": 2,
-      "tags": ["react", "server-components"],
+      "tags": [
+        "react",
+        "server-components"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4895,7 +5502,9 @@
       "answer_text": "",
       "explanation": "Arrow keys adjust hue (left/right) and saturation (up/down). Tab moves focus between saturation area and hue slider. ARIA labels on interactive elements.",
       "difficulty": 1,
-      "tags": ["accessibility"],
+      "tags": [
+        "accessibility"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4915,7 +5524,10 @@
       "answer_text": "",
       "explanation": "onChange fires many times per second during color picker drag. React Compiler automatically memoizes the handler and derived values, reducing re-render work.",
       "difficulty": 2,
-      "tags": ["react", "compiler"],
+      "tags": [
+        "react",
+        "compiler"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4935,7 +5547,9 @@
       "answer_text": "",
       "explanation": "RgbColorPicker directly outputs { r, g, b }. HexColorPicker output can be converted via hexToRgb utility. HslColorPicker output can be converted via hslToRgb.",
       "difficulty": 2,
-      "tags": ["conversion"],
+      "tags": [
+        "conversion"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4955,7 +5569,9 @@
       "answer_text": "",
       "explanation": "Wrapper composes preset selection and custom picker behind single ThemeColorPicker component with consistent value/onChange API. Consumers do not manage tab state.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4975,7 +5591,9 @@
       "answer_text": "",
       "explanation": "react-colorful provides pickers for each format but no cross-format conversion. Write small hexToRgb, rgbToHsl helpers (~10 lines each) when needed.",
       "difficulty": 2,
-      "tags": ["utilities"],
+      "tags": [
+        "utilities"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -4995,7 +5613,9 @@
       "answer_text": "",
       "explanation": "Native input type='color' is 0KB but limited: no alpha, no HSL/HSV, no custom styling, small palette preview. react-colorful excels when app needs branded picker or specific color model.",
       "difficulty": 2,
-      "tags": ["trade-off"],
+      "tags": [
+        "trade-off"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5015,7 +5635,10 @@
       "answer_text": "",
       "explanation": "navigator.clipboard API requires a secure context (HTTPS or localhost). Insecure HTTP contexts throw an error.",
       "difficulty": 1,
-      "tags": ["\"clipboard\"", "\"security\""],
+      "tags": [
+        "\"clipboard\"",
+        "\"security\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5035,7 +5658,10 @@
       "answer_text": "",
       "explanation": "Rich content copy should include both text/html (formatted, for rich editors) and text/plain (fallback, for plain text targets).",
       "difficulty": 1,
-      "tags": ["\"clipboard\"", "\"rich-content\""],
+      "tags": [
+        "\"clipboard\"",
+        "\"rich-content\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5055,7 +5681,10 @@
       "answer_text": "",
       "explanation": "navigator.clipboard.readText() is the modern async API for reading clipboard text. execCommand is deprecated. clipboardData on events is for paste handling, not programmatic read.",
       "difficulty": 2,
-      "tags": ["\"clipboard\"", "\"api\""],
+      "tags": [
+        "\"clipboard\"",
+        "\"api\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5075,7 +5704,11 @@
       "answer_text": "",
       "explanation": "navigator is a browser global. Server Components execute on the server where navigator does not exist. 'use client' marks the boundary.",
       "difficulty": 2,
-      "tags": ["\"clipboard\"", "\"react-19\"", "\"server-components\""],
+      "tags": [
+        "\"clipboard\"",
+        "\"react-19\"",
+        "\"server-components\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5095,7 +5728,11 @@
       "answer_text": "",
       "explanation": "Word and Excel paste includes absolute positioning, mso-* styles, and colgroup markup that clash with app CSS. Sanitization normalizes to semantic HTML.",
       "difficulty": 2,
-      "tags": ["\"clipboard\"", "\"paste\"", "\"sanitization\""],
+      "tags": [
+        "\"clipboard\"",
+        "\"paste\"",
+        "\"sanitization\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5115,7 +5752,11 @@
       "answer_text": "",
       "explanation": "useTransition marks the copied state update as low-priority, preventing copy feedback from blocking urgent UI updates like typing.",
       "difficulty": 2,
-      "tags": ["\"clipboard\"", "\"react-19\"", "\"useTransition\""],
+      "tags": [
+        "\"clipboard\"",
+        "\"react-19\"",
+        "\"useTransition\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5135,7 +5776,10 @@
       "answer_text": "",
       "explanation": "document.execCommand('copy') with a textarea.select() is the deprecated but widely supported fallback for legacy browsers.",
       "difficulty": 2,
-      "tags": ["\"clipboard\"", "\"polyfill\""],
+      "tags": [
+        "\"clipboard\"",
+        "\"polyfill\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5155,7 +5799,10 @@
       "answer_text": "",
       "explanation": "clipboard-read permission starts as 'prompt' and triggers a browser permission dialog. clipboard-write is auto-granted in secure contexts.",
       "difficulty": 3,
-      "tags": ["\"clipboard\"", "\"permissions\""],
+      "tags": [
+        "\"clipboard\"",
+        "\"permissions\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5175,7 +5822,10 @@
       "answer_text": "",
       "explanation": "Clipboard API requires a user gesture (click, keydown, touchstart). DOMContentLoaded fires automatically without user interaction.",
       "difficulty": 3,
-      "tags": ["\"clipboard\"", "\"user-gesture\""],
+      "tags": [
+        "\"clipboard\"",
+        "\"user-gesture\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5195,7 +5845,11 @@
       "answer_text": "",
       "explanation": "React Compiler auto-memoizes functions and values, so the useCallback wrapper around the copy function is no longer necessary.",
       "difficulty": 3,
-      "tags": ["\"clipboard\"", "\"react-19\"", "\"react-compiler\""],
+      "tags": [
+        "\"clipboard\"",
+        "\"react-19\"",
+        "\"react-compiler\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5215,7 +5869,10 @@
       "answer_text": "",
       "explanation": "usehooks-ts has zero external dependencies, each hook is tree-shakeable, and the entire library is written in TypeScript.",
       "difficulty": 1,
-      "tags": ["\"usehooks-ts\"", "\"comparison\""],
+      "tags": [
+        "\"usehooks-ts\"",
+        "\"comparison\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5235,7 +5892,10 @@
       "answer_text": "",
       "explanation": "useLocalStorage returns the initial default value during SSR because window.localStorage does not exist on the server.",
       "difficulty": 2,
-      "tags": ["\"useLocalStorage\"", "\"SSR\""],
+      "tags": [
+        "\"useLocalStorage\"",
+        "\"SSR\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5255,7 +5915,10 @@
       "answer_text": "",
       "explanation": "React 19 allows ref as prop, so useEventListener accepts ref objects directly, along with window, document, and HTMLElement.",
       "difficulty": 2,
-      "tags": ["\"useEventListener\"", "\"react-19\""],
+      "tags": [
+        "\"useEventListener\"",
+        "\"react-19\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5275,7 +5938,10 @@
       "answer_text": "",
       "explanation": "useDebounce is declarative: it returns the value after a delay. lodash.debounce is imperative: it wraps a function to delay invocations.",
       "difficulty": 2,
-      "tags": ["\"useDebounce\"", "\"lodash\""],
+      "tags": [
+        "\"useDebounce\"",
+        "\"lodash\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5295,7 +5961,11 @@
       "answer_text": "",
       "explanation": "useMediaQuery initializes with default (false), then useEffect runs on client to call window.matchMedia and set the correct value.",
       "difficulty": 2,
-      "tags": ["\"useMediaQuery\"", "\"SSR\"", "\"hydration\""],
+      "tags": [
+        "\"useMediaQuery\"",
+        "\"SSR\"",
+        "\"hydration\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5315,7 +5985,11 @@
       "answer_text": "",
       "explanation": "useTransition wraps the async search call as low-priority, keeping the input responsive while search results load.",
       "difficulty": 2,
-      "tags": ["\"useDebounce\"", "\"useTransition\"", "\"react-19\""],
+      "tags": [
+        "\"useDebounce\"",
+        "\"useTransition\"",
+        "\"react-19\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5335,7 +6009,11 @@
       "answer_text": "",
       "explanation": "React Compiler auto-memoizes all closures and values returned from hooks, making explicit useCallback/useMemo wrappers unnecessary.",
       "difficulty": 3,
-      "tags": ["\"custom-hooks\"", "\"react-compiler\"", "\"react-19\""],
+      "tags": [
+        "\"custom-hooks\"",
+        "\"react-compiler\"",
+        "\"react-19\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5355,7 +6033,11 @@
       "answer_text": "",
       "explanation": "Comparing raw string detects changes made in other tabs via the storage event, triggering re-parsing with the latest migration chain.",
       "difficulty": 3,
-      "tags": ["\"useLocalStorage\"", "\"migration\"", "\"schema\""],
+      "tags": [
+        "\"useLocalStorage\"",
+        "\"migration\"",
+        "\"schema\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5375,7 +6057,10 @@
       "answer_text": "",
       "explanation": "useIntersectionObserver wraps IntersectionObserver API to report when an element enters the viewport (or a specified root margin).",
       "difficulty": 1,
-      "tags": ["\"useIntersectionObserver\"", "\"lazy-loading\""],
+      "tags": [
+        "\"useIntersectionObserver\"",
+        "\"lazy-loading\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5395,7 +6080,11 @@
       "answer_text": "",
       "explanation": "Setting initializeWithValue: false returns false on first render, then useEffect sets real value. This avoids hydration mismatch when server-rendered HTML has a different initial value than client.",
       "difficulty": 3,
-      "tags": ["\"useMediaQuery\"", "\"SSR\"", "\"hydration\""],
+      "tags": [
+        "\"useMediaQuery\"",
+        "\"SSR\"",
+        "\"hydration\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5415,7 +6104,10 @@
       "answer_text": "",
       "explanation": "useChat manages message history, streaming, abort, and regenerate for conversational interfaces.",
       "difficulty": 1,
-      "tags": ["\"ai-sdk\"", "\"useChat\""],
+      "tags": [
+        "\"ai-sdk\"",
+        "\"useChat\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5435,7 +6127,10 @@
       "answer_text": "",
       "explanation": "The AI SDK uses provider packages (@ai-sdk/openai, @ai-sdk/anthropic). Just install the provider and pass its model to streamText.",
       "difficulty": 1,
-      "tags": ["\"ai-sdk\"", "\"providers\""],
+      "tags": [
+        "\"ai-sdk\"",
+        "\"providers\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5455,7 +6150,11 @@
       "answer_text": "",
       "explanation": "useActionState manages form submission state and pending status, replacing manual handleSubmit + useState for loading.",
       "difficulty": 2,
-      "tags": ["\"react-19\"", "\"useActionState\"", "\"chat\""],
+      "tags": [
+        "\"react-19\"",
+        "\"useActionState\"",
+        "\"chat\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5475,7 +6174,10 @@
       "answer_text": "",
       "explanation": "The model calls a registered tool (function). The tool returns data. The client maps the data to a React component.",
       "difficulty": 2,
-      "tags": ["\"generative-ui\"", "\"tools\""],
+      "tags": [
+        "\"generative-ui\"",
+        "\"tools\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5495,7 +6197,11 @@
       "answer_text": "",
       "explanation": "createStreamableValue creates a stream that the client reads with for-await-of, enabling progressive UI updates.",
       "difficulty": 2,
-      "tags": ["\"ai-sdk\"", "\"streaming\"", "\"server-actions\""],
+      "tags": [
+        "\"ai-sdk\"",
+        "\"streaming\"",
+        "\"server-actions\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5515,7 +6221,11 @@
       "answer_text": "",
       "explanation": "react-markdown integrates as a React component that re-renders when content updates, ideal for streaming text.",
       "difficulty": 1,
-      "tags": ["\"markdown\"", "\"streaming\"", "\"react-markdown\""],
+      "tags": [
+        "\"markdown\"",
+        "\"streaming\"",
+        "\"react-markdown\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5535,7 +6245,10 @@
       "answer_text": "",
       "explanation": "useChat uses AbortController internally. stop() aborts the current fetch, halting the stream on the server.",
       "difficulty": 2,
-      "tags": ["\"useChat\"", "\"abort\""],
+      "tags": [
+        "\"useChat\"",
+        "\"abort\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5555,7 +6268,10 @@
       "answer_text": "",
       "explanation": "useCompletion is for single-turn completion tasks. useChat manages a conversation array with multiple exchanges.",
       "difficulty": 2,
-      "tags": ["\"useCompletion\"", "\"useChat\""],
+      "tags": [
+        "\"useCompletion\"",
+        "\"useChat\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5575,7 +6291,11 @@
       "answer_text": "",
       "explanation": "React 19's use() hook reads a promise within a Suspense boundary, suspending the component until the promise resolves.",
       "difficulty": 3,
-      "tags": ["\"react-19\"", "\"Suspense\"", "\"use\""],
+      "tags": [
+        "\"react-19\"",
+        "\"Suspense\"",
+        "\"use\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5595,7 +6315,11 @@
       "answer_text": "",
       "explanation": "The stream contains structured tool invocation data (name, args, result). The client reads these and renders corresponding React components.",
       "difficulty": 3,
-      "tags": ["\"ai-sdk\"", "\"tools\"", "\"serialization\""],
+      "tags": [
+        "\"ai-sdk\"",
+        "\"tools\"",
+        "\"serialization\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5615,7 +6339,10 @@
       "answer_text": "",
       "explanation": "All components in App Router are Server Components by default. 'use client' is required to opt into client-side interactivity.",
       "difficulty": 1,
-      "tags": ["\"nextjs\"", "\"server-components\""],
+      "tags": [
+        "\"nextjs\"",
+        "\"server-components\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5635,7 +6362,11 @@
       "answer_text": "",
       "explanation": "loading.tsx automatically wraps the page in a Suspense boundary with the loading component as fallback.",
       "difficulty": 1,
-      "tags": ["\"nextjs\"", "\"loading\"", "\"suspense\""],
+      "tags": [
+        "\"nextjs\"",
+        "\"loading\"",
+        "\"suspense\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5655,7 +6386,11 @@
       "answer_text": "",
       "explanation": "Route Handlers serve external API consumers. Server Actions run on form submission within the app with revalidatePath for cache invalidation.",
       "difficulty": 2,
-      "tags": ["\"nextjs\"", "\"route-handlers\"", "\"server-actions\""],
+      "tags": [
+        "\"nextjs\"",
+        "\"route-handlers\"",
+        "\"server-actions\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5675,7 +6410,11 @@
       "answer_text": "",
       "explanation": "revalidatePath purges the server cache for the specified route, causing the next request to re-fetch data and regenerate the page.",
       "difficulty": 2,
-      "tags": ["\"nextjs\"", "\"revalidatePath\"", "\"server-actions\""],
+      "tags": [
+        "\"nextjs\"",
+        "\"revalidatePath\"",
+        "\"server-actions\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5695,7 +6434,11 @@
       "answer_text": "",
       "explanation": "ISR with revalidate tag pre-builds pages at build time and re-generates them when stale requests come in.",
       "difficulty": 2,
-      "tags": ["\"nextjs\"", "\"ISR\"", "\"static-generation\""],
+      "tags": [
+        "\"nextjs\"",
+        "\"ISR\"",
+        "\"static-generation\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5715,7 +6458,11 @@
       "answer_text": "",
       "explanation": "useActionState (formerly useFormState) manages form pending state and return values, integrating with Server Actions.",
       "difficulty": 2,
-      "tags": ["\"nextjs\"", "\"react-19\"", "\"useActionState\""],
+      "tags": [
+        "\"nextjs\"",
+        "\"react-19\"",
+        "\"useActionState\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5735,7 +6482,10 @@
       "answer_text": "",
       "explanation": "Next.js automatically opts into dynamic rendering when Server Components use dynamic APIs like cookies(), headers(), or searchParams.",
       "difficulty": 2,
-      "tags": ["\"nextjs\"", "\"dynamic-rendering\""],
+      "tags": [
+        "\"nextjs\"",
+        "\"dynamic-rendering\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5755,7 +6505,11 @@
       "answer_text": "",
       "explanation": "The matcher config limits which paths execute the middleware, preventing unnecessary runs on static assets and API routes.",
       "difficulty": 2,
-      "tags": ["\"nextjs\"", "\"middleware\"", "\"matcher\""],
+      "tags": [
+        "\"nextjs\"",
+        "\"middleware\"",
+        "\"matcher\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5775,7 +6529,11 @@
       "answer_text": "",
       "explanation": "In React 19, ref is a regular prop. Client Components use forwardRef to receive it; Server Components pass it as any other prop.",
       "difficulty": 3,
-      "tags": ["\"nextjs\"", "\"react-19\"", "\"ref\""],
+      "tags": [
+        "\"nextjs\"",
+        "\"react-19\"",
+        "\"ref\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5795,7 +6553,11 @@
       "answer_text": "",
       "explanation": "React Compiler auto-memoizes functions and values, eliminating manual useCallback/useMemo wrappers and reducing unnecessary re-renders.",
       "difficulty": 3,
-      "tags": ["\"nextjs\"", "\"react-compiler\"", "\"memoization\""],
+      "tags": [
+        "\"nextjs\"",
+        "\"react-compiler\"",
+        "\"memoization\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5815,7 +6577,10 @@
       "answer_text": "",
       "explanation": "Style Dictionary takes structured token JSON and generates platform-specific files (CSS, JS, TS, Android XML, etc.) via transforms and formats.",
       "difficulty": 1,
-      "tags": ["\"style-dictionary\"", "\"tokens\""],
+      "tags": [
+        "\"style-dictionary\"",
+        "\"tokens\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5835,7 +6600,10 @@
       "answer_text": "",
       "explanation": "Alias tokens add semantic meaning (color.danger). Component tokens further scope values to specific components (button.background.danger).",
       "difficulty": 2,
-      "tags": ["\"tokens\"", "\"hierarchy\""],
+      "tags": [
+        "\"tokens\"",
+        "\"hierarchy\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5855,7 +6623,10 @@
       "answer_text": "",
       "explanation": "CSS custom properties are evaluated by the browser at paint time. Changing data-theme on a parent element cascades new values to all children without JavaScript re-render.",
       "difficulty": 2,
-      "tags": ["\"css-variables\"", "\"theming\""],
+      "tags": [
+        "\"css-variables\"",
+        "\"theming\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5875,7 +6646,10 @@
       "answer_text": "",
       "explanation": "Transforms are middleware that modify token values (or attributes) during build, enabling platform-specific value conversion.",
       "difficulty": 2,
-      "tags": ["\"style-dictionary\"", "\"transforms\""],
+      "tags": [
+        "\"style-dictionary\"",
+        "\"transforms\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5895,7 +6669,11 @@
       "answer_text": "",
       "explanation": "Static class names avoid dynamic style object creation. React Compiler can memoize the virtual DOM output without tracking style dependencies.",
       "difficulty": 3,
-      "tags": ["\"react-compiler\"", "\"class-names\"", "\"tokens\""],
+      "tags": [
+        "\"react-compiler\"",
+        "\"class-names\"",
+        "\"tokens\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5915,7 +6693,10 @@
       "answer_text": "",
       "explanation": "Style Dictionary uses {path.to.token} to reference other tokens. References are resolved at build time, not runtime.",
       "difficulty": 1,
-      "tags": ["\"style-dictionary\"", "\"references\""],
+      "tags": [
+        "\"style-dictionary\"",
+        "\"references\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5935,7 +6716,11 @@
       "answer_text": "",
       "explanation": "The checker parses --variable: value pairs from CSS output on both branches. If an existing key has a different value, it's a breaking change.",
       "difficulty": 2,
-      "tags": ["\"ci\"", "\"tokens\"", "\"breaking-changes\""],
+      "tags": [
+        "\"ci\"",
+        "\"tokens\"",
+        "\"breaking-changes\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5955,7 +6740,11 @@
       "answer_text": "",
       "explanation": "Server Components emit HTML with class names. CSS custom properties handle theming at paint time. No JavaScript executes for token resolution.",
       "difficulty": 2,
-      "tags": ["\"server-components\"", "\"tokens\"", "\"css-variables\""],
+      "tags": [
+        "\"server-components\"",
+        "\"tokens\"",
+        "\"css-variables\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5975,7 +6764,11 @@
       "answer_text": "",
       "explanation": "typescript/es6-declarations generates .d.ts type definitions alongside .js token files for TypeScript consumers.",
       "difficulty": 2,
-      "tags": ["\"style-dictionary\"", "\"typescript\"", "\"formats\""],
+      "tags": [
+        "\"style-dictionary\"",
+        "\"typescript\"",
+        "\"formats\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -5995,7 +6788,11 @@
       "answer_text": "",
       "explanation": "Tailwind config is a custom JSON structure not covered by built-in formats. A custom format function transforms tokens into the Tailwind extend config shape.",
       "difficulty": 3,
-      "tags": ["\"style-dictionary\"", "\"custom-format\"", "\"tailwind\""],
+      "tags": [
+        "\"style-dictionary\"",
+        "\"custom-format\"",
+        "\"tailwind\""
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6015,7 +6812,9 @@
       "answer_text": "Use motion(Button) — returns a motion-enhanced component",
       "explanation": "motion(Component) wraps any component with motion capabilities — forwards ref, accepts motion props, preserves original component's API.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6035,7 +6834,9 @@
       "answer_text": "Plays exit animations when a child component unmounts, then removes it from DOM",
       "explanation": "AnimatePresence tracks children by key. When key disappears from render output, Framer Motion plays the exit animation defined on that element, then unmounts it.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6055,7 +6856,9 @@
       "answer_text": "Exiting element immediately removes its layout — remaining elements animate to fill gap",
       "explanation": "popLayout removes layout space immediately on exit, so surrounding elements animate to new positions without waiting. sync plays enter/exit simultaneously. wait plays exit then enter.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6075,7 +6878,9 @@
       "answer_text": "Shares identity between separate components so Framer Motion animates position/size change as same element",
       "explanation": "layoutId tells Framer Motion that two separate components (e.g., thumbnail and modal image) represent same element. Position/size transitions animate smoothly instead of mount/unmount.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6095,7 +6900,9 @@
       "answer_text": "Use useReducedMotion() hook — conditionally render non-animated fallback",
       "explanation": "useReducedMotion() reads prefers-reduced-motion media query. Wrapper conditionally renders children without motion props when user prefers reduced motion.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6115,7 +6922,9 @@
       "answer_text": "transform",
       "explanation": "Transform and opacity are GPU-composited — they do not trigger layout or paint recalculations. Width, height, top, left all trigger layout recalc on each frame.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6135,7 +6944,9 @@
       "answer_text": "Framer Motion treats them as same element — layout animates position change without mount/unmount",
       "explanation": "Same key = same element identity. Framer Motion uses layout animation (if layout prop set) to move element from old to new position. AnimatePresence is not involved in same-key swaps.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6155,7 +6966,9 @@
       "answer_text": "Animates each child with a delay relative to previous child's animation start",
       "explanation": "staggerChildren creates cascading delay: child 1 animates, then child 2 after staggerChildren delay, then child 3, etc. delayChildren adds initial delay before first child starts.",
       "difficulty": 2,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6175,7 +6988,9 @@
       "answer_text": "spring — natural motion based on physics (stiffness, damping, mass)",
       "explanation": "Spring produces natural feel because real-world objects have mass, stiffness, and damping. Tween is predictable but can feel robotic. Inertia is for drag deceleration. Keyframes for multi-step.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6195,7 +7010,9 @@
       "answer_text": "ref — motion components require ref forwarding for layout measurement and gesture tracking",
       "explanation": "motion() requires forwarded ref for internal layout measurement, gesture detection, and scroll tracking. Without ref forwarding, motion props like layout, drag, and whileInView will not work.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6215,7 +7032,9 @@
       "answer_text": "Route tree — each Route instance declares its parent via getParentRoute()",
       "explanation": "Each Route declares getParentRoute() returning its parent route. Tree structure enables full type inference: params, search, loader data flow down the tree with correct types.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6235,7 +7054,9 @@
       "answer_text": "Depends on schema method — catch() returns fallback, otherwise route error boundary catches",
       "explanation": "catch() returns fallback for invalid values. Without catch, validation error triggers route error boundary — errorComponent renders. This prevents malformed URLs from breaking the app.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6255,7 +7076,9 @@
       "answer_text": "<Outlet /> — renders active child route component",
       "explanation": "Parent route component renders <Outlet /> as placeholder. TanStack Router injects matched child route's component into Outlet. Supports arbitrary nesting depth.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6275,7 +7098,9 @@
       "answer_text": "Throw router.navigate({ to: '/login' })",
       "explanation": "Throwing router.navigate() from beforeLoad aborts current navigation and redirects. TanStack Router catches the navigate throw in beforeLoad and executes the redirect.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6295,7 +7120,9 @@
       "answer_text": "Route.useLoaderData() — returns typed loader data",
       "explanation": "Route.useLoaderData() is a hook on the route instance. Return type matches loader's return type — full inference. No casting needed.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6315,7 +7142,9 @@
       "answer_text": "Keeps component mounted — useParams hook updates reactively. beforeLoad does not re-run.",
       "explanation": "Param changes within same route pattern keep component mounted. useParams and useSearch reactively update. beforeLoad only runs on route activation, not param changes within same route.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6335,7 +7164,9 @@
       "answer_text": "Declares dependencies from search/params that should trigger loader re-run",
       "explanation": "loaderDeps returns a memoized object from search/params. When deps change (same route, different search), loader re-runs. Without loaderDeps, loader only runs on route activation.",
       "difficulty": 3,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6355,7 +7186,9 @@
       "answer_text": "Use React.lazy(() => import('./page')) as route component",
       "explanation": "Route component accepts React.lazy() result. Combine with pendingComponent for loading UI and wrapInSuspense: true for Suspense integration.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6375,7 +7208,9 @@
       "answer_text": "Route.useSearch() — returns typed search object from validateSearch schema",
       "explanation": "Route.useSearch() returns validated search object matching the route's validateSearch schema. TypeScript infers exact shape — no type assertions.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6395,7 +7230,9 @@
       "answer_text": "Router constructor context option — typed via module augmentation (Register interface)",
       "explanation": "Context is passed to Router constructor and typed via declare module '@tanstack/react-router' { interface Register { router: typeof router } }. beforeLoad and loaders access context through their parameters.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6415,7 +7252,9 @@
       "answer_text": "useMemo with empty deps for creation, useEffect return for cleanup",
       "explanation": "useMemo preserves Uppy instance across renders. Empty deps = create once. useEffect return calls uppy.close() to clean up files, events, and DOM on unmount.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6435,7 +7274,9 @@
       "answer_text": "Resumable uploads — file upload continues from last confirmed chunk after interruption",
       "explanation": "Tus splits uploads into chunks. Client tracks which chunks server acknowledged. On resume, client sends only unacknowledged chunks. Protocol is standardized (tus.io).",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6455,7 +7296,9 @@
       "answer_text": "Server-side middleware that proxies remote file providers (Google Drive, Dropbox)",
       "explanation": "Companion is Node.js server middleware that handles OAuth flows and file streaming for remote providers. Files stream directly from provider to upload destination without passing through companion.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6475,7 +7318,9 @@
       "answer_text": "Uppy restrictions.allowedFileTypes filters file picker and file drop",
       "explanation": "allowedFileTypes filters both file dialog (accept attribute) and programmatic/file-drop additions. Uses glob patterns: 'image/*', '.pdf'. onBeforeFileAdded for additional custom validation.",
       "difficulty": 1,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6495,7 +7340,9 @@
       "answer_text": "Couples upload UI to Uppy — switching upload library requires replacing UI",
       "explanation": "Dashboard provides complete UI including progress, preview, retry. Switching to different upload library means replacing all Dashboard-related code. App-level upload state tracker decouples UI from library.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6515,7 +7362,9 @@
       "answer_text": "upload-progress — provides bytesUploaded and bytesTotal per file",
       "explanation": "upload-progress fires per file with { bytesUploaded, bytesTotal }. Calculate percentage: Math.round(bytesUploaded / bytesTotal * 100). total-progress provides aggregate across all files.",
       "difficulty": 2,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6535,7 +7384,9 @@
       "answer_text": "When OAuth credentials, data sovereignty, or production-scale reliability is required",
       "explanation": "Self-hosting gives control over OAuth secrets, data flow, and scaling. Uppy Cloud is convenient for prototyping but imposes rate limits and shares OAuth credentials across tenants.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6555,7 +7406,9 @@
       "answer_text": "Return false",
       "explanation": "onBeforeFileAdded returns false to reject file. Use uppy.info() to show user-friendly error message. Can also modify file object (e.g., add metadata) before returning true.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6575,7 +7428,9 @@
       "answer_text": "Tus requires persistent storage for upload state — serverless functions are stateless",
       "explanation": "Tus upload protocol expects server to store chunk state on disk or database. Serverless functions (Vercel, Lambda) are ephemeral. Workaround: use @uppy/aws-s3 or @uppy/multipart for serverless.",
       "difficulty": 3,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6595,7 +7450,9 @@
       "answer_text": "Tus plugin retries with configured delays. Server must support Tus protocol for resume.",
       "explanation": "Tus plugin configures retryDelays array. On failure, Uppy waits then retries. If server supports Tus resume, it continues from last chunk. If server does not, it restarts from beginning.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6615,7 +7472,9 @@
       "answer_text": "Single instance placed once in app root — all toasts render from it",
       "explanation": "Place <Toaster /> once at app root (App.tsx, layout.tsx). All toast.success/error/info calls render into this Toaster. Position, styling, expand mode configured here.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6635,7 +7494,9 @@
       "answer_text": "A promise that resolves with toast ID",
       "explanation": "toast.promise returns a promise that resolves with the toast ID string/number. The original promise runs in parallel — the function does not await it.",
       "difficulty": 2,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6655,7 +7516,9 @@
       "answer_text": "Enforces consistent duration, dismissible behavior, and action button style across app",
       "explanation": "Typed helpers centralize toast configuration: error toasts get longer duration, all toasts get consistent action button styling, dismissible behavior is standardized. Changing app-wide behavior changes one file.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6675,7 +7538,9 @@
       "answer_text": "Toasts stack vertically, newest at top. visibleToasts prop limits count.",
       "explanation": "Default stacking: newest on top, older below. visibleToasts (default 3) limits simultaneous display. Excess queue until dismissal. Expand mode shows full content stacks.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6695,7 +7560,9 @@
       "answer_text": "When toasts contain important information that should not be truncated",
       "explanation": "Expanded mode shows toast content in full vertical layout. Good for: error details, multiple action buttons, rich content. Stacked mode better for high-frequency updates.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6715,7 +7582,9 @@
       "answer_text": "Call toast.success(newMsg, { id: existingToastId })",
       "explanation": "Pass existing toast ID to toast.success/error/info to update content. Pattern: const id = toast.loading('Uploading...'); later toast.success('Done', { id }). Updating dismisses loading and shows success.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6735,7 +7604,9 @@
       "answer_text": "Call toast in server action result handler — useEffect reacts to state change",
       "explanation": "Call toast from client component. Server action returns result object. Client useEffect watches state changes and calls appropriate toast helper. toast itself is client-side only.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6755,7 +7626,9 @@
       "answer_text": "Use toast.custom((t) => <div>...</div>) — receives toast ID for dismiss",
       "explanation": "toast.custom() accepts render function. Receives toast ID as argument for custom dismiss behavior. Used for complex layouts with buttons, icons, and formatted text.",
       "difficulty": 2,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6775,7 +7648,9 @@
       "answer_text": "CSS custom properties (--sonner-normal-bg, --sonner-success-bg, etc.) on Toaster container",
       "explanation": "Sonner exposes CSS custom properties on the Toaster element. Override: --sonner-normal-bg, --sonner-normal-text, --sonner-success-bg, --sonner-error-bg, --sonner-radius, etc.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6795,7 +7670,9 @@
       "answer_text": "Error toasts should be longer (5-8s) than success (2-4s) — user needs more time to read error",
       "explanation": "Errors need longer duration because user must read and understand failure. Action button (Retry, Undo) increases duration further. Success toasts disappear faster — positive feedback is lightweight.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6815,7 +7692,9 @@
       "answer_text": "Renders a styled text input that filters CommandItems by default",
       "explanation": "CommandInput renders a search input that automatically filters CommandItem children by their value and keywords props. onValueChange callback provides custom filtering alternative.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6835,7 +7714,9 @@
       "answer_text": "Exact match > prefix match > substring match > keyword match",
       "explanation": "cmdk's built-in filter ranks: exact value match highest, then prefix match, then substring, then keyword match. Helps users find common actions quickly.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6855,7 +7736,9 @@
       "answer_text": "Command registration pattern — modules call registry.register() at init",
       "explanation": "CommandRegistry singleton accepts register() calls from any module. Each module calls register() during initialization. Registry aggregates and provides commands to CommandMenu component.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6875,7 +7758,9 @@
       "answer_text": "Render separate Command tree when user selects parent item — swap visible content",
       "explanation": "Submenus are separate Command trees rendered conditionally. Parent item's onSelect sets state to show submenu. Submenu includes back button to return to main menu.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6895,7 +7780,9 @@
       "answer_text": "Dialog mode renders overlay with backdrop. Inline embeds command list in page flow.",
       "explanation": "CommandDialog wraps Command in a modal dialog (overlay, backdrop, focus trap). Inline mode renders Command directly in DOM for embedded use cases.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6915,7 +7802,9 @@
       "answer_text": "When implementing custom filtering logic external to cmdk",
       "explanation": "shouldFilter={false} disables cmdk's built-in filtering. Use when: fetch-as-you-type with debounce, server-side search, or custom ranking algorithm. You control what renders in CommandList.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6935,7 +7824,9 @@
       "answer_text": "Automatically maps meta to cmd on Mac, ctrl on Windows",
       "explanation": "react-hotkey detects OS and maps 'meta' to command key on macOS and ctrl on Windows/Linux. useHotkeys('meta+k') works on both platforms without conditional logic.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6955,7 +7846,9 @@
       "answer_text": "Use <CommandShortcut> children inside CommandItem",
       "explanation": "CommandShortcut renders styled keyboard shortcut text inside CommandItem. Visual only — does not register key bindings. Pair with useHotkeys for actual key handling.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6975,7 +7868,9 @@
       "answer_text": "<CommandEmpty> renders with the unmatched query text",
       "explanation": "CommandEmpty renders when no CommandItem matches current search query. Typically shows 'No results found' or 'No results for {query}'. Only visible when its parent CommandList has no visible CommandItems.",
       "difficulty": 1,
-      "tags": ["terminology"],
+      "tags": [
+        "terminology"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -6995,7 +7890,9 @@
       "answer_text": "Fetch in useEffect with query dependency, abort previous request, render results as CommandItems",
       "explanation": "Implement async fetch in useEffect. Use query state as deps. Abort previous fetch on new query via AbortController. Map results to CommandItems. Show loading state during fetch.",
       "difficulty": 2,
-      "tags": ["application"],
+      "tags": [
+        "application"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7015,7 +7912,9 @@
       "answer_text": "<Plural>",
       "explanation": "<Plural> is Lingui's ICU plural component. It handles count-based text selection with one/other (and few/many for Slavic languages).",
       "difficulty": 1,
-      "tags": ["syntax"],
+      "tags": [
+        "syntax"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7035,7 +7934,9 @@
       "answer_text": "Smaller bundle — no runtime parser needed",
       "explanation": "Babel macros remove ICU parser from bundle. Application ships only compiled messages. Runtime approaches (react-i18next) include parser in bundle.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7055,7 +7956,9 @@
       "answer_text": "--typescript",
       "explanation": "'lingui compile --typescript' generates .d.ts type declaration files alongside compiled catalogs, enabling autocomplete for message IDs.",
       "difficulty": 1,
-      "tags": ["cli"],
+      "tags": [
+        "cli"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7075,7 +7978,9 @@
       "answer_text": "i18n.activate(locale)",
       "explanation": "'i18n.load(locale, messages)' loads catalog. 'i18n.activate(locale)' sets active locale and triggers re-render via I18nProvider.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7095,7 +8000,9 @@
       "answer_text": "The count value",
       "explanation": "# in ICU plural forms is replaced with the numeric value of the count argument. '{count, plural, one {# file} other {# files}}' with count=1 renders '1 file'.",
       "difficulty": 2,
-      "tags": ["icu"],
+      "tags": [
+        "icu"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7115,7 +8022,9 @@
       "answer_text": "When argument is a dynamic variable, not a template literal — msg(someVar) cannot be extracted",
       "explanation": "Macros operate on AST at compile time. Static template literal msg`Hello ${name}` is analyzable. Dynamic variable msg(someVar) cannot be extracted. Always use template literals.",
       "difficulty": 2,
-      "tags": ["macro"],
+      "tags": [
+        "macro"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7135,7 +8044,9 @@
       "answer_text": "<Select>",
       "explanation": "<Select value={gender} male=\"He\" female=\"She\" other=\"They\" /> handles gender-based text. ICU select format supports arbitrary category values.",
       "difficulty": 2,
-      "tags": ["syntax"],
+      "tags": [
+        "syntax"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7155,7 +8066,9 @@
       "answer_text": "Dynamic import of catalog module: await import('./locales/' + locale + '/messages')",
       "explanation": "Dynamic import keeps locale catalogs in separate chunks. Only active locale's catalog loaded. 'i18n.load(locale, messages)' after import.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7175,7 +8088,9 @@
       "answer_text": "When translation keys are dynamic and change without deployments (CMS-driven content)",
       "explanation": "Runtime key resolution allows dynamic translation keys from CMS. Lingui requires rebuild for new messages. For CMS-driven multilingual apps, react-i18next flexibility wins.",
       "difficulty": 2,
-      "tags": ["comparison"],
+      "tags": [
+        "comparison"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7195,7 +8110,9 @@
       "answer_text": "Source message string used as fallback",
       "explanation": "Lingui embeds source message strings as fallback. Missing translation renders the source code message. No blank UI or runtime error — graceful degradation.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7215,7 +8132,9 @@
       "answer_text": "useStorage",
       "explanation": "useStorage reads Live structures (LiveList, LiveObject, LiveMap) and re-renders component when any observed property changes.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7235,7 +8154,9 @@
       "answer_text": "Storage persists across sessions; presence is transient (cursors, selection)",
       "explanation": "Storage holds durable shared state (documents, blocks). Presence holds ephemeral state (cursor position, focus) not persisted after disconnect.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7255,7 +8176,9 @@
       "answer_text": "History is local — each client has own undo stack; undo reverses client's own mutations on shared storage",
       "explanation": "Each client has independent undo stack. Undoing Alice's own mutation reverts that change from shared storage. Bob sees the block disappear. No per-user isolated history.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7275,7 +8198,9 @@
       "answer_text": "LiveList",
       "explanation": "LiveList is ordered sequence supporting insert, move, delete, and push operations. Children are LiveObject or other Live structures.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7295,7 +8220,9 @@
       "answer_text": "Throttled to ~30fps or 33ms intervals for reasonable bandwidth",
       "explanation": "Sending every pointer-move event generates excessive WebSocket messages. Throttle to ~30fps. For 100+ concurrent users, consider throttling further or limiting to visible users.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7315,7 +8242,9 @@
       "answer_text": "useThreads",
       "explanation": "useThreads returns all threads in current room. useCreateThread creates new thread with body content and metadata (position, resolved status).",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7335,7 +8264,9 @@
       "answer_text": "Last-write-wins — CRDT converges to single name based on deterministic ordering",
       "explanation": "Liveblocks CRDT uses last-write-wins for scalar values. Concurrent operations ordered by vector clock converge deterministically. Both clients see same final state.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7355,7 +8286,9 @@
       "answer_text": "Each mutation call is automatically one undoable step",
       "explanation": "Each useMutation invocation is one undoable history entry. Multiple storage.set() calls inside same mutation are grouped as one undo step.",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7375,7 +8308,9 @@
       "answer_text": "Liveblocks does not store data durably — in-memory CRDT lost when room becomes idle",
       "explanation": "Liveblocks holds CRDT state in memory for active rooms. State lost when all clients disconnect or room idle. Use REST API to read state and persist to database on save events.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7395,7 +8330,9 @@
       "answer_text": "Room connection establishes and initial storage loads",
       "explanation": "useSuspenseStorage triggers Suspense boundary during room connection and initial storage synchronization. Component renders only after storage is available.",
       "difficulty": 2,
-      "tags": ["react19"],
+      "tags": [
+        "react19"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7415,7 +8352,9 @@
       "answer_text": "<SignedIn>",
       "explanation": "SignedIn renders children only when user session is active. SignedOut renders children when no session. Pair them for auth-gated layout.",
       "difficulty": 1,
-      "tags": ["component"],
+      "tags": [
+        "component"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7435,7 +8374,9 @@
       "answer_text": "useAuth",
       "explanation": "useAuth returns orgRole, orgId, orgPermissions, sessionId, getToken. useUser returns user profile data (name, email, image).",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7455,7 +8396,9 @@
       "answer_text": "Call user.getToken() or useAuth().getToken()",
       "explanation": "getToken() returns a short-lived JWT signed by Clerk. Send as Authorization: Bearer header to backend. Supports token templates for custom claims.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7475,7 +8418,9 @@
       "answer_text": "permission",
       "explanation": "Protect accepts both role (org-level) and permission (action-level). 'org:sys:memberships:manage' is a permission. 'org:admin' is a role.",
       "difficulty": 2,
-      "tags": ["rbac"],
+      "tags": [
+        "rbac"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7495,7 +8440,9 @@
       "answer_text": "auth() from @clerk/nextjs/server",
       "explanation": "auth() from @clerk/nextjs/server returns userId, orgId, sessionClaims for the current request. Works in Server Components and Route Handlers.",
       "difficulty": 2,
-      "tags": ["server"],
+      "tags": [
+        "server"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7515,7 +8462,9 @@
       "answer_text": "Clerk UI components automatically hide disabled strategy — no code change",
       "explanation": "Clerk UI components fetch enabled strategies from Clerk API at runtime. Disabling Google SSO in dashboard immediately hides Google button. Zero code changes.",
       "difficulty": 2,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7535,7 +8484,9 @@
       "answer_text": "user.created",
       "explanation": "Clerk webhook event 'user.created' fires on new user registration. Payload includes user data (id, email, name, image). Use to sync user to database.",
       "difficulty": 2,
-      "tags": ["webhook"],
+      "tags": [
+        "webhook"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7555,7 +8506,9 @@
       "answer_text": "publicRoutes",
       "explanation": "publicRoutes in clerkMiddleware config defines routes accessible without auth (landing page, sign-in, sign-up, webhook endpoints). All other routes protected by default.",
       "difficulty": 2,
-      "tags": ["middleware"],
+      "tags": [
+        "middleware"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7575,7 +8528,9 @@
       "answer_text": "Call setActive({ organization: orgId }) from useOrganizationList",
       "explanation": "setActive from useOrganizationList switches current organization. Session token is re-issued with new org claims. All Protect checks re-evaluate against new org role.",
       "difficulty": 2,
-      "tags": ["org"],
+      "tags": [
+        "org"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7595,7 +8550,9 @@
       "answer_text": "@clerk/types",
       "explanation": "@clerk/types package exports UserResource, SessionResource, OrganizationResource, and other TypeScript interfaces for Clerk data models.",
       "difficulty": 1,
-      "tags": ["typescript"],
+      "tags": [
+        "typescript"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7615,7 +8572,9 @@
       "answer_text": "Delegates rendering to child element — child receives Radix props and event handlers",
       "explanation": "asChild merges Radix' behavior (events, ARIA attributes, refs) onto the child element. Child must be a valid React element that accepts forwarded props.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7635,7 +8594,9 @@
       "answer_text": "<FocusScope>",
       "explanation": "FocusScope handles focus containment. Used internally by Dialog. Supports loop (cycle through focusable elements) and trapped (prevent focus leaving) modes.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7655,7 +8616,9 @@
       "answer_text": "onSelect callback fires — menu closes automatically by default",
       "explanation": "DropdownMenu.Item.onSelect fires on click/Enter. Menu closes automatically after onSelect handler runs. Prevent default to keep menu open.",
       "difficulty": 2,
-      "tags": ["behavior"],
+      "tags": [
+        "behavior"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7675,7 +8638,9 @@
       "answer_text": "Give developers full control over styling while providing production-grade accessibility",
       "explanation": "Unstyled means Radix provides behavior (keyboard nav, focus, ARIA) without assumptions about appearance. Developers style freely while getting battle-tested accessibility.",
       "difficulty": 2,
-      "tags": ["philosophy"],
+      "tags": [
+        "philosophy"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7695,7 +8660,9 @@
       "answer_text": "Roving tabindex — arrow keys navigate, Tab moves to active tab panel content",
       "explanation": "Tabs uses roving tabindex: only active tab is in tab order. Arrow keys move focus between tabs. Tab key moves focus from active tab into tab panel content.",
       "difficulty": 2,
-      "tags": ["accessibility"],
+      "tags": [
+        "accessibility"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7715,7 +8682,9 @@
       "answer_text": "data-[state=open]",
       "explanation": "Radix uses data-[state=open] and data-[state=closed] on elements that toggle visibility. CSS targets these for transitions: '.overlay[data-state=open] { opacity: 1 }'",
       "difficulty": 2,
-      "tags": ["styling"],
+      "tags": [
+        "styling"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7735,7 +8704,9 @@
       "answer_text": "When interaction is extremely simple with no complex keyboard or a11y requirements",
       "explanation": "Simple toggle buttons or static lists do not need Radix overhead. Radix valuable for complex interactive components: modals, menus, selects, comboboxes.",
       "difficulty": 2,
-      "tags": ["decision"],
+      "tags": [
+        "decision"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7755,7 +8726,9 @@
       "answer_text": "listbox",
       "explanation": "Radix Select implements ARIA listbox pattern: role=listbox on content, role=option on items, aria-selected for current value, aria-activedescendant for focus.",
       "difficulty": 2,
-      "tags": ["accessibility"],
+      "tags": [
+        "accessibility"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7775,7 +8748,9 @@
       "answer_text": "Wrap Popover.Content with AnimatePresence and use data-[state=open] for variants",
       "explanation": "Popover.Content inside AnimatePresence with key based on open state. Variants use data-[state=open] and data-[state=closed] for enter/exit animations.",
       "difficulty": 3,
-      "tags": ["integration"],
+      "tags": [
+        "integration"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7795,7 +8770,9 @@
       "answer_text": "Delay before tooltip appears on hover (default 700ms)",
       "explanation": "delayDuration (ms) on Tooltip.Provider sets hover-to-show delay. Default 700ms. Also supports skipDelayDuration for rapid re-triggering.",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7815,7 +8792,9 @@
       "answer_text": "staleTime = how long data is considered fresh (no refetch). gcTime = how long unused data stays in cache before garbage collection",
       "explanation": "staleTime controls refetch behavior (fresh data does not refetch). gcTime controls cache eviction (data kept in cache after last observer unmounts). Default: staleTime=0, gcTime=5min.",
       "difficulty": 1,
-      "tags": ["concept"],
+      "tags": [
+        "concept"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7835,7 +8814,9 @@
       "answer_text": "isLoading: false, isFetching: true, data: cached data",
       "explanation": "isLoading = no cached data AND fetch in progress (first load). isFetching = any fetch in progress. Background refetch shows cached data with isFetching=true.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7855,7 +8836,9 @@
       "answer_text": "placeholderData: keepPreviousData",
       "explanation": "v5 renamed keepPreviousData to placeholderData: keepPreviousData. Shows previous page data while next page loads, avoiding loading spinner flash.",
       "difficulty": 1,
-      "tags": ["v5"],
+      "tags": [
+        "v5"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7875,7 +8858,9 @@
       "answer_text": "Set enabled: condition in query options",
       "explanation": "enabled option gates query execution. enabled: false means query never runs. enabled: !!userId means query runs when userId is truthy. Used for dependent queries.",
       "difficulty": 1,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7895,7 +8880,9 @@
       "answer_text": "Return from onMutate — passed as context to onError",
       "explanation": "onMutate returns context object. If mutation fails, onError receives context as third argument. Use context.previous to restore cached data via setQueryData.",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7915,7 +8902,9 @@
       "answer_text": "useInfiniteQuery",
       "explanation": "useInfiniteQuery supports cursor-based pagination. getNextPageParam returns next cursor from last page response. fetchNextPage loads next page, appending to data.pages array.",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7935,7 +8924,9 @@
       "answer_text": "invalidateQueries marks queries as stale (refetch on next render). refetchQueries triggers immediate refetch regardless of stale state",
       "explanation": "invalidateQueries sets stale time to 0 — queries refetch on next observer mount or window focus. refetchQueries forces immediate refetch of matching queries regardless of staleTime.",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7955,7 +8946,9 @@
       "answer_text": "useSuspenseQuery replaces useQuery for Suspense — throws promise to Suspense boundary",
       "explanation": "useSuspenseQuery throws promise during fetch, caught by parent Suspense boundary. Eliminates isLoading check — component renders only with data.",
       "difficulty": 2,
-      "tags": ["react19"],
+      "tags": [
+        "react19"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7975,7 +8968,9 @@
       "answer_text": "Use skipToken as queryFn when condition not met",
       "explanation": "skipToken is special sentinel value. When queryFn equals skipToken, query does not execute. Use for conditional queries with Suspense: queryFn: userId ? fetchUser : skipToken.",
       "difficulty": 2,
-      "tags": ["api"],
+      "tags": [
+        "api"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,
@@ -7995,7 +8990,9 @@
       "answer_text": "After mutation succeeds, invalidate related queries so they refetch fresh data",
       "explanation": "Standard pattern: mutation succeeds → invalidate queries that include mutated data → components subscribed to those queries refetch. Example: create user → invalidate ['users'].",
       "difficulty": 2,
-      "tags": ["pattern"],
+      "tags": [
+        "pattern"
+      ],
       "interval": 0,
       "ease_factor": 2.5,
       "repetitions": 0,

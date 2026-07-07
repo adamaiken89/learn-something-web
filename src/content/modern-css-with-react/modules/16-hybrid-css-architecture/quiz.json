@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Hybrid architecture means different files use different approaches, each chosen for its layer. No single file mixes approaches. The hybrid is at the project architecture level.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "16.2",
@@ -25,7 +27,9 @@
     "answer": "C",
     "explanation": "Global foundation (reset, @font-face, CSS custom properties, keyframes) needs zero tooling. Plain CSS is the simplest, most compatible choice for this layer.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "16.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Tailwind for layout + CSS Modules for complex components is the most common and safest hybrid. Tailwind handles structure fast; CSS Modules isolate component complexity.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "16.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "At 50+ pages, Tailwind's single CSS file contains utilities from every page. Each page loads the full file but only uses ~10%. Per-page CSS Modules would be smaller. Solution: per-route Tailwind entry points.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "16.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "CSS custom properties on :root are the single source of truth. Tailwind references them via @theme. CSS Modules use var(). Vanilla Extract creates theme contracts from the same CSS vars. One source, all approaches consume.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "16.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "The architecture decision is intentional: layout = Tailwind (fast iteration), complex components = CSS Modules (isolation). Chart with sorting, filtering, and animations benefits from scoped CSS. Keep the boundary clean.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "16.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Tailwind (12 kB) and global CSS (2 kB) load once. CSS Modules code-split per page — only current page's modules (5 kB) load. Total first page: ~19 kB. Other pages' CSS loads with their JS chunks.",
     "difficulty": 2,
-    "tags": ["calculation"]
+    "tags": [
+      "calculation"
+    ]
   },
   {
     "id": "16.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Vanilla Extract produces zero-runtime static CSS — consumers don't need VE installed. CSS custom properties for theming don't require a JS library. Consumers can override tokens regardless of their own CSS approach.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "16.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Runtime CSS-in-JS creates new class names for unique prop combinations. These accumulate in the style tag over a session. Zero-runtime approaches (CSS Modules, Tailwind, VE) don't have this problem.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "16.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Each component file uses exactly one approach. The mixing happens at file/import level — a page (Tailwind) imports complex components (CSS Modules) that use shared tokens (CSS custom properties). Never mix within one file.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Each dependency has a natural boundary: setState (store), MSW (API), MemoryRouter (router). No jest.mock needed. This tests real integration between dependencies.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "13.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "External boundaries (analytics, third-party SDKs) should be mocked because they have side effects and are not under your control. Internal deps (stores, hooks) use real implementations.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "13.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Atomicity means both stores update together. Read store state directly after the action. Assert cart is empty AND order is created. One assertion per store.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "13.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Set the pre-condition (shipping step), perform action (click next), assert post-condition (payment step). This tests the state machine transition rule.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "13.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Analytics is an external service with side effects. Mock the module boundary. Assert the analytics function was called with correct parameters.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "13.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Same handlers, same contract. A shared-mocks package exports handler definitions consumed by both Vitest and Playwright. One API change updates one file, not two mock implementations.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "13.7",
@@ -95,6 +107,8 @@
     "answer": "B",
     "explanation": "Playwright runs in a real browser with proper cookie/session handling, redirects, and navigation. Vitest is better for component logic. Storybook is better for visual variants.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

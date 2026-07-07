@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "RSC is default. This component needs no client runtime — no hooks, no events, no browser APIs. Rendering it as RSC eliminates its JS from bundle. Converting to Client Component adds unnecessary JS. Hybrid pattern (C) is wrong: if rendering is pure, keep both fetch and render in RSC. Edge Runtime (D) is about infrastructure, not component classification.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "20.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Three Suspense boundaries isolate each section. Header renders immediately (no async dependency). Chart is a client component — it loads via Suspense when JS arrives. Comments stream when DB query completes. One boundary (A) makes all content wait for slowest section. Option C is partially correct but chart still needs Suspense for its lazy load. Option D is false — Suspense works with RSC streaming.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "20.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Server Action mutates DB but client does not know to re-fetch. `revalidatePath('/')` tells Next.js to re-render the RSC tree on next request, which fetches new data and returns updated RSC payload. Option A works but duplicates data — server is source of truth. Option C is for optimistic UI on the action caller, not for unrelated components. Option D is false — Actions explicitly work with RSC via revalidation.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "20.4",
@@ -53,7 +59,9 @@
     "answer": "C",
     "explanation": "Cart drawer state is used by multiple unrelated components (header cart icon, drawer overlay, mobile navigation) across routes. Zustand is appropriate for cross-cutting client state. Option A belongs in RSC. Option B belongs in local component state or useActionState. Option D belongs in URL via useSearchParams.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "20.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Playwright's toHaveText retries until timeout or match — handles the race between action response and RSC revalidation. Test should not depend on timing. Fixed delay (A) is fragile — works for local but fails in CI. Reload (C) defeats the purpose of testing client interaction. Disabling optimistic updates (D) changes the application behavior being tested.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "20.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "'use client' components ship their JS to the browser even if they only render static data. The main adoption benefit is moving pure-rendering components to RSC to eliminate ~40-60% of route-level JS. Option A is false — Server Actions work with client components via formAction. Option C is false — client components can receive serializable props from RSC. Option D is false — Next.js handles webpack.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "20.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "ISR eliminates per-request RSC rendering for pages that can be generated once and served cached. RSC rendering is CPU-bound (serializing JSX to RSC payload). Moving components to client (C) negates the benefits of RSC and increases client JS. Horizontal scaling (A) helps but does not address root cause. RAM (D) addresses memory, not CPU.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "20.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Server Action returns structured errors object in the state. useActionState receives this as the new state value. Form reads state.errors to display per-field messages. Option A duplicates validation logic — server must validate regardless. Option C — throwing Error breaks the payload protocol. Option D — middleware validation is separate from form state management.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "20.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Compiler is conservative — skips memoization when uncertain. Keeping existing manual memoization is safe: compiler does not double-memoize, it detects existing memo and skips. Incremental removal per module with StrictMode testing is correct. Option A risks regression if compiler skips a component it cannot analyze. Option C is false — compiler handles both. Option D misses the benefit of eliminating defensive memoization.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "20.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Server is always source of truth for server-originated data. useOptimistic provides a temporary UI overlay. When the server action resolves, the optimistic state reverts and the server value (updated via revalidation) becomes the current value. Option A causes inconsistent state — different clients could have different 'truth.' Option C is not how unidirectional data flow works. Option D is wrong — server data belongs in RSC, not Zustand.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

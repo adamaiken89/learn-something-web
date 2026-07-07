@@ -11,7 +11,10 @@
     "answer": "A",
     "explanation": "Repo borrower sells security today (delivers collateral), receives cash, repurchases later at higher price.",
     "difficulty": 1,
-    "tags": ["terminology", "repo"]
+    "tags": [
+      "terminology",
+      "repo"
+    ]
   },
   {
     "id": "7.2",
@@ -25,7 +28,10 @@
     "answer": "B",
     "explanation": "Haircut = (collateral - cash) / collateral. Cash = 50M × (1-0.05) = $47.5M.",
     "difficulty": 1,
-    "tags": ["calculation", "repo"]
+    "tags": [
+      "calculation",
+      "repo"
+    ]
   },
   {
     "id": "7.3",
@@ -39,7 +45,10 @@
     "answer": "B",
     "explanation": "Special rate: short-sellers need specific bond → lend cash at below-GC rate to borrow that bond.",
     "difficulty": 2,
-    "tags": ["terminology", "repo"]
+    "tags": [
+      "terminology",
+      "repo"
+    ]
   },
   {
     "id": "7.4",
@@ -53,7 +62,10 @@
     "answer": "C",
     "explanation": "HY corporates: higher price volatility, lower liquidity → higher haircut (10-20%). Treasuries: lowest (0.5-2%).",
     "difficulty": 2,
-    "tags": ["terminology", "risk"]
+    "tags": [
+      "terminology",
+      "risk"
+    ]
   },
   {
     "id": "7.5",
@@ -67,7 +79,10 @@
     "answer": "B",
     "explanation": "Tri-party: bank (BNY/JPM) handles collateral valuation, margin, settlement. Reduces operational friction.",
     "difficulty": 2,
-    "tags": ["terminology", "mechanics"]
+    "tags": [
+      "terminology",
+      "mechanics"
+    ]
   },
   {
     "id": "7.6",
@@ -81,7 +96,10 @@
     "answer": "A",
     "explanation": "Borrower equity = collateral × haircut = $200M × 10% = $20M. Borrows $180M, puts up $20M.",
     "difficulty": 2,
-    "tags": ["calculation", "leverage"]
+    "tags": [
+      "calculation",
+      "leverage"
+    ]
   },
   {
     "id": "7.7",
@@ -95,7 +113,10 @@
     "answer": "B",
     "explanation": "Repo marked to market daily. Collateral decline → margin call. Borrower adds cash/securities or faces default.",
     "difficulty": 2,
-    "tags": ["scenario", "mechanics"]
+    "tags": [
+      "scenario",
+      "mechanics"
+    ]
   },
   {
     "id": "7.8",
@@ -109,7 +130,10 @@
     "answer": "B",
     "explanation": "Haircut = (100-80)/100 = 20%. Fund puts up $20M equity.",
     "difficulty": 2,
-    "tags": ["calculation", "leverage"]
+    "tags": [
+      "calculation",
+      "leverage"
+    ]
   },
   {
     "id": "7.9",
@@ -123,7 +147,10 @@
     "answer": "B",
     "explanation": "Quarter-end: bank balance sheet constraints → repo rates spike (e.g., 2019 repo spike). GC rate directly impacts financing cost.",
     "difficulty": 3,
-    "tags": ["scenario", "private-bank"]
+    "tags": [
+      "scenario",
+      "private-bank"
+    ]
   },
   {
     "id": "7.10",
@@ -137,6 +164,9 @@
     "answer": "A",
     "explanation": "SOFR = Secured Overnight Financing Rate. Based on actual Treasury repo transactions. LIBOR was estimated and manipulation-prone.",
     "difficulty": 2,
-    "tags": ["terminology", "benchmarks"]
+    "tags": [
+      "terminology",
+      "benchmarks"
+    ]
   }
 ]

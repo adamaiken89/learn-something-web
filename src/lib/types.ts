@@ -127,6 +127,13 @@ export interface SearchResult {
   snippet: string;
 }
 
+export interface SearchIndexDoc {
+  moduleId: string;
+  moduleName: string;
+  lessonOrder: number;
+  lessonMd: string;
+}
+
 export interface StudySession {
   date: string;
   courseID: string;

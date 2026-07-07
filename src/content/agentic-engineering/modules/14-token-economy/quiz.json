@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Full file reads 300-800 tokens. Specifying line ranges reduces to 50-100 tokens. Biggest single source of waste.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "14.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "If 5 lines changed in 200-line file, diff = 5 lines vs full file = 200 lines. 97% savings.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "14.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "200 tokens of spec prevent 2000+ tokens of wrong direction. 500 tokens of compression save 5000+ context space.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "14.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Exact line ranges (e.g., 'read lines 45-60') vs full file. 90% savings with no information loss.",
     "difficulty": 1,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "14.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Track: tokens per task, context at end, compression events, restarts due to full context.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "14.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "'Show only diff' instruction saves 97% of output tokens for this response.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "14.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Greetings, please/thanks, hedging, repeated context. 'Fix this bug' instead of 'Could you please help me fix this bug when you get a chance?'",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "14.8",
@@ -109,7 +123,9 @@
     "answer": "A",
     "explanation": "Under 70% means room for iteration, follow-up, or review without hitting full context.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "14.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "1-3 compressions per session balances context preservation vs overhead. 0 = degradation. >3 = over-compressing.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "14.10",
@@ -137,6 +155,8 @@
     "answer": "A",
     "explanation": "3000 tokens saved = 37.5% reduction. Compounds across multiple tasks: 10 tasks = 30,000 tokens saved.",
     "difficulty": 3,
-    "tags": ["calculation"]
+    "tags": [
+      "calculation"
+    ]
   }
 ]

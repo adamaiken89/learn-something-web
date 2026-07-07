@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "TipTap's ProseMirror foundation has most mature Y.js collaboration, custom node support (tables, embeds, code blocks), and battle-tested in production editors (Notion-style apps). Lexical collab is newer.",
     "difficulty": 1,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "5.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "HTML is a rendering format — it loses structural semantics. JSON preserves node types, marks, attributes. HTML storage also risks XSS. Store JSON, render to HTML for display.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "5.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Controlled mode: app stores document state (e.g., useState). Editor is passive — receives value prop, fires onChange. App filters, debounces, or saves onChange as needed.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "5.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "MentionProvider defines search/format contract. TipTap adapter uses Suggestion plugin. Lexical adapter uses MentionNode + custom logic. Consumer implements MentionProvider once.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "5.5",
@@ -67,7 +75,9 @@
     "answer": "A",
     "explanation": "TipTap extensions are ProseMirror plugins with schema, input rules, paste rules, keymaps, commands, shortcuts, and lifecycle hooks. Lexical nodes/plugins are simpler but less extensible for complex document behavior.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "5.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Lossy normalization is acceptable for storage portability. Features unique to current editor (custom node types, plugin data) can be stored in an 'extra' field on the normalized schema. Trade precision for migration flexibility.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "5.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "TipTap uses @tiptap/y for Y.js integration. Lexical v0.12+ has @lexical/yjs for Y.js. Collaboration config (provider, room, awareness) can be abstracted across both.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "5.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Extension definition (what it does) is app logic. Wrapper provides registerExtension(type, adapter) interface. Adapter (how editor registers it) is wrapper concern. Clear separation.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "5.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "UploadHandler interface isolates upload destination, auth, and progress tracking from editor logic. App implements handler (S3, Cloudinary, local server). Wrapper calls handler during image insertion.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "5.10",
@@ -137,6 +155,8 @@
     "answer": "D",
     "explanation": "Rich text editors are complex and hard to use on mobile. If app only needs simple text input or targets mobile users, Markdown or plain textarea is better. Rich text justified for: document creation, formatted content, collaborative writing.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   }
 ]

@@ -11,7 +11,10 @@
     "answer": "B",
     "explanation": "Protection buyer pays periodic premium (CDS spread) to seller. In return, seller compensates if credit event occurs.",
     "difficulty": 1,
-    "tags": ["terminology", "cds"]
+    "tags": [
+      "terminology",
+      "cds"
+    ]
   },
   {
     "id": "12.2",
@@ -25,7 +28,10 @@
     "answer": "B",
     "explanation": "IG standard coupon = 100bp. HY = 500bp. Upfront payment adjusts for difference vs market spread.",
     "difficulty": 1,
-    "tags": ["terminology", "cds"]
+    "tags": [
+      "terminology",
+      "cds"
+    ]
   },
   {
     "id": "12.3",
@@ -39,7 +45,10 @@
     "answer": "C",
     "explanation": "Bankruptcy is corporate-specific. Repudiation/moratorium is sovereign-specific. Failure to pay and restructuring apply to both.",
     "difficulty": 2,
-    "tags": ["terminology", "credit-events"]
+    "tags": [
+      "terminology",
+      "credit-events"
+    ]
   },
   {
     "id": "12.4",
@@ -53,7 +62,10 @@
     "answer": "C",
     "explanation": "Spread ≈ (1-0.30) × 3% = 0.70 × 3% = 2.1% = 210bp",
     "difficulty": 2,
-    "tags": ["calculation", "cds"]
+    "tags": [
+      "calculation",
+      "cds"
+    ]
   },
   {
     "id": "12.5",
@@ -67,7 +79,10 @@
     "answer": "B",
     "explanation": "Basis = CDS - bond spread. Negative: CDS cheaper than cash bond. Buy bond, buy CDS → arb profit.",
     "difficulty": 2,
-    "tags": ["terminology", "basis"]
+    "tags": [
+      "terminology",
+      "basis"
+    ]
   },
   {
     "id": "12.6",
@@ -81,7 +96,10 @@
     "answer": "C",
     "explanation": "CDX.NA.IG = 125 IG names. CDX.NA.HY = 100 HY names. iTraxx Europe = 125 names.",
     "difficulty": 2,
-    "tags": ["terminology", "indices"]
+    "tags": [
+      "terminology",
+      "indices"
+    ]
   },
   {
     "id": "12.7",
@@ -95,7 +113,10 @@
     "answer": "B",
     "explanation": "Credit event → auction determines recovery price. Seller pays buyer (par - recovery) × notional.",
     "difficulty": 2,
-    "tags": ["scenario", "cds"]
+    "tags": [
+      "scenario",
+      "cds"
+    ]
   },
   {
     "id": "12.8",
@@ -109,7 +130,10 @@
     "answer": "B",
     "explanation": "Negative basis = CDS cheap vs cash. Buy bond (earn spread), buy CDS (pay cheap premium). Net positive carry + hedged.",
     "difficulty": 3,
-    "tags": ["scenario", "basis"]
+    "tags": [
+      "scenario",
+      "basis"
+    ]
   },
   {
     "id": "12.9",
@@ -123,7 +147,10 @@
     "answer": "B",
     "explanation": "",
     "difficulty": 2,
-    "tags": ["scenario", "private-bank"]
+    "tags": [
+      "scenario",
+      "private-bank"
+    ]
   },
   {
     "id": "12.10",
@@ -137,6 +164,9 @@
     "answer": "C",
     "explanation": "CDX and iTraxx roll every 6 months (March/September). New series issued with updated constituent list.",
     "difficulty": 2,
-    "tags": ["terminology", "indices"]
+    "tags": [
+      "terminology",
+      "indices"
+    ]
   }
 ]

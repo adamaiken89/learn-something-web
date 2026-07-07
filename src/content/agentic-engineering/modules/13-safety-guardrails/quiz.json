@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Hard limits (e.g., 20 tool calls per task) prevent infinite loops and runaway token burn.",
     "difficulty": 1,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "13.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Repeated reads of same files, same type of edit without convergence, response patterns repeating = loop.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "13.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "3+ attempts same issue → stop and reassess. Don't brute force. Context poisoned or approach wrong.",
     "difficulty": 1,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "13.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "AGENTS.md loads every session. Specific file paths are unambiguous. Generic 'be careful' is forgotten.",
     "difficulty": 1,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "13.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Selective revert: revert specific bad files. Keep good changes. Agent can do this: 'Revert bad.ts to HEAD.'",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "13.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Clean state before start means any new bugs are agent's fault, not pre-existing. Clear attribution.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "13.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Protected means read-only unless per-task approval. Agent should request approval specific to this modification.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "13.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "3 attempts same approach → wrong approach or context degraded. Stop, report, get guidance.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "13.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Catastrophic = reset to last clean state. `git reset --hard` restores everything. Quick and definitive.",
     "difficulty": 2,
-    "tags": ["procedure"]
+    "tags": [
+      "procedure"
+    ]
   },
   {
     "id": "13.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Pre-existing failures make attribution impossible. Fix first, then agent starts clean. Any new failures = agent's fault.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

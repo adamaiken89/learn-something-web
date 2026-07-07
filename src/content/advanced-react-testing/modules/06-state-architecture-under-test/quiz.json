@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "store.setState() directly populates store data before render. No mocking needed — the component reads from the real store. This is simpler and faster than simulating user actions.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "6.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Module mocking replaces the entire store with a fake. setState() sets raw data — the component reads through the actual store logic (selectors, derived state, middleware). Tests cover real behavior.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "6.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Stores are singletons. Test A sets store state; Test B inherits it. Reset via `afterEach(() => store.setState(store.getInitialState()))` to ensure each test starts clean.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "6.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "MSW provides the API response. Call store action directly (not through component), await the promise, then assert on store state. This tests both the API interaction and state updates.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "6.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Persist middleware adds complexity without test value. Disable it in tests. The store logic (state transitions) is what matters — persistence is an infrastructure concern.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "6.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Domain-based stores (user, cart, theme) have clear boundaries. Tests only set state for stores their component actually reads. This minimizes coupling and test setup.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "6.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Setting stores the component does not use creates hidden dependencies. If the extra stores change their API, this test breaks even though no relevant code changed. Only set what the component consumes.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "6.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Selectors are pure functions. Test them by passing store state and asserting return value. This is faster than rendering and isolates selector logic from rendering concerns.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "6.9",
@@ -123,7 +139,9 @@
     "answer": "A",
     "explanation": "Store actions are functions. Call them directly via `store.getState().actionName()`, then assert the side effect was called. This tests the action without rendering any component.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "6.10",
@@ -137,7 +155,9 @@
     "answer": "A",
     "explanation": "Create a resetStores utility that calls getInitialState() on all stores. Call it in the global afterEach. This ensures every test starts with a clean state regardless of test order.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "6.11",
@@ -151,7 +171,9 @@
     "answer": "B",
     "explanation": "React Query needs QueryClientProvider as context. Zustand needs setState. MSW handles the API responses. Three boundaries, each at its natural level.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "6.12",
@@ -165,6 +187,8 @@
     "answer": "B",
     "explanation": "MemoryRouter with initialEntries sets the URL state. The component reads useSearchParams() and gets 'sort=price'. This is the natural boundary for URL state testing.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   }
 ]

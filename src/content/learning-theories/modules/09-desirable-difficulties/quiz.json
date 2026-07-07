@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Retrieval practice is a desirable difficulty — it feels harder but enhances long-term learning. The others are undesirable obstacles.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "Learners mistake ease of processing (fluency) for mastery. Desirable difficulties feel hard = feel unproductive, even when they work.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.3",
@@ -39,7 +43,9 @@
     "answer": "C",
     "explanation": "Highlighting is shallow processing, not a desirable difficulty. The four main types: spacing, retrieval, interleaving, variation.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.4",
@@ -53,7 +59,9 @@
     "answer": "C",
     "explanation": "The key is productive processing — the difficulty must engage mechanisms like retrieval, elaboration, or discrimination.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "When all attempts fail, no encoding occurs. The difficulty must be calibrated so that effortful retrieval can succeed.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "9.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Storage strength (encoding depth) is permanent. Retrieval strength (accessibility) decays and needs maintenance.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.7",
@@ -95,7 +107,9 @@
     "answer": "C",
     "explanation": "Variation — practicing with different examples forces abstraction of the underlying principle rather than surface pattern matching.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "9.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "Complete failure = no learning. The Goldilocks zone: effortful but achievable. If retrieval is impossible, the difficulty is too high.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "9.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "Massed practice inflates retrieval strength quickly without building durable storage. Desirable difficulties sacrifice short-term gains for long-term durability.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "9.10",
@@ -137,6 +155,8 @@
     "answer": "B",
     "explanation": "Interleaving (mixed practice) is a desirable difficulty. The others are undesirable obstacles that add extraneous load.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

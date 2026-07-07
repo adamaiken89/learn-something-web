@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "Extract pure logic first — it's the easiest to test (zero mocks) and removes the most code from the Tier 3 component. Then apply DI to remaining dependencies.",
     "difficulty": 1,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "15.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "With a hook boundary, the component only depends on one hook import. Mock the hook (safe because it's per-test-file), test the component's layout and conditional rendering.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "15.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Sub-components that receive data via props are Tier 2 at most. They're fast to test, need no API or store mocking, and verify rendering logic in isolation.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "15.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "Pure logic (3+ tests), hook (1-2 tests), sub-components (1 per component), integration (1-2 tests). 6-8 files total, but each is focused and fast.",
     "difficulty": 2,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "15.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "The hook reads stores, calls extracted pure functions with useMemo, and returns computed data. Components receive this data as props — they never call stores directly.",
     "difficulty": 2,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "15.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "Mock the hook at import boundary (safe since it's per-test-file). Test that the component renders correct sections based on hook return values. Sub-components tested separately.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "15.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "Tier 3 signal: multiple store reads, inline data processing, and setup code in tests exceeding assertion code. These are the candidates for the full refactoring process.",
     "difficulty": 1,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   },
   {
     "id": "15.8",
@@ -109,6 +123,8 @@
     "answer": "B",
     "explanation": "The refactoring creates many small, focused testable units. Each has minimal mock cost. The total test code is comparable but tests are faster, more reliable, and catch specific failures.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]

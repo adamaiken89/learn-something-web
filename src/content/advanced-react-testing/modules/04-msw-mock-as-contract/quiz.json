@@ -11,7 +11,9 @@
     "answer": "B",
     "explanation": "MSW intercepts at the network level — fetch and XMLHttpRequest. This decouples tests from the specific data fetching library used (fetch, axios, React Query, tRPC all work).",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "4.2",
@@ -25,7 +27,9 @@
     "answer": "B",
     "explanation": "MSW intercepts HTTP requests regardless of which client library sends them. Handlers match URLs, not import paths. The switch from fetch to React Query is transparent to tests.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.3",
@@ -39,7 +43,9 @@
     "answer": "B",
     "explanation": "Domain-based organization (one file per domain) keeps handlers discoverable and maintainable. The server setup file combines all handlers. This mirrors the real API organization.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "4.4",
@@ -53,7 +59,9 @@
     "answer": "B",
     "explanation": "server.use() adds a one-shot override handler for a single test. resetHandlers() restores the default after each test. This isolates the override without affecting other tests.",
     "difficulty": 2,
-    "tags": ["application"]
+    "tags": [
+      "application"
+    ]
   },
   {
     "id": "4.5",
@@ -67,7 +75,9 @@
     "answer": "B",
     "explanation": "Module-level mocks couple tests to import paths and function names. MSW couples tests to HTTP URLs — a stable boundary. Data fetching implementation can change completely without affecting MSW tests.",
     "difficulty": 2,
-    "tags": ["comparison"]
+    "tags": [
+      "comparison"
+    ]
   },
   {
     "id": "4.6",
@@ -81,7 +91,9 @@
     "answer": "B",
     "explanation": "API path constants centralize URL definitions. When the URL changes, update one constant file. All handlers and tests (that import the constant) update automatically.",
     "difficulty": 2,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.7",
@@ -95,7 +107,9 @@
     "answer": "B",
     "explanation": "server.resetHandlers() in afterEach removes per-test overrides and restores the default handlers. This prevents test isolation issues.",
     "difficulty": 1,
-    "tags": ["terminology"]
+    "tags": [
+      "terminology"
+    ]
   },
   {
     "id": "4.8",
@@ -109,7 +123,9 @@
     "answer": "B",
     "explanation": "A handler that ignores parameters (URL params, query strings, request body) can mask contract mismatches. The component might send wrong parameters, but the test passes because the handler ignores them.",
     "difficulty": 3,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.9",
@@ -123,7 +139,9 @@
     "answer": "B",
     "explanation": "When the API contract changes (e.g., version bump), centralizing URL constants means one edit updates all handlers. This is a maintenance concern, not a runtime concern.",
     "difficulty": 1,
-    "tags": ["concept"]
+    "tags": [
+      "concept"
+    ]
   },
   {
     "id": "4.10",
@@ -137,6 +155,8 @@
     "answer": "A",
     "explanation": "The test passes because 'John' is in the rendered output (as `name`), but the component is looking for `fullName` which does not exist. The test passes for the wrong reason. This is why tests should check specific roles and labels, not just text existence.",
     "difficulty": 3,
-    "tags": ["scenario"]
+    "tags": [
+      "scenario"
+    ]
   }
 ]
