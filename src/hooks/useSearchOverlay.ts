@@ -8,7 +8,7 @@ import {
 } from "react";
 
 import { loadSearchIndex } from "../api";
-import { indexedCourses,initIndex, search } from "../lib/search";
+import { indexedCourses, initIndex, search } from "../lib/search";
 import type { SearchResult } from "../lib/types";
 import { useCourseStore } from "../stores/courseStore";
 import { useViewStore } from "../stores/viewStore";

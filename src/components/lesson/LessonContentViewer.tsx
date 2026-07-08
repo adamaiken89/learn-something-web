@@ -21,12 +21,12 @@ export default function LessonContentViewer() {
     contentWidth === "wide"
       ? "book-content-wide"
       : contentWidth === "narrow"
-        ? ""
+        ? "book-content-narrow"
         : "book-content-standard";
 
   return (
     <div
-      className={`book-content ${widthClass}`}
+      className={`book-content px-4 md:px-10 py-6 md:py-10 ${widthClass}`}
       style={{ ...themeVars, fontSize: `${fontSize}px` }}
     >
       <ReactMarkdown

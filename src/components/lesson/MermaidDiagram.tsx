@@ -1,7 +1,7 @@
-import mermaid from 'mermaid';
-import { useEffect, useRef, useState } from 'react';
+import mermaid from "mermaid";
+import { useEffect, useRef, useState } from "react";
 
-mermaid.initialize({ startOnLoad: false, theme: 'default' });
+mermaid.initialize({ startOnLoad: false, theme: "default" });
 
 let counter = 0;
 

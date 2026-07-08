@@ -26,11 +26,13 @@ interface SettingsState {
   cycleTheme: () => void;
   setTheme: (t: Theme) => void;
   setContentWidth: (v: ContentWidth) => void;
+  cycleContentWidth: () => void;
   toggleSections: () => void;
   setHasApiKey: (v: boolean) => void;
   toggleFocusMode: () => void;
   setLocale: (l: string) => void;
   setTransitionStyle: (v: TransitionStyle) => void;
+  cycleTransition: () => void;
   setReadingMode: (v: ReadingMode) => void;
 }
 
@@ -95,6 +97,15 @@ export const useSettingsStore = create<SettingsState>((set) => ({
     set({ contentWidth: v });
   },
 
+  cycleContentWidth: () =>
+    set((s) => {
+      const order: ContentWidth[] = ["narrow", "standard", "wide"];
+      const idx = order.indexOf(s.contentWidth);
+      const next = order[(idx + 1) % order.length];
+      store("coursereader-width", next);
+      return { contentWidth: next };
+    }),
+
   toggleSections: () =>
     set((s) => {
       const next = !s.showSections;
@@ -121,6 +132,15 @@ export const useSettingsStore = create<SettingsState>((set) => ({
     store("coursereader-transition", v);
     set({ transitionStyle: v });
   },
+
+  cycleTransition: () =>
+    set((s) => {
+      const order: TransitionStyle[] = ["none", "flip", "slide", "fade"];
+      const idx = order.indexOf(s.transitionStyle);
+      const next = order[(idx + 1) % order.length];
+      store("coursereader-transition", next);
+      return { transitionStyle: next };
+    }),
 
   setReadingMode: (v) => {
     store("coursereader-reading-mode", v);

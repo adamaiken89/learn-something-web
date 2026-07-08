@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { loadLesson } from "../api";
@@ -8,6 +8,7 @@ import SectionsPanel from "../components/lesson/SectionsPanel";
 import ModuleSwitcher from "../components/ModuleSwitcher";
 import StudyTools from "../components/StudyTools";
 import { useLessonNav } from "../hooks/useLessonNav";
+import { useShortcuts } from "../hooks/useShortcuts";
 import PageContent from "../layouts/PageContent";
 import PageHeader from "../layouts/PageHeader";
 import PageLayout from "../layouts/PageLayout";
@@ -48,6 +49,41 @@ export default function LessonPage({
   const toggleTools = useLessonUIStore((s) => s.toggleTools);
 
   const nav = useLessonNav(course, module);
+
+  const lessonHandlers = useMemo(
+    () => ({
+      toggleSections: () => useSettingsStore.getState().toggleSections(),
+      prevModule: () => {
+        const v = useViewStore.getState().views;
+        const lv = v[v.length - 1];
+        if (!lv || lv.type !== "lesson") return;
+        const idx = lv.course.modules.findIndex((m) => m.id === lv.module.id);
+        if (idx > 0) {
+          useViewStore.getState().push({
+            type: "lesson",
+            course: lv.course,
+            module: lv.course.modules[idx - 1],
+          });
+        }
+      },
+      nextModule: () => {
+        const v = useViewStore.getState().views;
+        const lv = v[v.length - 1];
+        if (!lv || lv.type !== "lesson") return;
+        const idx = lv.course.modules.findIndex((m) => m.id === lv.module.id);
+        if (idx < lv.course.modules.length - 1) {
+          useViewStore.getState().push({
+            type: "lesson",
+            course: lv.course,
+            module: lv.course.modules[idx + 1],
+          });
+        }
+      },
+    }),
+    [],
+  );
+
+  useShortcuts("lesson", lessonHandlers);
 
   useEffect(() => {
     setCourseId(course.id);

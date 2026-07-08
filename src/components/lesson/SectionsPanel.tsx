@@ -1,8 +1,8 @@
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 
-import type { Section } from '../../lib/types';
-import { useBookmarksStore } from '../../stores/bookmarksStore';
-import { useLessonUIStore } from '../../stores/lessonUIStore';
+import type { Section } from "../../lib/types";
+import { useBookmarksStore } from "../../stores/bookmarksStore";
+import { useLessonUIStore } from "../../stores/lessonUIStore";
 
 interface SectionRowProps {
   section: Section;
@@ -12,9 +12,22 @@ interface SectionRowProps {
   onToggleBookmark: () => void;
 }
 
-const LEVEL_COLORS = ['#a5b4fc', '#818cf8', '#6366f1', '#4f46e5', '#4338ca', '#3730a3'];
+const LEVEL_COLORS = [
+  "#a5b4fc",
+  "#818cf8",
+  "#6366f1",
+  "#4f46e5",
+  "#4338ca",
+  "#3730a3",
+];
 
-function SectionRow({ section, isActive, isBookmarked, onScrollTo, onToggleBookmark }: SectionRowProps) {
+function SectionRow({
+  section,
+  isActive,
+  isBookmarked,
+  onScrollTo,
+  onToggleBookmark,
+}: SectionRowProps) {
   const { t } = useTranslation();
   const levelColor = LEVEL_COLORS[Math.min(section.level - 1, 5)];
 
@@ -25,19 +38,30 @@ function SectionRow({ section, isActive, isBookmarked, onScrollTo, onToggleBookm
       className="w-full text-left px-2.5 py-0.5 text-xs transition-colors hover:bg-gray-750"
       style={{
         paddingLeft: `${(section.level - 1) * 16 + 10}px`,
-        backgroundColor: isActive ? '#4f46e5' : 'transparent',
-        color: isActive ? '#e0e7ff' : levelColor,
+        backgroundColor: isActive ? "#4f46e5" : "transparent",
+        color: isActive ? "#e0e7ff" : levelColor,
       }}
     >
       <div className="flex items-start gap-0.5">
-        <span className="flex-1 whitespace-normal break-words min-w-0">{section.heading}</span>
+        <span className="flex-1 whitespace-normal break-words min-w-0">
+          {section.heading}
+        </span>
         <span
-          onClick={(e) => { e.stopPropagation(); onToggleBookmark(); }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleBookmark();
+          }}
           className="shrink-0 cursor-pointer"
-          style={{ color: isBookmarked ? '#fbbf24' : isActive ? '#e0e7ff' : '#4b5563' }}
-          title={isBookmarked ? t('lesson.removeBookmark') : t('lesson.bookmarkSection')}
+          style={{
+            color: isBookmarked ? "#fbbf24" : isActive ? "#e0e7ff" : "#4b5563",
+          }}
+          title={
+            isBookmarked
+              ? t("lesson.removeBookmark")
+              : t("lesson.bookmarkSection")
+          }
         >
-          {isBookmarked ? '★' : '☆'}
+          {isBookmarked ? "★" : "☆"}
         </span>
       </div>
     </button>
@@ -74,7 +98,12 @@ export default function SectionsPanel({
   const bookmarks = bookmarksStore.byModule[`${courseId}:${moduleId}`] ?? [];
 
   const handleToggleSectionBookmark = (sectionId: string, heading: string) => {
-    void bookmarksStore.toggle(courseId, moduleId, `${moduleName} – ${heading}`, sectionId);
+    void bookmarksStore.toggle(
+      courseId,
+      moduleId,
+      `${moduleName} – ${heading}`,
+      sectionId,
+    );
   };
 
   if (sections.length === 0) return null;
@@ -83,11 +112,16 @@ export default function SectionsPanel({
     <div className="flex flex-col h-full">
       <div className="shrink-0 px-2.5 py-1.5 border-b border-gray-700 flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-indigo-400 shrink-0">
-          {t('lesson.sections')}
+          {t("lesson.sections")}
         </span>
         <div className="flex items-center gap-1 min-w-0">
-          <span className="text-[10px] text-gray-500 shrink-0">{sections.length}</span>
-          <button onClick={onClose} className="px-2 py-0.5 text-xs rounded bg-indigo-600 text-white">
+          <span className="text-[10px] text-gray-500 shrink-0">
+            {sections.length}
+          </span>
+          <button
+            onClick={onClose}
+            className="px-2 py-0.5 text-xs rounded bg-indigo-600 text-white"
+          >
             →
           </button>
         </div>
@@ -97,9 +131,11 @@ export default function SectionsPanel({
           onClick={onGoPrev}
           disabled={!hasPrev}
           className={`flex-1 text-xs py-0.5 transition-colors ${
-            hasPrev ? 'text-gray-400 hover:text-white hover:bg-gray-700' : 'text-gray-600 cursor-not-allowed'
+            hasPrev
+              ? "text-gray-400 hover:text-white hover:bg-gray-700"
+              : "text-gray-600 cursor-not-allowed"
           }`}
-          title={t('lesson.prevModule')}
+          title={t("lesson.prevModule")}
         >
           ◀
         </button>
@@ -107,9 +143,11 @@ export default function SectionsPanel({
           onClick={onGoNext}
           disabled={!hasNext}
           className={`flex-1 text-xs py-0.5 transition-colors ${
-            hasNext ? 'text-gray-400 hover:text-white hover:bg-gray-700' : 'text-gray-600 cursor-not-allowed'
+            hasNext
+              ? "text-gray-400 hover:text-white hover:bg-gray-700"
+              : "text-gray-600 cursor-not-allowed"
           }`}
-          title={t('lesson.nextModule')}
+          title={t("lesson.nextModule")}
         >
           ▶
         </button>
@@ -122,7 +160,9 @@ export default function SectionsPanel({
             isActive={s.id === useLessonUIStore.getState().visibleSection}
             isBookmarked={bookmarks.some((b) => b.sectionID === s.id)}
             onScrollTo={() => onScrollToSection(s.id)}
-            onToggleBookmark={() => handleToggleSectionBookmark(s.id, s.heading)}
+            onToggleBookmark={() =>
+              handleToggleSectionBookmark(s.id, s.heading)
+            }
           />
         ))}
       </div>

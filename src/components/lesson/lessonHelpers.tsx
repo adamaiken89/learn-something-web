@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
-import MermaidDiagram from './MermaidDiagram';
+import MermaidDiagram from "./MermaidDiagram";
 
 function extractText(children: React.ReactNode): string {
-  let text = '';
+  let text = "";
   const walk = (node: React.ReactNode) => {
-    if (typeof node === 'string') text += node;
+    if (typeof node === "string") text += node;
     else if (Array.isArray(node)) node.forEach(walk);
-    else if (node && typeof node === 'object' && 'props' in node) {
+    else if (node && typeof node === "object" && "props" in node) {
       walk((node as { props: { children: React.ReactNode } }).props.children);
     }
   };
@@ -35,7 +35,7 @@ function CodeBlockWithCopy({ children }: { children?: React.ReactNode }) {
         onClick={() => void handleCopy()}
         className="absolute top-8 right-2 px-2 py-1 text-xs rounded bg-gray-700/80 text-gray-300 hover:bg-gray-600 hover:text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
       >
-        {copied ? t('selection.copied') : t('lesson.copy')}
+        {copied ? t("selection.copied") : t("lesson.copy")}
       </button>
     </div>
   );
@@ -46,8 +46,8 @@ const headingRenderer = (level: number) =>
     const text = extractText(children);
     const id = text
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '');
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
     const Tag = `h${level}` as keyof React.JSX.IntrinsicElements;
     return <Tag id={id}>{children}</Tag>;
   };
@@ -67,10 +67,16 @@ export const components = {
   pre: ({ children }: { children?: React.ReactNode }) => (
     <CodeBlockWithCopy>{children}</CodeBlockWithCopy>
   ),
-  code: ({ className, children }: { className?: string; children?: React.ReactNode }) => {
-    if (className?.includes('language-mermaid')) {
-      const code = typeof children === 'string' ? children : String(children);
-      return <MermaidDiagram code={code.replace(/\n$/, '')} />;
+  code: ({
+    className,
+    children,
+  }: {
+    className?: string;
+    children?: React.ReactNode;
+  }) => {
+    if (className?.includes("language-mermaid")) {
+      const code = typeof children === "string" ? children : String(children);
+      return <MermaidDiagram code={code.replace(/\n$/, "")} />;
     }
     return <code className={className}>{children}</code>;
   },
