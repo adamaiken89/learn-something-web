@@ -135,6 +135,9 @@ body {
   --lang-badge-text: #64748b;
   --lang-badge-bg: #1e293b;
   margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: break-word;
   font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
   color: var(--book-text);
   background: var(--book-bg);
@@ -144,13 +147,13 @@ body {
 }
 
 .book-content.book-content-narrow {
-  max-width: 720px;
+  max-width: min(720px, 100%);
 }
 .book-content.book-content-wide {
-  max-width: none;
+  max-width: 100%;
 }
 .book-content.book-content-standard {
-  max-width: 960px;
+  max-width: min(960px, 100%);
 }
 
 .book-content h1 {
@@ -246,6 +249,7 @@ body {
   padding: 0.15em 0.4em;
   border-radius: 3px;
   font-size: 0.875em;
+  word-break: break-word;
   font-family:
     "SF Mono", "Fira Code", "Cascadia Code", "JetBrains Mono", monospace;
 }
