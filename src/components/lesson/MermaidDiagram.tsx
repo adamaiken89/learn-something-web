@@ -1,7 +1,28 @@
 import mermaid from "mermaid";
 import { useEffect, useRef, useState } from "react";
 
-mermaid.initialize({ startOnLoad: false, theme: "default" });
+// Dark theme matching app's color palette
+mermaid.initialize({
+  startOnLoad: false,
+  theme: "base",
+  themeVariables: {
+    background: "#111827",
+    primaryColor: "#6366f1",
+    primaryTextColor: "#e2dcd3",
+    primaryBorderColor: "#818cf8",
+    lineColor: "#6366f1",
+    secondaryColor: "#1e293b",
+    tertiaryColor: "#283141",
+    mainBkg: "#1e293b",
+    nodeBorder: "#334155",
+    clusterBkg: "#0f172a",
+    clusterBorder: "#1e293b",
+    titleColor: "#f0e6d0",
+    edgeLabelBackground: "#1e293b",
+    nodeTextColor: "#e2dcd3",
+    fontSize: "14px",
+  },
+});
 
 let counter = 0;
 
@@ -16,7 +37,11 @@ export default function MermaidDiagram({ code }: { code: string }) {
     mermaid
       .render(id, code)
       .then(({ svg }) => {
-        if (!cancelled) setSvg(svg);
+        // Inject overflow: visible so SVG viewBox doesn't clip text
+        const patched = svg.includes("overflow=")
+          ? svg
+          : svg.replace("<svg ", '<svg style="overflow:visible" ');
+        if (!cancelled) setSvg(patched);
       })
       .catch((e) => {
         if (!cancelled) setError(String(e));

@@ -39,7 +39,7 @@ export default function CourseSwitcher({ currentCourseId, onSelect }: Props) {
     <div ref={ref} className="relative" data-course-id={currentCourseId}>
       <button
         onClick={() => setOpen(!open)}
-        className="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center gap-2 min-w-[380px]"
+        className="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center gap-2 w-full md:w-auto md:min-w-[380px]"
       >
         <span className="truncate">
           {current?.displayName ?? t("common.modules")}

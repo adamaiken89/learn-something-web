@@ -12,6 +12,7 @@ import { useShortcuts } from "../hooks/useShortcuts";
 import PageContent from "../layouts/PageContent";
 import PageHeader from "../layouts/PageHeader";
 import PageLayout from "../layouts/PageLayout";
+import { parseLessonMarkdown } from "../lib/lessonMetadata";
 import type { Course, ModuleMeta } from "../lib/types";
 import { useLessonUIStore } from "../stores/lessonUIStore";
 import { useLessonViewStore } from "../stores/lessonViewStore";
@@ -35,6 +36,9 @@ export default function LessonPage({
   const setLoading = useLessonViewStore((s) => s.setLoading);
   const setCourseId = useLessonViewStore((s) => s.setCourseId);
   const setModuleId = useLessonViewStore((s) => s.setModuleId);
+  const setH1 = useLessonViewStore((s) => s.setH1);
+  const setMeta = useLessonViewStore((s) => s.setMeta);
+  const setBodyContent = useLessonViewStore((s) => s.setBodyContent);
   const sections = useLessonViewStore((s) => s.sections);
   const scrollToSection = useLessonViewStore((s) => s.scrollToSection);
   const loading = useLessonViewStore((s) => s.loading);
@@ -91,14 +95,28 @@ export default function LessonPage({
     setLoading(true);
     void loadLesson(course.id, module.id)
       .then((content) => {
+        const parsed = parseLessonMarkdown(content);
         setContent(content);
+        setH1(parsed.h1);
+        setMeta(parsed.meta);
+        setBodyContent(parsed.bodyContent);
         setLoading(false);
       })
       .catch(() => {
         setContent("# Error loading lesson");
         setLoading(false);
       });
-  }, [course.id, module.id, setContent, setLoading, setCourseId, setModuleId]);
+  }, [
+    course.id,
+    module.id,
+    setContent,
+    setLoading,
+    setCourseId,
+    setModuleId,
+    setH1,
+    setMeta,
+    setBodyContent,
+  ]);
 
   useEffect(() => {
     const prev = prevModuleRef.current;

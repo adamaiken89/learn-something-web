@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+import type { MetaField } from "../lib/lessonMetadata";
 import type { Section } from "../lib/types";
 
 interface LessonViewState {
@@ -8,7 +9,7 @@ interface LessonViewState {
   contentRef: React.RefObject<HTMLDivElement | null>;
   scrollToSection: (sectionId: string) => void;
   h1: string;
-  meta: { key: string; value: string }[];
+  meta: MetaField[];
   courseId: string;
   moduleId: string;
   bodyContent: string;
@@ -19,7 +20,7 @@ interface LessonViewState {
   setContentRef: (ref: React.RefObject<HTMLDivElement | null>) => void;
   setScrollToSection: (fn: (sectionId: string) => void) => void;
   setH1: (h1: string) => void;
-  setMeta: (meta: { key: string; value: string }[]) => void;
+  setMeta: (meta: MetaField[]) => void;
   setCourseId: (id: string) => void;
   setModuleId: (id: string) => void;
   setBodyContent: (content: string) => void;

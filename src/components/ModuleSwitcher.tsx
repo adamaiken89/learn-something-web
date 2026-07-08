@@ -41,7 +41,7 @@ export default function ModuleSwitcher({
     >
       <button
         onClick={() => setOpen(!open)}
-        className="px-3 md:px-4 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center gap-2 min-w-0 max-w-[90vw] md:max-w-[460px] w-auto truncate"
+        className="px-3 md:px-4 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center gap-2 w-full md:w-auto md:max-w-[460px] truncate"
       >
         <span className="truncate">
           {current

@@ -5,6 +5,7 @@ import SearchFab from "./components/SearchFab";
 import SearchOverlay from "./components/SearchOverlay";
 import { useAppInit } from "./hooks/useAppInit";
 import { useShortcuts } from "./hooks/useShortcuts";
+import useViewRouter from "./hooks/useViewRouter";
 import BookmarksPage from "./pages/BookmarksPage";
 import CourseListPage from "./pages/CourseListPage";
 import DashboardPage from "./pages/DashboardPage";
@@ -23,27 +24,17 @@ export default function App() {
   const replace = useViewStore((s) => s.replace);
   const pop = useViewStore((s) => s.pop);
   const currentView = views[views.length - 1];
-  const initializeAuth = useAuthStore((s) => s.initialize);
-  const authInitialized = useAuthStore((s) => s.initialized);
 
-  const [loading, setLoading] = useState(true);
   const [searchOpen, setSearchOpen] = useState(false);
 
   useAppInit();
+  useViewRouter();
 
+  // Auth init on mount
+  const initializeAuth = useAuthStore((s) => s.initialize);
   useEffect(() => {
     void initializeAuth();
   }, [initializeAuth]);
-
-  useEffect(() => {
-    if (!authInitialized) return;
-    if (currentView) {
-      setLoading(false);
-      return;
-    }
-    replace({ type: "courseList" });
-    setLoading(false);
-  }, [currentView, replace, authInitialized]);
 
   const handleCloseSearch = useCallback(() => setSearchOpen(false), []);
 
@@ -51,7 +42,7 @@ export default function App() {
     search: () => setSearchOpen((o) => !o),
   });
 
-  if (loading || !currentView) {
+  if (!currentView) {
     return (
       <div className="min-h-screen bg-gray-900 text-gray-400 flex items-center justify-center">
         {t("common.loading")}
