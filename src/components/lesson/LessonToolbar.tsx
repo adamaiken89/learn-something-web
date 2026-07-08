@@ -221,6 +221,26 @@ function ProgressBadgeInline() {
   );
 }
 
+function SheetButton({
+  icon,
+  label,
+  onClick,
+}: {
+  icon: string;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-200 hover:bg-gray-800 rounded-lg transition-colors"
+    >
+      <span className="w-5 text-center text-indigo-400">{icon}</span>
+      <span>{label}</span>
+    </button>
+  );
+}
+
 function SearchCourseButtonInline() {
   const { t } = useTranslation();
   const setSearchCourseOpen = useLessonUIStore((s) => s.setSearchCourseOpen);
@@ -247,6 +267,17 @@ export default function LessonToolbar() {
   const showTools = useLessonUIStore((s) => s.showTools);
   const toggleTools = useLessonUIStore((s) => s.toggleTools);
   const toggleSections = useSettingsStore((s) => s.toggleSections);
+  const fontSize = useSettingsStore((s) => s.fontSize);
+  const theme = useSettingsStore((s) => s.theme);
+
+  // Mobile nav state
+  const { course: curCourse, module: curModule } = useCurrentLesson();
+  const curIdx =
+    curCourse && curModule
+      ? curCourse.modules.findIndex((m) => m.id === curModule.id)
+      : -1;
+  const hasPrev = curIdx > 0;
+  const hasNext = curIdx < (curCourse?.modules.length ?? 0) - 1;
 
   const tbHandlers = useMemo(
     () => ({
@@ -373,61 +404,253 @@ export default function LessonToolbar() {
         </div>
       </div>
 
-      {/* Mobile: primary row + collapsible secondary */}
+      {/* Mobile: 4-icon primary row + expandable bottom sheet */}
       <div className="sticky top-0 z-40 bg-gray-800 border-b border-gray-700 md:hidden">
-        <div className="flex items-center gap-1 px-2 py-1.5 shrink-0">
-          <BookmarkButtonInline />
-          <Button
-            variant="toggle"
-            size="sm"
-            onClick={toggleSections}
-            title={t("lesson.sections")}
-          >
-            ☰
-          </Button>
-          <Button
-            variant={showTools ? "toggleActive" : "toggle"}
-            size="sm"
-            onClick={toggleTools}
-            title={t("lesson.toggleStudyTools")}
-          >
-            {t("lesson.tools")}
-          </Button>
-          <SearchCourseButtonInline />
-          <QuizReviewButtonsInline />
-          <div className="ml-auto flex items-center gap-1">
-            <Button variant="toggle" size="sm" onClick={toggleFocusMode}>
-              {t("lesson.focusModeOff")}
+        <div className="flex items-center justify-between px-2 py-1.5">
+          <div className="flex items-center gap-0.5">
+            <Button
+              variant="toggle"
+              size="sm"
+              onClick={toggleSections}
+              title={t("lesson.sections")}
+            >
+              ☰
             </Button>
             <Button
-              variant={showPomodoro ? "toggleActive" : "toggle"}
+              variant="secondary"
               size="sm"
-              onClick={togglePomodoro}
+              onClick={() => {
+                const views = useViewStore.getState().views;
+                const lv = views[views.length - 1];
+                if (!lv || lv.type !== "lesson") return;
+                const idx = lv.course.modules.findIndex(
+                  (m) => m.id === lv.module.id,
+                );
+                if (idx > 0)
+                  useViewStore.getState().push({
+                    type: "lesson",
+                    course: lv.course,
+                    module: lv.course.modules[idx - 1],
+                  });
+              }}
+              disabled={!hasPrev}
+              title={t("lesson.prevModule")}
             >
-              {t("icons.pomodoro")}
+              ◀
             </Button>
             <Button
-              variant={showMore ? "toggleActive" : "toggle"}
+              variant="secondary"
               size="sm"
-              onClick={() => setShowMore((v) => !v)}
-              title={t("lesson.more")}
+              onClick={() => {
+                const views = useViewStore.getState().views;
+                const lv = views[views.length - 1];
+                if (!lv || lv.type !== "lesson") return;
+                const idx = lv.course.modules.findIndex(
+                  (m) => m.id === lv.module.id,
+                );
+                if (idx < lv.course.modules.length - 1)
+                  useViewStore.getState().push({
+                    type: "lesson",
+                    course: lv.course,
+                    module: lv.course.modules[idx + 1],
+                  });
+              }}
+              disabled={!hasNext}
+              title={t("lesson.nextModule")}
             >
-              ⋯
+              ▶
             </Button>
           </div>
+          <Button
+            variant={showMore ? "toggleActive" : "toggle"}
+            size="sm"
+            onClick={() => setShowMore((v) => !v)}
+            title={t("lesson.more")}
+          >
+            ⋮
+          </Button>
         </div>
-        {showMore && (
-          <div className="flex items-center gap-1 px-2 pb-1.5 shrink-0 border-t border-gray-700 pt-1">
-            <FontSizeControl />
-            <div className="h-3 w-px bg-gray-600 shrink-0" />
-            <ThemeControlInline />
-            <div className="h-3 w-px bg-gray-600 shrink-0" />
-            <CardsButtonInline />
-            <div className="h-3 w-px bg-gray-600 shrink-0" />
-            <ProgressBadgeInline />
-          </div>
-        )}
       </div>
+
+      {/* Mobile expandable bottom sheet */}
+      {showMore && (
+        <>
+          <div
+            className="fixed inset-0 z-50 bg-black/50"
+            onClick={() => setShowMore(false)}
+          />
+          <div className="fixed bottom-0 left-0 right-0 z-50 bg-gray-900 border-t border-gray-700 rounded-t-2xl max-h-[55vh] overflow-y-auto pb-6">
+            <div className="w-10 h-1 bg-gray-600 rounded-full mx-auto mt-2 mb-1" />
+            <div className="px-4 py-2 space-y-0.5">
+              <SheetButton
+                icon={t("icons.starEmpty")}
+                label={t("lesson.bookmark")}
+                onClick={() => {
+                  const views = useViewStore.getState().views;
+                  const v = views[views.length - 1];
+                  if (!v || v.type !== "lesson") return;
+                  const k = `${v.course.id}:${v.module.id}`;
+                  const existing = (
+                    useBookmarksStore.getState().byModule[k] ?? []
+                  ).find((b) => !b.sectionID);
+                  if (existing) {
+                    void useBookmarksStore.getState().remove(existing.id);
+                  } else {
+                    void useBookmarksStore
+                      .getState()
+                      .toggle(v.course.id, v.module.id, v.module.name, null);
+                  }
+                  setShowMore(false);
+                }}
+              />
+              <SheetButton
+                icon={t("icons.search")}
+                label={t("lesson.searchCourse")}
+                onClick={() => {
+                  useLessonUIStore.getState().setSearchCourseOpen(true);
+                  setShowMore(false);
+                }}
+              />
+              <SheetButton
+                icon={t("icons.note")}
+                label={t("lesson.tools")}
+                onClick={() => {
+                  toggleTools();
+                  setShowMore(false);
+                }}
+              />
+            </div>
+
+            <div className="h-px bg-gray-700 mx-4 my-2" />
+
+            <div className="px-4 py-1 space-y-0.5">
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    useSettingsStore.getState().decFontSize();
+                    setShowMore(false);
+                  }}
+                  title={t("lesson.decreaseFontSize")}
+                >
+                  A-
+                </Button>
+                <span className="text-xs text-gray-400 w-8 text-center tabular-nums">
+                  {fontSize}
+                </span>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    useSettingsStore.getState().incFontSize();
+                    setShowMore(false);
+                  }}
+                  title={t("lesson.increaseFontSize")}
+                >
+                  A+
+                </Button>
+                <div className="h-4 w-px bg-gray-600 shrink-0" />
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    useSettingsStore.getState().cycleTheme();
+                    setShowMore(false);
+                  }}
+                  title={t("settings.readingTheme")}
+                >
+                  ◉ {theme}
+                </Button>
+              </div>
+              <div className="flex items-center gap-2 mt-1">
+                <Button
+                  variant={focusMode ? "toggleActive" : "toggle"}
+                  size="sm"
+                  onClick={() => {
+                    toggleFocusMode();
+                    setShowMore(false);
+                  }}
+                >
+                  {focusMode
+                    ? t("lesson.focusModeOn")
+                    : t("lesson.focusModeOff")}
+                </Button>
+                <Button
+                  variant={showPomodoro ? "toggleActive" : "toggle"}
+                  size="sm"
+                  onClick={() => {
+                    togglePomodoro();
+                    setShowMore(false);
+                  }}
+                >
+                  {t("icons.pomodoro")}
+                </Button>
+              </div>
+            </div>
+
+            <div className="h-px bg-gray-700 mx-4 my-2" />
+
+            <div className="px-4 py-1 space-y-0.5">
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    const views = useViewStore.getState().views;
+                    const v = views[views.length - 1];
+                    if (v && v.type === "lesson")
+                      useViewStore.getState().push({
+                        type: "quiz",
+                        course: v.course,
+                        module: v.module,
+                      });
+                    setShowMore(false);
+                  }}
+                >
+                  {t("common.quiz")}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    const views = useViewStore.getState().views;
+                    const v = views[views.length - 1];
+                    if (v && v.type === "lesson")
+                      useViewStore
+                        .getState()
+                        .push({ type: "review", course: v.course });
+                    setShowMore(false);
+                  }}
+                >
+                  {t("common.review")}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    const views = useViewStore.getState().views;
+                    const v = views[views.length - 1];
+                    if (v && v.type === "lesson") {
+                      const c = useCourseStore
+                        .getState()
+                        .courses.find((c) => c.id === v.course.id);
+                      if (c)
+                        useViewStore
+                          .getState()
+                          .push({ type: "userCardReview", course: c });
+                    }
+                    setShowMore(false);
+                  }}
+                >
+                  {t("lesson.cards")}
+                </Button>
+              </div>
+              <ProgressBadgeInline />
+            </div>
+          </div>
+        </>
+      )}
     </>
   );
 }

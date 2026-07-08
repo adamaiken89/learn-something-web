@@ -54,25 +54,27 @@ Priority 8: getByTestId      — last resort, coupled to implementation
 
 Why this order maps to refactor-resistance:
 
-| Query | Depends on | Breaks when |
-|-------|-----------|-------------|
-| getByRole | ARIA role + accessible name | Element type changes completely |
-| getByText | Visible text content | Text changes (spec change) |
-| getByTestId | data-testid attribute | Data attribute removed/renamed |
+| Query       | Depends on                  | Breaks when                     |
+| ----------- | --------------------------- | ------------------------------- |
+| getByRole   | ARIA role + accessible name | Element type changes completely |
+| getByText   | Visible text content        | Text changes (spec change)      |
+| getByTestId | data-testid attribute       | Data attribute removed/renamed  |
 
 > **Think**: You use `getByTestId('submit-btn')` for every assertion. After a design system migration, all buttons use a shared `<Button>` component that does not forward `data-testid`. How many tests break?
 >
 > *Answer: Every test that uses getByTestId for buttons. If you had used `getByRole('button', { name: /submit/i })`, zero tests break — the role and accessible name are preserved by the new button component.*
 >
-> `mermaid`
-> graph LR
->   A[Query Choice] --> B{Matches user perception?}
->   B -->|Yes| C[Role / LabelText / Text]
->   B -->|No| D{TestId or class?}
->   D -->|Yes| E[Brittle — breaks on DOM change]
->   E --> F[Refactor: use role or text]
->   C --> G[Resilient — survives refactor]
->   G --> H[Tests change only when spec changes]
+
+```mermaid
+graph LR
+  A[Query Choice] --> B{Matches user perception?}
+  B -->|Yes| C[Role / LabelText / Text]
+  B -->|No| D{TestId or class?}
+  D -->|Yes| E[Brittle — breaks on DOM change]
+  E --> F[Refactor: use role or text]
+  C --> G[Resilient — survives refactor]
+  G --> H[Tests change only when spec changes]
+```
 
 ### 2.3 getByRole: The Default Choice
 
@@ -183,11 +185,11 @@ This boundary ensures:
 
 Test query patterns reveal accessibility issues before users report them:
 
-| What tests use | What it reveals |
-|---|---|
-| `getByRole('button')` everywhere | Good — accessible interactive elements |
-| `getByTestId` for interactive elements | Missing accessible names/labels |
-| `getByText` for headings | Headings missing semantic role |
+| What tests use                         | What it reveals                             |
+| -------------------------------------- | ------------------------------------------- |
+| `getByRole('button')` everywhere       | Good — accessible interactive elements      |
+| `getByTestId` for interactive elements | Missing accessible names/labels             |
+| `getByText` for headings               | Headings missing semantic role              |
 | `getByPlaceholderText` for form fields | Missing labels (placeholder is not a label) |
 
 When you find yourself reaching for a lower-priority query, ask: **"Is this hard to query because the component is inaccessible?"**
