@@ -1,6 +1,7 @@
 import { create } from "zustand";
 
 import i18n from "../i18n";
+import * as gemini from "../lib/gemini";
 import type { Theme } from "../themes";
 import { THEMES } from "../themes";
 import { getStored, store } from "./storageUtils";
@@ -55,7 +56,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
     "none",
   ),
   readingMode: getStored<ReadingMode>("coursereader-reading-mode", "normal"),
-  hasApiKey: false,
+  hasApiKey: gemini.hasKey(),
 
   incFontSize: () =>
     set((s) => {

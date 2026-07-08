@@ -4,10 +4,13 @@ import { useTranslation } from "react-i18next";
 import { loadLesson } from "../api";
 import LessonContentViewer from "../components/lesson/LessonContentViewer";
 import ModuleSwitcher from "../components/ModuleSwitcher";
+import StudyTools from "../components/StudyTools";
+import { Button } from "../components/ui";
 import PageContent from "../layouts/PageContent";
 import PageHeader from "../layouts/PageHeader";
 import PageLayout from "../layouts/PageLayout";
 import type { Course, ModuleMeta } from "../lib/types";
+import { useLessonUIStore } from "../stores/lessonUIStore";
 import { useLessonViewStore } from "../stores/lessonViewStore";
 import { useSettingsStore } from "../stores/settingsStore";
 import { useViewStore } from "../stores/viewStore";
@@ -36,6 +39,8 @@ export default function LessonPage({
   const [animClass, setAnimClass] = useState("");
   const [contentKey, setContentKey] = useState(0);
   const prevModuleRef = useRef(module);
+  const showTools = useLessonUIStore((s) => s.showTools);
+  const toggleTools = useLessonUIStore((s) => s.toggleTools);
 
   useEffect(() => {
     setCourseId(course.id);
@@ -101,13 +106,21 @@ export default function LessonPage({
             onSelect={(m) => push({ type: "lesson", course, module: m })}
           />
         }
+        actions={
+          <Button variant="ghost" size="sm" onClick={toggleTools}>
+            {t("icons.hamburger")}
+          </Button>
+        }
       />
       <PageContent className="px-0 py-0">
-        <div
-          key={contentKey}
-          className={`flex flex-col flex-1 min-h-0 ${animClass || ""}`}
-        >
-          <LessonContentViewer />
+        <div className="flex flex-1 min-h-0">
+          {showTools && <StudyTools onClose={toggleTools} />}
+          <div
+            key={contentKey}
+            className={`flex flex-col flex-1 min-h-0 ${animClass || ""}`}
+          >
+            <LessonContentViewer />
+          </div>
         </div>
       </PageContent>
     </PageLayout>

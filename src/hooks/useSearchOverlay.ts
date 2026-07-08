@@ -113,7 +113,8 @@ export function useSearchOverlay({
     setLoading(true);
     timerRef.current = setTimeout(() => {
       try {
-        const opts = courseFilters.length > 0 ? { courseIDs: courseFilters } : undefined;
+        const opts =
+          courseFilters.length > 0 ? { courseIDs: courseFilters } : undefined;
         const res = search(query, opts);
         setAllResults(res);
         setSelectedIdx(-1);

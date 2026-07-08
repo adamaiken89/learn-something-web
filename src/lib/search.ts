@@ -1,5 +1,5 @@
-import Fuse from 'fuse.js';
-import type { SearchResult } from './types';
+import Fuse from "fuse.js";
+import type { SearchResult } from "./types";
 
 interface SearchDoc {
   courseId: string;
@@ -15,20 +15,20 @@ const indices = new Map<string, Fuse<SearchDoc>>();
 
 function stripMarkdown(md: string): string {
   return md
-    .replace(/^#+\s+.*$/gm, '')
-    .replace(/(?:__|\*{1,2})([^*_]+)(?:__|\*{1,2})/g, '$1')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/`{1,3}[^`]+`{1,3}/g, '')
-    .replace(/^[-*]\s+/gm, '')
-    .replace(/^\d+\.\s+/gm, '')
-    .replace(/^>\s+/gm, '')
-    .replace(/---+/g, '')
-    .replace(/\n{3,}/g, '\n\n')
+    .replace(/^#+\s+.*$/gm, "")
+    .replace(/(?:__|\*{1,2})([^*_]+)(?:__|\*{1,2})/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/`{1,3}[^`]+`{1,3}/g, "")
+    .replace(/^[-*]\s+/gm, "")
+    .replace(/^\d+\.\s+/gm, "")
+    .replace(/^>\s+/gm, "")
+    .replace(/---+/g, "")
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
 
 function extractSections(md: string): { heading: string; text: string }[] {
-  const lines = md.split('\n');
+  const lines = md.split("\n");
   const sections: { heading: string; text: string[] }[] = [];
   let current: { heading: string; text: string[] } | null = null;
 
@@ -45,11 +45,20 @@ function extractSections(md: string): { heading: string; text: string }[] {
 
   return sections.map((s) => ({
     heading: s.heading,
-    text: stripMarkdown(s.text.join('\n')),
+    text: stripMarkdown(s.text.join("\n")),
   }));
 }
 
-export function initIndex(courseId: string, courseName: string, docs: { moduleId: string; moduleName: string; lessonOrder: number; lessonMd: string }[]) {
+export function initIndex(
+  courseId: string,
+  courseName: string,
+  docs: {
+    moduleId: string;
+    moduleName: string;
+    lessonOrder: number;
+    lessonMd: string;
+  }[],
+) {
   const searchDocs: SearchDoc[] = docs.map((d) => {
     const fullText = stripMarkdown(d.lessonMd);
     return {
@@ -67,9 +76,9 @@ export function initIndex(courseId: string, courseName: string, docs: { moduleId
     courseId,
     new Fuse(searchDocs, {
       keys: [
-        { name: 'fullText', weight: 0.6 },
-        { name: 'moduleName', weight: 0.25 },
-        { name: 'sections.heading', weight: 0.15 },
+        { name: "fullText", weight: 0.6 },
+        { name: "moduleName", weight: 0.25 },
+        { name: "sections.heading", weight: 0.15 },
       ],
       threshold: 0.4,
       includeScore: true,
@@ -79,22 +88,30 @@ export function initIndex(courseId: string, courseName: string, docs: { moduleId
   );
 }
 
-function extractSnippet(fullText: string, matchIndices?: readonly [number, number][]): string {
+function extractSnippet(
+  fullText: string,
+  matchIndices?: readonly [number, number][],
+): string {
   if (!matchIndices || matchIndices.length === 0) return fullText.slice(0, 150);
 
   const [start] = matchIndices[0];
   const ctxStart = Math.max(0, start - 60);
   const ctxEnd = Math.min(fullText.length, start + 90);
   let snippet = fullText.slice(ctxStart, ctxEnd);
-  if (ctxStart > 0) snippet = '...' + snippet;
-  if (ctxEnd < fullText.length) snippet = snippet + '...';
+  if (ctxStart > 0) snippet = "..." + snippet;
+  if (ctxEnd < fullText.length) snippet = snippet + "...";
   return snippet;
 }
 
-export function search(query: string, options?: { courseId?: string; courseIDs?: string[] }): SearchResult[] {
+export function search(
+  query: string,
+  options?: { courseId?: string; courseIDs?: string[] },
+): SearchResult[] {
   if (!query.trim()) return [];
 
-  const courseIDs = options?.courseIDs ?? (options?.courseId ? [options.courseId] : [...indices.keys()]);
+  const courseIDs =
+    options?.courseIDs ??
+    (options?.courseId ? [options.courseId] : [...indices.keys()]);
   const results: SearchResult[] = [];
 
   for (const cid of courseIDs) {
@@ -104,7 +121,7 @@ export function search(query: string, options?: { courseId?: string; courseIDs?:
     const fuseResults = fuse.search(query);
     for (const fr of fuseResults) {
       const doc = fr.item;
-      let snippet = extractSnippet(doc.fullText, fr.matches?.[0]?.indices);
+      const snippet = extractSnippet(doc.fullText, fr.matches?.[0]?.indices);
 
       const sectionTitle = doc.sections.find((s) => {
         const idx = doc.fullText.indexOf(s.text.slice(0, 30));
@@ -114,12 +131,14 @@ export function search(query: string, options?: { courseId?: string; courseIDs?:
       })?.heading;
 
       results.push({
-        type: 'lesson',
+        type: "lesson",
         courseID: doc.courseId,
         courseName: doc.courseName,
         moduleID: doc.moduleId,
         moduleName: doc.moduleName,
-        sectionID: sectionTitle ? sectionTitle.toLowerCase().replace(/\s+/g, '-') : undefined,
+        sectionID: sectionTitle
+          ? sectionTitle.toLowerCase().replace(/\s+/g, "-")
+          : undefined,
         sectionTitle,
         snippet,
       });

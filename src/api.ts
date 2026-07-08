@@ -1,7 +1,7 @@
 import type { Course, QuizQuestion, SearchIndexDoc } from "./lib/types";
 
-const courseLoaders = import.meta.glob<{ default: Course[] }>(
-  "./content/**/courses.json",
+const courseLoaders = import.meta.glob<{ default: Course }>(
+  "./content/**/course.json",
 );
 
 const lessonLoaders = import.meta.glob<string>("./content/**/*.md", {
@@ -29,7 +29,7 @@ export async function courses(): Promise<Course[]> {
   for (const path in courseLoaders) {
     const mod = await courseLoaders[path]();
     if (mod.default) {
-      all.push(...mod.default);
+      all.push(mod.default);
     }
   }
   coursesCache = all;

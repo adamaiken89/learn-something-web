@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import * as gemini from "../../lib/gemini";
 import { useSettingsStore } from "../../stores/settingsStore";
 import { Button } from "../ui";
 
@@ -13,9 +14,15 @@ export default function ApiKeySection() {
 
   const handleSaveKey = async () => {
     if (!apiKey.trim()) return;
+    gemini.setKey(apiKey.trim());
     setHasApiKey(true);
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
+  };
+
+  const handleClearKey = () => {
+    gemini.clearKey();
+    setHasApiKey(false);
   };
 
   return (
@@ -55,6 +62,11 @@ export default function ApiKeySection() {
         >
           {saved ? t("settings.saved") : t("common.save")}
         </Button>
+        {hasApiKey && (
+          <Button variant="danger" size="lg" onClick={handleClearKey}>
+            {t("common.clear")}
+          </Button>
+        )}
       </div>
       {hasApiKey && !saved && (
         <p className="text-xs text-emerald-400 mt-2">

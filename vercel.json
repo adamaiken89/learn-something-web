@@ -3,6 +3,9 @@
   "buildCommand": "bun run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "git": {
+    "submodules": true
+  },
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ],
