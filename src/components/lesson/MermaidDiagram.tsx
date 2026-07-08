@@ -1,5 +1,5 @@
 import mermaid from "mermaid";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 // Dark theme matching app's color palette
 mermaid.initialize({
@@ -27,54 +27,108 @@ mermaid.initialize({
 let counter = 0;
 
 export default function MermaidDiagram({ code }: { code: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [svg, setSvg] = useState<string | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [svgHtml, setSvgHtml] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [scale, setScale] = useState(1);
+
+  const measureAndScale = useCallback(() => {
+    const container = containerRef.current;
+    const svg = svgRef.current;
+    if (!container || !svg) return;
+
+    const containerWidth = container.clientWidth;
+    const svgWidth = svg.getBoundingClientRect().width;
+
+    if (svgWidth > containerWidth && containerWidth > 0) {
+      setScale(containerWidth / svgWidth);
+    } else {
+      setScale(1);
+    }
+  }, []);
 
   useEffect(() => {
     const id = `mermaid-${++counter}`;
     let cancelled = false;
+
     mermaid
       .render(id, code)
       .then(({ svg }) => {
-        // Remove viewBox so SVG auto-sizes to content — prevents text clipping
-        // Force overflow:visible on all elements, override fixed dimensions
+        if (cancelled) return;
+
+        // Keep viewBox for proper scaling. Strip fixed width/height so
+        // CSS max-width:100% governs the display size.
         const patched = svg
-          .replace(
-            /<svg /,
-            '<svg style="overflow:visible;width:auto;height:auto;max-width:100%" ',
-          )
-          .replace(/ viewBox="[^"]*"/, "")
+          .replace(/ width="[^"]*"/, "")
+          .replace(/ height="[^"]*"/, "")
           .replace(/overflow="hidden"/g, 'overflow="visible"')
           .replace(/overflow="clip"/g, 'overflow="visible"');
-        if (!cancelled) setSvg(patched);
+
+        setSvgHtml(patched);
       })
       .catch((e) => {
         if (!cancelled) setError(String(e));
       });
+
     return () => {
       cancelled = true;
     };
   }, [code]);
 
-  if (error)
+  // After SVG mounts, measure and apply scale if needed
+  useEffect(() => {
+    if (!svgHtml) return;
+
+    // Find the SVG element inside the rendered HTML
+    const container = containerRef.current;
+    if (container) {
+      svgRef.current = container.querySelector("svg");
+      measureAndScale();
+    }
+  }, [svgHtml, measureAndScale]);
+
+  // Re-measure on resize
+  useEffect(() => {
+    if (!svgHtml) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new ResizeObserver(() => measureAndScale());
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [svgHtml, measureAndScale]);
+
+  if (error) {
     return (
       <pre className="mermaid-error" data-testid="mermaid-error">
         {error}
       </pre>
     );
-  if (!svg)
+  }
+
+  if (!svgHtml) {
     return (
       <div className="mermaid-loading" data-testid="mermaid-loading">
         Loading diagram...
       </div>
     );
+  }
+
   return (
     <div
-      ref={ref}
+      ref={containerRef}
       className="mermaid-diagram"
       data-testid="mermaid-diagram"
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
+    >
+      <div
+        className="mermaid-diagram-inner"
+        style={{
+          transform: scale < 1 ? `scale(${scale})` : undefined,
+          transformOrigin: "top left",
+        }}
+        dangerouslySetInnerHTML={{ __html: svgHtml }}
+      />
+    </div>
   );
 }

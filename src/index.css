@@ -82,14 +82,28 @@ body {
 }
 .lesson-meta .meta-description {
   flex-basis: 100%;
-  display: block;
-  padding: 0.6rem 0.8rem;
-  margin-top: 0.4rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-top: 0.25rem;
   background: var(--book-bq-bg);
   border-left: 3px solid var(--book-bq-border);
   border-radius: 0 6px 6px 0;
-  font-style: italic;
   line-height: 1.6;
+}
+.lesson-meta .meta-description .meta-icon {
+  flex-shrink: 0;
+  font-style: normal;
+  font-size: 1.1em;
+}
+.lesson-meta .meta-description .meta-label {
+  display: none;
+}
+.lesson-meta .meta-description .meta-value {
+  font-style: italic;
+  color: var(--book-text);
+  font-weight: 400;
 }
 
 .book-content {
@@ -407,16 +421,18 @@ body {
 }
 
 .mermaid-diagram {
-  display: flex;
-  justify-content: center;
   margin: 1.5rem 0;
-  overflow-x: auto;
+  overflow: hidden;
 }
-.mermaid-diagram svg {
-  max-width: 100%;
-  width: auto !important;
-  height: auto !important;
-  overflow: visible !important;
+.mermaid-diagram-inner {
+  display: inline-block;
+  min-width: 0;
+}
+.mermaid-diagram-inner svg {
+  display: block;
+  max-width: none;
+  width: auto;
+  height: auto;
 }
 .mermaid-error {
   color: #ef4444;

@@ -16,10 +16,7 @@ export default function LessonContentHeader({ h1, meta }: Props) {
           {meta.map((m, i) => {
             const isDesc = m.key === "description";
             return (
-              <span
-                key={m.key}
-                style={isDesc ? { flexBasis: "100%" } : undefined}
-              >
+              <span key={m.key}>
                 {!isDesc && i > 0 && <span className="meta-divider" />}
                 <span
                   className={`meta-item${isDesc ? " meta-description" : ""}`}
