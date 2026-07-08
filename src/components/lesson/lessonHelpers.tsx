@@ -1,6 +1,8 @@
 import { isValidElement, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useSettingsStore } from "../../stores/settingsStore";
+import { THEME_TOKENS } from "../../themes";
 import MermaidDiagram from "./MermaidDiagram";
 
 export function headingId(text: string): string {
@@ -83,7 +85,13 @@ export const components = {
   }) => {
     if (className?.includes("language-mermaid")) {
       const code = typeof children === "string" ? children : String(children);
-      return <MermaidDiagram code={code.replace(/\n$/, "")} />;
+      const theme = useSettingsStore.getState().theme;
+      return (
+        <MermaidDiagram
+          code={code.replace(/\n$/, "")}
+          isDark={THEME_TOKENS[theme].isDark}
+        />
+      );
     }
     return <code className={className}>{children}</code>;
   },

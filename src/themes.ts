@@ -19,6 +19,7 @@ export type Theme =
   | "night-owl";
 
 export interface ThemeTokens {
+  isDark: boolean;
   bg: string;
   text: string;
   h1: string;
@@ -64,6 +65,7 @@ export interface ThemeTokens {
 
 export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
   dark: {
+    isDark: true,
     bg: "transparent",
     text: "#e2dcd3",
     h1: "#f0e6d0",
@@ -107,6 +109,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#1e293b",
   },
   sepia: {
+    isDark: false,
     bg: "#fbf0d9",
     text: "#5f4b32",
     h1: "#3d2b1a",
@@ -150,6 +153,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#e8dcc8",
   },
   light: {
+    isDark: false,
     bg: "#ffffff",
     text: "#374151",
     h1: "#111827",
@@ -193,6 +197,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#f3f4f6",
   },
   oled: {
+    isDark: true,
     bg: "#000000",
     text: "#e0e0e0",
     h1: "#ffffff",
@@ -236,6 +241,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#0a0a0a",
   },
   nord: {
+    isDark: true,
     bg: "#2e3440",
     text: "#d8dee9",
     h1: "#eceff4",
@@ -279,6 +285,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#3b4252",
   },
   gruvbox: {
+    isDark: true,
     bg: "#282828",
     text: "#ebdbb2",
     h1: "#fbf1c7",
@@ -322,6 +329,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#1d2021",
   },
   "solarized-dark": {
+    isDark: true,
     bg: "#002b36",
     text: "#839496",
     h1: "#93a1a1",
@@ -365,6 +373,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#073642",
   },
   catppuccin: {
+    isDark: true,
     bg: "#1e1e2e",
     text: "#cdd6f4",
     h1: "#f5e0dc",
@@ -408,6 +417,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#181825",
   },
   dracula: {
+    isDark: true,
     bg: "#282a36",
     text: "#f8f8f2",
     h1: "#ff79c6",
@@ -451,6 +461,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#1e1f29",
   },
   "tokyo-night": {
+    isDark: true,
     bg: "#1a1b26",
     text: "#a9b1d6",
     h1: "#c0caf5",
@@ -494,6 +505,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#16161e",
   },
   "rose-pine": {
+    isDark: true,
     bg: "#1f1d2e",
     text: "#e0def4",
     h1: "#eb6f92",
@@ -537,6 +549,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#191724",
   },
   everforest: {
+    isDark: true,
     bg: "#2d353b",
     text: "#d3c6aa",
     h1: "#e69875",
@@ -580,6 +593,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#1e2428",
   },
   notebook: {
+    isDark: false,
     bg: "#faf8f5",
     text: "#3d3d3d",
     h1: "#1a1a1a",
@@ -623,6 +637,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#f0ede6",
   },
   "one-dark": {
+    isDark: true,
     bg: "#282c34",
     text: "#abb2bf",
     h1: "#e5c07b",
@@ -666,6 +681,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#21252b",
   },
   terminal: {
+    isDark: true,
     bg: "#0d0d0d",
     text: "#bfbfbf",
     h1: "#e0e0e0",
@@ -709,6 +725,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#0a0a0a",
   },
   monokai: {
+    isDark: true,
     bg: "#272822",
     text: "#f8f8f2",
     h1: "#f92672",
@@ -752,6 +769,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#1e1f1c",
   },
   monochrome: {
+    isDark: false,
     bg: "#f5f5f5",
     text: "#333333",
     h1: "#000000",
@@ -795,6 +813,7 @@ export const THEME_TOKENS: Record<Theme, ThemeTokens> = {
     langBadgeBg: "#e8e8e8",
   },
   "night-owl": {
+    isDark: true,
     bg: "#011627",
     text: "#d6deeb",
     h1: "#ffcb8b",
