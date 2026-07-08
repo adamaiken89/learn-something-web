@@ -1,4 +1,5 @@
 import Fuse from "fuse.js";
+
 import type { SearchResult } from "./types";
 
 interface SearchDoc {

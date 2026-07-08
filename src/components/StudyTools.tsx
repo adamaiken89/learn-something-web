@@ -25,36 +25,72 @@ export default function StudyTools({ onClose }: StudyToolsProps) {
   ];
 
   return (
-    <aside className="w-72 bg-gray-850 border-r border-gray-700 flex flex-col shrink-0 overflow-hidden">
-      <div className="flex items-center justify-between px-3 py-2 border-b border-gray-700">
-        <span className="text-xs font-semibold text-indigo-400">
-          {t("studyTools.title")}
-        </span>
-        <Button variant="ghost" size="sm" onClick={onClose}>
-          {t("icons.close")}
-        </Button>
+    <>
+      {/* Mobile overlay */}
+      <div className="md:hidden fixed inset-0 z-50 flex flex-col bg-gray-900">
+        <div className="flex items-center justify-between px-3 py-2 border-b border-gray-700 shrink-0">
+          <span className="text-xs font-semibold text-indigo-400">
+            {t("studyTools.title")}
+          </span>
+          <Button variant="ghost" size="sm" onClick={onClose}>
+            {t("icons.close")}
+          </Button>
+        </div>
+        <div className="flex border-b border-gray-700 shrink-0">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex-1 text-[10px] py-1.5 transition-colors ${
+                activeTab === tab.id
+                  ? "text-indigo-400 border-b-2 border-indigo-400 bg-gray-750"
+                  : "text-gray-500 hover:text-gray-300"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex-1 overflow-y-auto p-3 space-y-3">
+          {activeTab === "notes-highlights" && <NotesHighlightsTab />}
+          {activeTab === "bookmarks" && <BookmarksTab />}
+          {activeTab === "cards" && <CardsTab />}
+          {activeTab === "ask-ai" && <AITab />}
+        </div>
       </div>
-      <div className="flex border-b border-gray-700">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 text-[10px] py-1.5 transition-colors ${
-              activeTab === tab.id
-                ? "text-indigo-400 border-b-2 border-indigo-400 bg-gray-750"
-                : "text-gray-500 hover:text-gray-300"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-      <div className="flex-1 overflow-y-auto p-3 space-y-3">
-        {activeTab === "notes-highlights" && <NotesHighlightsTab />}
-        {activeTab === "bookmarks" && <BookmarksTab />}
-        {activeTab === "cards" && <CardsTab />}
-        {activeTab === "ask-ai" && <AITab />}
-      </div>
-    </aside>
+
+      {/* Desktop sidebar */}
+      <aside className="hidden md:flex w-72 bg-gray-850 border-r border-gray-700 flex-col shrink-0 overflow-hidden">
+        <div className="flex items-center justify-between px-3 py-2 border-b border-gray-700 shrink-0">
+          <span className="text-xs font-semibold text-indigo-400">
+            {t("studyTools.title")}
+          </span>
+          <Button variant="ghost" size="sm" onClick={onClose}>
+            {t("icons.close")}
+          </Button>
+        </div>
+        <div className="flex border-b border-gray-700 shrink-0">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex-1 text-[10px] py-1.5 transition-colors ${
+                activeTab === tab.id
+                  ? "text-indigo-400 border-b-2 border-indigo-400 bg-gray-750"
+                  : "text-gray-500 hover:text-gray-300"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex-1 overflow-y-auto p-3 space-y-3">
+          {activeTab === "notes-highlights" && <NotesHighlightsTab />}
+          {activeTab === "bookmarks" && <BookmarksTab />}
+          {activeTab === "cards" && <CardsTab />}
+          {activeTab === "ask-ai" && <AITab />}
+        </div>
+      </aside>
+    </>
   );
 }

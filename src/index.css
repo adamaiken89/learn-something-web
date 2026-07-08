@@ -136,7 +136,8 @@ body {
   --lang-badge-bg: #1e293b;
   max-width: 720px;
   margin: 0 auto;
-  padding: 2.5rem 2rem;
+  padding: 1.5rem 1rem;
+  @media (min-width: 768px) { padding: 2.5rem 2rem; }
   font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
   color: var(--book-text);
   background: var(--book-bg);

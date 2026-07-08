@@ -74,7 +74,7 @@ export default function PageHeader({
                 lastView?.type === "moduleList") && (
                 <button
                   onClick={() => push({ type: "dashboard" })}
-                  className="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
+                  className="hidden sm:inline-flex px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
                   title={t("dashboard.title")}
                 >
                   {t("icons.stats")}
@@ -82,17 +82,17 @@ export default function PageHeader({
               )}
               <button
                 onClick={() => push({ type: "bookmarks" })}
-                className="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
+                className="hidden sm:inline-flex px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
               >
                 {t("common.bookmarks")}
               </button>
               <button
                 onClick={() => push({ type: "settings" })}
-                className="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
+                className="hidden sm:inline-flex px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
               >
                 {t("common.settings")}
               </button>
-              <div className="h-4 w-px bg-gray-600" />
+              <div className="hidden sm:block h-4 w-px bg-gray-600" />
               <AuthButtons />
             </div>
           )}

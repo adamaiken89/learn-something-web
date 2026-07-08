@@ -3,9 +3,11 @@ import { useTranslation } from "react-i18next";
 
 import { loadLesson } from "../api";
 import LessonContentViewer from "../components/lesson/LessonContentViewer";
+import LessonToolbar from "../components/lesson/LessonToolbar";
+import SectionsPanel from "../components/lesson/SectionsPanel";
 import ModuleSwitcher from "../components/ModuleSwitcher";
 import StudyTools from "../components/StudyTools";
-import { Button } from "../components/ui";
+import { useLessonNav } from "../hooks/useLessonNav";
 import PageContent from "../layouts/PageContent";
 import PageHeader from "../layouts/PageHeader";
 import PageLayout from "../layouts/PageLayout";
@@ -32,15 +34,20 @@ export default function LessonPage({
   const setLoading = useLessonViewStore((s) => s.setLoading);
   const setCourseId = useLessonViewStore((s) => s.setCourseId);
   const setModuleId = useLessonViewStore((s) => s.setModuleId);
+  const sections = useLessonViewStore((s) => s.sections);
+  const scrollToSection = useLessonViewStore((s) => s.scrollToSection);
   const loading = useLessonViewStore((s) => s.loading);
 
   const transitionStyle = useSettingsStore((s) => s.transitionStyle);
+  const showSections = useSettingsStore((s) => s.showSections);
 
   const [animClass, setAnimClass] = useState("");
   const [contentKey, setContentKey] = useState(0);
   const prevModuleRef = useRef(module);
   const showTools = useLessonUIStore((s) => s.showTools);
   const toggleTools = useLessonUIStore((s) => s.toggleTools);
+
+  const nav = useLessonNav(course, module);
 
   useEffect(() => {
     setCourseId(course.id);
@@ -106,23 +113,55 @@ export default function LessonPage({
             onSelect={(m) => push({ type: "lesson", course, module: m })}
           />
         }
-        actions={
-          <Button variant="ghost" size="sm" onClick={toggleTools}>
-            {t("icons.hamburger")}
-          </Button>
-        }
+        toolbar={<LessonToolbar />}
       />
       <PageContent className="px-0 py-0">
-        <div className="flex flex-1 min-h-0">
+        <div className="flex flex-1 min-h-0 relative">
           {showTools && <StudyTools onClose={toggleTools} />}
           <div
             key={contentKey}
-            className={`flex flex-col flex-1 min-h-0 ${animClass || ""}`}
+            className={`flex flex-col flex-1 min-h-0 min-w-0 ${animClass || ""}`}
           >
             <LessonContentViewer />
           </div>
         </div>
       </PageContent>
+
+      {showSections && sections.length > 0 && (
+        <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 overflow-visible pointer-events-none hidden md:block">
+          <div className="pointer-events-auto">
+            <SectionsPanel
+              sections={sections}
+              courseId={course.id}
+              moduleId={module.id}
+              moduleName={module.name}
+              hasPrev={nav.hasPrev}
+              hasNext={nav.hasNext}
+              onGoPrev={nav.goPrev}
+              onGoNext={nav.goNext}
+              onScrollToSection={scrollToSection}
+              onClose={() => useSettingsStore.getState().toggleSections()}
+            />
+          </div>
+        </div>
+      )}
+
+      {showSections && sections.length > 0 && (
+        <div className="md:hidden fixed inset-x-0 bottom-0 z-50">
+          <SectionsPanel
+            sections={sections}
+            courseId={course.id}
+            moduleId={module.id}
+            moduleName={module.name}
+            hasPrev={nav.hasPrev}
+            hasNext={nav.hasNext}
+            onGoPrev={nav.goPrev}
+            onGoNext={nav.goNext}
+            onScrollToSection={scrollToSection}
+            onClose={() => useSettingsStore.getState().toggleSections()}
+          />
+        </div>
+      )}
     </PageLayout>
   );
 }
