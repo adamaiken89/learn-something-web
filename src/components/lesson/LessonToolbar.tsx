@@ -479,7 +479,7 @@ export default function LessonToolbar() {
             className="fixed inset-0 z-50 bg-black/50"
             onClick={() => setShowMore(false)}
           />
-          <div className="fixed bottom-0 left-0 right-0 z-50 bg-gray-900 border-t border-gray-700 rounded-t-2xl max-h-[55vh] overflow-y-auto pb-6">
+          <div className="fixed bottom-0 left-0 right-0 z-50 bg-gray-900 border-t border-gray-700 rounded-t-2xl max-h-[70vh] overflow-y-auto pb-8">
             <div className="w-10 h-1 bg-gray-600 rounded-full mx-auto mt-2 mb-1" />
             <div className="px-4 py-2 space-y-0.5">
               <SheetButton
@@ -528,10 +528,7 @@ export default function LessonToolbar() {
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={() => {
-                    useSettingsStore.getState().decFontSize();
-                    setShowMore(false);
-                  }}
+                  onClick={() => useSettingsStore.getState().decFontSize()}
                   title={t("lesson.decreaseFontSize")}
                 >
                   A-
@@ -542,10 +539,7 @@ export default function LessonToolbar() {
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={() => {
-                    useSettingsStore.getState().incFontSize();
-                    setShowMore(false);
-                  }}
+                  onClick={() => useSettingsStore.getState().incFontSize()}
                   title={t("lesson.increaseFontSize")}
                 >
                   A+
@@ -554,10 +548,7 @@ export default function LessonToolbar() {
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={() => {
-                    useSettingsStore.getState().cycleTheme();
-                    setShowMore(false);
-                  }}
+                  onClick={() => useSettingsStore.getState().cycleTheme()}
                   title={t("settings.readingTheme")}
                 >
                   ◉ {theme}
@@ -567,10 +558,7 @@ export default function LessonToolbar() {
                 <Button
                   variant={focusMode ? "toggleActive" : "toggle"}
                   size="sm"
-                  onClick={() => {
-                    toggleFocusMode();
-                    setShowMore(false);
-                  }}
+                  onClick={toggleFocusMode}
                 >
                   {focusMode
                     ? t("lesson.focusModeOn")
@@ -579,10 +567,7 @@ export default function LessonToolbar() {
                 <Button
                   variant={showPomodoro ? "toggleActive" : "toggle"}
                   size="sm"
-                  onClick={() => {
-                    togglePomodoro();
-                    setShowMore(false);
-                  }}
+                  onClick={togglePomodoro}
                 >
                   {t("icons.pomodoro")}
                 </Button>
