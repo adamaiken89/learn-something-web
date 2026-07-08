@@ -41,7 +41,7 @@ interface HighlightsState {
     color: string,
     startOffset?: number,
     endOffset?: number,
-  ): Promise<void>;
+  ): Promise<Highlight | undefined>;
   remove(id: string): Promise<void>;
   getForModule(courseId: string, moduleId: string): Highlight[];
 }
@@ -79,9 +79,9 @@ export const useHighlightsStore = create<HighlightsState>((set, get) => ({
     color,
     startOffset = 0,
     endOffset = 0,
-  ) => {
+  ): Promise<Highlight | undefined> => {
     const sb = getSupabase();
-    if (!sb) return;
+    if (!sb) return undefined;
     try {
       const { data, error } = await sb
         .from("highlights")
@@ -96,7 +96,7 @@ export const useHighlightsStore = create<HighlightsState>((set, get) => ({
         .select()
         .single();
       if (error) throw error;
-      if (!data) return;
+      if (!data) return undefined;
       const highlight = rowToHighlight(data);
       const k = key(courseId, moduleId);
       set((s) => {
@@ -109,8 +109,10 @@ export const useHighlightsStore = create<HighlightsState>((set, get) => ({
         }
         return { byModule: { ...s.byModule, [k]: [...existing, highlight] } };
       });
+      return highlight;
     } catch {
       showToast.error("toast.saveFailed");
+      return undefined;
     }
   },
 

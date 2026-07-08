@@ -1,10 +1,10 @@
 import { create } from "zustand";
 
+import type { Note } from "../lib/types";
+
 export interface TextSelection {
   text: string;
-  startOffset: number;
-  endOffset: number;
-  range: Range | null;
+  range: Range;
 }
 
 interface SelectionState {
@@ -13,11 +13,11 @@ interface SelectionState {
   showCardEditor: boolean;
   noteText: string;
   selection: TextSelection | null;
-  pickerPos: { x: number; y: number } | null;
+  pickerPos: { x: number; y: number; selectionTop: number };
   selectedHighlightId: string | null;
-  popoverNote: { highlightId: string; x: number; y: number } | null;
+  popoverNote: { note: Note; x: number; y: number } | null;
   handleTextSelection: () => void;
-  updatePickerPos: (pos: { x: number; y: number }) => void;
+  updatePickerPos: () => void;
   setSelectedHighlight: (id: string | null) => void;
   openNoteEditor: () => void;
   openCardEditor: () => void;
@@ -26,18 +26,16 @@ interface SelectionState {
   closeNoteEditor: () => void;
   closeCardEditor: () => void;
   resetSelection: () => void;
-  setPopoverNote: (
-    val: { highlightId: string; x: number; y: number } | null,
-  ) => void;
+  setPopoverNote: (note: { note: Note; x: number; y: number } | null) => void;
 }
 
-export const useSelectionStore = create<SelectionState>((set) => ({
+export const useSelectionStore = create<SelectionState>((set, get) => ({
   showToolbar: false,
   showNoteEditor: false,
   showCardEditor: false,
   noteText: "",
   selection: null,
-  pickerPos: null,
+  pickerPos: { x: 0, y: 0, selectionTop: 0 },
   selectedHighlightId: null,
   popoverNote: null,
 
@@ -47,51 +45,63 @@ export const useSelectionStore = create<SelectionState>((set) => ({
       set({ showToolbar: false, selection: null });
       return;
     }
-    const range = sel.getRangeAt(0);
     const text = sel.toString().trim();
-    if (!text || text.length > 500) {
-      set({ showToolbar: false, selection: null });
-      return;
-    }
+    if (!text || text.length > 500) return;
+    const range = sel.getRangeAt(0);
     const rect = range.getBoundingClientRect();
     set({
+      selection: { text, range },
+      pickerPos: {
+        x: rect.left + rect.width / 2,
+        y: rect.bottom,
+        selectionTop: rect.top,
+      },
       showToolbar: true,
-      selection: { text, startOffset: 0, endOffset: 0, range },
-      pickerPos: { x: rect.left + rect.width / 2, y: rect.top - 10 },
     });
   },
 
-  updatePickerPos: (pos) => set({ pickerPos: pos }),
+  updatePickerPos: () => {
+    const { selection } = get();
+    if (!selection) return;
+    try {
+      const rect = selection.range.getBoundingClientRect();
+      set({
+        pickerPos: {
+          x: rect.left + rect.width / 2,
+          y: rect.bottom,
+          selectionTop: rect.top,
+        },
+      });
+    } catch {
+      /* range invalid */
+    }
+  },
 
   setSelectedHighlight: (id) => set({ selectedHighlightId: id }),
 
-  openNoteEditor: () => {
-    set({ showToolbar: false, showNoteEditor: true, noteText: "" });
-  },
+  setPopoverNote: (note) => set({ popoverNote: note }),
 
-  openCardEditor: () => {
-    set({ showToolbar: false, showCardEditor: true });
-  },
+  openNoteEditor: () => set({ showNoteEditor: true, noteText: "" }),
+
+  openCardEditor: () => set({ showCardEditor: true }),
 
   setNoteText: (text) => set({ noteText: text }),
 
-  closeToolbar: () => set({ showToolbar: false, selection: null }),
-
-  closeNoteEditor: () => set({ showNoteEditor: false }),
-
-  closeCardEditor: () => set({ showCardEditor: false }),
-
-  resetSelection: () => {
-    set({
-      showToolbar: false,
-      showNoteEditor: false,
-      showCardEditor: false,
-      noteText: "",
-      selection: null,
-      pickerPos: null,
-    });
+  closeToolbar: () => {
+    set({ showToolbar: false, selection: null, selectedHighlightId: null });
     window.getSelection()?.removeAllRanges();
   },
 
-  setPopoverNote: (val) => set({ popoverNote: val }),
+  closeNoteEditor: () =>
+    set({
+      showNoteEditor: false,
+      noteText: "",
+      showToolbar: false,
+      selection: null,
+    }),
+
+  closeCardEditor: () =>
+    set({ showCardEditor: false, showToolbar: false, selection: null }),
+
+  resetSelection: () => set({ showToolbar: false, selection: null }),
 }));

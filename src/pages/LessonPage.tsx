@@ -4,10 +4,15 @@ import { useTranslation } from "react-i18next";
 import { loadLesson } from "../api";
 import LessonContentViewer from "../components/lesson/LessonContentViewer";
 import LessonToolbar from "../components/lesson/LessonToolbar";
+import NotePopover from "../components/lesson/NotePopover";
 import SectionsPanel from "../components/lesson/SectionsPanel";
+import SelectionToolbar from "../components/lesson/SelectionToolbar";
 import ModuleSwitcher from "../components/ModuleSwitcher";
 import StudyTools from "../components/StudyTools";
 import { useLessonNav } from "../hooks/useLessonNav";
+import { useNotePopoverOnClick } from "../hooks/useNotePopoverOnClick";
+import { useNotes } from "../hooks/useNotes";
+import { useSelection } from "../hooks/useSelection";
 import { useShortcuts } from "../hooks/useShortcuts";
 import PageContent from "../layouts/PageContent";
 import PageHeader from "../layouts/PageHeader";
@@ -16,6 +21,7 @@ import { parseLessonMarkdown } from "../lib/lessonMetadata";
 import type { Course, ModuleMeta } from "../lib/types";
 import { useLessonUIStore } from "../stores/lessonUIStore";
 import { useLessonViewStore } from "../stores/lessonViewStore";
+import { useSelectionStore } from "../stores/selectionStore";
 import { useSettingsStore } from "../stores/settingsStore";
 import { useViewStore } from "../stores/viewStore";
 
@@ -53,6 +59,17 @@ export default function LessonPage({
   const toggleTools = useLessonUIStore((s) => s.toggleTools);
 
   const nav = useLessonNav(course, module);
+  const contentRef = useLessonViewStore((s) => s.contentRef);
+
+  // Selection + annotation hooks
+  useSelection(contentRef);
+  const { notes } = useNotes(course.id, module.id);
+  useNotePopoverOnClick(
+    contentRef,
+    notes,
+    useSelectionStore((s) => s.setSelectedHighlight),
+    useSelectionStore((s) => s.handleTextSelection),
+  );
 
   const lessonHandlers = useMemo(
     () => ({
@@ -178,6 +195,8 @@ export default function LessonPage({
           >
             <LessonContentViewer />
           </div>
+          <SelectionToolbar />
+          <NotePopover />
         </div>
       </PageContent>
 

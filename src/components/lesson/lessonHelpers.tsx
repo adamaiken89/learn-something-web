@@ -3,6 +3,13 @@ import { useTranslation } from "react-i18next";
 
 import MermaidDiagram from "./MermaidDiagram";
 
+export function headingId(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
 function extractText(children: React.ReactNode): string {
   let text = "";
   const walk = (node: React.ReactNode) => {
@@ -44,10 +51,7 @@ function CodeBlockWithCopy({ children }: { children?: React.ReactNode }) {
 const headingRenderer = (level: number) =>
   function Heading({ children }: { children?: React.ReactNode }) {
     const text = extractText(children);
-    const id = text
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "");
+    const id = headingId(text);
     const Tag = `h${level}` as keyof React.JSX.IntrinsicElements;
     return <Tag id={id}>{children}</Tag>;
   };
@@ -81,3 +85,22 @@ export const components = {
     return <code className={className}>{children}</code>;
   },
 };
+
+export function getTextOffset(
+  container: HTMLElement,
+  range: Range,
+): { start: number; end: number } | null {
+  try {
+    const offsetOf = (node: Node, offset: number): number => {
+      const r = document.createRange();
+      r.setStart(container, 0);
+      r.setEnd(node, offset);
+      return r.toString().length;
+    };
+    const a = offsetOf(range.startContainer, range.startOffset);
+    const b = offsetOf(range.endContainer, range.endOffset);
+    return { start: Math.min(a, b), end: Math.max(a, b) };
+  } catch {
+    return null;
+  }
+}
