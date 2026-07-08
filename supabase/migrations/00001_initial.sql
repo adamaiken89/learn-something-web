@@ -152,3 +152,14 @@ CREATE TABLE user_cards (
 ALTER TABLE user_cards ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "users_own_cards" ON user_cards
   FOR ALL USING (auth.uid() = user_id);
+
+-- User preferences (synced settings)
+CREATE TABLE user_preferences (
+  user_id UUID REFERENCES auth.users(id) PRIMARY KEY,
+  preferences JSONB NOT NULL DEFAULT '{}',
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+ALTER TABLE user_preferences ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "users_own_preferences" ON user_preferences
+  FOR ALL USING (auth.uid() = user_id);

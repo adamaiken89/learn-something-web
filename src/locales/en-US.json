@@ -64,7 +64,8 @@
     "copy": "Copy",
     "reviewFlashcards": "Review Flashcards",
     "cards": "Cards",
-    "searchCourse": "Search"
+    "searchCourse": "Search",
+    "more": "More"
   },
   "viewerSearch": {
     "placeholder": "Find in page...",

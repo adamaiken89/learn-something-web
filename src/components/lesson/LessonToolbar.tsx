@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useCurrentLesson } from "../../hooks/useCurrentLesson";
@@ -12,6 +12,7 @@ import { useCourseStore } from "../../stores/courseStore";
 import { useLessonUIStore } from "../../stores/lessonUIStore";
 import { useSettingsStore } from "../../stores/settingsStore";
 import { useViewStore } from "../../stores/viewStore";
+import type { Theme } from "../../themes";
 import { Button } from "../ui";
 
 function FontSizeControl() {
@@ -45,6 +46,48 @@ function FontSizeControl() {
   );
 }
 
+const THEME_LABELS: Record<Theme, string> = {
+  dark: "settings.themes.dark",
+  oled: "settings.themes.oled",
+  nord: "settings.themes.nord",
+  sepia: "settings.themes.sepia",
+  gruvbox: "settings.themes.gruvbox",
+  light: "settings.themes.light",
+  "solarized-dark": "settings.themes.solarized",
+  catppuccin: "settings.themes.catppuccin",
+  dracula: "settings.themes.dracula",
+  "tokyo-night": "settings.themes.tokyoNight",
+  "rose-pine": "settings.themes.rosePine",
+  everforest: "settings.themes.everforest",
+  notebook: "settings.themes.notebook",
+  "one-dark": "settings.themes.oneDark",
+  terminal: "settings.themes.terminal",
+  monokai: "settings.themes.monokai",
+  monochrome: "settings.themes.monochrome",
+  "night-owl": "settings.themes.nightOwl",
+};
+
+const THEME_ICONS: Record<Theme, string> = {
+  dark: "icons.themeDark",
+  oled: "icons.themeOled",
+  nord: "icons.themeNord",
+  sepia: "icons.themeSepia",
+  gruvbox: "icons.themeGruvbox",
+  light: "icons.themeLight",
+  "solarized-dark": "icons.themeSolarized",
+  catppuccin: "icons.themeCatppuccin",
+  dracula: "icons.themeDracula",
+  "tokyo-night": "icons.themeTokyoNight",
+  "rose-pine": "icons.themeRosePine",
+  everforest: "icons.themeEverforest",
+  notebook: "icons.themeNotebook",
+  "one-dark": "icons.themeOneDark",
+  terminal: "icons.themeTerminal",
+  monokai: "icons.themeMonokai",
+  monochrome: "icons.themeMonochrome",
+  "night-owl": "icons.themeNightOwl",
+};
+
 function ThemeControlInline() {
   const { t } = useTranslation();
   const theme = useSettingsStore((s) => s.theme);
@@ -55,9 +98,9 @@ function ThemeControlInline() {
       variant="secondary"
       size="sm"
       onClick={cycleTheme}
-      title={t("settings.readingTheme")}
+      title={`${t("settings.readingTheme")}: ${t(THEME_LABELS[theme])}`}
     >
-      {theme === "dark" ? "🌙" : theme === "sepia" ? "📜" : "🎨"}
+      {t(THEME_ICONS[theme])}
     </Button>
   );
 }
@@ -196,6 +239,7 @@ function SearchCourseButtonInline() {
 
 export default function LessonToolbar() {
   const { t } = useTranslation();
+  const [showMore, setShowMore] = useState(false);
   const focusMode = useSettingsStore((s) => s.focusMode);
   const toggleFocusMode = useSettingsStore((s) => s.toggleFocusMode);
   const showPomodoro = useLessonUIStore((s) => s.showPomodoro);
@@ -281,51 +325,109 @@ export default function LessonToolbar() {
   }
 
   return (
-    <div className="sticky top-0 z-40 bg-gray-800 border-b border-gray-700 px-2 md:px-4 py-1.5 flex items-center gap-1 md:gap-2 shrink-0 overflow-x-auto md:overflow-visible">
-      <FontSizeControl />
-      <div className="h-3 w-px bg-gray-600 shrink-0 hidden md:block" />
-      <ThemeControlInline />
-      <div className="h-3 w-px bg-gray-600 shrink-0 hidden md:block" />
-      <BookmarkButtonInline />
-      <div className="h-3 w-px bg-gray-600 shrink-0 hidden md:block" />
-      <Button
-        variant="toggle"
-        size="sm"
-        onClick={toggleSections}
-        title={t("lesson.sections")}
-      >
-        ☰
-      </Button>
-      <div className="h-3 w-px bg-gray-600 shrink-0 hidden md:block" />
-      <Button
-        variant={showTools ? "toggleActive" : "toggle"}
-        size="sm"
-        onClick={toggleTools}
-        title={t("lesson.toggleStudyTools")}
-      >
-        {t("lesson.tools")}
-      </Button>
-      <div className="h-3 w-px bg-gray-600 shrink-0 hidden md:block" />
-      <SearchCourseButtonInline />
-      <div className="h-3 w-px bg-gray-600 shrink-0 hidden md:block" />
-      <CardsButtonInline />
-      <div className="h-3 w-px bg-gray-600 shrink-0 hidden md:block" />
-      <QuizReviewButtonsInline />
-      <div className="h-3 w-px bg-gray-600 shrink-0 hidden md:block" />
-      <ProgressBadgeInline />
-      <div className="ml-auto flex items-center gap-1">
-        <div className="h-3 w-px bg-gray-600 shrink-0 hidden md:block" />
-        <Button variant="toggle" size="sm" onClick={toggleFocusMode}>
-          {t("lesson.focusModeOff")}
-        </Button>
+    <>
+      {/* Desktop: full row, no scroll */}
+      <div className="sticky top-0 z-40 bg-gray-800 border-b border-gray-700 px-2 md:px-4 py-1.5 hidden md:flex items-center gap-1 md:gap-2 shrink-0">
+        <FontSizeControl />
+        <div className="h-3 w-px bg-gray-600 shrink-0" />
+        <ThemeControlInline />
+        <div className="h-3 w-px bg-gray-600 shrink-0" />
+        <BookmarkButtonInline />
+        <div className="h-3 w-px bg-gray-600 shrink-0" />
         <Button
-          variant={showPomodoro ? "toggleActive" : "toggle"}
+          variant="toggle"
           size="sm"
-          onClick={togglePomodoro}
+          onClick={toggleSections}
+          title={t("lesson.sections")}
         >
-          {t("icons.pomodoro")}
+          ☰
         </Button>
+        <div className="h-3 w-px bg-gray-600 shrink-0" />
+        <Button
+          variant={showTools ? "toggleActive" : "toggle"}
+          size="sm"
+          onClick={toggleTools}
+          title={t("lesson.toggleStudyTools")}
+        >
+          {t("lesson.tools")}
+        </Button>
+        <div className="h-3 w-px bg-gray-600 shrink-0" />
+        <SearchCourseButtonInline />
+        <div className="h-3 w-px bg-gray-600 shrink-0" />
+        <CardsButtonInline />
+        <div className="h-3 w-px bg-gray-600 shrink-0" />
+        <QuizReviewButtonsInline />
+        <div className="h-3 w-px bg-gray-600 shrink-0" />
+        <ProgressBadgeInline />
+        <div className="ml-auto flex items-center gap-1">
+          <Button variant="toggle" size="sm" onClick={toggleFocusMode}>
+            {t("lesson.focusModeOff")}
+          </Button>
+          <Button
+            variant={showPomodoro ? "toggleActive" : "toggle"}
+            size="sm"
+            onClick={togglePomodoro}
+          >
+            {t("icons.pomodoro")}
+          </Button>
+        </div>
       </div>
-    </div>
+
+      {/* Mobile: primary row + collapsible secondary */}
+      <div className="sticky top-0 z-40 bg-gray-800 border-b border-gray-700 md:hidden">
+        <div className="flex items-center gap-1 px-2 py-1.5 shrink-0">
+          <BookmarkButtonInline />
+          <Button
+            variant="toggle"
+            size="sm"
+            onClick={toggleSections}
+            title={t("lesson.sections")}
+          >
+            ☰
+          </Button>
+          <Button
+            variant={showTools ? "toggleActive" : "toggle"}
+            size="sm"
+            onClick={toggleTools}
+            title={t("lesson.toggleStudyTools")}
+          >
+            {t("lesson.tools")}
+          </Button>
+          <SearchCourseButtonInline />
+          <QuizReviewButtonsInline />
+          <div className="ml-auto flex items-center gap-1">
+            <Button variant="toggle" size="sm" onClick={toggleFocusMode}>
+              {t("lesson.focusModeOff")}
+            </Button>
+            <Button
+              variant={showPomodoro ? "toggleActive" : "toggle"}
+              size="sm"
+              onClick={togglePomodoro}
+            >
+              {t("icons.pomodoro")}
+            </Button>
+            <Button
+              variant={showMore ? "toggleActive" : "toggle"}
+              size="sm"
+              onClick={() => setShowMore((v) => !v)}
+              title={t("lesson.more")}
+            >
+              ⋯
+            </Button>
+          </div>
+        </div>
+        {showMore && (
+          <div className="flex items-center gap-1 px-2 pb-1.5 shrink-0 border-t border-gray-700 pt-1">
+            <FontSizeControl />
+            <div className="h-3 w-px bg-gray-600 shrink-0" />
+            <ThemeControlInline />
+            <div className="h-3 w-px bg-gray-600 shrink-0" />
+            <CardsButtonInline />
+            <div className="h-3 w-px bg-gray-600 shrink-0" />
+            <ProgressBadgeInline />
+          </div>
+        )}
+      </div>
+    </>
   );
 }

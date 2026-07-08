@@ -2,6 +2,7 @@ import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
 import { create } from "zustand";
 
 import { getSupabase, signInWithGithub, signOut } from "../lib/supabase";
+import { useSettingsStore } from "./settingsStore";
 
 export interface AuthState {
   user: User | null;
@@ -33,6 +34,9 @@ export const useAuthStore = create<AuthState>((set) => ({
     sb.auth.onAuthStateChange(
       (_event: AuthChangeEvent, session: Session | null) => {
         set({ user: session?.user ?? null, loading: false });
+        if (session?.user) {
+          void useSettingsStore.getState().loadFromSupabase();
+        }
       },
     );
   },
