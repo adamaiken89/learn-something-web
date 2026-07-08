@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { isValidElement, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import MermaidDiagram from "./MermaidDiagram";
@@ -68,9 +68,12 @@ export const components = {
       <table>{children}</table>
     </div>
   ),
-  pre: ({ children }: { children?: React.ReactNode }) => (
-    <CodeBlockWithCopy>{children}</CodeBlockWithCopy>
-  ),
+  pre: ({ children }: { children?: React.ReactNode }) => {
+    if (isValidElement(children) && children.type === MermaidDiagram) {
+      return <>{children}</>;
+    }
+    return <CodeBlockWithCopy>{children}</CodeBlockWithCopy>;
+  },
   code: ({
     className,
     children,

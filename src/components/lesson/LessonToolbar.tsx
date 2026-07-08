@@ -233,7 +233,7 @@ function SheetButton({
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-200 hover:bg-gray-800 rounded-lg transition-colors"
+      className="w-full flex items-center gap-3 px-3 min-h-[48px] text-sm text-gray-200 hover:bg-gray-800 rounded-lg transition-colors"
     >
       <span className="w-5 text-center text-indigo-400">{icon}</span>
       <span>{label}</span>
@@ -406,11 +406,11 @@ export default function LessonToolbar() {
 
       {/* Mobile: 4-icon primary row + expandable bottom sheet */}
       <div className="sticky top-0 z-40 bg-gray-800 border-b border-gray-700 md:hidden">
-        <div className="flex items-center justify-between px-2 py-1.5">
-          <div className="flex items-center gap-0.5">
+        <div className="flex items-center justify-between px-1">
+          <div className="flex items-center gap-px">
             <Button
               variant="toggle"
-              size="sm"
+              className="min-w-[44px] min-h-[44px] px-1"
               onClick={toggleSections}
               title={t("lesson.sections")}
             >
@@ -418,7 +418,7 @@ export default function LessonToolbar() {
             </Button>
             <Button
               variant="secondary"
-              size="sm"
+              className="min-w-[44px] min-h-[44px] px-1"
               onClick={() => {
                 const views = useViewStore.getState().views;
                 const lv = views[views.length - 1];
@@ -440,7 +440,7 @@ export default function LessonToolbar() {
             </Button>
             <Button
               variant="secondary"
-              size="sm"
+              className="min-w-[44px] min-h-[44px] px-1"
               onClick={() => {
                 const views = useViewStore.getState().views;
                 const lv = views[views.length - 1];
@@ -463,7 +463,7 @@ export default function LessonToolbar() {
           </div>
           <Button
             variant={showMore ? "toggleActive" : "toggle"}
-            size="sm"
+            className="min-w-[44px] min-h-[44px] px-1"
             onClick={() => setShowMore((v) => !v)}
             title={t("lesson.more")}
           >
