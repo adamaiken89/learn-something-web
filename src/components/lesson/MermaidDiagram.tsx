@@ -37,10 +37,16 @@ export default function MermaidDiagram({ code }: { code: string }) {
     mermaid
       .render(id, code)
       .then(({ svg }) => {
-        // Inject overflow: visible so SVG viewBox doesn't clip text
-        const patched = svg.includes("overflow=")
-          ? svg
-          : svg.replace("<svg ", '<svg style="overflow:visible" ');
+        // Remove viewBox so SVG auto-sizes to content — prevents text clipping
+        // Force overflow:visible on all elements, override fixed dimensions
+        const patched = svg
+          .replace(
+            /<svg /,
+            '<svg style="overflow:visible;width:auto;height:auto;max-width:100%" ',
+          )
+          .replace(/ viewBox="[^"]*"/, "")
+          .replace(/overflow="hidden"/g, 'overflow="visible"')
+          .replace(/overflow="clip"/g, 'overflow="visible"');
         if (!cancelled) setSvg(patched);
       })
       .catch((e) => {

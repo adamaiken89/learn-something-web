@@ -414,7 +414,9 @@ body {
 }
 .mermaid-diagram svg {
   max-width: 100%;
-  height: auto;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
 }
 .mermaid-error {
   color: #ef4444;
