@@ -32,7 +32,7 @@ src/
 │   ├── lessonUIStore.ts     # UI state (tools, pomodoro, search)
 │   ├── selectionStore.ts    # Text selection state
 │   └── pomodoroStore.ts     # Pomodoro timer (localStorage)
-├── hooks/                   # Domain hooks (8 hooks)
+├── hooks/                   # Domain hooks (15 hooks)
 │   ├── useViewRouter.ts     # Bidirectional hash↔view sync for browser back/URL
 │   ├── useAppInit.ts        # On-mount init (theme, i18n)
 │   ├── useShortcuts.ts      # Keyboard shortcut registration
@@ -43,7 +43,12 @@ src/
 │   ├── useCardReviewState.ts# Generic card review state machine
 │   ├── useQuizEngine.ts     # Quiz state machine (useReducer)
 │   ├── useSearchOverlay.ts  # Fuse.js global search
-│   └── useLessonSearch.ts   # In-page DOM search (CTRL+F)
+│   ├── useLessonSearch.ts   # In-page DOM search (CTRL+F)
+│   ├── useSelection.ts      # Text selection + highlight/note creation
+│   ├── useHighlights.ts     # Load highlights for current module
+│   ├── useNotes.ts          # Load notes for current module
+│   ├── useBookmarks.ts      # Load bookmarks for current module
+│   └── useNotePopoverOnClick.ts # Click-to-select + note popover on highlight
 ├── pages/                   # 9 View pages
 │   ├── CourseListPage.tsx
 │   ├── ModuleListPage.tsx
@@ -56,9 +61,9 @@ src/
 │   └── DashboardPage.tsx
 ├── components/              # Leaf + composite UI (same structure as courses/)
 │   ├── ui/                  # Button, StatCard, cva variants
-│   ├── lesson/              # LessonContentViewer, MermaidDiagram, lessonHelpers, ...
+│   ├── lesson/              # LessonContentViewer, MermaidDiagram, lessonHelpers, SelectionToolbar, ColorPickerRow, NoteEditor, CardEditor, NotePopover, ...
 │   ├── settings/            # ThemeSection, FontSizeSection, ...
-│   ├── studyTools/          # AITab, BookmarksTab, CardsTab, NotesHighlightsTab
+│   ├── studyTools/          # AITab, BookmarksTab, CardsTab, NotesHighlightsTab, HighlightItem, NoteItem
 │   ├── userCards/           # FilterBar, ReviewCardDisplay
 │   └── auth/                # AuthButtons, AuthGuard
 ├── layouts/                 # PageLayout, PageHeader, PageContent
@@ -74,7 +79,7 @@ src/
 
 - **View stack navigation**: View stack (push/pop/replace) via `useViewStore`. `useViewRouter` hook syncs to `window.location.hash` for browser back button support and URL sharing. App.tsx switches on View union type.
 - **Pages**: `<PageLayout><PageHeader title={t('key')} /><PageContent>{...}</PageContent></PageLayout>` — never inline wrappers.
-- **Mobile-first**: All components responsive via Tailwind md:/sm: breakpoints. LessonToolbar: 2-row mobile (primary + collapsible secondary). SectionsPanel: bottom-sheet on mobile, floating panel on desktop.
+- **Mobile-first**: All components responsive via Tailwind md:/sm: breakpoints. LessonToolbar: 4-icon primary row (☰◀▶⋮) + expandable bottom sheet for secondary tools. SectionsPanel: bottom-sheet on mobile, floating panel on desktop.
 - **State layering**: Zustand stores (cross-cutting), domain hooks (page orchestration), `useReducer` (state machines), `useState` (trivial UI only).
 - **Store isolation**: Stores never import other stores. Hooks compose 2-4 stores; consumers call one hook.
 - **Atomic selectors**: `useXxxStore((s) => s.field)` — no large object returns.
@@ -85,6 +90,7 @@ src/
 - **Styling**: Tailwind. `.book-content` CSS class with CSS custom properties from themes. Max-width: `min(720px/960px, 100%)` for responsive content.
 - **TypeScript strict mode** (same tsconfig as `courses/`).
 - **Tests**: vitest + happy-dom + @testing-library/react. Playwright for e2e.
+- **Selection/anotation flow**: `useSelection` hook manages text selection state + floating toolbar. `ColorPickerRow` picks highlight color. `SelectionToolbar` renders at selection point with color picker + note/card creation buttons. `NotePopover` opens on tapping highlighted text with existing note. `NoteEditor`/`CardEditor` are inline editors. `HighlightItem`/`NoteItem` render in study tools list. Click-to-select triggers via `useNotePopoverOnClick`: double-tap word or tap `mark[data-highlight-id]` to select, tap existing highlight with note to show popover.
 
 ## Conventions (web-specific)
 
