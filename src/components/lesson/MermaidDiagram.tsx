@@ -185,10 +185,7 @@ function MermaidOverlay({
           >
             +
           </button>
-          <button
-            onClick={() => setZoom(1)}
-            className="mermaid-overlay-btn"
-          >
+          <button onClick={() => setZoom(1)} className="mermaid-overlay-btn">
             Reset
           </button>
           <div style={{ flex: 1 }} />
