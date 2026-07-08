@@ -26,6 +26,14 @@ body {
 .bg-gray-850 {
   background-color: #0f1729;
 }
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.overflow-safe {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
+}
 
 ::-webkit-scrollbar {
   width: 8px;

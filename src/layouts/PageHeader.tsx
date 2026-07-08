@@ -36,10 +36,10 @@ export default function PageHeader({
   return (
     <header className="relative z-40 bg-gray-800 border-b border-gray-700 shrink-0 min-h-7 flex flex-col">
       {!focusMode && (
-        <div className="px-4 py-2 flex items-center gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="px-2 md:px-4 py-1.5 md:py-2 flex items-center gap-1.5 md:gap-3">
+          <div className="flex items-center gap-1.5 md:gap-3 min-w-0 shrink">
             <BackToCourseList />
-            <div className="h-4 w-px bg-gray-600" />
+            <div className="hidden md:block h-4 w-px bg-gray-600" />
             {onBack && (
               <>
                 <button
@@ -48,7 +48,7 @@ export default function PageHeader({
                 >
                   {backLabel ?? t("common.back")}
                 </button>
-                <div className="h-4 w-px bg-gray-600" />
+                <div className="hidden md:block h-4 w-px bg-gray-600" />
               </>
             )}
             {title && (
@@ -59,7 +59,7 @@ export default function PageHeader({
           </div>
 
           {center && (
-            <div className="absolute left-1/2 -translate-x-1/2 z-50">
+            <div className="md:absolute md:left-1/2 md:-translate-x-1/2 md:z-50 min-w-0 shrink">
               {center}
             </div>
           )}

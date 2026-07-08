@@ -186,7 +186,7 @@ export default function LessonPage({
         }
         toolbar={<LessonToolbar />}
       />
-      <PageContent className="px-0 py-0">
+      <PageContent className="px-0 py-0 pb-14 md:pb-0">
         <div className="flex flex-1 min-h-0 relative">
           {showTools && <StudyTools onClose={toggleTools} />}
           <div

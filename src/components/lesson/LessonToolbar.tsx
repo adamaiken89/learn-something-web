@@ -404,18 +404,10 @@ export default function LessonToolbar() {
         </div>
       </div>
 
-      {/* Mobile: 4-icon primary row + expandable bottom sheet */}
-      <div className="sticky top-0 z-40 bg-gray-800 border-b border-gray-700 md:hidden">
-        <div className="flex items-center justify-between px-1">
+      {/* Mobile: 3-icon primary row at bottom + expandable bottom sheet */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-gray-800 border-t border-gray-700 md:hidden safe-area-bottom">
+        <div className="flex items-center justify-center px-1 py-0.5">
           <div className="flex items-center gap-px">
-            <Button
-              variant="toggle"
-              className="min-w-[44px] min-h-[44px] px-1"
-              onClick={toggleSections}
-              title={t("lesson.sections")}
-            >
-              ☰
-            </Button>
             <Button
               variant="secondary"
               className="min-w-[44px] min-h-[44px] px-1"
@@ -437,6 +429,14 @@ export default function LessonToolbar() {
               title={t("lesson.prevModule")}
             >
               ◀
+            </Button>
+            <Button
+              variant={showMore ? "toggleActive" : "toggle"}
+              className="min-w-[44px] min-h-[44px] px-1"
+              onClick={() => setShowMore((v) => !v)}
+              title={t("lesson.more")}
+            >
+              ⋮
             </Button>
             <Button
               variant="secondary"
@@ -461,14 +461,6 @@ export default function LessonToolbar() {
               ▶
             </Button>
           </div>
-          <Button
-            variant={showMore ? "toggleActive" : "toggle"}
-            className="min-w-[44px] min-h-[44px] px-1"
-            onClick={() => setShowMore((v) => !v)}
-            title={t("lesson.more")}
-          >
-            ⋮
-          </Button>
         </div>
       </div>
 
@@ -482,6 +474,14 @@ export default function LessonToolbar() {
           <div className="fixed bottom-0 left-0 right-0 z-50 bg-gray-900 border-t border-gray-700 rounded-t-2xl max-h-[70vh] overflow-y-auto pb-8">
             <div className="w-10 h-1 bg-gray-600 rounded-full mx-auto mt-2 mb-1" />
             <div className="px-4 py-2 space-y-0.5">
+              <SheetButton
+                icon="☰"
+                label={t("lesson.sections")}
+                onClick={() => {
+                  useSettingsStore.getState().toggleSections();
+                  setShowMore(false);
+                }}
+              />
               <SheetButton
                 icon={t("icons.starEmpty")}
                 label={t("lesson.bookmark")}
