@@ -18,6 +18,8 @@ interface SettingsState {
   showSections: boolean;
   hasApiKey: boolean;
   focusMode: boolean;
+  rightPanel: 'sections' | 'ai' | 'notes' | false;
+  setRightPanel: (v: 'sections' | 'ai' | 'notes' | false) => void;
   locale: string;
   transitionStyle: TransitionStyle;
   readingMode: ReadingMode;
@@ -54,6 +56,8 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   contentWidth: migrateWidth(),
   showSections: getStored<boolean>("coursereader-sections", true),
   focusMode: getStored<boolean>("coursereader-focus", false),
+  rightPanel: 'sections' as 'sections' | 'ai' | 'notes' | false,
+  setRightPanel: (v) => set({ rightPanel: v }),
   locale: getStored<string>("coursereader-locale", "en-US"),
   transitionStyle: getStored<TransitionStyle>(
     "coursereader-transition",

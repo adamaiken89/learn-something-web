@@ -143,3 +143,63 @@ export interface StudySession {
   score?: number;
   total?: number;
 }
+
+export interface LastSession {
+  course: Course;
+  module: ModuleMeta;
+  sectionId: string;
+  scrollPosition: number;
+  updatedAt: string;
+}
+
+export interface ModuleSession {
+  courseId: string;
+  moduleId: string;
+  sectionId: string;
+  scrollPosition: number;
+  updatedAt: string;
+}
+
+export interface CumulativeQuiz {
+  id: string;
+  milestone: number;
+}
+
+export interface QuizIndex {
+  modules: Record<string, { mcq: boolean; cloze: boolean }>;
+  cumulativeQuizzes: CumulativeQuiz[];
+}
+
+export interface CourseStats {
+  courseID: string;
+  totalModules: number;
+  completedModules: number;
+  avgQuizScore: number;
+  quizAttempts: number;
+  srsDueCount: number;
+  srsTotalCards: number;
+  totalStudyMinutes: number;
+  streak: number;
+  recentSessions: Array<{
+    date: string;
+    type: string;
+    durationMinutes: number;
+    score?: number;
+    total?: number;
+  }>;
+}
+
+export interface GlobalStats {
+  totalCourses: number;
+  totalModules: number;
+  totalCompletedModules: number;
+  totalStudyMinutes: number;
+  streak: number;
+  courseSummaries: Array<{
+    courseID: string;
+    courseName: string;
+    completed: number;
+    total: number;
+    lastStudied: string;
+  }>;
+}

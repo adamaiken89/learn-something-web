@@ -18,6 +18,34 @@ export interface MetaField {
  * - meta fields (lines with `label: value` between h1 and first `##`)
  * - bodyContent (everything from first `##` onward)
  */
+import type { Section } from './types';
+
+export function extractSections(bodyContent: string): Section[] {
+  const lines = bodyContent.split('\n');
+  const sections: Section[] = [];
+  const stack: { id: string; level: number }[] = [];
+
+  for (const line of lines) {
+    const match = line.match(/^(#{1,6})\s+(.+)/);
+    if (!match) continue;
+    const level = match[1].length;
+    const heading = match[2].trim();
+    const id = heading
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    let parentID: string | null = null;
+    while (stack.length > 0 && stack[stack.length - 1].level >= level) {
+      stack.pop();
+    }
+    if (stack.length > 0) parentID = stack[stack.length - 1].id;
+    stack.push({ id, level });
+    sections.push({ id, heading, level, parentID });
+  }
+
+  return sections;
+}
+
 export function parseLessonMarkdown(markdown: string): {
   h1: string;
   meta: MetaField[];

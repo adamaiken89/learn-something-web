@@ -4,12 +4,11 @@ import { useTranslation } from "react-i18next";
 import { loadLesson } from "../api";
 import LessonContentViewer from "../components/lesson/LessonContentViewer";
 import LessonToolbar from "../components/lesson/LessonToolbar";
+import NavigationPanel from "../components/lesson/NavigationPanel";
 import NotePopover from "../components/lesson/NotePopover";
-import SectionsPanel from "../components/lesson/SectionsPanel";
 import SelectionToolbar from "../components/lesson/SelectionToolbar";
 import ModuleSwitcher from "../components/ModuleSwitcher";
 import StudyTools from "../components/StudyTools";
-import { useLessonNav } from "../hooks/useLessonNav";
 import { useNotePopoverOnClick } from "../hooks/useNotePopoverOnClick";
 import { useNotes } from "../hooks/useNotes";
 import { useSelection } from "../hooks/useSelection";
@@ -17,7 +16,7 @@ import { useShortcuts } from "../hooks/useShortcuts";
 import PageContent from "../layouts/PageContent";
 import PageHeader from "../layouts/PageHeader";
 import PageLayout from "../layouts/PageLayout";
-import { parseLessonMarkdown } from "../lib/lessonMetadata";
+import { extractSections, parseLessonMarkdown } from "../lib/lessonMetadata";
 import type { Course, ModuleMeta } from "../lib/types";
 import { useLessonUIStore } from "../stores/lessonUIStore";
 import { useLessonViewStore } from "../stores/lessonViewStore";
@@ -45,6 +44,7 @@ export default function LessonPage({
   const setH1 = useLessonViewStore((s) => s.setH1);
   const setMeta = useLessonViewStore((s) => s.setMeta);
   const setBodyContent = useLessonViewStore((s) => s.setBodyContent);
+  const setSections = useLessonViewStore((s) => s.setSections);
   const sections = useLessonViewStore((s) => s.sections);
   const scrollToSection = useLessonViewStore((s) => s.scrollToSection);
   const loading = useLessonViewStore((s) => s.loading);
@@ -58,7 +58,6 @@ export default function LessonPage({
   const showTools = useLessonUIStore((s) => s.showTools);
   const toggleTools = useLessonUIStore((s) => s.toggleTools);
 
-  const nav = useLessonNav(course, module);
   const contentRef = useLessonViewStore((s) => s.contentRef);
 
   // Selection + annotation hooks
@@ -117,6 +116,7 @@ export default function LessonPage({
         setH1(parsed.h1);
         setMeta(parsed.meta);
         setBodyContent(parsed.bodyContent);
+        setSections(extractSections(parsed.bodyContent));
         setLoading(false);
       })
       .catch(() => {
@@ -202,18 +202,16 @@ export default function LessonPage({
 
       {showSections && sections.length > 0 && (
         <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 overflow-visible pointer-events-none hidden md:block">
-          <div className="pointer-events-auto">
-            <SectionsPanel
-              sections={sections}
+          <div className="pointer-events-auto bg-gray-800 border border-gray-700 rounded-lg shadow-xl w-64 max-h-[70vh] overflow-hidden">
+            <NavigationPanel
               courseId={course.id}
               moduleId={module.id}
               moduleName={module.name}
-              hasPrev={nav.hasPrev}
-              hasNext={nav.hasNext}
-              onGoPrev={nav.goPrev}
-              onGoNext={nav.goNext}
+              modules={course.modules}
               onScrollToSection={scrollToSection}
-              onClose={() => useSettingsStore.getState().toggleSections()}
+              onModuleSelect={(mod, sectionID) =>
+                push({ type: 'lesson', course, module: mod, sectionID })
+              }
             />
           </div>
         </div>
@@ -221,18 +219,18 @@ export default function LessonPage({
 
       {showSections && sections.length > 0 && (
         <div className="md:hidden fixed inset-x-0 bottom-0 z-50">
-          <SectionsPanel
-            sections={sections}
-            courseId={course.id}
-            moduleId={module.id}
-            moduleName={module.name}
-            hasPrev={nav.hasPrev}
-            hasNext={nav.hasNext}
-            onGoPrev={nav.goPrev}
-            onGoNext={nav.goNext}
-            onScrollToSection={scrollToSection}
-            onClose={() => useSettingsStore.getState().toggleSections()}
-          />
+          <div className="bg-gray-800 border-t border-gray-700 rounded-t-xl shadow-2xl max-h-[50vh] overflow-hidden animate-slide-up">
+            <NavigationPanel
+              courseId={course.id}
+              moduleId={module.id}
+              moduleName={module.name}
+              modules={course.modules}
+              onScrollToSection={scrollToSection}
+              onModuleSelect={(mod, sectionID) =>
+                push({ type: 'lesson', course, module: mod, sectionID })
+              }
+            />
+          </div>
         </div>
       )}
     </PageLayout>
