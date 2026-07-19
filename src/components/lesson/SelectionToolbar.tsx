@@ -3,10 +3,12 @@ import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 
 import { useFloatingPosition } from "../../hooks/useFloatingPosition";
+import { useIsMobile } from "../../hooks/useIsMobile";
 import { useHighlightsStore } from "../../stores/highlightsStore";
 import { useLessonViewStore } from "../../stores/lessonViewStore";
 import { useSelectionStore } from "../../stores/selectionStore";
 import { Button } from "../ui";
+import BottomSheet from "../ui/BottomSheet";
 import CardEditor from "./CardEditor";
 import { ColorPickerRow } from "./ColorPickerRow";
 import { getTextOffset } from "./lessonHelpers";
@@ -79,6 +81,7 @@ export default function SelectionToolbar() {
     }
   }, [closeToolbar]);
 
+  const isMobile = useIsMobile();
   const { menuRef, position } = useFloatingPosition(
     store.pickerPos.x,
     store.pickerPos.y,
@@ -103,17 +106,8 @@ export default function SelectionToolbar() {
     return found?.color;
   })();
 
-  return (
-    <div
-      ref={menuRef}
-      data-testid="selection-toolbar"
-      className="fixed z-50 bg-gray-800 border border-gray-600 rounded-lg shadow-xl py-1 min-w-[140px]"
-      style={{
-        left: position.x,
-        top: position.y,
-        transform: "translateX(-50%)",
-      }}
-    >
+  const toolbarContent = (
+    <>
       <ColorPickerRow
         activeHighlightColor={activeHighlightColor}
         onSelectColor={(color) => {
@@ -158,6 +152,29 @@ export default function SelectionToolbar() {
 
       {store.showNoteEditor && <NoteEditor />}
       {store.showCardEditor && <CardEditor />}
+    </>
+  );
+
+  if (isMobile) {
+    return (
+      <BottomSheet open={store.showToolbar} onClose={closeToolbar} title={t("lesson.tools")}>
+        {toolbarContent}
+      </BottomSheet>
+    );
+  }
+
+  return (
+    <div
+      ref={menuRef}
+      data-testid="selection-toolbar"
+      className="fixed z-50 bg-gray-800 border border-gray-600 rounded-lg shadow-xl py-1 min-w-[140px]"
+      style={{
+        left: position.x,
+        top: position.y,
+        transform: "translateX(-50%)",
+      }}
+    >
+      {toolbarContent}
     </div>
   );
 }

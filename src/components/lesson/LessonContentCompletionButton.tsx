@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { getSupabase } from '../../lib/supabase';
+import { useAuthStore } from '../../stores/authStore';
 import { useCompletionStore } from '../../stores/completionStore';
 import { useLessonViewStore } from '../../stores/lessonViewStore';
 import { Button } from '../ui/Button';
@@ -35,14 +36,20 @@ async function handleToggle() {
   const wasCompleted = useCompletionStore.getState().getEffectiveCompleted(courseId, moduleId);
   await useCompletionStore.getState().toggle(courseId, moduleId);
   if (!wasCompleted) {
+    const user = useAuthStore.getState().user;
     const sb = getSupabase();
-    if (sb) {
-      await sb.from('study_sessions').insert({
-        course_id: courseId,
-        module_id: moduleId,
-        session_type: 'reading',
-        duration_seconds: 600,
-      });
+    if (sb && user) {
+      void (async () => {
+        try {
+          await sb.from('study_sessions').insert({
+            user_id: user.id,
+            course_id: courseId,
+            module_id: moduleId,
+            session_type: 'reading',
+            duration_seconds: 600,
+          });
+        } catch {}
+      })();
     }
   }
 }
