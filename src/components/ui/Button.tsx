@@ -1,15 +1,15 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
+  "inline-flex items-center justify-center gap-2 rounded-lg transition-colors active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed",
   {
     variants: {
       variant: {
         primary: "bg-indigo-600 text-white hover:bg-indigo-500",
-        secondary: "bg-gray-700 text-gray-200 hover:bg-gray-600",
+        secondary: "bg-slate-700 text-slate-200 hover:bg-slate-600",
         danger: "bg-red-700 text-white hover:bg-red-600",
-        ghost: "text-gray-400 hover:text-gray-200 hover:bg-gray-700/50",
-        toggle: "bg-gray-700 text-gray-200 hover:bg-gray-600",
+        ghost: "text-slate-400 hover:text-slate-200 hover:bg-slate-700/50",
+        toggle: "bg-slate-700 text-slate-200 hover:bg-slate-600",
         toggleActive: "bg-indigo-600 text-white",
       },
       size: {

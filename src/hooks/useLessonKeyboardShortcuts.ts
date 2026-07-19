@@ -1,6 +1,6 @@
-import { useLessonViewStore } from '../stores/lessonViewStore';
-import { useSettingsStore } from '../stores/settingsStore';
-import { useShortcuts } from './useShortcuts';
+import { useLessonViewStore } from "../stores/lessonViewStore";
+import { useSettingsStore } from "../stores/settingsStore";
+import { useShortcuts } from "./useShortcuts";
 
 export interface UseLessonKeyboardShortcutsParams {
   hasPrev: boolean;
@@ -9,7 +9,7 @@ export interface UseLessonKeyboardShortcutsParams {
   goNext: () => void;
   contentRef: React.RefObject<HTMLDivElement | null>;
   showToolbar: boolean;
-  setRightPanel: (v: 'sections' | 'ai' | 'notes' | false) => void;
+  setRightPanel: (v: "sections" | "ai" | "notes" | false) => void;
   setSearchCourseOpen: (v: boolean) => void;
 }
 
@@ -23,7 +23,7 @@ export function useLessonKeyboardShortcuts({
   setRightPanel,
   setSearchCourseOpen,
 }: UseLessonKeyboardShortcutsParams): void {
-  useShortcuts('lesson', {
+  useShortcuts("lesson", {
     prevModule: () => {
       if (showToolbar) return;
       if (hasPrev) goPrev();
@@ -34,15 +34,15 @@ export function useLessonKeyboardShortcuts({
     },
     scrollUp: () => {
       if (showToolbar) return;
-      contentRef.current?.scrollBy({ top: -80, behavior: 'smooth' });
+      contentRef.current?.scrollBy({ top: -80, behavior: "smooth" });
     },
     scrollDown: () => {
       if (showToolbar) return;
-      contentRef.current?.scrollBy({ top: 80, behavior: 'smooth' });
+      contentRef.current?.scrollBy({ top: 80, behavior: "smooth" });
     },
     toggleSections: () => {
       const current = useSettingsStore.getState().rightPanel;
-      setRightPanel(current === 'sections' ? false : 'sections');
+      setRightPanel(current === "sections" ? false : "sections");
     },
     findInPage: () =>
       useLessonViewStore

@@ -43,10 +43,10 @@ export default function ModuleListPage({ course }: Props) {
               <button
                 key={mod.id}
                 onClick={() => push({ type: "lesson", course, module: mod })}
-                className={`text-left bg-gray-800 hover:bg-gray-750 border rounded-xl p-5 transition-colors group cursor-pointer ${
+                className={`text-left bg-slate-800 hover:bg-slate-750 border rounded-xl p-5 transition-colors group cursor-pointer ${
                   isCompleted
                     ? "border-emerald-700 hover:border-emerald-600"
-                    : "border-gray-700 hover:border-gray-600"
+                    : "border-slate-700 hover:border-slate-600"
                 }`}
               >
                 <div className="flex items-start gap-3">
@@ -64,7 +64,7 @@ export default function ModuleListPage({ course }: Props) {
                       {mod.name}
                     </h2>
                     {mod.timeHours > 0 && (
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-slate-500 mt-1">
                         {mod.timeHours}h
                       </p>
                     )}
@@ -73,7 +73,7 @@ export default function ModuleListPage({ course }: Props) {
                         {mod.topics.map((t, ti) => (
                           <span
                             key={ti}
-                            className="text-[10px] bg-gray-700 text-gray-400 px-1.5 py-0.5 rounded"
+                            className="text-[10px] bg-slate-700 text-slate-400 px-1.5 py-0.5 rounded"
                           >
                             {t}
                           </span>
@@ -81,8 +81,8 @@ export default function ModuleListPage({ course }: Props) {
                       </div>
                     )}
                   </div>
-                  <span className="text-gray-600 group-hover:text-indigo-400 shrink-0 mt-1">
-                    →
+                  <span className="text-slate-600 group-hover:text-indigo-400 shrink-0 mt-1">
+                    ›
                   </span>
                 </div>
               </button>

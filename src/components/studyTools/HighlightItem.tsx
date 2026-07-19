@@ -21,7 +21,7 @@ export default function HighlightItem({
 
   return (
     <>
-      <p className="text-xs text-gray-300 line-clamp-2">
+      <p className="text-xs text-slate-300 line-clamp-2">
         {highlight.selectedText}
       </p>
       <div className="flex items-center gap-2 mt-1.5">
@@ -29,7 +29,7 @@ export default function HighlightItem({
           className="w-3 h-3 rounded-full"
           style={{ backgroundColor: highlight.color }}
         />
-        <span className="text-[10px] text-gray-500">
+        <span className="text-[10px] text-slate-500">
           {highlight.startOffset}&ndash;{highlight.endOffset}
         </span>
         <button
@@ -43,7 +43,7 @@ export default function HighlightItem({
         </button>
       </div>
       {sec && (
-        <p className="text-[10px] text-gray-600 mt-1">
+        <p className="text-[10px] text-slate-600 mt-1">
           {t("studyTools.section")} {sec.heading}
         </p>
       )}

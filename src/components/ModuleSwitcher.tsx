@@ -70,7 +70,7 @@ export default function ModuleSwitcher({
               )}
             </div>
             <span className="text-gray-600 group-hover:text-indigo-400 shrink-0 mt-2">
-              →
+              ›
             </span>
           </div>
         </button>
@@ -87,7 +87,7 @@ export default function ModuleSwitcher({
     >
       <button
         onClick={() => setOpen(!open)}
-        className="px-3 md:px-4 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center gap-2 w-full md:w-auto md:max-w-[460px] truncate"
+        className="max-sm:px-1.5 max-sm:py-0.5 max-sm:text-xs px-2 md:px-3 py-1 md:py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center gap-2 w-full md:w-auto md:max-w-[460px] truncate"
       >
         <span className="truncate">
           {current
@@ -109,7 +109,7 @@ export default function ModuleSwitcher({
               className="absolute inset-0 bg-black/50"
               onClick={() => setOpen(false)}
             />
-            <div className="absolute bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 rounded-t-2xl max-h-[70vh] overflow-y-auto p-3 pb-8">
+            <div className="absolute bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 rounded-t-2xl max-h-[60vh] overflow-y-auto p-3 pb-8">
               <div className="w-10 h-1 bg-gray-600 rounded-full mx-auto mb-3" />
               {moduleList}
             </div>

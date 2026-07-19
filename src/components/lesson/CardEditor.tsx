@@ -78,8 +78,8 @@ export default function CardEditor() {
   if (!store.showCardEditor || !store.selection) return null;
 
   return (
-    <div data-testid="card-editor" className="border-t border-gray-600 p-3">
-      <p className="text-[10px] text-gray-500 mb-2 font-semibold uppercase tracking-wider">
+    <div data-testid="card-editor" className="border-t border-slate-600 p-3">
+      <p className="text-[10px] text-slate-500 mb-2 font-semibold uppercase tracking-wider">
         {t("lesson.createCard")}
       </p>
 
@@ -89,7 +89,7 @@ export default function CardEditor() {
           className={`flex-1 py-1 text-[10px] rounded ${
             !clozeMode
               ? "bg-indigo-700 text-white"
-              : "bg-gray-700 text-gray-400"
+              : "bg-slate-700 text-slate-400"
           }`}
         >
           {t("userCardReview.front")}
@@ -97,7 +97,9 @@ export default function CardEditor() {
         <button
           onClick={() => setClozeMode(true)}
           className={`flex-1 py-1 text-[10px] rounded ${
-            clozeMode ? "bg-indigo-700 text-white" : "bg-gray-700 text-gray-400"
+            clozeMode
+              ? "bg-indigo-700 text-white"
+              : "bg-slate-700 text-slate-400"
           }`}
         >
           Cloze Card
@@ -113,10 +115,10 @@ export default function CardEditor() {
         value={front}
         onChange={(e) => setFront(e.target.value)}
         placeholder={t("studyTools.cardFront")}
-        className="w-full bg-gray-700 border border-gray-600 rounded text-xs p-2 text-gray-200 placeholder-gray-500 resize-none h-16 focus:outline-none focus:border-indigo-500 mb-2"
+        className="w-full bg-slate-700 border border-slate-600 rounded text-xs p-2 text-slate-200 placeholder-slate-500 resize-none h-16 focus:outline-none focus:border-indigo-500 mb-2"
         autoFocus
       />
-      <label className="text-[10px] text-gray-400 block mb-0.5">
+      <label className="text-[10px] text-slate-400 block mb-0.5">
         {clozeMode
           ? `${t("userCardReview.back")} (auto-filled from context)`
           : t("userCardReview.back")}
@@ -125,7 +127,7 @@ export default function CardEditor() {
         value={back}
         onChange={(e) => setBack(e.target.value)}
         placeholder={t("studyTools.cardBack")}
-        className="w-full bg-gray-700 border border-gray-600 rounded text-xs p-2 text-gray-200 placeholder-gray-500 resize-none h-20 focus:outline-none focus:border-indigo-500"
+        className="w-full bg-slate-700 border border-slate-600 rounded text-xs p-2 text-slate-200 placeholder-slate-500 resize-none h-20 focus:outline-none focus:border-indigo-500"
       />
       <div className="flex gap-2 mt-1.5">
         <button
@@ -137,7 +139,7 @@ export default function CardEditor() {
         </button>
         <button
           onClick={store.closeCardEditor}
-          className="py-1 text-[10px] text-gray-400 hover:text-gray-200"
+          className="py-1 text-[10px] text-slate-400 hover:text-slate-200"
         >
           {t("common.cancel")}
         </button>

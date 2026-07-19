@@ -5,19 +5,30 @@ interface Props {
   meta: MetaField[];
 }
 
+const MODULE_PREFIX = /^Module (\d+): (.+)$/;
+
+function parseH1(h1: string): { badge: string | null; title: string } {
+  const m = h1.match(MODULE_PREFIX);
+  if (m) return { badge: `Module ${m[1]}`, title: m[2] };
+  return { badge: null, title: h1 };
+}
+
 export default function LessonContentHeader({ h1, meta }: Props) {
   if (!h1 && meta.length === 0) return null;
 
+  const { badge, title } = parseH1(h1);
+
   return (
-    <>
-      {h1 && <h1>{h1}</h1>}
+    <header className="lesson-header-compact">
+      {badge && <span className="lesson-badge">{badge}</span>}
+      {title && <h1 className="lesson-title-compact">{title}</h1>}
       {meta.length > 0 && (
         <div className="lesson-meta">
-          {meta.map((m, i) => {
+          {meta.map((m) => {
             const isDesc = m.key === "description";
             return (
               <span key={m.key}>
-                {!isDesc && i > 0 && <span className="meta-divider" />}
+                {!isDesc && <span className="meta-divider" />}
                 <span
                   className={`meta-item${isDesc ? " meta-description" : ""}`}
                 >
@@ -30,6 +41,6 @@ export default function LessonContentHeader({ h1, meta }: Props) {
           })}
         </div>
       )}
-    </>
+    </header>
   );
 }

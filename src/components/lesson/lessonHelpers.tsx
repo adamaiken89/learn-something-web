@@ -1,4 +1,4 @@
-import { isValidElement, useState } from "react";
+import { isValidElement, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useSettingsStore } from "../../stores/settingsStore";
@@ -42,7 +42,7 @@ function CodeBlockWithCopy({ children }: { children?: React.ReactNode }) {
       <pre>{children}</pre>
       <button
         onClick={() => void handleCopy()}
-        className="absolute top-8 right-2 px-2 py-1 text-xs rounded bg-gray-700/80 text-gray-300 hover:bg-gray-600 hover:text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+        className="absolute top-8 right-2 px-2 py-1 text-xs rounded bg-slate-700/80 text-slate-300 hover:bg-slate-600 hover:text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
       >
         {copied ? t("selection.copied") : t("lesson.copy")}
       </button>
@@ -57,6 +57,29 @@ const headingRenderer = (level: number) =>
     const Tag = `h${level}` as keyof React.JSX.IntrinsicElements;
     return <Tag id={id}>{children}</Tag>;
   };
+
+function InteractiveCheckbox({
+  checked: initialChecked,
+  children,
+}: {
+  checked: boolean;
+  children?: React.ReactNode;
+}) {
+  const [checked, setChecked] = useState(initialChecked);
+  const handleChange = useCallback(() => setChecked((c) => !c), []);
+  return (
+    <li className={`task-list-item ${checked ? "checked" : ""}`}>
+      <input
+        type="checkbox"
+        className="task-checkbox"
+        checked={checked}
+        onChange={handleChange}
+        aria-label="Task item"
+      />
+      <span>{children}</span>
+    </li>
+  );
+}
 
 export const components = {
   h1: headingRenderer(1),
@@ -94,6 +117,39 @@ export const components = {
       );
     }
     return <code className={className}>{children}</code>;
+  },
+  li: ({
+    children,
+    className,
+    ...props
+  }: React.HTMLAttributes<HTMLLIElement> & { children?: React.ReactNode }) => {
+    const isTaskItem = className?.includes("task-list-item");
+    if (isTaskItem) {
+      const checkbox = Array.isArray(children)
+        ? children.find(
+            (c) =>
+              isValidElement(c) &&
+              c.type === "input" &&
+              (c.props as Record<string, unknown>)?.type === "checkbox",
+          )
+        : null;
+      if (checkbox && isValidElement(checkbox)) {
+        const inputProps = checkbox.props as Record<string, unknown>;
+        const checked =
+          inputProps?.checked === true || inputProps?.defaultChecked === true;
+        const rest = Array.isArray(children)
+          ? children.filter((c) => c !== checkbox)
+          : [];
+        return (
+          <InteractiveCheckbox checked={checked}>{rest}</InteractiveCheckbox>
+        );
+      }
+    }
+    return (
+      <li className={className} {...props}>
+        {children}
+      </li>
+    );
   },
 };
 

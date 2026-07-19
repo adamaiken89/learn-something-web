@@ -17,7 +17,7 @@ export default function BookmarksTab() {
 
   if (loading) {
     return (
-      <div className="text-xs text-gray-500 text-center py-4">
+      <div className="text-xs text-slate-500 text-center py-4">
         {t("common.loading")}
       </div>
     );
@@ -25,7 +25,7 @@ export default function BookmarksTab() {
 
   if (bookmarks.length === 0) {
     return (
-      <div className="text-xs text-gray-500 text-center py-4">
+      <div className="text-xs text-slate-500 text-center py-4">
         {t("bookmarks.noBookmarks")}
       </div>
     );
@@ -40,13 +40,13 @@ export default function BookmarksTab() {
         return (
           <div
             key={b.id}
-            className="bg-gray-800 border border-gray-700 rounded-lg p-3 group"
+            className="bg-slate-800 border border-slate-700 rounded-lg p-3 group"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-xs text-indigo-300 truncate">{b.title}</p>
                 {sec && (
-                  <p className="text-[10px] text-gray-500 mt-0.5">
+                  <p className="text-[10px] text-slate-500 mt-0.5">
                     {sec.heading}
                   </p>
                 )}

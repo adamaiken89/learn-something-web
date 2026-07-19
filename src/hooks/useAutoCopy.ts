@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 export function useAutoCopy(handleTextSelection: () => void) {
   const [copied, setCopied] = useState(false);

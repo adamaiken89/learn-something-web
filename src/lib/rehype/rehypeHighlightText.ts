@@ -1,32 +1,37 @@
-import type { Highlight } from '../types';
+import type { Highlight } from "../types";
 
-type HastText = { type: 'text'; value: string };
+type HastText = { type: "text"; value: string };
 export type HastElement = {
-  type: 'element';
+  type: "element";
   tagName: string;
   properties?: Record<string, string>;
   children: HastNode[];
 };
-export type HastRoot = { type: 'root'; children: HastNode[]; [key: string]: unknown };
-export type HastNode = HastText | HastElement | HastRoot | { type: string; [key: string]: unknown };
+export type HastRoot = {
+  type: "root";
+  children: HastNode[];
+  [key: string]: unknown;
+};
+export type HastNode =
+  HastText | HastElement | HastRoot | { type: string; [key: string]: unknown };
 
 export const HIGHLIGHT_COLORS: Record<string, string> = {
-  yellow: '#fbbf24',
-  green: '#34d399',
-  blue: '#60a5fa',
-  pink: '#f472b6',
-  orange: '#fb923c',
-  purple: '#a78bfa',
-  cyan: '#22d3ee',
-  red: '#f87171',
-  note: '#ef4444',
+  yellow: "#fbbf24",
+  green: "#34d399",
+  blue: "#60a5fa",
+  pink: "#f472b6",
+  orange: "#fb923c",
+  purple: "#a78bfa",
+  cyan: "#22d3ee",
+  red: "#f87171",
+  note: "#ef4444",
 };
 
 function makeMark(h: Highlight, text: string): HastElement {
-  const isNote = h.color === 'note';
+  const isNote = h.color === "note";
   return {
-    type: 'element',
-    tagName: 'mark',
+    type: "element",
+    tagName: "mark",
     properties: {
       style: isNote
         ? `color: #ef4444; text-decoration: underline; text-decoration-color: #ef4444; text-underline-offset: 3px; cursor: pointer`
@@ -34,7 +39,7 @@ function makeMark(h: Highlight, text: string): HastElement {
       dataHighlightId: h.id,
       ...(isNote ? { dataNoteId: h.id } : {}),
     },
-    children: [{ type: 'text', value: text }],
+    children: [{ type: "text", value: text }],
   };
 }
 
@@ -42,7 +47,9 @@ function isMermaidCode(el: HastElement): boolean {
   const cls = el.properties?.className;
   if (!cls) return false;
   const classes = Array.isArray(cls) ? cls : [cls];
-  return classes.some((c) => typeof c === 'string' && c.includes('language-mermaid'));
+  return classes.some(
+    (c) => typeof c === "string" && c.includes("language-mermaid"),
+  );
 }
 
 function splitText(text: string, highlights: Highlight[]): HastNode[] {
@@ -58,38 +65,50 @@ function splitText(text: string, highlights: Highlight[]): HastNode[] {
     if (remaining) nodes.push(...splitText(remaining, highlights));
     return nodes;
   }
-  return [{ type: 'text', value: text }];
+  return [{ type: "text", value: text }];
 }
 
-function transformTree(node: HastElement, highlights: Highlight[], skip = false): void {
+function transformTree(
+  node: HastElement,
+  highlights: Highlight[],
+  skip = false,
+): void {
   if (!node?.children || !Array.isArray(node.children)) return;
 
   const newChildren: HastNode[] = [];
   for (const child of node.children) {
-    if (child == null || typeof child !== 'object') {
+    if (child == null || typeof child !== "object") {
       newChildren.push(child);
       continue;
     }
-    if (child.type === 'text' && 'value' in child && typeof child.value === 'string' && !skip) {
+    if (
+      child.type === "text" &&
+      "value" in child &&
+      typeof child.value === "string" &&
+      !skip
+    ) {
       const parts = splitText(child.value, highlights);
       newChildren.push(...parts);
     } else {
       const el = child as HastElement;
-      if (el.tagName === 'code' && isMermaidCode(el)) {
+      if (el.tagName === "code" && isMermaidCode(el)) {
         newChildren.push(child);
         continue;
       }
       if (
-        el.tagName === 'pre' &&
+        el.tagName === "pre" &&
         el.children?.some(
-          (c) => (c as HastElement).tagName === 'code' && isMermaidCode(c as HastElement),
+          (c) =>
+            (c as HastElement).tagName === "code" &&
+            isMermaidCode(c as HastElement),
         )
       ) {
         newChildren.push(child);
         continue;
       }
-      const deeper = skip || el.tagName === 'mark' || el.tagName === 'blockquote';
-      if ('children' in child && child.children != null) {
+      const deeper =
+        skip || el.tagName === "mark" || el.tagName === "blockquote";
+      if ("children" in child && child.children != null) {
         transformTree(el, highlights, deeper);
       }
       newChildren.push(child);
@@ -98,7 +117,10 @@ function transformTree(node: HastElement, highlights: Highlight[], skip = false)
   node.children = newChildren;
 }
 
-function applyHighlightsByOffset(node: HastElement, highlights: Highlight[]): void {
+function applyHighlightsByOffset(
+  node: HastElement,
+  highlights: Highlight[],
+): void {
   if (!node?.children || !Array.isArray(node.children)) return;
 
   const sorted = [...highlights].sort((a, b) => a.startOffset - b.startOffset);
@@ -108,12 +130,16 @@ function applyHighlightsByOffset(node: HastElement, highlights: Highlight[]): vo
     const out: HastNode[] = [];
 
     for (const child of children) {
-      if (child == null || typeof child !== 'object') {
+      if (child == null || typeof child !== "object") {
         out.push(child);
         continue;
       }
 
-      if (child.type === 'text' && 'value' in child && typeof child.value === 'string') {
+      if (
+        child.type === "text" &&
+        "value" in child &&
+        typeof child.value === "string"
+      ) {
         const textStart = pos;
         const textEnd = pos + child.value.length;
         pos = textEnd;
@@ -133,32 +159,41 @@ function applyHighlightsByOffset(node: HastElement, highlights: Highlight[]): vo
           let cursor = 0;
           for (const h of overlapping) {
             const localS = Math.max(0, h.startOffset - textStart);
-            const localE = Math.min(child.value.length, h.endOffset - textStart);
+            const localE = Math.min(
+              child.value.length,
+              h.endOffset - textStart,
+            );
             if (localS > cursor)
-              out.push({ type: 'text', value: child.value.slice(cursor, localS) });
+              out.push({
+                type: "text",
+                value: child.value.slice(cursor, localS),
+              });
             out.push(makeMark(h, child.value.slice(localS, localE)));
             cursor = localE;
           }
           if (cursor < child.value.length) {
-            out.push({ type: 'text', value: child.value.slice(cursor) });
+            out.push({ type: "text", value: child.value.slice(cursor) });
           }
         }
       } else {
         const el = child as HastElement;
-        if (el.tagName === 'code' && isMermaidCode(el)) {
+        if (el.tagName === "code" && isMermaidCode(el)) {
           out.push(child);
           continue;
         }
         if (
-          el.tagName === 'pre' &&
+          el.tagName === "pre" &&
           el.children?.some(
-            (c) => (c as HastElement).tagName === 'code' && isMermaidCode(c as HastElement),
+            (c) =>
+              (c as HastElement).tagName === "code" &&
+              isMermaidCode(c as HastElement),
           )
         ) {
           out.push(child);
           continue;
         }
-        const deeper = skip || el.tagName === 'mark' || el.tagName === 'blockquote';
+        const deeper =
+          skip || el.tagName === "mark" || el.tagName === "blockquote";
         if (el.children && Array.isArray(el.children)) {
           el.children = walk(el.children, deeper);
         }
@@ -175,7 +210,7 @@ function applyHighlightsByOffset(node: HastElement, highlights: Highlight[]): vo
 export function rehypeHighlightText(highlights: Highlight[]) {
   return (tree: HastNode) => {
     if (highlights.length === 0) return;
-    if (!tree || typeof tree !== 'object' || !('children' in tree)) return;
+    if (!tree || typeof tree !== "object" || !("children" in tree)) return;
 
     const root = tree as HastElement;
 

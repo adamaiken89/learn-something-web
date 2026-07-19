@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-import { useQuizStore } from '../stores/quizStore';
+import { useQuizStore } from "../stores/quizStore";
 
 export function useQuizKeyboard() {
   const status = useQuizStore((s) => s.status);
@@ -12,48 +12,55 @@ export function useQuizKeyboard() {
   const setHighlightedIdx = useQuizStore((s) => s.setHighlightedIdx);
 
   useEffect(() => {
-    if (status !== 'ready') return;
+    if (status !== "ready") return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      )
+        return;
 
       const options =
-        currentQuestion?.type !== 'cloze' ? Object.keys(currentQuestion?.options ?? {}) : [];
+        currentQuestion?.type !== "cloze"
+          ? Object.keys(currentQuestion?.options ?? {})
+          : [];
       const maxIdx = options.length - 1;
 
       switch (e.key) {
-        case 'ArrowDown':
-        case 'j': {
+        case "ArrowDown":
+        case "j": {
           e.preventDefault();
-          const next = highlightedIdx < 0 ? 0 : Math.min(highlightedIdx + 1, maxIdx);
+          const next =
+            highlightedIdx < 0 ? 0 : Math.min(highlightedIdx + 1, maxIdx);
           setHighlightedIdx(next);
           break;
         }
-        case 'ArrowUp':
-        case 'k': {
+        case "ArrowUp":
+        case "k": {
           e.preventDefault();
           const prev = highlightedIdx <= 0 ? 0 : highlightedIdx - 1;
           setHighlightedIdx(prev);
           break;
         }
-        case 'a':
-        case 'b':
-        case 'c':
-        case 'd': {
-          if (hasAnswer || currentQuestion?.type === 'cloze') break;
-          const idx = e.key.charCodeAt(0) - 'a'.charCodeAt(0);
+        case "a":
+        case "b":
+        case "c":
+        case "d": {
+          if (hasAnswer || currentQuestion?.type === "cloze") break;
+          const idx = e.key.charCodeAt(0) - "a".charCodeAt(0);
           if (idx < options.length) {
             selectAnswer(options[idx]);
           }
           break;
         }
-        case 'Enter': {
+        case "Enter": {
           if (hasAnswer) {
             nextQuestion();
           }
           break;
         }
-        case 'Escape': {
+        case "Escape": {
           e.preventDefault();
           nextQuestion();
           break;
@@ -61,7 +68,15 @@ export function useQuizKeyboard() {
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [status, hasAnswer, currentQuestion, highlightedIdx, selectAnswer, nextQuestion, setHighlightedIdx]);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [
+    status,
+    hasAnswer,
+    currentQuestion,
+    highlightedIdx,
+    selectAnswer,
+    nextQuestion,
+    setHighlightedIdx,
+  ]);
 }

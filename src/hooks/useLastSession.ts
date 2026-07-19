@@ -1,14 +1,19 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
-import type { Course, ModuleMeta } from '../lib/types';
-import { useLessonUIStore } from '../stores/lessonUIStore';
-import { useLessonViewStore } from '../stores/lessonViewStore';
+import type { Course, ModuleMeta } from "../lib/types";
+import { useLessonUIStore } from "../stores/lessonUIStore";
+import { useLessonViewStore } from "../stores/lessonViewStore";
 
-function write(course: Course, module: ModuleMeta, sectionId: string, scrollPosition: number) {
+function write(
+  course: Course,
+  module: ModuleMeta,
+  sectionId: string,
+  scrollPosition: number,
+) {
   const updatedAt = new Date().toISOString();
   try {
     localStorage.setItem(
-      'lastSession',
+      "lastSession",
       JSON.stringify({ course, module, sectionId, scrollPosition, updatedAt }),
     );
   } catch {
@@ -27,7 +32,7 @@ export function useLastSession(course: Course, module: ModuleMeta) {
 
   useEffect(() => {
     const scrollPosition = contentRef.current?.scrollTop ?? 0;
-    void write(course, module, visibleSection ?? '', scrollPosition);
+    void write(course, module, visibleSection ?? "", scrollPosition);
     skipFirstSection.current = false;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -45,13 +50,13 @@ export function useLastSession(course: Course, module: ModuleMeta) {
     const handleScroll = () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
-        void write(course, module, sectionRef.current ?? '', el.scrollTop);
+        void write(course, module, sectionRef.current ?? "", el.scrollTop);
       }, 500);
     };
 
-    el.addEventListener('scroll', handleScroll, { passive: true });
+    el.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
-      el.removeEventListener('scroll', handleScroll);
+      el.removeEventListener("scroll", handleScroll);
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
   }, [course, module, contentRef]);

@@ -9,7 +9,7 @@ export default function BackToCourseList() {
   return (
     <button
       onClick={() => replace({ type: "courseList" })}
-      className="text-gray-400 hover:text-white transition-colors text-sm shrink-0"
+      className="text-slate-400 hover:text-white transition-colors text-sm shrink-0 px-1"
     >
       <span className="hidden md:inline">{t("common.courseReader")}</span>
       <span className="md:hidden">←</span>

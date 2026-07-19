@@ -6,6 +6,7 @@ import SearchOverlay from "./components/SearchOverlay";
 import { useAppInit } from "./hooks/useAppInit";
 import { useShortcuts } from "./hooks/useShortcuts";
 import useViewRouter from "./hooks/useViewRouter";
+import type { Course } from "./lib/types";
 import BookmarksPage from "./pages/BookmarksPage";
 import CourseListPage from "./pages/CourseListPage";
 import DashboardPage from "./pages/DashboardPage";
@@ -15,7 +16,6 @@ import QuizPage from "./pages/QuizPage";
 import ReviewPage from "./pages/ReviewPage";
 import SettingsPage from "./pages/SettingsPage";
 import UserCardReviewPage from "./pages/UserCardReviewPage";
-import type { Course } from "./lib/types";
 import { useAuthStore } from "./stores/authStore";
 import { useViewStore } from "./stores/viewStore";
 
@@ -45,7 +45,7 @@ export default function App() {
 
   if (!currentView) {
     return (
-      <div className="min-h-screen bg-gray-900 text-gray-400 flex items-center justify-center">
+      <div className="min-h-screen bg-slate-900 text-slate-400 flex items-center justify-center">
         {t("common.loading")}
       </div>
     );
@@ -78,7 +78,11 @@ export default function App() {
         );
       case "cumulativeQuiz":
         return (() => {
-          const cumulative = currentView as { type: "cumulativeQuiz"; course: Course; cumulativeQuizId?: string };
+          const cumulative = currentView as {
+            type: "cumulativeQuiz";
+            course: Course;
+            cumulativeQuizId?: string;
+          };
           return (
             <QuizPage
               courseId={cumulative.course.id}

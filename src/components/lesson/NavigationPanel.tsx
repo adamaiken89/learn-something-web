@@ -1,12 +1,12 @@
-import { ChevronRight } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
-import type { ModuleMeta } from '../../lib/types';
-import { useSettingsStore } from '../../stores/settingsStore';
-import NotesHighlightsTab from '../studyTools/NotesHighlightsTab';
-import { toggleVariants } from '../ui/variants/toggle';
-import NavigationAITab from './NavigationAITab';
-import NavigationSectionsTab from './NavigationSectionsTab';
+import type { ModuleMeta } from "../../lib/types";
+import { useSettingsStore } from "../../stores/settingsStore";
+import NotesHighlightsTab from "../studyTools/NotesHighlightsTab";
+import { toggleVariants } from "../ui/variants/toggle";
+import NavigationAITab from "./NavigationAITab";
+import NavigationSectionsTab from "./NavigationSectionsTab";
 
 interface NavigationPanelProps {
   courseId: string;
@@ -31,20 +31,20 @@ export default function NavigationPanel({
 
   return (
     <div data-testid="navigation-panel" className="flex flex-col h-full">
-      <div className="shrink-0 flex items-stretch border-b border-gray-700 min-h-0">
-        {(['sections', 'ai', 'notes'] as const).map((tab) => (
+      <div className="shrink-0 flex items-stretch border-b border-slate-700 min-h-[44px]">
+        {(["sections", "ai", "notes"] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setRightPanel(tab)}
-            className={`flex-1 text-[11px] font-medium py-1 px-2 transition-colors ${
+            className={`flex-1 text-xs font-medium py-2 px-2 transition-colors ${
               rightPanel === tab
-                ? 'text-indigo-400 border-b-2 border-indigo-500 bg-indigo-900/10'
-                : 'text-gray-400 hover:text-white hover:bg-gray-700/30'
+                ? "text-indigo-400 border-b-2 border-indigo-500 bg-indigo-900/10"
+                : "text-slate-400 hover:text-white hover:bg-slate-700/30"
             }`}
           >
-            {tab === 'sections' && t('lesson.sections')}
-            {tab === 'ai' && 'AI+Ask'}
-            {tab === 'notes' && 'Notes'}
+            {tab === "sections" && t("lesson.sections")}
+            {tab === "ai" && "AI+Ask"}
+            {tab === "notes" && "Notes"}
           </button>
         ))}
         <button
@@ -55,7 +55,7 @@ export default function NavigationPanel({
         </button>
       </div>
 
-      {rightPanel === 'sections' && (
+      {rightPanel === "sections" && (
         <NavigationSectionsTab
           courseId={courseId}
           moduleId={moduleId}
@@ -66,9 +66,9 @@ export default function NavigationPanel({
         />
       )}
 
-      {rightPanel === 'ai' && <NavigationAITab />}
+      {rightPanel === "ai" && <NavigationAITab />}
 
-      {rightPanel === 'notes' && (
+      {rightPanel === "notes" && (
         <div className="overflow-y-auto flex-1">
           <NotesHighlightsTab />
         </div>

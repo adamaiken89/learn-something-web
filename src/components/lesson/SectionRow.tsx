@@ -1,7 +1,6 @@
-import { Star } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Star } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
-import type { Section } from '../../lib/types';
 import {
   BOOKMARK_AMBER,
   SECTION_ACTIVE_BG,
@@ -9,7 +8,8 @@ import {
   SECTION_HOVER_BG,
   SECTION_INACTIVE_BOOKMARK,
   SECTION_LEVEL_COLORS,
-} from '../../colors';
+} from "../../colors";
+import type { Section } from "../../lib/types";
 
 interface SectionRowProps {
   section: Section;
@@ -38,17 +38,19 @@ export default function SectionRow({
         { paddingLeft: `${(section.level - 1) * 16 + 10}px` },
         isActive
           ? { backgroundColor: SECTION_ACTIVE_BG, color: SECTION_ACTIVE_TEXT }
-          : { backgroundColor: 'transparent', color: levelColor },
+          : { backgroundColor: "transparent", color: levelColor },
       )}
       onMouseEnter={(e) => {
         if (!isActive) e.currentTarget.style.backgroundColor = SECTION_HOVER_BG;
       }}
       onMouseLeave={(e) => {
-        if (!isActive) e.currentTarget.style.backgroundColor = 'transparent';
+        if (!isActive) e.currentTarget.style.backgroundColor = "transparent";
       }}
     >
-      <div className="flex items-start gap-0.5" style={{ paddingRight: '2px' }}>
-        <span className="flex-1 whitespace-normal break-words min-w-0">{section.heading}</span>
+      <div className="flex items-start gap-0.5" style={{ paddingRight: "2px" }}>
+        <span className="flex-1 whitespace-normal break-words min-w-0">
+          {section.heading}
+        </span>
         <span
           onClick={(e) => {
             e.stopPropagation();
@@ -62,9 +64,13 @@ export default function SectionRow({
                 ? SECTION_ACTIVE_TEXT
                 : SECTION_INACTIVE_BOOKMARK,
           }}
-          title={isBookmarked ? t('lesson.removeBookmark') : t('lesson.bookmarkSection')}
+          title={
+            isBookmarked
+              ? t("lesson.removeBookmark")
+              : t("lesson.bookmarkSection")
+          }
         >
-          <Star size={12} fill={isBookmarked ? 'currentColor' : 'none'} />
+          <Star size={12} fill={isBookmarked ? "currentColor" : "none"} />
         </span>
       </div>
     </button>

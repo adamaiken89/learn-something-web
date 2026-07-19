@@ -24,7 +24,7 @@ export default function CardsTab() {
 
   if (loading) {
     return (
-      <div className="text-xs text-gray-500 text-center py-4">
+      <div className="text-xs text-slate-500 text-center py-4">
         {t("common.loading")}
       </div>
     );
@@ -32,7 +32,7 @@ export default function CardsTab() {
 
   if (moduleCards.length === 0) {
     return (
-      <div className="text-xs text-gray-500 text-center py-4">
+      <div className="text-xs text-slate-500 text-center py-4">
         {t("studyTools.noCards")}
       </div>
     );
@@ -43,28 +43,28 @@ export default function CardsTab() {
       {moduleCards.map((card) => (
         <div
           key={card.id}
-          className="bg-gray-800 border border-gray-700 rounded-lg p-3"
+          className="bg-slate-800 border border-slate-700 rounded-lg p-3"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
-              <p className="text-xs text-gray-200 line-clamp-2">
+              <p className="text-xs text-slate-200 line-clamp-2">
                 {card.question}
               </p>
-              <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+              <p className="text-xs text-slate-500 mt-1 line-clamp-2">
                 {card.answer}
               </p>
             </div>
             <button
               onClick={() => void toggleStar(courseId, card.id)}
               className={`shrink-0 text-sm px-1 ${
-                card.isStarred ? "text-yellow-400" : "text-gray-600"
+                card.isStarred ? "text-yellow-400" : "text-slate-600"
               }`}
               title={card.isStarred ? t("review.unstar") : t("review.star")}
             >
               {card.isStarred ? "★" : "☆"}
             </button>
           </div>
-          <div className="flex gap-3 mt-1.5 text-[10px] text-gray-600">
+          <div className="flex gap-3 mt-1.5 text-[10px] text-slate-600">
             <span>
               {t("studyTools.cardDue")}:{" "}
               {new Date(card.nextReviewDate).toLocaleDateString()}

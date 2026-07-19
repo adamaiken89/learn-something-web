@@ -1,6 +1,12 @@
-import { progressBarVariants } from '../ui/variants/progress';
+import { progressBarVariants } from "../ui/variants/progress";
 
-export default function ProgressBar({ pct, size = 'md' }: { pct: number; size?: 'sm' | 'md' }) {
+export default function ProgressBar({
+  pct,
+  size = "md",
+}: {
+  pct: number;
+  size?: "sm" | "md";
+}) {
   return (
     <div className="mt-3">
       <div className={progressBarVariants({ size })}>

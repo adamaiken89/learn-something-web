@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 interface ClozeBlankProps {
   answer: string;
@@ -22,7 +22,7 @@ export default function ClozeBlank({ answer }: ClozeBlankProps) {
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') setRevealed(true);
+        if (e.key === "Enter" || e.key === " ") setRevealed(true);
       }}
       title="Click to reveal"
     >

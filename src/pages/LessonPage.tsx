@@ -1,16 +1,26 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 
 import { loadLesson } from "../api";
 import LessonContentViewer from "../components/lesson/LessonContentViewer";
 import LessonToolbar from "../components/lesson/LessonToolbar";
+import LessonWarmUpBar from "../components/lesson/LessonWarmUpBar";
 import NavigationPanel from "../components/lesson/NavigationPanel";
 import NotePopover from "../components/lesson/NotePopover";
-import QuizOverlay from "../components/lesson/QuizOverlay";
+import ProgressBadge from "../components/lesson/ProgressBadge";
 import SelectionToolbar from "../components/lesson/SelectionToolbar";
 import ModuleSwitcher from "../components/ModuleSwitcher";
 import StudyTools from "../components/StudyTools";
 import { useLastSession } from "../hooks/useLastSession";
+import { useLessonNav } from "../hooks/useLessonNav";
 import { useNotePopoverOnClick } from "../hooks/useNotePopoverOnClick";
 import { useNotes } from "../hooks/useNotes";
 import { useSelection } from "../hooks/useSelection";
@@ -56,12 +66,18 @@ export default function LessonPage({
 
   const [animClass, setAnimClass] = useState("");
   const [contentKey, setContentKey] = useState(0);
-  const [quizOverlayOpen, setQuizOverlayOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const prevModuleRef = useRef(module);
   const showTools = useLessonUIStore((s) => s.showTools);
   const toggleTools = useLessonUIStore((s) => s.toggleTools);
 
   const contentRef = useLessonViewStore((s) => s.contentRef);
+
+  const scrollToTop = useCallback(() => {
+    const el = contentRef.current;
+    if (!el) return;
+    el.scrollTo({ top: 0, behavior: "smooth" });
+  }, [contentRef]);
 
   // Selection + annotation hooks
   useSelection(contentRef);
@@ -109,6 +125,8 @@ export default function LessonPage({
   useShortcuts("lesson", lessonHandlers);
   useLastSession(course, module);
 
+  const { hasPrev, goPrev, hasNext, goNext } = useLessonNav(course, module);
+
   useEffect(() => {
     setCourseId(course.id);
     setModuleId(module.id);
@@ -132,11 +150,12 @@ export default function LessonPage({
     module.id,
     setContent,
     setLoading,
-    setCourseId,
-    setModuleId,
     setH1,
     setMeta,
     setBodyContent,
+    setSections,
+    setCourseId,
+    setModuleId,
   ]);
 
   useEffect(() => {
@@ -163,12 +182,27 @@ export default function LessonPage({
     return () => clearTimeout(timer);
   }, [module, course.modules, transitionStyle]);
 
+  useEffect(() => {
+    const el = contentRef.current;
+    if (!el) return;
+    const onScroll = () => setScrolled(el.scrollTop > 60);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, [contentRef]);
+
+  useLayoutEffect(() => {
+    if (window.innerWidth < 768) {
+      useSettingsStore.getState().setRightPanel(false);
+      useSettingsStore.setState({ showSections: false });
+    }
+  }, []);
+
   if (loading) {
     return (
       <PageLayout>
         <PageHeader onBack={onBack} backLabel={course.displayName} />
         <PageContent>
-          <div className="p-8 text-center text-gray-400">
+          <div className="p-8 text-center text-slate-400">
             {t("lesson.loadingLesson")}
           </div>
         </PageContent>
@@ -181,32 +215,74 @@ export default function LessonPage({
       <PageHeader
         onBack={onBack}
         backLabel={course.displayName}
+        collapsed={scrolled}
+        hideHeaderActions
         center={
-          <ModuleSwitcher
-            modules={course.modules}
-            currentModuleId={module.id}
-            onSelect={(m) => push({ type: "lesson", course, module: m })}
-          />
+          <div className="flex items-center gap-2 md:gap-3">
+            <ModuleSwitcher
+              modules={course.modules}
+              currentModuleId={module.id}
+              onSelect={(m) => push({ type: "lesson", course, module: m })}
+            />
+            <ProgressBadge />
+          </div>
         }
-        toolbar={<LessonToolbar onQuizAccess={() => setQuizOverlayOpen(true)} />}
+        toolbar={<LessonToolbar />}
       />
-      <PageContent className="px-0 py-0 pb-14 md:pb-0">
+      <PageContent noPadding>
         <div className="flex flex-1 min-h-0 relative">
           {showTools && <StudyTools onClose={toggleTools} />}
           <div
             key={contentKey}
-            className={`flex flex-col flex-1 min-h-0 min-w-0 ${animClass || ""}`}
+            className={`flex flex-col flex-1 min-h-0 min-w-0 relative group ${animClass || ""}`}
           >
-            <LessonContentViewer />
+            {hasPrev && (
+              <button
+                onClick={goPrev}
+                className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 w-6 h-32 items-center justify-center rounded-r-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-slate-900/70 text-slate-300 hover:text-white hover:bg-slate-900/90"
+                aria-label={t("lesson.prevModule")}
+              >
+                <ChevronLeft size={20} />
+              </button>
+            )}
+            {hasNext && (
+              <button
+                onClick={goNext}
+                className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 w-6 h-32 items-center justify-center rounded-l-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-slate-900/70 text-slate-300 hover:text-white hover:bg-slate-900/90"
+                aria-label={t("lesson.nextModule")}
+              >
+                <ChevronRight size={20} />
+              </button>
+            )}
+            <LessonWarmUpBar courseId={course.id} />
+            <LessonContentViewer hasNext={hasNext} onNextChapter={goNext} />
           </div>
           <SelectionToolbar />
           <NotePopover />
         </div>
       </PageContent>
+      <button
+        onClick={scrollToTop}
+        className={`scroll-to-top-btn hidden md:flex ${scrolled ? "visible" : ""}`}
+        aria-label={t("lesson.scrollToTop")}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M18 15l-6-6-6 6" />
+        </svg>
+      </button>
 
       {showSections && sections.length > 0 && (
         <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 overflow-visible pointer-events-none hidden md:block">
-          <div className="pointer-events-auto bg-gray-800 border border-gray-700 rounded-lg shadow-xl w-64 max-h-[70vh] overflow-hidden">
+          <div className="pointer-events-auto bg-slate-800 border border-slate-700/50 rounded-lg shadow-xl w-64 max-h-[70vh] overflow-hidden">
             <NavigationPanel
               courseId={course.id}
               moduleId={module.id}
@@ -214,7 +290,7 @@ export default function LessonPage({
               modules={course.modules}
               onScrollToSection={scrollToSection}
               onModuleSelect={(mod, sectionID) =>
-                push({ type: 'lesson', course, module: mod, sectionID })
+                push({ type: "lesson", course, module: mod, sectionID })
               }
             />
           </div>
@@ -223,7 +299,7 @@ export default function LessonPage({
 
       {showSections && sections.length > 0 && (
         <div className="md:hidden fixed inset-x-0 bottom-0 z-50">
-          <div className="bg-gray-800 border-t border-gray-700 rounded-t-xl shadow-2xl max-h-[50vh] overflow-hidden animate-slide-up">
+          <div className="bg-slate-800 border-t border-slate-700/50 rounded-t-xl shadow-2xl max-h-[50vh] overflow-hidden animate-slide-up">
             <NavigationPanel
               courseId={course.id}
               moduleId={module.id}
@@ -231,14 +307,12 @@ export default function LessonPage({
               modules={course.modules}
               onScrollToSection={scrollToSection}
               onModuleSelect={(mod, sectionID) =>
-                push({ type: 'lesson', course, module: mod, sectionID })
+                push({ type: "lesson", course, module: mod, sectionID })
               }
             />
           </div>
         </div>
       )}
-
-      {quizOverlayOpen && <QuizOverlay onClose={() => setQuizOverlayOpen(false)} />}
     </PageLayout>
   );
 }

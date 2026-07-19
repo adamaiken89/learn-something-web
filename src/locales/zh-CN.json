@@ -4,7 +4,7 @@
   },
   "common": {
     "loading": "加载中...",
-    "back": "← 返回",
+    "back": "返回",
     "settings": "设置",
     "bookmarks": "书签",
     "quiz": "测验",
@@ -53,6 +53,7 @@
     "removeBookmark": "移除书签",
     "completed": "✓ 已完成",
     "markAsComplete": "标记为完成",
+    "scrollToTop": "返回顶部",
     "readingMode": "主动回忆",
     "focusMode": "专注模式",
     "focusModeOn": "退出专注",
@@ -73,7 +74,14 @@
     "cumulativeQuiz": "综合复习",
     "quizMCQ": "选择题",
     "quizCloze": "填空题",
-    "quizCumulative": "综合测验"
+    "quizCumulative": "综合测验",
+    "completeAndNext": "完成并继续 →",
+    "warmUpCount": "{{count}} 张卡片到期复习",
+    "warmUpReview": "复习",
+    "warmUpDismiss": "忽略",
+    "shortcutHelp": "键盘快捷键",
+    "shortcutsTitle": "键盘快捷键",
+    "progress": "学习进度"
   },
   "viewerSearch": {
     "placeholder": "在页面中搜索...",

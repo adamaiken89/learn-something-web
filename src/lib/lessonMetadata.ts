@@ -18,10 +18,10 @@ export interface MetaField {
  * - meta fields (lines with `label: value` between h1 and first `##`)
  * - bodyContent (everything from first `##` onward)
  */
-import type { Section } from './types';
+import type { Section } from "./types";
 
 export function extractSections(bodyContent: string): Section[] {
-  const lines = bodyContent.split('\n');
+  const lines = bodyContent.split("\n");
   const sections: Section[] = [];
   const stack: { id: string; level: number }[] = [];
 
@@ -32,8 +32,8 @@ export function extractSections(bodyContent: string): Section[] {
     const heading = match[2].trim();
     const id = heading
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
     let parentID: string | null = null;
     while (stack.length > 0 && stack[stack.length - 1].level >= level) {
       stack.pop();

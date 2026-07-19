@@ -2,7 +2,7 @@
   "app": { "search": "Search (⌘K)" },
   "common": {
     "loading": "Loading...",
-    "back": "← Back",
+    "back": "Back",
     "settings": "Settings",
     "bookmarks": "Bookmarks",
     "quiz": "Quiz",
@@ -56,6 +56,7 @@
     "removeBookmark": "Remove bookmark",
     "completed": "✓ Completed",
     "markAsComplete": "Mark as Complete",
+    "scrollToTop": "Back to top",
     "focusMode": "Focus Mode",
     "focusModeOn": "Exit Focus",
     "focusModeOff": "Focus",
@@ -65,7 +66,17 @@
     "reviewFlashcards": "Review Flashcards",
     "cards": "Cards",
     "searchCourse": "Search",
-    "more": "More"
+    "more": "More",
+    "quizMCQ": "MCQ",
+    "quizCloze": "Cloze",
+    "quizCumulative": "Cumulative",
+    "completeAndNext": "Complete & Next →",
+    "warmUpCount": "{{count}} cards due for review",
+    "warmUpReview": "Review",
+    "warmUpDismiss": "Dismiss",
+    "shortcutHelp": "Keyboard shortcuts",
+    "shortcutsTitle": "Keyboard Shortcuts",
+    "progress": "Progress"
   },
   "viewerSearch": {
     "placeholder": "Find in page...",
@@ -74,7 +85,8 @@
     "caseSensitive": "Aa",
     "caseSensitiveTitle": "Match case",
     "prev": "Previous match",
-    "next": "Next match"
+    "next": "Next match",
+    "close": "Close search"
   },
   "selection": { "copied": "Copied!" },
   "quiz": {

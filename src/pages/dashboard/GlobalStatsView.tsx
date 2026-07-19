@@ -46,8 +46,8 @@ export default function GlobalStatsView({ stats }: GlobalStatsViewProps) {
         <StatCard label={t("dashboard.courses")} value={stats.totalCourses} />
       </div>
 
-      <div className="bg-gray-800 border border-gray-700 rounded-xl p-4">
-        <p className="text-xs font-semibold text-gray-400 mb-2">
+      <div className="bg-slate-800 border border-slate-700 rounded-xl p-4">
+        <p className="text-xs font-semibold text-slate-400 mb-2">
           {t("dashboard.courseProgress")}
         </p>
         <div className="space-y-2">
@@ -57,14 +57,14 @@ export default function GlobalStatsView({ stats }: GlobalStatsViewProps) {
             return (
               <div key={cs.courseID}>
                 <div className="flex items-center justify-between text-xs mb-0.5">
-                  <span className="text-gray-300 truncate">
+                  <span className="text-slate-300 truncate">
                     {cs.courseName}
                   </span>
-                  <span className="text-gray-500 tabular-nums">
+                  <span className="text-slate-500 tabular-nums">
                     {cs.completed}/{cs.total}
                   </span>
                 </div>
-                <div className="w-full h-1.5 bg-gray-700 rounded-full overflow-hidden">
+                <div className="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-indigo-400"
                     style={{ width: `${pct}%` }}

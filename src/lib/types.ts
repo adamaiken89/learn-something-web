@@ -26,7 +26,7 @@ export interface QuizQuestion {
   explanation: string;
   difficulty: number;
   tags: string[];
-  type?: 'mcq' | 'cloze';
+  type?: "mcq" | "cloze";
 }
 
 export interface SRSCard {

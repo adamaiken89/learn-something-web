@@ -37,13 +37,13 @@ export default function NoteItem({
   return (
     <>
       <div className="flex items-center gap-2 mb-1">
-        <span className="w-3 h-3 rounded-full border-2 border-red-500 bg-white shrink-0" />
-        <span className="text-[10px] text-gray-400">
+        <span className="w-3 h-3 rounded-full border-2 border-indigo-400 bg-white shrink-0" />
+        <span className="text-[10px] text-slate-400">
           {t("studyTools.notes")}
         </span>
       </div>
       {linkedHighlight && (
-        <p className="text-[10px] text-gray-600 italic mb-1 truncate border-l-2 border-gray-600 pl-1.5">
+        <p className="text-[10px] text-slate-600 italic mb-1 truncate border-l-2 border-slate-600 pl-1.5">
           &ldquo;{linkedHighlight.selectedText.slice(0, 60)}
           {linkedHighlight.selectedText.length > 60 ? "..." : ""}&rdquo;
         </p>
@@ -53,7 +53,7 @@ export default function NoteItem({
           <textarea
             value={editContent}
             onChange={(e) => setEditContent(e.target.value)}
-            className="w-full bg-gray-700 border border-gray-600 rounded text-xs p-1.5 text-gray-200 resize-none h-16 focus:outline-none focus:border-indigo-500"
+            className="w-full bg-slate-700 border border-slate-600 rounded text-xs p-1.5 text-slate-200 resize-none h-16 focus:outline-none focus:border-indigo-500"
           />
           <div className="flex gap-2">
             <button
@@ -64,7 +64,7 @@ export default function NoteItem({
             </button>
             <button
               onClick={() => setEditing(false)}
-              className="py-0.5 text-[10px] text-gray-400 hover:text-gray-200"
+              className="py-0.5 text-[10px] text-slate-400 hover:text-slate-200"
             >
               {t("common.cancel")}
             </button>
@@ -72,7 +72,7 @@ export default function NoteItem({
         </div>
       ) : (
         <>
-          <p className="text-xs text-gray-300 whitespace-pre-wrap">
+          <p className="text-xs text-slate-300 whitespace-pre-wrap">
             {note.content}
           </p>
           <div
@@ -98,7 +98,7 @@ export default function NoteItem({
         </>
       )}
       {note.sectionID && (
-        <p className="text-[10px] text-gray-600 mt-1">
+        <p className="text-[10px] text-slate-600 mt-1">
           {t("studyTools.section")}{" "}
           {sections.find((s) => s.id === note.sectionID)?.heading ??
             note.sectionID}

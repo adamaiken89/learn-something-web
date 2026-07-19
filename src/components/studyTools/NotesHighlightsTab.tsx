@@ -24,7 +24,7 @@ export default function NotesHighlightsTab() {
 
   if (hlLoading || nLoading) {
     return (
-      <div className="text-xs text-gray-500 text-center py-4">
+      <div className="text-xs text-slate-500 text-center py-4">
         {t("common.loading")}
       </div>
     );
@@ -32,7 +32,7 @@ export default function NotesHighlightsTab() {
 
   if (highlights.length === 0 && notes.length === 0) {
     return (
-      <div className="text-xs text-gray-500 text-center py-4">
+      <div className="text-xs text-slate-500 text-center py-4">
         {t("studyTools.noHighlights")}
       </div>
     );
@@ -41,7 +41,7 @@ export default function NotesHighlightsTab() {
   return (
     <div className="space-y-3 px-3 py-2">
       {highlights.map((h) => (
-        <div key={h.id} className="border border-gray-700 rounded p-2">
+        <div key={h.id} className="border border-slate-700 rounded p-2">
           <HighlightItem
             highlight={h}
             contentRef={contentRef}
@@ -53,7 +53,7 @@ export default function NotesHighlightsTab() {
       {notes.map((n) => {
         const linkedHl = highlights.find((h) => h.id === n.highlightID);
         return (
-          <div key={n.id} className="border border-gray-700 rounded p-2">
+          <div key={n.id} className="border border-slate-700 rounded p-2">
             <NoteItem
               note={n}
               linkedHighlight={linkedHl}

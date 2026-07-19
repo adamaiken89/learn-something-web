@@ -1,8 +1,8 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import type { QuizQuestion } from '../lib/types';
+import type { QuizQuestion } from "../lib/types";
 
-export type QuizStatus = 'loading' | 'ready' | 'completed';
+export type QuizStatus = "loading" | "ready" | "completed";
 
 interface QuizState {
   status: QuizStatus;
@@ -28,11 +28,11 @@ interface QuizState {
 }
 
 const INITIAL = {
-  status: 'loading' as QuizStatus,
+  status: "loading" as QuizStatus,
   questions: [] as QuizQuestion[],
   currentIndex: 0,
   selectedAnswers: {} as Record<string, string>,
-  textInput: '',
+  textInput: "",
   highlightedIdx: -1,
 };
 
@@ -45,11 +45,11 @@ export const useQuizStore = create<QuizState>((set, get) => ({
 
   setQuestions: (qs) => {
     set({
-      status: 'ready',
+      status: "ready",
       questions: qs,
       currentIndex: 0,
       selectedAnswers: {},
-      textInput: '',
+      textInput: "",
       highlightedIdx: -1,
       currentQuestion: qs[0],
       hasAnswer: false,
@@ -58,7 +58,13 @@ export const useQuizStore = create<QuizState>((set, get) => ({
   },
 
   loadFailed: () => {
-    set({ ...INITIAL, status: 'ready', currentQuestion: undefined, hasAnswer: false, score: 0 });
+    set({
+      ...INITIAL,
+      status: "ready",
+      currentQuestion: undefined,
+      hasAnswer: false,
+      score: 0,
+    });
   },
 
   selectAnswer: (answer) => {
@@ -66,10 +72,12 @@ export const useQuizStore = create<QuizState>((set, get) => ({
     const q = state.questions[state.currentIndex];
     if (!q) return;
     const selectedAnswers = { ...state.selectedAnswers, [q.id]: answer };
-    const score = state.questions.filter((q) => selectedAnswers[q.id] === q.answer).length;
+    const score = state.questions.filter(
+      (q) => selectedAnswers[q.id] === q.answer,
+    ).length;
     set({
       selectedAnswers,
-      textInput: q.type === 'cloze' ? answer : state.textInput,
+      textInput: q.type === "cloze" ? answer : state.textInput,
       hasAnswer: true,
       score,
     });
@@ -82,12 +90,13 @@ export const useQuizStore = create<QuizState>((set, get) => ({
       set({
         currentIndex: nextIdx,
         currentQuestion: state.questions[nextIdx],
-        hasAnswer: state.selectedAnswers[state.questions[nextIdx].id] !== undefined,
-        textInput: '',
+        hasAnswer:
+          state.selectedAnswers[state.questions[nextIdx].id] !== undefined,
+        textInput: "",
         highlightedIdx: -1,
       });
     } else {
-      set({ status: 'completed' });
+      set({ status: "completed" });
     }
   },
 
@@ -98,21 +107,22 @@ export const useQuizStore = create<QuizState>((set, get) => ({
       set({
         currentIndex: nextIdx,
         currentQuestion: state.questions[nextIdx],
-        hasAnswer: state.selectedAnswers[state.questions[nextIdx].id] !== undefined,
-        textInput: '',
+        hasAnswer:
+          state.selectedAnswers[state.questions[nextIdx].id] !== undefined,
+        textInput: "",
         highlightedIdx: -1,
       });
     } else {
-      set({ status: 'completed' });
+      set({ status: "completed" });
     }
   },
 
   retry: () => {
     set({
-      status: 'ready',
+      status: "ready",
       currentIndex: 0,
       selectedAnswers: {},
-      textInput: '',
+      textInput: "",
       highlightedIdx: -1,
       currentQuestion: get().questions[0],
       hasAnswer: false,

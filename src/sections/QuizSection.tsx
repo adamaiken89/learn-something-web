@@ -1,15 +1,15 @@
-import { useEffect, useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useCallback, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
-import { loadQuiz } from '../api';
-import QuizBottomNav from '../components/quiz/QuizBottomNav';
-import QuizClozeInput from '../components/quiz/QuizClozeInput';
-import QuizCompletionView from '../components/quiz/QuizCompletionView';
-import QuizExplanation from '../components/quiz/QuizExplanation';
-import QuizMCQGrid from '../components/quiz/QuizMCQGrid';
-import QuizProgressBar from '../components/quiz/QuizProgressBar';
-import { useQuizKeyboard } from '../hooks/useQuizKeyboard';
-import { useQuizStore } from '../stores/quizStore';
+import { loadQuiz } from "../api";
+import QuizBottomNav from "../components/quiz/QuizBottomNav";
+import QuizClozeInput from "../components/quiz/QuizClozeInput";
+import QuizCompletionView from "../components/quiz/QuizCompletionView";
+import QuizExplanation from "../components/quiz/QuizExplanation";
+import QuizMCQGrid from "../components/quiz/QuizMCQGrid";
+import QuizProgressBar from "../components/quiz/QuizProgressBar";
+import { useQuizKeyboard } from "../hooks/useQuizKeyboard";
+import { useQuizStore } from "../stores/quizStore";
 
 interface Props {
   courseId: string;
@@ -49,10 +49,10 @@ export default function QuizSection({
     retry();
   }, [retry]);
 
-  if (status === 'loading') {
+  if (status === "loading") {
     return (
       <div className="p-8 text-center text-gray-400">
-        {t('quiz.loadingQuiz')}
+        {t("quiz.loadingQuiz")}
       </div>
     );
   }
@@ -60,12 +60,12 @@ export default function QuizSection({
   if (questions.length === 0) {
     return (
       <div className="p-8 text-center">
-        <p className="text-gray-400">{t('quiz.noQuestions')}</p>
+        <p className="text-gray-400">{t("quiz.noQuestions")}</p>
       </div>
     );
   }
 
-  if (status === 'completed') {
+  if (status === "completed") {
     const questionResults = questions.map((q) => ({
       question: q,
       isCorrect: selectedAnswers[q.id] === q.answer,
@@ -90,7 +90,7 @@ export default function QuizSection({
       <QuizProgressBar />
       <div className="flex items-center justify-end mb-4">
         <span className="text-sm text-gray-400">
-          {t('quiz.questionOf', {
+          {t("quiz.questionOf", {
             current: currentIndex + 1,
             total: questions.length,
           })}
@@ -102,10 +102,14 @@ export default function QuizSection({
             Q{currentIndex + 1}
           </span>
           <span className="text-xs text-gray-400">
-            {t('quiz.difficulty', { level: questions[currentIndex]?.difficulty })}
+            {t("quiz.difficulty", {
+              level: questions[currentIndex]?.difficulty,
+            })}
           </span>
         </div>
-        <h2 className="text-lg font-medium mb-6">{questions[currentIndex]?.question}</h2>
+        <h2 className="text-lg font-medium mb-6">
+          {questions[currentIndex]?.question}
+        </h2>
 
         <QuizMCQGrid />
         <QuizClozeInput />

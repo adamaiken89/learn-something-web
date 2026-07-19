@@ -52,7 +52,7 @@ export default function ApiKeySection() {
               ? t("settings.apiKeySet")
               : t("settings.apiKeyPlaceholder")
           }
-          className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500"
+          className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition-colors"
         />
         <Button
           variant="primary"

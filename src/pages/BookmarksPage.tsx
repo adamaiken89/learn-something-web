@@ -71,7 +71,7 @@ export default function BookmarksPage({ onBack }: Props) {
 
   if (loading)
     return (
-      <div className="p-8 text-center text-gray-400">
+      <div className="p-8 text-center text-slate-400">
         {t("bookmarks.loadingBookmarks")}
       </div>
     );
@@ -89,7 +89,7 @@ export default function BookmarksPage({ onBack }: Props) {
       />
       <PageContent>
         {bookmarks.length === 0 ? (
-          <p className="text-center text-gray-500 py-12">
+          <p className="text-center text-slate-500 py-12">
             {t("bookmarks.noBookmarks")}
           </p>
         ) : (
@@ -99,7 +99,7 @@ export default function BookmarksPage({ onBack }: Props) {
               return (
                 <div
                   key={b.id}
-                  className="bg-gray-800 hover:bg-gray-750 border border-gray-700 rounded-xl transition-colors group relative"
+                  className="bg-slate-800 hover:bg-slate-750 border border-slate-700 rounded-xl transition-colors group relative"
                 >
                   <button
                     onClick={() =>
@@ -110,17 +110,17 @@ export default function BookmarksPage({ onBack }: Props) {
                     <h3 className="text-sm font-medium text-indigo-300">
                       {b.title}
                     </h3>
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-xs text-slate-400 mt-1">
                       {course?.displayName ?? b.courseID}
                     </p>
-                    <p className="text-[10px] text-gray-500 mt-0.5">
+                    <p className="text-[10px] text-slate-500 mt-0.5">
                       {course?.modules.find((m) => m.id === b.moduleID)?.name ??
                         ""}
                       {b.sectionID
                         ? t("bookmarks.sectionLabel")
                         : t("bookmarks.moduleLabel")}
                     </p>
-                    <p className="text-[10px] text-gray-600 mt-0.5">
+                    <p className="text-[10px] text-slate-600 mt-0.5">
                       {new Date(b.createdAt).toLocaleDateString()}
                     </p>
                   </button>

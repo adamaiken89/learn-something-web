@@ -1,11 +1,19 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 interface UseWheelNavigationOpts {
   contentRef: React.RefObject<HTMLDivElement | null>;
-  nav: { hasPrev: boolean; hasNext: boolean; goPrev: () => void; goNext: () => void };
+  nav: {
+    hasPrev: boolean;
+    hasNext: boolean;
+    goPrev: () => void;
+    goNext: () => void;
+  };
 }
 
-export function useWheelNavigation({ contentRef, nav }: UseWheelNavigationOpts) {
+export function useWheelNavigation({
+  contentRef,
+  nav,
+}: UseWheelNavigationOpts) {
   useEffect(() => {
     const el = contentRef.current;
     if (!el) return;
@@ -18,7 +26,7 @@ export function useWheelNavigation({ contentRef, nav }: UseWheelNavigationOpts) 
         else if (e.deltaX < 0 && nav.hasPrev) nav.goPrev();
       }
     };
-    el.addEventListener('wheel', handler, { passive: false });
-    return () => el.removeEventListener('wheel', handler);
+    el.addEventListener("wheel", handler, { passive: false });
+    return () => el.removeEventListener("wheel", handler);
   }, [nav, contentRef]);
 }

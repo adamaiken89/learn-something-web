@@ -64,11 +64,11 @@ export default function CourseStatsView({ stats }: CourseStatsViewProps) {
         />
       </div>
 
-      <div className="bg-gray-800 border border-gray-700 rounded-xl p-4 mb-6">
-        <p className="text-xs font-semibold text-gray-400 mb-2">
+      <div className="bg-slate-800 border border-slate-700 rounded-xl p-4 mb-6">
+        <p className="text-xs font-semibold text-slate-400 mb-2">
           {t("dashboard.studyTime")}
         </p>
-        <div className="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
+        <div className="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
           <div
             className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-indigo-400"
             style={{
@@ -76,23 +76,23 @@ export default function CourseStatsView({ stats }: CourseStatsViewProps) {
             }}
           />
         </div>
-        <p className="text-xs text-gray-500 mt-1">
+        <p className="text-xs text-slate-500 mt-1">
           {t("dashboard.minutes", { count: stats.totalStudyMinutes })}
         </p>
       </div>
 
       {stats.recentSessions.length > 0 && (
-        <div className="bg-gray-800 border border-gray-700 rounded-xl p-4">
-          <p className="text-xs font-semibold text-gray-400 mb-2">
+        <div className="bg-slate-800 border border-slate-700 rounded-xl p-4">
+          <p className="text-xs font-semibold text-slate-400 mb-2">
             {t("dashboard.recentActivity")}
           </p>
           <div className="space-y-1 max-h-48 overflow-y-auto">
             {stats.recentSessions.slice(0, 10).map((s, i) => (
               <div
                 key={i}
-                className="flex items-center gap-2 text-[10px] text-gray-500"
+                className="flex items-center gap-2 text-[10px] text-slate-500"
               >
-                <span className="shrink-0 w-6 text-gray-600">
+                <span className="shrink-0 w-6 text-slate-600">
                   {s.date.slice(5)}
                 </span>
                 <span
@@ -107,7 +107,7 @@ export default function CourseStatsView({ stats }: CourseStatsViewProps) {
                 <span className="capitalize">{s.type}</span>
                 <span className="ml-auto">{s.durationMinutes}m</span>
                 {s.score != null && (
-                  <span className="text-gray-600">
+                  <span className="text-slate-600">
                     {s.score}/{s.total}
                   </span>
                 )}

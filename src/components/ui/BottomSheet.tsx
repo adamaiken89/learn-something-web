@@ -1,5 +1,5 @@
-import { X } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface BottomSheetProps {
   open: boolean;
@@ -8,21 +8,26 @@ interface BottomSheetProps {
   children: React.ReactNode;
 }
 
-export default function BottomSheet({ open, onClose, title, children }: BottomSheetProps) {
+export default function BottomSheet({
+  open,
+  onClose,
+  title,
+  children,
+}: BottomSheetProps) {
   const [dragY, setDragY] = useState(0);
   const dragStart = useRef<number | null>(null);
 
   const handleEscape = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     },
     [onClose],
   );
 
   useEffect(() => {
     if (!open) return;
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
   }, [open, handleEscape]);
 
   if (!open) return null;
@@ -38,7 +43,7 @@ export default function BottomSheet({ open, onClose, title, children }: BottomSh
         className="absolute bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-700 rounded-t-2xl max-h-[85vh] flex flex-col safe-area-bottom"
         style={{
           transform: `translateY(${dragY}px)`,
-          transition: dragY === 0 ? 'transform 0.25s ease-out' : 'none',
+          transition: dragY === 0 ? "transform 0.25s ease-out" : "none",
         }}
         onTouchStart={(e) => {
           dragStart.current = e.touches[0].clientY;
@@ -57,13 +62,20 @@ export default function BottomSheet({ open, onClose, title, children }: BottomSh
         <div className="flex items-center justify-between px-4 py-3 border-b border-gray-700/60 shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-8 h-1 rounded-full bg-gray-600 mx-auto md:hidden" />
-            {title && <span className="text-sm font-medium text-gray-200">{title}</span>}
+            {title && (
+              <span className="text-sm font-medium text-gray-200">{title}</span>
+            )}
           </div>
-          <button onClick={onClose} className="p-1 text-gray-400 hover:text-white rounded-md">
+          <button
+            onClick={onClose}
+            className="p-1 text-gray-400 hover:text-white rounded-md"
+          >
             <X size={16} />
           </button>
         </div>
-        <div className="overflow-y-auto flex-1 overscroll-contain">{children}</div>
+        <div className="overflow-y-auto flex-1 overscroll-contain">
+          {children}
+        </div>
       </div>
     </div>
   );

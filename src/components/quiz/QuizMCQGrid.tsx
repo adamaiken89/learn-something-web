@@ -1,7 +1,7 @@
-import { Check, X } from 'lucide-react';
+import { Check, X } from "lucide-react";
 
-import { useQuizStore } from '../../stores/quizStore';
-import { optionButtonClass, radioIndicatorClass } from '../ui/variants/quiz';
+import { useQuizStore } from "../../stores/quizStore";
+import { optionButtonClass, radioIndicatorClass } from "../ui/variants/quiz";
 
 interface Props {
   highlightedIdx?: number;
@@ -13,7 +13,7 @@ export default function QuizMCQGrid({ highlightedIdx = -1 }: Props = {}) {
   const hasAnswer = useQuizStore((s) => s.hasAnswer);
   const selectAnswer = useQuizStore((s) => s.selectAnswer);
 
-  if (!currentQuestion || currentQuestion.type === 'cloze') return null;
+  if (!currentQuestion || currentQuestion.type === "cloze") return null;
 
   const options = Object.entries(currentQuestion.options || {});
 
@@ -23,7 +23,8 @@ export default function QuizMCQGrid({ highlightedIdx = -1 }: Props = {}) {
         const isSelected = selectedAnswers[currentQuestion.id] === key;
         const isHighlighted = idx === highlightedIdx && !hasAnswer;
         const showCorrect = hasAnswer && key === currentQuestion.answer;
-        const showWrong = hasAnswer && isSelected && key !== currentQuestion.answer;
+        const showWrong =
+          hasAnswer && isSelected && key !== currentQuestion.answer;
 
         return (
           <button
@@ -39,7 +40,12 @@ export default function QuizMCQGrid({ highlightedIdx = -1 }: Props = {}) {
             })}
           >
             <span
-              className={radioIndicatorClass({ showCorrect, showWrong, isSelected, isHighlighted })}
+              className={radioIndicatorClass({
+                showCorrect,
+                showWrong,
+                isSelected,
+                isHighlighted,
+              })}
             >
               {showCorrect && <Check size={12} />}
               {showWrong && <X size={12} />}

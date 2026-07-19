@@ -15,6 +15,7 @@ interface PageHeaderProps {
   children?: ReactNode;
   toolbar?: ReactNode;
   hideHeaderActions?: boolean;
+  collapsed?: boolean;
 }
 
 export default function PageHeader({
@@ -26,6 +27,7 @@ export default function PageHeader({
   children,
   toolbar,
   hideHeaderActions,
+  collapsed,
 }: PageHeaderProps) {
   const { t } = useTranslation();
   const push = useViewStore((s) => s.push);
@@ -34,25 +36,34 @@ export default function PageHeader({
   const lastView = views[views.length - 1];
 
   return (
-    <header className="relative z-40 bg-gray-800 border-b border-gray-700 shrink-0 min-h-7 flex flex-col">
+    <header
+      className={`relative z-40 bg-slate-800/80 border-b border-slate-700/50 backdrop-blur-sm shrink-0 min-h-7 flex flex-col ${collapsed ? "" : ""}`}
+    >
       {!focusMode && (
-        <div className="px-2 md:px-4 py-1.5 md:py-2 flex items-center gap-1.5 md:gap-3">
-          <div className="flex items-center gap-1.5 md:gap-3 min-w-0 shrink">
-            <BackToCourseList />
-            <div className="hidden md:block h-4 w-px bg-gray-600" />
+        <div
+          className={`px-2 md:px-4 py-1 md:py-2 flex items-center gap-1 md:gap-3 overflow-x-auto flex-nowrap header-collapsible ${collapsed ? "collapsed" : ""}`}
+        >
+          <div className="flex items-center gap-1 md:gap-3 min-w-0 shrink">
+            <div className={onBack ? "hidden md:block" : ""}>
+              <BackToCourseList />
+            </div>
+            <div className="hidden md:block h-4 w-px bg-slate-600" />
             {onBack && (
               <>
                 <button
                   onClick={onBack}
-                  className="text-gray-400 hover:text-white transition-colors text-sm shrink-0"
+                  className="text-slate-400 hover:text-white transition-colors text-sm shrink-0 leading-none px-1"
                 >
-                  {backLabel ?? t("common.back")}
+                  <span className="mr-1.5">←</span>
+                  <span className="truncate max-w-[100px] inline-block align-bottom">
+                    {backLabel ?? t("common.back")}
+                  </span>
                 </button>
-                <div className="hidden md:block h-4 w-px bg-gray-600" />
+                <div className="hidden md:block h-4 w-px bg-slate-600" />
               </>
             )}
             {title && (
-              <span className="text-sm font-medium text-gray-200 truncate">
+              <span className="text-sm font-medium text-slate-200 truncate">
                 {title}
               </span>
             )}
@@ -74,7 +85,7 @@ export default function PageHeader({
                 lastView?.type === "moduleList") && (
                 <button
                   onClick={() => push({ type: "dashboard" })}
-                  className="hidden sm:inline-flex px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
+                  className="hidden sm:inline-flex px-3 py-1.5 text-sm bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors"
                   title={t("dashboard.title")}
                 >
                   {t("icons.stats")}
@@ -82,17 +93,17 @@ export default function PageHeader({
               )}
               <button
                 onClick={() => push({ type: "bookmarks" })}
-                className="hidden sm:inline-flex px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
+                className="hidden sm:inline-flex px-3 py-1.5 text-sm bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors"
               >
                 {t("common.bookmarks")}
               </button>
               <button
                 onClick={() => push({ type: "settings" })}
-                className="hidden sm:inline-flex px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
+                className="hidden sm:inline-flex px-3 py-1.5 text-sm bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors"
               >
                 {t("common.settings")}
               </button>
-              <div className="hidden sm:block h-4 w-px bg-gray-600" />
+              <div className="hidden sm:block h-4 w-px bg-slate-600" />
               <AuthButtons />
             </div>
           )}

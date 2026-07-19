@@ -116,7 +116,7 @@ export default function SelectionToolbar() {
         onDeleteHighlight={handleDelete}
       />
 
-      <div className="h-px bg-gray-600 my-0.5" />
+      <div className="h-px bg-slate-600 my-0.5" />
 
       <Button
         variant="ghost"
@@ -157,7 +157,11 @@ export default function SelectionToolbar() {
 
   if (isMobile) {
     return (
-      <BottomSheet open={store.showToolbar} onClose={closeToolbar} title={t("lesson.tools")}>
+      <BottomSheet
+        open={store.showToolbar}
+        onClose={closeToolbar}
+        title={t("lesson.tools")}
+      >
         {toolbarContent}
       </BottomSheet>
     );
@@ -167,7 +171,7 @@ export default function SelectionToolbar() {
     <div
       ref={menuRef}
       data-testid="selection-toolbar"
-      className="fixed z-50 bg-gray-800 border border-gray-600 rounded-lg shadow-xl py-1 min-w-[140px]"
+      className="fixed z-50 bg-slate-800 border border-slate-600 rounded-lg shadow-xl py-1 min-w-[140px]"
       style={{
         left: position.x,
         top: position.y,

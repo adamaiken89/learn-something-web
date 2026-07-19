@@ -41,9 +41,9 @@ export default function StudyTools({ onClose }: StudyToolsProps) {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 text-[10px] py-1.5 transition-colors ${
+              className={`tab-underline flex-1 text-[10px] min-h-[44px] transition-colors ${
                 activeTab === tab.id
-                  ? "text-indigo-400 border-b-2 border-indigo-400 bg-gray-750"
+                  ? "active text-indigo-400 bg-gray-750"
                   : "text-gray-500 hover:text-gray-300"
               }`}
             >
@@ -60,7 +60,7 @@ export default function StudyTools({ onClose }: StudyToolsProps) {
       </div>
 
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex w-72 bg-gray-850 border-r border-gray-700 flex-col shrink-0 overflow-hidden">
+      <aside className="hidden md:flex w-72 bg-gray-850 border-r border-gray-700 flex-col shrink-0 overflow-hidden min-h-screen">
         <div className="flex items-center justify-between px-3 py-2 border-b border-gray-700 shrink-0">
           <span className="text-xs font-semibold text-indigo-400">
             {t("studyTools.title")}
@@ -74,9 +74,9 @@ export default function StudyTools({ onClose }: StudyToolsProps) {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 text-[10px] py-1.5 transition-colors ${
+              className={`tab-underline flex-1 text-[10px] min-h-[44px] transition-colors ${
                 activeTab === tab.id
-                  ? "text-indigo-400 border-b-2 border-indigo-400 bg-gray-750"
+                  ? "active text-indigo-400 bg-gray-750"
                   : "text-gray-500 hover:text-gray-300"
               }`}
             >

@@ -27,8 +27,8 @@ export default function NoteEditor() {
   if (!store.showNoteEditor || !store.selection) return null;
 
   return (
-    <div data-testid="note-editor" className="border-t border-gray-600 p-3">
-      <p className="text-[10px] text-gray-500 mb-1.5 truncate">
+    <div data-testid="note-editor" className="border-t border-slate-600 p-3">
+      <p className="text-[10px] text-slate-500 mb-1.5 truncate">
         &ldquo;{store.selection.text.slice(0, 80)}
         {store.selection.text.length > 80 ? "..." : ""}&rdquo;
       </p>
@@ -36,7 +36,7 @@ export default function NoteEditor() {
         value={store.noteText}
         onChange={(e) => store.setNoteText(e.target.value)}
         placeholder={t("studyTools.addNote")}
-        className="w-full bg-gray-700 border border-gray-600 rounded text-xs p-2 text-gray-200 placeholder-gray-500 resize-none h-16 focus:outline-none focus:border-indigo-500"
+        className="w-full bg-slate-700 border border-slate-600 rounded text-xs p-2 text-slate-200 placeholder-slate-500 resize-none h-16 focus:outline-none focus:border-indigo-500"
         autoFocus
       />
       <div className="flex gap-2 mt-1.5">
@@ -76,7 +76,7 @@ export default function NoteEditor() {
         </button>
         <button
           onClick={store.closeNoteEditor}
-          className="py-1 text-[10px] text-gray-400 hover:text-gray-200"
+          className="py-1 text-[10px] text-slate-400 hover:text-slate-200"
         >
           {t("common.cancel")}
         </button>

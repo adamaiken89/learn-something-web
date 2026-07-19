@@ -11,7 +11,7 @@ export default function PageLayout({
 }: PageLayoutProps) {
   return (
     <div
-      className={`h-screen flex flex-col bg-gray-900 text-gray-100 ${className}`}
+      className={`h-screen flex flex-col bg-slate-900 text-slate-100 ${className}`}
     >
       {children}
     </div>

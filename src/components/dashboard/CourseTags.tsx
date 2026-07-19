@@ -1,10 +1,10 @@
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 
 function formatTargetLevel(level: string): string {
   return level
-    .split('-')
+    .split("-")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
+    .join(" ");
 }
 
 export default function CourseTags({
@@ -18,12 +18,15 @@ export default function CourseTags({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="mt-2 flex items-center gap-2">
-      <span className="bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-md text-[11px] font-medium">
+    <div className="mt-2 flex items-center gap-1.5 flex-wrap">
+      <span className="bg-indigo-500/10 text-indigo-300 px-2.5 py-0.5 rounded-full text-[11px] font-medium">
         {formatTargetLevel(targetLevel)}
       </span>
-      <span className="text-xs text-gray-500">
-        {timeHours}h · {t('dashboard.modules', { count: moduleCount })}
+      <span className="bg-slate-700/50 text-slate-400 px-2.5 py-0.5 rounded-full text-[11px]">
+        {timeHours}h
+      </span>
+      <span className="bg-slate-700/50 text-slate-400 px-2.5 py-0.5 rounded-full text-[11px]">
+        {t("dashboard.modules", { count: moduleCount })}
       </span>
     </div>
   );

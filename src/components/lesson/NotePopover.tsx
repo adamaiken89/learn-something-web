@@ -39,17 +39,17 @@ export default function NotePopover() {
     <div
       ref={ref}
       data-testid="note-popover"
-      className="fixed z-50 bg-gray-800 border border-gray-600 rounded-lg p-3 shadow-xl max-w-xs"
+      className="fixed z-50 bg-slate-800 border border-slate-600 rounded-lg p-3 shadow-xl max-w-xs"
       style={{
         left: clampedLeft,
         top: clampedTop,
         transform: "translate(-50%, 0)",
       }}
     >
-      <p className="text-[10px] text-gray-500 mb-1.5 font-medium uppercase tracking-wide">
+      <p className="text-[10px] text-slate-500 mb-1.5 font-medium uppercase tracking-wide">
         {t("icons.note")} {t("studyTools.notes")}
       </p>
-      <p className="text-xs text-gray-200 whitespace-pre-wrap">
+      <p className="text-xs text-slate-200 whitespace-pre-wrap">
         {popoverNote.note.content}
       </p>
     </div>

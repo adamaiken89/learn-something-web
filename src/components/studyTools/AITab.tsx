@@ -29,7 +29,7 @@ export default function AITab() {
 
   if (!hasApiKey) {
     return (
-      <div className="text-xs text-gray-500 text-center py-4">
+      <div className="text-xs text-slate-500 text-center py-4">
         {t("studyTools.aiError")}
       </div>
     );
@@ -41,7 +41,7 @@ export default function AITab() {
         value={question}
         onChange={(e) => setQuestion(e.target.value)}
         placeholder={t("studyTools.askQuestion")}
-        className="w-full bg-gray-800 border border-gray-600 rounded text-xs p-2 text-gray-200 placeholder-gray-500 resize-none h-20 focus:outline-none focus:border-indigo-500"
+        className="w-full bg-slate-800 border border-slate-600 rounded text-xs p-2 text-slate-200 placeholder-slate-500 resize-none h-20 focus:outline-none focus:border-indigo-500"
       />
       <button
         onClick={() => void handleAsk()}
@@ -51,8 +51,8 @@ export default function AITab() {
         {loading ? t("studyTools.thinking") : t("studyTools.ask")}
       </button>
       {response && (
-        <div className="bg-gray-800 border border-gray-700 rounded p-2">
-          <p className="text-xs text-gray-300 whitespace-pre-wrap">
+        <div className="bg-slate-800 border border-slate-700 rounded p-2">
+          <p className="text-xs text-slate-300 whitespace-pre-wrap">
             {response}
           </p>
         </div>

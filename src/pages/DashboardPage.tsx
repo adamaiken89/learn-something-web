@@ -1,16 +1,16 @@
-import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
-import CourseGrid from '../components/dashboard/CourseGrid';
-import EmptyState from '../components/dashboard/EmptyState';
-import ResumeCard from '../components/dashboard/ResumeCard';
-import StatsBar from '../components/dashboard/StatsBar';
-import { useDashboard } from '../hooks/useDashboard';
-import PageContent from '../layouts/PageContent';
-import PageHeader from '../layouts/PageHeader';
-import PageLayout from '../layouts/PageLayout';
-import { useAuthStore } from '../stores/authStore';
-import { useCourseStore } from '../stores/courseStore';
+import CourseGrid from "../components/dashboard/CourseGrid";
+import EmptyState from "../components/dashboard/EmptyState";
+import ResumeCard from "../components/dashboard/ResumeCard";
+import StatsBar from "../components/dashboard/StatsBar";
+import { useDashboard } from "../hooks/useDashboard";
+import PageContent from "../layouts/PageContent";
+import PageHeader from "../layouts/PageHeader";
+import PageLayout from "../layouts/PageLayout";
+import { useAuthStore } from "../stores/authStore";
+import { useCourseStore } from "../stores/courseStore";
 
 interface DashboardPageProps {
   courseID?: string;
@@ -31,9 +31,11 @@ export default function DashboardPage({ onBack }: DashboardPageProps) {
   if (loading || !loaded) {
     return (
       <PageLayout>
-        <PageHeader onBack={onBack} title={t('dashboard.title')} />
+        <PageHeader onBack={onBack} title={t("dashboard.title")} />
         <PageContent>
-          <div className="text-center text-gray-500 py-12">{t('common.loading')}</div>
+          <div className="text-center text-slate-500 py-12">
+            {t("common.loading")}
+          </div>
         </PageContent>
       </PageLayout>
     );
@@ -42,7 +44,7 @@ export default function DashboardPage({ onBack }: DashboardPageProps) {
   if (courses.length === 0) {
     return (
       <PageLayout>
-        <PageHeader onBack={onBack} title={t('dashboard.title')} />
+        <PageHeader onBack={onBack} title={t("dashboard.title")} />
         <PageContent>
           <EmptyState />
         </PageContent>
@@ -52,7 +54,7 @@ export default function DashboardPage({ onBack }: DashboardPageProps) {
 
   return (
     <PageLayout>
-      <PageHeader onBack={onBack} title={t('dashboard.title')} />
+      <PageHeader onBack={onBack} title={t("dashboard.title")} />
       <PageContent>
         {user && lastSession && <ResumeCard lastSession={lastSession} />}
         {user && globalStats && <StatsBar stats={globalStats} />}

@@ -1,9 +1,9 @@
-import { Timer } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Timer } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
-import { useLessonUIStore } from '../../stores/lessonUIStore';
-import { useSettingsStore } from '../../stores/settingsStore';
-import { Button } from '../ui/Button';
+import { useLessonUIStore } from "../../stores/lessonUIStore";
+import { useSettingsStore } from "../../stores/settingsStore";
+import { Button } from "../ui/Button";
 
 function FocusPomodoroControls() {
   const { t } = useTranslation();
@@ -15,18 +15,18 @@ function FocusPomodoroControls() {
   return (
     <>
       <Button
-        variant={focusMode ? 'toggleActive' : 'toggle'}
+        variant={focusMode ? "toggleActive" : "toggle"}
         size="sm"
         onClick={toggleFocusMode}
-        title={t('lesson.focusMode')}
+        title={t("lesson.focusMode")}
       >
-        {focusMode ? t('lesson.focusModeOn') : t('lesson.focusModeOff')}
+        {focusMode ? t("lesson.focusModeOn") : t("lesson.focusModeOff")}
       </Button>
       <Button
-        variant={showPomodoro ? 'toggleActive' : 'toggle'}
+        variant={showPomodoro ? "toggleActive" : "toggle"}
         size="sm"
         onClick={togglePomodoro}
-        title={t('pomodoro.title')}
+        title={t("pomodoro.title")}
       >
         <Timer size={14} />
       </Button>

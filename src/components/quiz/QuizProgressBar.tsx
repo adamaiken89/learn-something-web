@@ -1,5 +1,5 @@
-import { useQuizStore } from '../../stores/quizStore';
-import { progressSegmentClass } from '../ui/variants/quiz';
+import { useQuizStore } from "../../stores/quizStore";
+import { progressSegmentClass } from "../ui/variants/quiz";
 
 export default function QuizProgressBar() {
   const questions = useQuizStore((s) => s.questions);
@@ -10,7 +10,10 @@ export default function QuizProgressBar() {
   return (
     <div className="flex gap-1.5 mb-5">
       {questions.map((_, i) => (
-        <div key={i} className={progressSegmentClass(i < currentIndex, i === currentIndex)} />
+        <div
+          key={i}
+          className={progressSegmentClass(i < currentIndex, i === currentIndex)}
+        />
       ))}
     </div>
   );

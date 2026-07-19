@@ -57,7 +57,7 @@ export default function SearchOverlay({
                   })
                 : t("search.placeholder")
             }
-            className="flex-1 bg-transparent text-sm text-gray-200 placeholder-gray-500 outline-none"
+            className="flex-1 bg-transparent text-sm text-gray-200 placeholder-gray-500 outline-none focus:ring-0"
           />
           {loading && <span className="text-xs text-gray-500">...</span>}
           <button
