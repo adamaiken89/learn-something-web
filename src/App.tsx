@@ -15,6 +15,7 @@ import QuizPage from "./pages/QuizPage";
 import ReviewPage from "./pages/ReviewPage";
 import SettingsPage from "./pages/SettingsPage";
 import UserCardReviewPage from "./pages/UserCardReviewPage";
+import type { Course } from "./lib/types";
 import { useAuthStore } from "./stores/authStore";
 import { useViewStore } from "./stores/viewStore";
 
@@ -67,6 +68,7 @@ export default function App() {
           />
         );
       case "quiz":
+      case "clozeQuiz":
         return (
           <QuizPage
             courseId={currentView.course.id}
@@ -74,6 +76,17 @@ export default function App() {
             onBack={pop}
           />
         );
+      case "cumulativeQuiz":
+        return (() => {
+          const cumulative = currentView as { type: "cumulativeQuiz"; course: Course; cumulativeQuizId?: string };
+          return (
+            <QuizPage
+              courseId={cumulative.course.id}
+              moduleId={cumulative.course.modules[0]?.id ?? ""}
+              onBack={pop}
+            />
+          );
+        })();
       case "review":
         return <ReviewPage courseId={currentView.course.id} onBack={pop} />;
       case "userCardReview":

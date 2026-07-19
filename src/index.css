@@ -880,3 +880,39 @@ details.interactive-block[open] summary::before {
 details.interactive-block .interactive-block-content {
   padding: 0.8em 1em;
 }
+
+/* Quiz confetti */
+.anim-confetti-piece {
+  position: fixed;
+  animation: confetti-fall 1.2s ease-out forwards;
+  pointer-events: none;
+  z-index: 100;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Score ring */
+.score-ring {
+  transition: stroke-dashoffset 0.8s ease-out;
+}
+
+/* Quiz container card */
+.quiz-container-card {
+  @apply bg-gray-800 rounded-xl;
+  background-color: #1f2937;
+}
+
+/* Mermaid diagram */
+.mermaid-diagram svg {
+  max-width: none;
+  overflow: visible;
+}

@@ -89,7 +89,19 @@
     "difficulty": "Difficulty: {{level}}",
     "skip": "Skip",
     "nextQuestion": "Next Question",
-    "finishQuiz": "Finish Quiz"
+    "finishQuiz": "Finish Quiz",
+    "correctLabel": "Correct",
+    "incorrectLabel": "Incorrect",
+    "explanation": "Explanation",
+    "backToLesson": "Back to Lesson",
+    "backToDashboard": "Back to Dashboard",
+    "nextChapter": "Next Chapter",
+    "sidebar": {
+      "revealHint": "Answer to reveal explanation"
+    },
+    "filterAll": "All ({{count}})",
+    "filterCorrect": "Correct ({{count}})",
+    "filterWrong": "Incorrect ({{count}})"
   },
   "review": {
     "loadingCards": "Loading review cards...",
@@ -293,6 +305,10 @@
     "courses": "Courses",
     "courseProgress": "Course Progress",
     "noData": "No data available."
+  },
+  "mermaid": {
+    "reset": "Reset",
+    "downloadPng": "Download PNG"
   },
   "icons": {
     "bookmarkFilled": "★",

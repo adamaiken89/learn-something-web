@@ -44,6 +44,10 @@ export default function useViewRouter() {
         return v.courseID
           ? `#/dashboard/${encodeURIComponent(v.courseID)}`
           : "#/dashboard";
+      case "clozeQuiz":
+        return `#/cloze/${encodeURIComponent(v.course.id)}/${encodeURIComponent(v.module.id)}`;
+      case "cumulativeQuiz":
+        return `#/cumulative/${encodeURIComponent(v.course.id)}${v.cumulativeQuizId ? `/${encodeURIComponent(v.cumulativeQuizId)}` : ""}`;
     }
   }, []);
 
@@ -77,6 +81,16 @@ export default function useViewRouter() {
         const mod = course.modules.find((m) => m.id === parts[2]);
         if (!mod) return { type: "moduleList", course };
         return { type: "quiz", course, module: mod };
+      }
+
+      if (parts[0] === "cloze") {
+        const mod = course.modules.find((m) => m.id === parts[2]);
+        if (!mod) return { type: "moduleList", course };
+        return { type: "clozeQuiz", course, module: mod };
+      }
+
+      if (parts[0] === "cumulative") {
+        return { type: "cumulativeQuiz", course, cumulativeQuizId: parts[2] };
       }
 
       if (parts[0] === "review") return { type: "review", course };
