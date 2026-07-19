@@ -6,9 +6,11 @@ import LessonContentViewer from "../components/lesson/LessonContentViewer";
 import LessonToolbar from "../components/lesson/LessonToolbar";
 import NavigationPanel from "../components/lesson/NavigationPanel";
 import NotePopover from "../components/lesson/NotePopover";
+import QuizOverlay from "../components/lesson/QuizOverlay";
 import SelectionToolbar from "../components/lesson/SelectionToolbar";
 import ModuleSwitcher from "../components/ModuleSwitcher";
 import StudyTools from "../components/StudyTools";
+import { useLastSession } from "../hooks/useLastSession";
 import { useNotePopoverOnClick } from "../hooks/useNotePopoverOnClick";
 import { useNotes } from "../hooks/useNotes";
 import { useSelection } from "../hooks/useSelection";
@@ -54,6 +56,7 @@ export default function LessonPage({
 
   const [animClass, setAnimClass] = useState("");
   const [contentKey, setContentKey] = useState(0);
+  const [quizOverlayOpen, setQuizOverlayOpen] = useState(false);
   const prevModuleRef = useRef(module);
   const showTools = useLessonUIStore((s) => s.showTools);
   const toggleTools = useLessonUIStore((s) => s.toggleTools);
@@ -104,6 +107,7 @@ export default function LessonPage({
   );
 
   useShortcuts("lesson", lessonHandlers);
+  useLastSession(course, module);
 
   useEffect(() => {
     setCourseId(course.id);
@@ -184,7 +188,7 @@ export default function LessonPage({
             onSelect={(m) => push({ type: "lesson", course, module: m })}
           />
         }
-        toolbar={<LessonToolbar />}
+        toolbar={<LessonToolbar onQuizAccess={() => setQuizOverlayOpen(true)} />}
       />
       <PageContent className="px-0 py-0 pb-14 md:pb-0">
         <div className="flex flex-1 min-h-0 relative">
@@ -233,6 +237,8 @@ export default function LessonPage({
           </div>
         </div>
       )}
+
+      {quizOverlayOpen && <QuizOverlay onClose={() => setQuizOverlayOpen(false)} />}
     </PageLayout>
   );
 }

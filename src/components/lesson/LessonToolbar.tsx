@@ -138,7 +138,7 @@ function BookmarkButtonInline() {
   );
 }
 
-function QuizReviewButtonsInline() {
+function QuizReviewButtonsInline({ onQuizAccess }: { onQuizAccess?: () => void }) {
   const { t } = useTranslation();
   const { course, module } = useCurrentLesson();
   const push = useViewStore((s) => s.push);
@@ -149,7 +149,8 @@ function QuizReviewButtonsInline() {
         variant="secondary"
         size="sm"
         onClick={() => {
-          if (course && module) push({ type: "quiz", course, module });
+          if (onQuizAccess) onQuizAccess();
+          else if (course && module) push({ type: "quiz", course, module });
         }}
         title={t("common.quiz")}
       >
@@ -257,7 +258,7 @@ function SearchCourseButtonInline() {
   );
 }
 
-export default function LessonToolbar() {
+export default function LessonToolbar({ onQuizAccess }: { onQuizAccess?: () => void }) {
   const { t } = useTranslation();
   const [showMore, setShowMore] = useState(false);
   const focusMode = useSettingsStore((s) => s.focusMode);
@@ -387,7 +388,7 @@ export default function LessonToolbar() {
         <div className="h-3 w-px bg-gray-600 shrink-0" />
         <CardsButtonInline />
         <div className="h-3 w-px bg-gray-600 shrink-0" />
-        <QuizReviewButtonsInline />
+        <QuizReviewButtonsInline onQuizAccess={onQuizAccess} />
         <div className="h-3 w-px bg-gray-600 shrink-0" />
         <ProgressBadgeInline />
         <div className="ml-auto flex items-center gap-1">
