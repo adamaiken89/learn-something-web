@@ -52,10 +52,11 @@ export default function PageHeader({
               <>
                 <button
                   onClick={onBack}
-                  className="text-slate-400 hover:text-white transition-colors text-sm shrink-0 leading-none px-1"
+                  aria-label={backLabel ?? t("common.back")}
+                  className="text-slate-200 hover:text-white transition-colors text-sm shrink-0 leading-none -ml-2 md:ml-0 min-w-[44px] min-h-[44px] flex items-center gap-1.5 px-1.5"
                 >
-                  <span className="mr-1.5">←</span>
-                  <span className="truncate max-w-[100px] inline-block align-bottom">
+                  <span className="text-base">←</span>
+                  <span className="hidden sm:inline truncate max-w-[100px] inline-block align-bottom">
                     {backLabel ?? t("common.back")}
                   </span>
                 </button>

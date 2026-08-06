@@ -22,8 +22,7 @@ import { useViewStore } from "./stores/viewStore";
 export default function App() {
   const { t } = useTranslation();
   const views = useViewStore((s) => s.views);
-  const replace = useViewStore((s) => s.replace);
-  const pop = useViewStore((s) => s.pop);
+  const back = useViewStore((s) => s.back);
   const currentView = views[views.length - 1];
 
   const [searchOpen, setSearchOpen] = useState(false);
@@ -62,9 +61,7 @@ export default function App() {
           <LessonPage
             course={currentView.course}
             module={currentView.module}
-            onBack={() =>
-              replace({ type: "moduleList", course: currentView.course })
-            }
+            onBack={back}
           />
         );
       case "quiz":
@@ -73,7 +70,7 @@ export default function App() {
           <QuizPage
             courseId={currentView.course.id}
             moduleId={currentView.module.id}
-            onBack={pop}
+            onBack={back}
           />
         );
       case "cumulativeQuiz":
@@ -87,22 +84,22 @@ export default function App() {
             <QuizPage
               courseId={cumulative.course.id}
               moduleId={cumulative.course.modules[0]?.id ?? ""}
-              onBack={pop}
+              onBack={back}
             />
           );
         })();
       case "review":
-        return <ReviewPage courseId={currentView.course.id} onBack={pop} />;
+        return <ReviewPage courseId={currentView.course.id} onBack={back} />;
       case "userCardReview":
         return (
-          <UserCardReviewPage courseId={currentView.course.id} onBack={pop} />
+          <UserCardReviewPage courseId={currentView.course.id} onBack={back} />
         );
       case "settings":
-        return <SettingsPage onBack={pop} />;
+        return <SettingsPage onBack={back} />;
       case "bookmarks":
-        return <BookmarksPage onBack={pop} />;
+        return <BookmarksPage onBack={back} />;
       case "dashboard":
-        return <DashboardPage courseID={currentView.courseID} onBack={pop} />;
+        return <DashboardPage courseID={currentView.courseID} onBack={back} />;
       default:
         return <CourseListPage />;
     }

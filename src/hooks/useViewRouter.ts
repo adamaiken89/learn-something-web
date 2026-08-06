@@ -14,7 +14,6 @@ import { useViewStore } from "../stores/viewStore";
  */
 export default function useViewRouter() {
   const views = useViewStore((s) => s.views);
-  const pop = useViewStore((s) => s.pop);
   const replace = useViewStore((s) => s.replace);
   const courses = useCourseStore((s) => s.courses);
 
@@ -101,15 +100,15 @@ export default function useViewRouter() {
     [],
   );
 
-  // Pop the last view on browser back
+  // Pop the last view on browser back (smart: falls back to root page)
   useEffect(() => {
     const handlePopState = () => {
       if (syncingRef.current) return;
-      pop();
+      useViewStore.getState().back();
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, [pop]);
+  }, []);
 
   // Sync view → hash, but not on initial mount (let initFromURL set it)
   const initializedRef = useRef(false);
