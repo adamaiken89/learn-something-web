@@ -36,10 +36,10 @@ export default function NavigationPanel({
           <button
             key={tab}
             onClick={() => setRightPanel(tab)}
-            className={`flex-1 text-xs font-medium py-2 px-2 transition-colors ${
+            className={`flex-1 text-xs font-semibold py-2 px-2 transition-colors ${
               rightPanel === tab
-                ? "text-indigo-400 border-b-2 border-indigo-500 bg-indigo-900/10"
-                : "text-slate-400 hover:text-white hover:bg-slate-700/30"
+                ? "text-indigo-300 border-b-2 border-indigo-500 bg-indigo-900/20"
+                : "text-slate-200 hover:text-white hover:bg-slate-700/30"
             }`}
           >
             {tab === "sections" && t("lesson.sections")}

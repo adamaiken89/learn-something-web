@@ -299,7 +299,7 @@ export default function LessonPage({
 
       {showSections && sections.length > 0 && (
         <div className="md:hidden fixed inset-x-0 bottom-0 z-50">
-          <div className="bg-slate-800 border-t border-slate-700/50 rounded-t-xl shadow-2xl max-h-[50vh] overflow-hidden animate-slide-up">
+          <div className="bg-slate-800 border-t border-slate-700/50 rounded-t-xl shadow-2xl max-h-[50vh] overflow-hidden animate-slide-up safe-area-bottom">
             <NavigationPanel
               courseId={course.id}
               moduleId={module.id}
