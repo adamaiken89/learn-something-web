@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 
 import { useDelayedUnmount } from "../hooks/useDelayedUnmount";
@@ -103,17 +104,20 @@ export default function ModuleSwitcher({
 
       {showDropdown && (
         <>
-          {/* Mobile: bottom sheet */}
-          <div className="md:hidden fixed inset-0 z-50">
-            <div
-              className="absolute inset-0 bg-black/50"
-              onClick={() => setOpen(false)}
-            />
-            <div className="absolute bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 rounded-t-2xl max-h-[60vh] overflow-y-auto p-3 pb-8">
-              <div className="w-10 h-1 bg-gray-600 rounded-full mx-auto mb-3" />
-              {moduleList}
-            </div>
-          </div>
+          {/* Mobile: bottom sheet (portaled to escape backdrop-blur header) */}
+          {createPortal(
+            <div className="md:hidden fixed inset-0 z-50">
+              <div
+                className="absolute inset-0 bg-black/50"
+                onClick={() => setOpen(false)}
+              />
+              <div className="absolute bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 rounded-t-2xl max-h-[60vh] overflow-y-auto p-3 pb-8">
+                <div className="w-10 h-1 bg-gray-600 rounded-full mx-auto mb-3" />
+                {moduleList}
+              </div>
+            </div>,
+            document.body,
+          )}
 
           {/* Desktop: dropdown */}
           <div

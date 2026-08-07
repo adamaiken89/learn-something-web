@@ -218,7 +218,7 @@ export default function LessonPage({
         collapsed={scrolled}
         hideHeaderActions
         center={
-          <div className="flex items-center gap-2 md:gap-3">
+          <div className="hidden md:flex items-center gap-2 md:gap-3">
             <ModuleSwitcher
               modules={course.modules}
               currentModuleId={module.id}
