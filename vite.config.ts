@@ -31,7 +31,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
-        maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
+        maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         runtimeCaching: [
           {
             urlPattern: /^https?:\/\/.*\/content\/.*\.json/,
@@ -68,8 +68,9 @@ export default defineConfig({
           if (id.includes('node_modules/zustand')) {
             return 'vendor-state';
           }
-          if (id.includes('/content/')) {
-            return 'content';
+          const match = id.match(/\/content\/([^/]+)\//);
+          if (match) {
+            return `content-${match[1]}`;
           }
         },
       },

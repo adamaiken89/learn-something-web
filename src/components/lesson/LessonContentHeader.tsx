@@ -27,7 +27,7 @@ export default function LessonContentHeader({ h1, meta }: Props) {
           {meta.map((m) => {
             const isDesc = m.key === "description";
             return (
-              <span key={m.key}>
+              <span key={m.key} className="meta-group">
                 {!isDesc && <span className="meta-divider" />}
                 <span
                   className={`meta-item${isDesc ? " meta-description" : ""}`}
