@@ -1,0 +1,54 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "react", "unicorn", "import"],
+	"env": {
+		"browser": true,
+		"es2024": true
+	},
+	"settings": {
+		"react": {
+			"version": "19.2"
+		}
+	},
+	"categories": {
+		"correctness": "error"
+	},
+	"rules": {
+		"no-unused-vars": "off",
+		"@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+		"@typescript-eslint/consistent-type-imports": [
+			"error",
+			{ "fixStyle": "inline-type-imports" }
+		],
+		"react/rules-of-hooks": "error",
+		"react/exhaustive-deps": "error",
+		"react/set-state-in-effect": "warn",
+		"react/purity": "warn",
+		"react/refs": "warn",
+		"import/no-duplicates": "error",
+		"eqeqeq": ["error", "smart"],
+		"no-console": "warn"
+	},
+	"overrides": [
+		{
+			"files": ["*.test.ts", "*.test.tsx", "**/setup.tsx"],
+			"rules": {
+				"no-console": "off"
+			}
+		},
+		{
+			"files": ["src/logger.ts"],
+			"rules": {
+				"no-console": "off"
+			}
+		}
+	],
+	"ignorePatterns": [
+		"dist/",
+		"build/",
+		"node_modules/",
+		"src/content/",
+		"*.cjs",
+		"*.mjs"
+	]
+}
