@@ -6,11 +6,7 @@ import { useLessonViewStore } from "../../stores/lessonViewStore";
 import { useSelectionStore } from "../../stores/selectionStore";
 import { useUserCardsStore } from "../../stores/usercardsStore";
 
-function getSurroundingText(
-  container: HTMLElement,
-  range: Range,
-  chars = 100,
-): string {
+function getSurroundingText(container: HTMLElement, range: Range, chars = 100): string {
   try {
     const fullText = container.textContent || "";
     const text = range.toString();
@@ -66,9 +62,7 @@ export default function CardEditor() {
     if (!front.trim() || !back.trim()) return;
     if (clozeMode) {
       const clozeFront = front.replace(/^(.+)$/, "[...$1]");
-      void useUserCardsStore
-        .getState()
-        .create(courseId, moduleId, clozeFront, back);
+      void useUserCardsStore.getState().create(courseId, moduleId, clozeFront, back);
     } else {
       void useUserCardsStore.getState().create(courseId, moduleId, front, back);
     }
@@ -87,9 +81,7 @@ export default function CardEditor() {
         <button
           onClick={() => setClozeMode(false)}
           className={`flex-1 py-1 text-[10px] rounded ${
-            !clozeMode
-              ? "bg-indigo-700 text-white"
-              : "bg-slate-700 text-slate-400"
+            !clozeMode ? "bg-indigo-700 text-white" : "bg-slate-700 text-slate-400"
           }`}
         >
           {t("userCardReview.front")}
@@ -97,9 +89,7 @@ export default function CardEditor() {
         <button
           onClick={() => setClozeMode(true)}
           className={`flex-1 py-1 text-[10px] rounded ${
-            clozeMode
-              ? "bg-indigo-700 text-white"
-              : "bg-slate-700 text-slate-400"
+            clozeMode ? "bg-indigo-700 text-white" : "bg-slate-700 text-slate-400"
           }`}
         >
           Cloze Card
@@ -107,9 +97,7 @@ export default function CardEditor() {
       </div>
 
       <label className="text-[10px] text-gray-400 block mb-0.5">
-        {clozeMode
-          ? t("studyTools.cardFront") + " → [...blank...]"
-          : t("userCardReview.front")}
+        {clozeMode ? t("studyTools.cardFront") + " → [...blank...]" : t("userCardReview.front")}
       </label>
       <textarea
         value={front}

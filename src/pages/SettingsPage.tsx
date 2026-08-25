@@ -19,13 +19,9 @@ export default function SettingsPage({ onBack }: SettingsPageProps) {
   const { t } = useTranslation();
   return (
     <PageLayout>
-      <PageHeader
-        onBack={onBack}
-        title={t("common.settings")}
-        hideHeaderActions
-      />
+      <PageHeader onBack={onBack} title={t("common.settings")} hideHeaderActions />
       <PageContent>
-        <div className="space-y-8 py-8">
+        <div className="space-y-6 md:space-y-8 py-4 md:py-8">
           <ApiKeySection />
           <ThemeSection />
           <FontSizeSection />

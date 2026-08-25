@@ -9,8 +9,7 @@ interface Props {
 
 export default function PomodoroTimer({ compact = false }: Props) {
   const { t } = useTranslation();
-  const { status, remaining, completedSessions, start, pause, resume, stop } =
-    usePomodoroStore();
+  const { status, remaining, completedSessions, start, pause, resume, stop } = usePomodoroStore();
 
   const mins = Math.floor(remaining / 60);
   const secs = remaining % 60;
@@ -70,9 +69,7 @@ export default function PomodoroTimer({ compact = false }: Props) {
         <span className="text-xs text-indigo-400">
           <Timer size={14} />
         </span>
-        <span className="text-[10px] font-semibold text-gray-300">
-          {t("pomodoro.title")}
-        </span>
+        <span className="text-[10px] font-semibold text-gray-300">{t("pomodoro.title")}</span>
         <span className="text-[10px] text-gray-500 ml-auto">
           {t("pomodoro.session", { count: completedSessions })}
         </span>
@@ -90,12 +87,8 @@ export default function PomodoroTimer({ compact = false }: Props) {
       {status !== "idle" && (
         <>
           <div className="text-center py-2">
-            <div className="text-lg font-mono font-bold text-gray-200 tabular-nums">
-              {display}
-            </div>
-            <div className="text-[10px] text-gray-500 mt-0.5">
-              {t("pomodoro.focus")}
-            </div>
+            <div className="text-lg font-mono font-bold text-gray-200 tabular-nums">{display}</div>
+            <div className="text-[10px] text-gray-500 mt-0.5">{t("pomodoro.focus")}</div>
           </div>
           <div className="flex gap-1">
             {status === "running" && (

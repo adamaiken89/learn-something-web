@@ -14,11 +14,7 @@ export function AuthGuard({ children, fallback }: AuthGuardProps) {
   const login = useAuthStore((s) => s.login);
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center py-12 text-gray-400">
-        Loading...
-      </div>
-    );
+    return <div className="flex items-center justify-center py-12 text-gray-400">Loading...</div>;
   }
 
   if (!user) {

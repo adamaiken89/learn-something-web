@@ -11,19 +11,14 @@ interface Props {
   onSelect: (mod: ModuleMeta) => void;
 }
 
-export default function ModuleSwitcher({
-  modules,
-  currentModuleId,
-  onSelect,
-}: Props) {
+export default function ModuleSwitcher({ modules, currentModuleId, onSelect }: Props) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node))
-        setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
@@ -54,9 +49,7 @@ export default function ModuleSwitcher({
               <div className="text-base font-semibold text-white group-hover:text-indigo-400 transition-colors break-words">
                 {m.name}
               </div>
-              {m.timeHours > 0 && (
-                <p className="text-xs text-gray-500 mt-1">{m.timeHours}h</p>
-              )}
+              {m.timeHours > 0 && <p className="text-xs text-gray-500 mt-1">{m.timeHours}h</p>}
               {m.topics && m.topics.length > 0 && (
                 <div className="flex flex-wrap gap-1 mt-1.5">
                   {m.topics.slice(0, 3).map((t, ti) => (
@@ -70,9 +63,7 @@ export default function ModuleSwitcher({
                 </div>
               )}
             </div>
-            <span className="text-gray-600 group-hover:text-indigo-400 shrink-0 mt-2">
-              ›
-            </span>
+            <span className="text-gray-600 group-hover:text-indigo-400 shrink-0 mt-2">›</span>
           </div>
         </button>
       ))}
@@ -88,16 +79,12 @@ export default function ModuleSwitcher({
     >
       <button
         onClick={() => setOpen(!open)}
-        className="max-sm:px-1.5 max-sm:py-0.5 max-sm:text-xs px-2 md:px-3 py-1 md:py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center gap-2 w-full md:w-auto md:max-w-[460px] truncate"
+        className="max-sm:min-h-[44px] max-sm:px-2 max-sm:py-1.5 max-sm:text-sm px-2 md:px-3 py-1 md:py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center gap-2 w-full md:w-auto md:max-w-[460px] truncate"
       >
         <span className="truncate">
-          {current
-            ? `${String(current.id)} ${current.name}`
-            : t("common.modules")}
+          {current ? `${String(current.id)} ${current.name}` : t("common.modules")}
         </span>
-        <span
-          className={`text-xs shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
-        >
+        <span className={`text-xs shrink-0 transition-transform ${open ? "rotate-180" : ""}`}>
           ▾
         </span>
       </button>
@@ -107,10 +94,7 @@ export default function ModuleSwitcher({
           {/* Mobile: bottom sheet (portaled to escape backdrop-blur header) */}
           {createPortal(
             <div className="md:hidden fixed inset-0 z-50">
-              <div
-                className="absolute inset-0 bg-black/50"
-                onClick={() => setOpen(false)}
-              />
+              <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
               <div className="absolute bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 rounded-t-2xl max-h-[60vh] overflow-y-auto p-3 pb-8">
                 <div className="w-10 h-1 bg-gray-600 rounded-full mx-auto mb-3" />
                 {moduleList}

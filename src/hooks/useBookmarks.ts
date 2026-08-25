@@ -6,10 +6,7 @@ import { useBookmarksStore } from "../stores/bookmarksStore";
 interface UseBookmarksReturn {
   bookmarks: Bookmark[];
   loading: boolean;
-  handleToggleBookmark: (
-    title: string,
-    sectionID: string | null,
-  ) => Promise<void>;
+  handleToggleBookmark: (title: string, sectionID: string | null) => Promise<void>;
   handleDeleteBookmark: (id: string) => Promise<void>;
   sectionBookmark: Bookmark | undefined;
   moduleBookmark: Bookmark | undefined;
@@ -25,8 +22,7 @@ export function useBookmarks(
   const load = useBookmarksStore((s) => s.load);
   const toggle = useBookmarksStore((s) => s.toggle);
   const remove = useBookmarksStore((s) => s.remove);
-  const loading =
-    useBookmarksStore((s) => s.loading[`${courseId}:${moduleId}`]) ?? false;
+  const loading = useBookmarksStore((s) => s.loading[`${courseId}:${moduleId}`]) ?? false;
 
   useEffect(() => {
     void load(courseId, moduleId);
@@ -40,17 +36,10 @@ export function useBookmarks(
     : undefined;
   const moduleBookmark = bookmarks.find((b) => !b.sectionID);
 
-  const hasActiveBookmark = visibleSection
-    ? !!sectionBookmark
-    : !!moduleBookmark;
-  const activeBookmarkId = visibleSection
-    ? sectionBookmark?.id
-    : moduleBookmark?.id;
+  const hasActiveBookmark = visibleSection ? !!sectionBookmark : !!moduleBookmark;
+  const activeBookmarkId = visibleSection ? sectionBookmark?.id : moduleBookmark?.id;
 
-  const handleToggleBookmark = async (
-    title: string,
-    sectionID: string | null,
-  ) => {
+  const handleToggleBookmark = async (title: string, sectionID: string | null) => {
     await toggle(courseId, moduleId, title, sectionID);
   };
 

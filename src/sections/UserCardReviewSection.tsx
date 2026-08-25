@@ -22,8 +22,7 @@ export default function UserCardReviewSection({ courseId }: Props) {
   }, [courseId, load]);
 
   const filterCards = useCallback((cards: UserCard[], filter: FilterMode) => {
-    if (filter === "due")
-      return cards.filter((c) => new Date(c.nextReviewDate) <= new Date());
+    if (filter === "due") return cards.filter((c) => new Date(c.nextReviewDate) <= new Date());
     if (filter === "starred") return cards.filter((c) => c.isStarred);
     return cards;
   }, []);
@@ -62,11 +61,7 @@ export default function UserCardReviewSection({ courseId }: Props) {
   });
 
   if (loading)
-    return (
-      <div className="p-8 text-center text-gray-400">
-        {t("review.loadingCards")}
-      </div>
-    );
+    return <div className="p-8 text-center text-gray-400">{t("review.loadingCards")}</div>;
 
   return (
     <div className="max-w-xl mx-auto">
@@ -80,9 +75,7 @@ export default function UserCardReviewSection({ courseId }: Props) {
                 ? t("review.noStarredCards")
                 : t("userCardReview.noCards")}
           </p>
-          <p className="text-sm text-gray-500">
-            {t("userCardReview.noCardsHint")}
-          </p>
+          <p className="text-sm text-gray-500">{t("userCardReview.noCardsHint")}</p>
         </div>
       ) : (
         currentCard && (

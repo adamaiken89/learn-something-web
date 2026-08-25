@@ -31,9 +31,7 @@ export default function CourseFilterChips({
     if (!open) return [];
     const text = ft.toLowerCase();
     return allCourses.filter(
-      (c) =>
-        !selectedIDs.includes(c.id) &&
-        (!text || c.displayName.toLowerCase().includes(text)),
+      (c) => !selectedIDs.includes(c.id) && (!text || c.displayName.toLowerCase().includes(text)),
     );
   }, [allCourses, selectedIDs, ft, open]);
   const closeDrop = useCallback(() => {
@@ -56,8 +54,7 @@ export default function CourseFilterChips({
   useEffect(() => {
     if (!open) return;
     const handler = (e: MouseEvent) => {
-      if (ddRef.current && !ddRef.current.contains(e.target as Node))
-        closeDrop();
+      if (ddRef.current && !ddRef.current.contains(e.target as Node)) closeDrop();
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
@@ -80,9 +77,7 @@ export default function CourseFilterChips({
   return (
     <div className="px-3 py-1.5 border-b border-gray-700 flex items-center gap-1 flex-wrap relative">
       {selectedIDs.length === 0 && (
-        <span className="text-[10px] text-gray-500">
-          {t("search.allCoursesHint")}
-        </span>
+        <span className="text-[10px] text-gray-500">{t("search.allCoursesHint")}</span>
       )}
       {selectedIDs.map((id) => (
         <span
@@ -123,9 +118,7 @@ export default function CourseFilterChips({
             className="w-full px-3 py-2 bg-transparent text-xs text-gray-200 placeholder-gray-500 outline-none border-b border-gray-600"
           />
           {ft && filtered.length === 0 && (
-            <div className="px-3 py-2 text-[10px] text-gray-500">
-              {t("search.noResults")}
-            </div>
+            <div className="px-3 py-2 text-[10px] text-gray-500">{t("search.noResults")}</div>
           )}
           {ft &&
             filtered.map((c) => (

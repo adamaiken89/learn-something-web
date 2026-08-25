@@ -38,9 +38,7 @@ export default function NoteItem({
     <>
       <div className="flex items-center gap-2 mb-1">
         <span className="w-3 h-3 rounded-full border-2 border-indigo-400 bg-white shrink-0" />
-        <span className="text-[10px] text-slate-400">
-          {t("studyTools.notes")}
-        </span>
+        <span className="text-[10px] text-slate-400">{t("studyTools.notes")}</span>
       </div>
       {linkedHighlight && (
         <p className="text-[10px] text-slate-600 italic mb-1 truncate border-l-2 border-slate-600 pl-1.5">
@@ -72,13 +70,8 @@ export default function NoteItem({
         </div>
       ) : (
         <>
-          <p className="text-xs text-slate-300 whitespace-pre-wrap">
-            {note.content}
-          </p>
-          <div
-            className="flex gap-2 mt-1.5"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <p className="text-xs text-slate-300 whitespace-pre-wrap">{note.content}</p>
+          <div className="flex gap-2 mt-1.5" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => {
                 setEditing(true);
@@ -100,8 +93,7 @@ export default function NoteItem({
       {note.sectionID && (
         <p className="text-[10px] text-slate-600 mt-1">
           {t("studyTools.section")}{" "}
-          {sections.find((s) => s.id === note.sectionID)?.heading ??
-            note.sectionID}
+          {sections.find((s) => s.id === note.sectionID)?.heading ?? note.sectionID}
         </p>
       )}
     </>

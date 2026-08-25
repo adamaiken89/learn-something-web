@@ -21,10 +21,7 @@ interface UseReviewStateReturn {
 
 export function useReviewState(courseId: string): UseReviewStateReturn {
   const { decks, loadDeck, reviewCard, toggleStarCard } = useSRSStore();
-  const deck: SRSDeck = useMemo(
-    () => decks[courseId] ?? { cards: {} },
-    [decks, courseId],
-  );
+  const deck: SRSDeck = useMemo(() => decks[courseId] ?? { cards: {} }, [decks, courseId]);
 
   useEffect(() => {
     void loadDeck(courseId);
@@ -35,8 +32,7 @@ export function useReviewState(courseId: string): UseReviewStateReturn {
   }, [deck]);
 
   const filterCards = useCallback((cards: SRSCard[], filter: FilterMode) => {
-    if (filter === "due")
-      return cards.filter((c) => new Date(c.nextReviewDate) <= new Date());
+    if (filter === "due") return cards.filter((c) => new Date(c.nextReviewDate) <= new Date());
     if (filter === "starred") return cards.filter((c) => c.isStarred);
     return cards;
   }, []);

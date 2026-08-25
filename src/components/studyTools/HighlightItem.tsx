@@ -21,14 +21,9 @@ export default function HighlightItem({
 
   return (
     <>
-      <p className="text-xs text-slate-300 line-clamp-2">
-        {highlight.selectedText}
-      </p>
+      <p className="text-xs text-slate-300 line-clamp-2">{highlight.selectedText}</p>
       <div className="flex items-center gap-2 mt-1.5">
-        <span
-          className="w-3 h-3 rounded-full"
-          style={{ backgroundColor: highlight.color }}
-        />
+        <span className="w-3 h-3 rounded-full" style={{ backgroundColor: highlight.color }} />
         <span className="text-[10px] text-slate-500">
           {highlight.startOffset}&ndash;{highlight.endOffset}
         </span>

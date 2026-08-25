@@ -12,9 +12,7 @@ export default function QuizClozeInput() {
   if (!currentQuestion || currentQuestion.type !== "cloze") return null;
 
   const isCorrect =
-    hasAnswer &&
-    textInput.trim().toLowerCase() ===
-      currentQuestion.answer.trim().toLowerCase();
+    hasAnswer && textInput.trim().toLowerCase() === currentQuestion.answer.trim().toLowerCase();
 
   return (
     <div className="mb-5">
@@ -56,8 +54,7 @@ export default function QuizClozeInput() {
               <span className="w-5 h-5 rounded-full border-2 border-red-400 bg-red-500/20 flex items-center justify-center">
                 <X size={12} />
               </span>
-              Your answer: {textInput} — Correct answer:{" "}
-              {currentQuestion.answer}
+              Your answer: {textInput} — Correct answer: {currentQuestion.answer}
             </p>
           )}
         </div>

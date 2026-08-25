@@ -16,16 +16,10 @@ export default function QuizOverlay({ onClose }: Props) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-16">
-      <div
-        className="fixed inset-0 bg-black/60"
-        onClick={onClose}
-        data-testid="overlay-backdrop"
-      />
+      <div className="fixed inset-0 bg-black/60" onClick={onClose} data-testid="overlay-backdrop" />
       <div className="relative bg-gray-800 border border-gray-700 rounded-lg shadow-xl w-full max-w-md max-h-[70vh] overflow-y-auto">
         <div className="sticky top-0 bg-gray-800 border-b border-gray-700 px-4 py-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-gray-200">
-            {course.displayName}
-          </h2>
+          <h2 className="text-sm font-semibold text-gray-200">{course.displayName}</h2>
           <button
             onClick={onClose}
             className="text-gray-500 hover:text-gray-300 text-lg leading-none"
@@ -59,9 +53,7 @@ export default function QuizOverlay({ onClose }: Props) {
                     MCQ
                   </button>
                   {mod === currentModule && (
-                    <span className="text-[9px] text-indigo-400 ml-0.5 self-center">
-                      ●
-                    </span>
+                    <span className="text-[9px] text-indigo-400 ml-0.5 self-center">●</span>
                   )}
                 </span>
               </div>

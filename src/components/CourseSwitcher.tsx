@@ -26,8 +26,7 @@ export default function CourseSwitcher({ currentCourseId, onSelect }: Props) {
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node))
-        setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
@@ -39,9 +38,7 @@ export default function CourseSwitcher({ currentCourseId, onSelect }: Props) {
   const courseList = (
     <div className="space-y-1.5">
       {courses.length === 0 && (
-        <div className="p-3 text-sm text-gray-500">
-          {t("courseSwitcher.noCourses")}
-        </div>
+        <div className="p-3 text-sm text-gray-500">{t("courseSwitcher.noCourses")}</div>
       )}
       {courses.map((s) => {
         const count = countCompleted(completed, s.id);
@@ -73,10 +70,7 @@ export default function CourseSwitcher({ currentCourseId, onSelect }: Props) {
             </div>
             {total > 0 && (
               <div className="mt-1 h-1 bg-gray-700 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-indigo-500 rounded-full"
-                  style={{ width: `${pct}%` }}
-                />
+                <div className="h-full bg-indigo-500 rounded-full" style={{ width: `${pct}%` }} />
               </div>
             )}
           </button>
@@ -89,26 +83,17 @@ export default function CourseSwitcher({ currentCourseId, onSelect }: Props) {
     <div ref={ref} className="relative" data-course-id={currentCourseId}>
       <button
         onClick={() => setOpen(!open)}
-        className="px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center gap-2 w-full md:w-auto md:min-w-[380px]"
+        className="max-sm:min-h-[44px] px-3 py-1.5 text-sm bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center gap-2 w-full md:w-auto md:min-w-[380px]"
       >
-        <span className="truncate">
-          {current?.displayName ?? t("common.modules")}
-        </span>
-        <span
-          className={`text-xs transition-transform ${open ? "rotate-180" : ""}`}
-        >
-          ▾
-        </span>
+        <span className="truncate">{current?.displayName ?? t("common.modules")}</span>
+        <span className={`text-xs transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
       </button>
       {showDropdown && (
         <>
           {/* Mobile: bottom sheet (portaled to escape backdrop-blur header) */}
           {createPortal(
             <div className="md:hidden fixed inset-0 z-50">
-              <div
-                className="absolute inset-0 bg-black/50"
-                onClick={() => setOpen(false)}
-              />
+              <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
               <div className="absolute bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 rounded-t-2xl max-h-[60vh] overflow-y-auto p-3 pb-8">
                 <div className="w-10 h-1 bg-gray-600 rounded-full mx-auto mb-3" />
                 {courseList}

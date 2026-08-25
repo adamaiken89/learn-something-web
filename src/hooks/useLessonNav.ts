@@ -10,10 +10,7 @@ interface UseLessonNavReturn {
   goNext: () => void;
 }
 
-export function useLessonNav(
-  course: Course,
-  module: ModuleMeta,
-): UseLessonNavReturn {
+export function useLessonNav(course: Course, module: ModuleMeta): UseLessonNavReturn {
   const push = useViewStore((s) => s.push);
 
   const currentIdx = course.modules.findIndex((m) => m.id === module.id);
@@ -21,13 +18,11 @@ export function useLessonNav(
   const hasNext = currentIdx < course.modules.length - 1;
 
   const goPrev = useCallback(() => {
-    if (hasPrev)
-      push({ type: "lesson", course, module: course.modules[currentIdx - 1] });
+    if (hasPrev) push({ type: "lesson", course, module: course.modules[currentIdx - 1] });
   }, [hasPrev, course, currentIdx, push]);
 
   const goNext = useCallback(() => {
-    if (hasNext)
-      push({ type: "lesson", course, module: course.modules[currentIdx + 1] });
+    if (hasNext) push({ type: "lesson", course, module: course.modules[currentIdx + 1] });
   }, [hasNext, course, currentIdx, push]);
 
   return { hasPrev, hasNext, goPrev, goNext };

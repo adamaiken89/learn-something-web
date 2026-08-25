@@ -28,11 +28,7 @@ export default function AITab() {
   };
 
   if (!hasApiKey) {
-    return (
-      <div className="text-xs text-slate-500 text-center py-4">
-        {t("studyTools.aiError")}
-      </div>
-    );
+    return <div className="text-xs text-slate-500 text-center py-4">{t("studyTools.aiError")}</div>;
   }
 
   return (
@@ -52,9 +48,7 @@ export default function AITab() {
       </button>
       {response && (
         <div className="bg-slate-800 border border-slate-700 rounded p-2">
-          <p className="text-xs text-slate-300 whitespace-pre-wrap">
-            {response}
-          </p>
+          <p className="text-xs text-slate-300 whitespace-pre-wrap">{response}</p>
         </div>
       )}
     </div>

@@ -102,17 +102,12 @@ export const useNotesStore = create<NotesState>((set) => ({
     const sb = getSupabase();
     if (!sb) return;
     try {
-      await sb
-        .from("notes")
-        .update({ content, updated_at: new Date().toISOString() })
-        .eq("id", id);
+      await sb.from("notes").update({ content, updated_at: new Date().toISOString() }).eq("id", id);
       set((s) => {
         const byModule = { ...s.byModule };
         for (const k of Object.keys(byModule)) {
           byModule[k] = byModule[k].map((n) =>
-            n.id === id
-              ? { ...n, content, updatedAt: new Date().toISOString() }
-              : n,
+            n.id === id ? { ...n, content, updatedAt: new Date().toISOString() } : n,
           );
         }
         return { byModule };

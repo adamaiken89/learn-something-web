@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useFloatingPosition(
-  x: number,
-  y: number,
-  selectionTop: number,
-) {
+export function useFloatingPosition(x: number, y: number, selectionTop: number) {
   const menuRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x, y });
 

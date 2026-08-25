@@ -11,8 +11,7 @@ interface UseNotesReturn {
 
 export function useNotes(courseId: string, moduleId: string): UseNotesReturn {
   const load = useNotesStore((s) => s.load);
-  const loading =
-    useNotesStore((s) => s.loading[`${courseId}:${moduleId}`]) ?? false;
+  const loading = useNotesStore((s) => s.loading[`${courseId}:${moduleId}`]) ?? false;
 
   useEffect(() => {
     void load(courseId, moduleId);

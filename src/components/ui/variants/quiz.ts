@@ -6,11 +6,11 @@ export const quizCompletionContainer = cva(
 );
 
 export const quizNavButton = cva(
-  "px-3 py-2 text-xs text-gray-500 hover:text-gray-300 transition-colors",
+  "min-h-[44px] px-3 py-2 text-xs text-gray-500 hover:text-gray-300 transition-colors",
 );
 
 export const quizCtaButton = cva(
-  "px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed",
+  "min-h-[44px] px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed",
 );
 
 interface OptionState {
@@ -56,10 +56,6 @@ export function radioIndicatorClass(st: OptionState) {
 export function progressSegmentClass(isPast: boolean, isCurrent: boolean) {
   return clsx(
     "h-1.5 flex-1 rounded-full transition-all duration-300",
-    isPast
-      ? "bg-indigo-500"
-      : isCurrent
-        ? "bg-indigo-400 progress-pill-active"
-        : "bg-gray-700",
+    isPast ? "bg-indigo-500" : isCurrent ? "bg-indigo-400 progress-pill-active" : "bg-gray-700",
   );
 }

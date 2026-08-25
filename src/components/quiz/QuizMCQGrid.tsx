@@ -23,8 +23,7 @@ export default function QuizMCQGrid({ highlightedIdx = -1 }: Props = {}) {
         const isSelected = selectedAnswers[currentQuestion.id] === key;
         const isHighlighted = idx === highlightedIdx && !hasAnswer;
         const showCorrect = hasAnswer && key === currentQuestion.answer;
-        const showWrong =
-          hasAnswer && isSelected && key !== currentQuestion.answer;
+        const showWrong = hasAnswer && isSelected && key !== currentQuestion.answer;
 
         return (
           <button

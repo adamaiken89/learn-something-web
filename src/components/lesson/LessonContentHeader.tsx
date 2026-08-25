@@ -29,9 +29,7 @@ export default function LessonContentHeader({ h1, meta }: Props) {
             return (
               <span key={m.key} className="meta-group">
                 {!isDesc && <span className="meta-divider" />}
-                <span
-                  className={`meta-item${isDesc ? " meta-description" : ""}`}
-                >
+                <span className={`meta-item${isDesc ? " meta-description" : ""}`}>
                   <span className="meta-icon">{m.icon}</span>
                   <span className="meta-label">{m.label}</span>
                   <span className="meta-value">{m.value}</span>

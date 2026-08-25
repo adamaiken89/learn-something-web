@@ -127,9 +127,7 @@ export default function ThemeSection() {
 
   return (
     <section className="bg-gray-800 rounded-xl p-6 mb-6">
-      <h3 className="text-lg font-semibold mb-4">
-        {t("settings.readingTheme")}
-      </h3>
+      <h3 className="text-lg font-semibold mb-4">{t("settings.readingTheme")}</h3>
       <div className="grid grid-cols-2 gap-3">
         {THEME_CARDS.map((tc) => (
           <button
@@ -139,9 +137,7 @@ export default function ThemeSection() {
           >
             <div className="text-base">{t(tc.icon)}</div>
             <div className="text-sm font-medium mt-1">{t(tc.labelKey)}</div>
-            <div className="text-[10px] text-gray-400 mt-0.5 leading-tight">
-              {t(tc.descKey)}
-            </div>
+            <div className="text-[10px] text-gray-400 mt-0.5 leading-tight">{t(tc.descKey)}</div>
           </button>
         ))}
       </div>

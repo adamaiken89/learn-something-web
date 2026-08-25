@@ -14,9 +14,7 @@ export function AuthButtons() {
   if (user) {
     return (
       <div className="flex items-center gap-3">
-        <span className="text-sm text-gray-400">
-          {user.user_metadata?.name || user.email}
-        </span>
+        <span className="text-sm text-gray-400">{user.user_metadata?.name || user.email}</span>
         <Button variant="ghost" size="sm" onClick={() => void logout()}>
           Logout
         </Button>

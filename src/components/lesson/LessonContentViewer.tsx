@@ -30,10 +30,7 @@ import LessonContentHeader from "./LessonContentHeader";
 import { components as lessonComponents } from "./lessonHelpers";
 import ViewerSearch from "./ViewerSearch";
 
-function findVisibleHeading(
-  container: HTMLElement,
-  _sections: Section[],
-): string | null {
+function findVisibleHeading(container: HTMLElement, _sections: Section[]): string | null {
   const headings = container.querySelectorAll("h1, h2, h3, h4, h5, h6");
   if (headings.length === 0) return null;
   const containerRect = container.getBoundingClientRect();
@@ -52,10 +49,7 @@ interface LessonContentViewerProps {
   onNextChapter?: () => void;
 }
 
-export default function LessonContentViewer({
-  hasNext,
-  onNextChapter,
-}: LessonContentViewerProps) {
+export default function LessonContentViewer({ hasNext, onNextChapter }: LessonContentViewerProps) {
   const { t } = useTranslation();
   const contentRef = useLessonViewStore((s) => s.contentRef);
   const bodyContent = useLessonViewStore((s) => s.bodyContent);
@@ -94,9 +88,7 @@ export default function LessonContentViewer({
   const { notes } = useNotes(courseId, moduleId);
   useHighlights(courseId, moduleId);
   const selectionState = useSelection(contentRef);
-  const { handleTextSelectionWithAutoCopy } = useAutoCopy(
-    selectionState.handleTextSelection,
-  );
+  const { handleTextSelectionWithAutoCopy } = useAutoCopy(selectionState.handleTextSelection);
   useNotePopoverOnClick(
     contentRef,
     notes,
@@ -111,19 +103,12 @@ export default function LessonContentViewer({
     useLessonUIStore.getState().setVisibleSection(id);
     const pct =
       el.scrollHeight > el.clientHeight
-        ? Math.min(
-            100,
-            Math.round(
-              (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100,
-            ),
-          )
+        ? Math.min(100, Math.round((el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100))
         : 0;
     setScrollPct(pct);
   };
 
-  const highlights = useHighlightsStore(
-    (s) => s.byModule[`${courseId}:${moduleId}`],
-  );
+  const highlights = useHighlightsStore((s) => s.byModule[`${courseId}:${moduleId}`]);
   const markdownRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     useLessonViewStore.getState().setContentRef(contentRef);
@@ -173,11 +158,7 @@ export default function LessonContentViewer({
                 span: ({ className, ...props }) => {
                   if (className?.includes("cloze-blank")) {
                     return (
-                      <ClozeBlank
-                        answer={
-                          (props as Record<string, string>)["data-answer"] || ""
-                        }
-                      />
+                      <ClozeBlank answer={(props as Record<string, string>)["data-answer"] || ""} />
                     );
                   }
                   return <span className={className} {...props} />;
@@ -204,9 +185,7 @@ export default function LessonContentViewer({
                     <>
                       <div className="h-4 w-px bg-gray-600/50" />
                       <button
-                        onClick={() =>
-                          push({ type: "clozeQuiz", course, module })
-                        }
+                        onClick={() => push({ type: "clozeQuiz", course, module })}
                         className="px-3 py-1.5 text-[11px] text-gray-300 hover:text-white hover:bg-gray-700/50 transition-colors"
                       >
                         {t("lesson.quizCloze", "Cloze")}

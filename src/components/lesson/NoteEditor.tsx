@@ -51,14 +51,7 @@ export default function NoteEditor() {
               if (!offsets) return;
               const highlight = await useHighlightsStore
                 .getState()
-                .add(
-                  courseId,
-                  moduleId,
-                  sel.text,
-                  "note",
-                  offsets.start,
-                  offsets.end,
-                );
+                .add(courseId, moduleId, sel.text, "note", offsets.start, offsets.end);
               await useNotesStore.getState().add({
                 courseID: courseId,
                 moduleID: moduleId,

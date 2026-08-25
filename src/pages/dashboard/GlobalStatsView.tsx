@@ -47,19 +47,14 @@ export default function GlobalStatsView({ stats }: GlobalStatsViewProps) {
       </div>
 
       <div className="bg-slate-800 border border-slate-700 rounded-xl p-4">
-        <p className="text-xs font-semibold text-slate-400 mb-2">
-          {t("dashboard.courseProgress")}
-        </p>
+        <p className="text-xs font-semibold text-slate-400 mb-2">{t("dashboard.courseProgress")}</p>
         <div className="space-y-2">
           {stats.courseSummaries.map((cs) => {
-            const pct =
-              cs.total > 0 ? Math.round((cs.completed / cs.total) * 100) : 0;
+            const pct = cs.total > 0 ? Math.round((cs.completed / cs.total) * 100) : 0;
             return (
               <div key={cs.courseID}>
                 <div className="flex items-center justify-between text-xs mb-0.5">
-                  <span className="text-slate-300 truncate">
-                    {cs.courseName}
-                  </span>
+                  <span className="text-slate-300 truncate">{cs.courseName}</span>
                   <span className="text-slate-500 tabular-nums">
                     {cs.completed}/{cs.total}
                   </span>

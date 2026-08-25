@@ -15,17 +15,10 @@ export default function QuizBottomNav() {
   return (
     <div className="flex justify-between items-center">
       <button onClick={skipQuestion} className={quizNavButton()}>
-        {t("quiz.skip")}{" "}
-        <span className="text-[10px] text-gray-600 ml-0.5">[Esc]</span>
+        {t("quiz.skip")} <span className="text-[10px] text-gray-600 ml-0.5">[Esc]</span>
       </button>
-      <button
-        onClick={nextQuestion}
-        disabled={!hasAnswer}
-        className={quizCtaButton()}
-      >
-        {currentIndex < questions.length - 1
-          ? t("quiz.nextQuestion")
-          : t("quiz.finishQuiz")}{" "}
+      <button onClick={nextQuestion} disabled={!hasAnswer} className={quizCtaButton()}>
+        {currentIndex < questions.length - 1 ? t("quiz.nextQuestion") : t("quiz.finishQuiz")}{" "}
         <span className="text-[10px] opacity-60 ml-1 inline-flex items-center">
           <CornerDownLeft size={10} />
         </span>

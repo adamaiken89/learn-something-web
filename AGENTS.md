@@ -148,7 +148,8 @@ Use bun everywhere (install, dev, build, test, lint, typecheck).
 | `bun run build` | Production build |
 | `bun run test` | vitest (unit) |
 | `bun run e2e` | Playwright e2e |
-| `bun run lint` | ESLint + prettier |
+| `bun run lint` | oxlint + oxfmt check |
+| `bun run format` | oxfmt write |
 | `bun run typecheck` | `tsc --noEmit` |
 | `bun run migrate` | Supabase migration apply |
 

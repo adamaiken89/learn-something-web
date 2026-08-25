@@ -3,10 +3,7 @@ import { CheckSquare } from "lucide-react";
 import { getSupabase } from "../../lib/supabase";
 import type { Course } from "../../lib/types";
 import { useAuthStore } from "../../stores/authStore";
-import {
-  countCompleted,
-  useCompletionStore,
-} from "../../stores/completionStore";
+import { countCompleted, useCompletionStore } from "../../stores/completionStore";
 import { useViewStore } from "../../stores/viewStore";
 import CourseTags from "./CourseTags";
 import ProgressBar from "./ProgressBar";
@@ -74,7 +71,7 @@ export default function CourseCard({ course }: { course: Course }) {
             e.stopPropagation();
             push({ type: "quiz", course, module: course.modules[0] });
           }}
-          className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-slate-700/50 text-slate-400 hover:text-slate-200 hover:bg-slate-600/50 transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 text-xs px-3 py-1.5 min-h-[32px] rounded bg-slate-700/50 text-slate-400 hover:text-slate-200 hover:bg-slate-600/50 transition-colors cursor-pointer"
           title="MCQ"
         >
           <CheckSquare className="w-3 h-3" />

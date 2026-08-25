@@ -28,10 +28,7 @@ export const usePomodoroStore = create<PomodoroState>((set, get) => {
       if (s.remaining <= 0 && s.status === "running") {
         const newCount = s.completedSessions + 1;
         store("coursereader-pomodoro-count", newCount);
-        if (
-          typeof Notification !== "undefined" &&
-          Notification.permission === "granted"
-        ) {
+        if (typeof Notification !== "undefined" && Notification.permission === "granted") {
           new Notification("Pomodoro complete!");
         }
         set({
@@ -55,10 +52,7 @@ export const usePomodoroStore = create<PomodoroState>((set, get) => {
     completedSessions: getStored<number>("coursereader-pomodoro-count", 0),
 
     start: () => {
-      if (
-        typeof Notification !== "undefined" &&
-        Notification.permission === "default"
-      ) {
+      if (typeof Notification !== "undefined" && Notification.permission === "default") {
         void Notification.requestPermission();
       }
       const id = setInterval(tick, 1000);

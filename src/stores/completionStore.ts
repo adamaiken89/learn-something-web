@@ -8,10 +8,7 @@ function key(courseId: string, moduleId: string) {
   return `${courseId}:${moduleId}`;
 }
 
-export function countCompleted(
-  completed: Record<string, boolean>,
-  courseId: string,
-): number {
+export function countCompleted(completed: Record<string, boolean>, courseId: string): number {
   const prefix = courseId + ":";
   let n = 0;
   for (const [k, v] of Object.entries(completed)) {
@@ -33,11 +30,7 @@ interface CompletionState {
   toggle(courseId: string, moduleId: string): Promise<void>;
   get(courseId: string, moduleId: string): boolean;
   getProgress(courseId: string): { completed: number; total: number };
-  setOptimisticCompleted(
-    courseId: string,
-    moduleId: string,
-    value: boolean,
-  ): void;
+  setOptimisticCompleted(courseId: string, moduleId: string, value: boolean): void;
   clearOptimisticCompleted(courseId: string, moduleId: string): void;
   getEffectiveCompleted(courseId: string, moduleId: string): boolean;
 }

@@ -17,7 +17,7 @@ export default function SearchResultItem({
   return (
     <button
       onClick={onNavigate}
-      className={`w-full text-left px-3 py-2 border-b border-gray-700/50 last:border-0 transition-colors ${
+      className={`w-full text-left px-3 py-3 min-h-[44px] border-b border-gray-700/50 last:border-0 transition-colors ${
         isActive ? "bg-indigo-900/30" : "hover:bg-gray-750"
       }`}
     >

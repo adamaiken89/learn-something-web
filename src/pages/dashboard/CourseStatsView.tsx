@@ -1,10 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import {
-  ACCENT_INDIGO_LIGHT,
-  COMPLETION_GREEN,
-  WARNING_AMBER,
-} from "../../colors";
+import { ACCENT_INDIGO_LIGHT, COMPLETION_GREEN, WARNING_AMBER } from "../../colors";
 import { StatCard } from "../../components/ui/StatCard";
 
 interface CourseStats {
@@ -31,9 +27,7 @@ interface CourseStatsViewProps {
 export default function CourseStatsView({ stats }: CourseStatsViewProps) {
   const { t } = useTranslation();
   const completionPct =
-    stats.totalModules > 0
-      ? Math.round((stats.completedModules / stats.totalModules) * 100)
-      : 0;
+    stats.totalModules > 0 ? Math.round((stats.completedModules / stats.totalModules) * 100) : 0;
 
   return (
     <>
@@ -65,9 +59,7 @@ export default function CourseStatsView({ stats }: CourseStatsViewProps) {
       </div>
 
       <div className="bg-slate-800 border border-slate-700 rounded-xl p-4 mb-6">
-        <p className="text-xs font-semibold text-slate-400 mb-2">
-          {t("dashboard.studyTime")}
-        </p>
+        <p className="text-xs font-semibold text-slate-400 mb-2">{t("dashboard.studyTime")}</p>
         <div className="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
           <div
             className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-indigo-400"
@@ -88,13 +80,8 @@ export default function CourseStatsView({ stats }: CourseStatsViewProps) {
           </p>
           <div className="space-y-1 max-h-48 overflow-y-auto">
             {stats.recentSessions.slice(0, 10).map((s, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-2 text-[10px] text-slate-500"
-              >
-                <span className="shrink-0 w-6 text-slate-600">
-                  {s.date.slice(5)}
-                </span>
+              <div key={i} className="flex items-center gap-2 text-[10px] text-slate-500">
+                <span className="shrink-0 w-6 text-slate-600">{s.date.slice(5)}</span>
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
                     s.type === "reading"

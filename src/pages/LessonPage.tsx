@@ -1,12 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { loadLesson } from "../api";
@@ -19,6 +12,7 @@ import ProgressBadge from "../components/lesson/ProgressBadge";
 import SelectionToolbar from "../components/lesson/SelectionToolbar";
 import ModuleSwitcher from "../components/ModuleSwitcher";
 import StudyTools from "../components/StudyTools";
+import { useIsMobile } from "../hooks/useIsMobile";
 import { useLastSession } from "../hooks/useLastSession";
 import { useLessonNav } from "../hooks/useLessonNav";
 import { useNotePopoverOnClick } from "../hooks/useNotePopoverOnClick";
@@ -42,11 +36,7 @@ interface LessonFeatureProps {
   onBack: () => void;
 }
 
-export default function LessonPage({
-  course,
-  module,
-  onBack,
-}: LessonFeatureProps) {
+export default function LessonPage({ course, module, onBack }: LessonFeatureProps) {
   const { t } = useTranslation();
   const push = useViewStore((s) => s.push);
   const setContent = useLessonViewStore((s) => s.setContent);
@@ -121,6 +111,8 @@ export default function LessonPage({
     }),
     [],
   );
+
+  const isMobile = useIsMobile();
 
   useShortcuts("lesson", lessonHandlers);
   useLastSession(course, module);
@@ -202,9 +194,7 @@ export default function LessonPage({
       <PageLayout>
         <PageHeader onBack={onBack} backLabel={course.displayName} />
         <PageContent>
-          <div className="p-8 text-center text-slate-400">
-            {t("lesson.loadingLesson")}
-          </div>
+          <div className="p-8 text-center text-slate-400">{t("lesson.loadingLesson")}</div>
         </PageContent>
       </PageLayout>
     );
@@ -230,7 +220,7 @@ export default function LessonPage({
         toolbar={<LessonToolbar />}
       />
       <PageContent noPadding>
-        <div className="flex flex-1 min-h-0 relative">
+        <div className={`flex flex-1 min-h-0 relative ${isMobile ? "pb-toolbar-mobile" : ""}`}>
           {showTools && <StudyTools onClose={toggleTools} />}
           <div
             key={contentKey}

@@ -1,9 +1,8 @@
 import type { QuizQuestion, SRSCard, SRSDeck } from "./types";
 
 const W = [
-  0.212, 1.2931, 2.3065, 8.2956, 8.2956, 0.8334, 3.0194, 0.001, 1.8722, 0.1666,
-  0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658,
-  0.1542,
+  0.212, 1.2931, 2.3065, 8.2956, 8.2956, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835,
+  0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542,
 ];
 
 const DECAY = -W[20];
@@ -67,16 +66,9 @@ function nextRecallStability(
   return clamp(stability * (1 + delta));
 }
 
-function nextForgetStability(
-  difficulty: number,
-  stability: number,
-  retriev: number,
-): number {
+function nextForgetStability(difficulty: number, stability: number, retriev: number): number {
   const longTerm =
-    W[11] *
-    difficulty ** -W[12] *
-    ((stability + 1) ** W[13] - 1) *
-    Math.exp((1 - retriev) * W[14]);
+    W[11] * difficulty ** -W[12] * ((stability + 1) ** W[13] - 1) * Math.exp((1 - retriev) * W[14]);
   const shortTerm = stability / Math.exp(W[17] * W[18]);
   return clamp(Math.min(longTerm, shortTerm));
 }
@@ -102,28 +94,18 @@ export function getDueCards(deck: SRSDeck, now?: Date): SRSCard[] {
   const nowDate = now ?? new Date();
   return Object.values(deck.cards)
     .filter((c) => new Date(c.nextReviewDate) <= nowDate)
-    .sort(
-      (a, b) =>
-        new Date(a.nextReviewDate).getTime() -
-        new Date(b.nextReviewDate).getTime(),
-    );
+    .sort((a, b) => new Date(a.nextReviewDate).getTime() - new Date(b.nextReviewDate).getTime());
 }
 
 export function getStarredCards(deck: SRSDeck): SRSCard[] {
   return Object.values(deck.cards)
     .filter((c) => c.isStarred)
-    .sort(
-      (a, b) =>
-        new Date(a.nextReviewDate).getTime() -
-        new Date(b.nextReviewDate).getTime(),
-    );
+    .sort((a, b) => new Date(a.nextReviewDate).getTime() - new Date(b.nextReviewDate).getTime());
 }
 
 export function getAllCards(deck: SRSDeck): SRSCard[] {
   return Object.values(deck.cards).sort(
-    (a, b) =>
-      new Date(a.nextReviewDate).getTime() -
-      new Date(b.nextReviewDate).getTime(),
+    (a, b) => new Date(a.nextReviewDate).getTime() - new Date(b.nextReviewDate).getTime(),
   );
 }
 
@@ -131,18 +113,11 @@ export function getCardsForCourse(deck: SRSDeck, courseId: string): SRSCard[] {
   return getAllCards(deck).filter((c) => c.courseId === courseId);
 }
 
-export function getDueCardsForCourse(
-  deck: SRSDeck,
-  courseId: string,
-  now?: Date,
-): SRSCard[] {
+export function getDueCardsForCourse(deck: SRSDeck, courseId: string, now?: Date): SRSCard[] {
   return getDueCards(deck, now).filter((c) => c.courseId === courseId);
 }
 
-export function getStarredCardsForCourse(
-  deck: SRSDeck,
-  courseId: string,
-): SRSCard[] {
+export function getStarredCardsForCourse(deck: SRSDeck, courseId: string): SRSCard[] {
   return getStarredCards(deck).filter((c) => c.courseId === courseId);
 }
 
@@ -170,11 +145,7 @@ export function createSRSCard(
   };
 }
 
-export function performReview(
-  card: SRSCard,
-  correct: boolean,
-  now?: Date,
-): SRSCard {
+export function performReview(card: SRSCard, correct: boolean, now?: Date): SRSCard {
   migrateSM2Card(card);
 
   const nowDate = now ?? new Date();
@@ -200,11 +171,7 @@ export function performReview(
     if (r >= 3) {
       updated.stability = shortTermStability(updated.stability!, r);
     } else {
-      updated.stability = nextForgetStability(
-        updated.difficulty!,
-        updated.stability!,
-        1.0,
-      );
+      updated.stability = nextForgetStability(updated.difficulty!, updated.stability!, 1.0);
     }
     updated.difficulty = nextDifficulty(updated.difficulty!, r);
     if (r < 3) {
@@ -213,21 +180,12 @@ export function performReview(
     }
   } else if (r >= 3) {
     const ret = retrievability(elapsedDays, updated.stability!);
-    updated.stability = nextRecallStability(
-      updated.difficulty!,
-      updated.stability!,
-      ret,
-      r,
-    );
+    updated.stability = nextRecallStability(updated.difficulty!, updated.stability!, ret, r);
     updated.difficulty = nextDifficulty(updated.difficulty!, r);
   } else {
     const ret = retrievability(elapsedDays, updated.stability!);
     updated.lapses = (updated.lapses ?? 0) + 1;
-    updated.stability = nextForgetStability(
-      updated.difficulty!,
-      updated.stability!,
-      ret,
-    );
+    updated.stability = nextForgetStability(updated.difficulty!, updated.stability!, ret);
     updated.difficulty = nextDifficulty(updated.difficulty!, r);
     updated.state = "Relearning";
   }
@@ -235,10 +193,7 @@ export function performReview(
   const interval = nextInterval(updated.stability!);
   updated.interval = interval;
   updated.easeFactor =
-    Math.round(
-      Math.max(1.3, Math.min(5.0, 2.5 - (updated.difficulty! - 5) * 0.15)) *
-        100,
-    ) / 100;
+    Math.round(Math.max(1.3, Math.min(5.0, 2.5 - (updated.difficulty! - 5) * 0.15)) * 100) / 100;
   updated.repetitions = r >= 3 ? (updated.repetitions || 0) + 1 : 0;
 
   const nextDate = new Date(nowDate);

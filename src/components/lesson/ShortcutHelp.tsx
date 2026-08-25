@@ -47,13 +47,7 @@ const READING_IDS = new Set([
   "pomodoro",
   "tools",
 ]);
-const ACTION_IDS = new Set([
-  "reviewCards",
-  "quiz",
-  "review",
-  "cycleTransition",
-  "search",
-]);
+const ACTION_IDS = new Set(["reviewCards", "quiz", "review", "cycleTransition", "search"]);
 
 const GROUPS = [
   { id: "lesson", labelKey: "Navigation" },
@@ -100,18 +94,14 @@ export default function ShortcutHelp({ scope }: { scope?: string }) {
 
   const groups = GROUPS.filter((g) => !scope || g.id === scope).map((g) => ({
     ...g,
-    shortcuts: SHORTCUTS.filter((s) =>
-      "filter" in g ? g.filter(s) : s.scope === g.id,
-    ),
+    shortcuts: SHORTCUTS.filter((s) => ("filter" in g ? g.filter(s) : s.scope === g.id)),
   }));
 
   const getDropdownLeft = (): number => {
     const btn = btnRef.current;
     const wrapper = ref.current;
     if (!btn || !wrapper) return 0;
-    return (
-      btn.getBoundingClientRect().left - wrapper.getBoundingClientRect().left
-    );
+    return btn.getBoundingClientRect().left - wrapper.getBoundingClientRect().left;
   };
 
   return (
@@ -147,13 +137,8 @@ export default function ShortcutHelp({ scope }: { scope?: string }) {
                   const label = ID_LABELS[s.id];
                   if (!label) return null;
                   return (
-                    <div
-                      key={s.id}
-                      className="flex items-center justify-between py-0.5"
-                    >
-                      <span className="text-[11px] text-slate-300">
-                        {label}
-                      </span>
+                    <div key={s.id} className="flex items-center justify-between py-0.5">
+                      <span className="text-[11px] text-slate-300">{label}</span>
                       <kbd className="text-[10px] font-mono bg-slate-800 border border-slate-600/50 rounded px-1.5 py-0.5 text-slate-400 ml-3">
                         {formatKey(s)}
                       </kbd>

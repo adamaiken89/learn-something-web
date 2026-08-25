@@ -56,16 +56,10 @@ export default function SelectionToolbar() {
       requestAnimationFrame(() => {
         const marks = contentRef.current?.querySelectorAll("mark");
         marks?.forEach((mark) => {
-          if (
-            mark.textContent?.trim() === sel.text.trim() &&
-            !mark.dataset.flashApplied
-          ) {
+          if (mark.textContent?.trim() === sel.text.trim() && !mark.dataset.flashApplied) {
             mark.dataset.flashApplied = "true";
             mark.classList.add("anim-highlight-flash");
-            setTimeout(
-              () => mark.classList.remove("anim-highlight-flash"),
-              600,
-            );
+            setTimeout(() => mark.classList.remove("anim-highlight-flash"), 600);
           }
         });
       });
@@ -118,36 +112,19 @@ export default function SelectionToolbar() {
 
       <div className="h-px bg-slate-600 my-0.5" />
 
-      <Button
-        variant="ghost"
-        size="md"
-        onClick={store.openNoteEditor}
-        className="justify-start"
-      >
+      <Button variant="ghost" size="md" onClick={store.openNoteEditor} className="justify-start">
         <span className="shrink-0">{t("icons.note")}</span>
         <span className="truncate">{t("lesson.addNote")}</span>
       </Button>
 
-      <Button
-        variant="ghost"
-        size="md"
-        onClick={store.openCardEditor}
-        className="justify-start"
-      >
+      <Button variant="ghost" size="md" onClick={store.openCardEditor} className="justify-start">
         <span className="shrink-0">{t("icons.cards")}</span>
         <span className="truncate">{t("lesson.createCard")}</span>
       </Button>
 
-      <Button
-        variant="ghost"
-        size="md"
-        onClick={handleCopy}
-        className="justify-start"
-      >
+      <Button variant="ghost" size="md" onClick={handleCopy} className="justify-start">
         <span className="shrink-0">{t("icons.clipboard")}</span>
-        <span className="truncate">
-          {copied ? t("selection.copied") : t("lesson.copy")}
-        </span>
+        <span className="truncate">{copied ? t("selection.copied") : t("lesson.copy")}</span>
       </Button>
 
       {store.showNoteEditor && <NoteEditor />}
@@ -157,11 +134,7 @@ export default function SelectionToolbar() {
 
   if (isMobile) {
     return (
-      <BottomSheet
-        open={store.showToolbar}
-        onClose={closeToolbar}
-        title={t("lesson.tools")}
-      >
+      <BottomSheet open={store.showToolbar} onClose={closeToolbar} title={t("lesson.tools")}>
         {toolbarContent}
       </BottomSheet>
     );

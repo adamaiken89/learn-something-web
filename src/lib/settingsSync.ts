@@ -2,10 +2,7 @@ import { getSupabase } from "./supabase";
 
 type PrefValue = string | number | boolean;
 
-export async function syncPreference(
-  key: string,
-  value: PrefValue,
-): Promise<void> {
+export async function syncPreference(key: string, value: PrefValue): Promise<void> {
   const sb = getSupabase();
   if (!sb) return;
   const {
@@ -27,10 +24,7 @@ export async function syncPreference(
   );
 }
 
-export async function loadPreferences(): Promise<Record<
-  string,
-  PrefValue
-> | null> {
+export async function loadPreferences(): Promise<Record<string, PrefValue> | null> {
   const sb = getSupabase();
   if (!sb) return null;
   const {

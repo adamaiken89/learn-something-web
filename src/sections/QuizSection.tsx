@@ -50,11 +50,7 @@ export default function QuizSection({
   }, [retry]);
 
   if (status === "loading") {
-    return (
-      <div className="p-8 text-center text-gray-400">
-        {t("quiz.loadingQuiz")}
-      </div>
-    );
+    return <div className="p-8 text-center text-gray-400">{t("quiz.loadingQuiz")}</div>;
   }
 
   if (questions.length === 0) {
@@ -98,18 +94,14 @@ export default function QuizSection({
       </div>
       <div className="bg-gray-800 rounded-xl p-6 mb-6">
         <div className="flex items-center gap-2 mb-4">
-          <span className="text-xs bg-indigo-600 px-2 py-0.5 rounded">
-            Q{currentIndex + 1}
-          </span>
+          <span className="text-xs bg-indigo-600 px-2 py-0.5 rounded">Q{currentIndex + 1}</span>
           <span className="text-xs text-gray-400">
             {t("quiz.difficulty", {
               level: questions[currentIndex]?.difficulty,
             })}
           </span>
         </div>
-        <h2 className="text-lg font-medium mb-6">
-          {questions[currentIndex]?.question}
-        </h2>
+        <h2 className="text-lg font-medium mb-6">{questions[currentIndex]?.question}</h2>
 
         <QuizMCQGrid />
         <QuizClozeInput />

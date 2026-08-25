@@ -58,10 +58,7 @@ function walkAndTransformCloze(node: HastNode): HastNode {
       } as HastNode;
     }
   }
-  if (
-    (node as HastElement).children &&
-    Array.isArray((node as HastElement).children)
-  ) {
+  if ((node as HastElement).children && Array.isArray((node as HastElement).children)) {
     const el = node as HastElement;
     if (el.tagName === "code" || el.tagName === "pre") return node;
     el.children = el.children.map(walkAndTransformCloze);
@@ -76,10 +73,7 @@ function wrapInteractiveBlock(bq: HastElement): HastElement {
   if (!firstP) return bq;
 
   const label = findStrongText(firstP.children);
-  if (
-    !label ||
-    (label !== "cloze" && label !== "predict" && label !== "spot the mistake")
-  ) {
+  if (!label || (label !== "cloze" && label !== "predict" && label !== "spot the mistake")) {
     return bq;
   }
 

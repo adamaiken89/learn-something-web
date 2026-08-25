@@ -42,7 +42,7 @@ function CodeBlockWithCopy({ children }: { children?: React.ReactNode }) {
       <pre>{children}</pre>
       <button
         onClick={() => void handleCopy()}
-        className="absolute top-8 right-2 px-2 py-1 text-xs rounded bg-slate-700/80 text-slate-300 hover:bg-slate-600 hover:text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+        className="absolute top-8 right-2 px-2.5 py-1.5 text-xs rounded bg-slate-700/80 text-slate-300 hover:bg-slate-600 hover:text-white md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer min-h-[32px] md:min-h-0"
       >
         {copied ? t("selection.copied") : t("lesson.copy")}
       </button>
@@ -99,22 +99,11 @@ export const components = {
     }
     return <CodeBlockWithCopy>{children}</CodeBlockWithCopy>;
   },
-  code: ({
-    className,
-    children,
-  }: {
-    className?: string;
-    children?: React.ReactNode;
-  }) => {
+  code: ({ className, children }: { className?: string; children?: React.ReactNode }) => {
     if (className?.includes("language-mermaid")) {
       const code = typeof children === "string" ? children : String(children);
       const theme = useSettingsStore.getState().theme;
-      return (
-        <MermaidDiagram
-          code={code.replace(/\n$/, "")}
-          isDark={THEME_TOKENS[theme].isDark}
-        />
-      );
+      return <MermaidDiagram code={code.replace(/\n$/, "")} isDark={THEME_TOKENS[theme].isDark} />;
     }
     return <code className={className}>{children}</code>;
   },
@@ -135,14 +124,9 @@ export const components = {
         : null;
       if (checkbox && isValidElement(checkbox)) {
         const inputProps = checkbox.props as Record<string, unknown>;
-        const checked =
-          inputProps?.checked === true || inputProps?.defaultChecked === true;
-        const rest = Array.isArray(children)
-          ? children.filter((c) => c !== checkbox)
-          : [];
-        return (
-          <InteractiveCheckbox checked={checked}>{rest}</InteractiveCheckbox>
-        );
+        const checked = inputProps?.checked === true || inputProps?.defaultChecked === true;
+        const rest = Array.isArray(children) ? children.filter((c) => c !== checkbox) : [];
+        return <InteractiveCheckbox checked={checked}>{rest}</InteractiveCheckbox>;
       }
     }
     return (

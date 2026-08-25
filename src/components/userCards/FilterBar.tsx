@@ -19,11 +19,7 @@ export default function FilterBar({ filter, onFilter }: FilterBarProps) {
           onClick={() => onFilter(f)}
           className={filterVariants({ active: filter === f })}
         >
-          {f === "all"
-            ? t("review.all")
-            : f === "due"
-              ? t("review.due")
-              : t("review.starred")}
+          {f === "all" ? t("review.all") : f === "due" ? t("review.due") : t("review.starred")}
         </button>
       ))}
     </div>

@@ -8,12 +8,8 @@ import { Button } from "../ui";
 export default function BookmarkButton() {
   const { t } = useTranslation();
   const { course, module } = useCurrentLesson();
-  const {
-    hasActiveBookmark,
-    activeBookmarkId,
-    handleToggleBookmark,
-    handleDeleteBookmark,
-  } = useBookmarks(course?.id ?? "", module?.id ?? "", null);
+  const { hasActiveBookmark, activeBookmarkId, handleToggleBookmark, handleDeleteBookmark } =
+    useBookmarks(course?.id ?? "", module?.id ?? "", null);
 
   if (!course || !module) return null;
 
@@ -30,10 +26,7 @@ export default function BookmarkButton() {
       }}
       title={t("lesson.bookmarkModule")}
     >
-      <BookmarkIcon
-        size={14}
-        fill={hasActiveBookmark ? "currentColor" : "none"}
-      />{" "}
+      <BookmarkIcon size={14} fill={hasActiveBookmark ? "currentColor" : "none"} />{" "}
       {t("lesson.bookmark")}
     </Button>
   );

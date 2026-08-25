@@ -42,8 +42,7 @@ interface SettingsState {
 
 const migrateWidth = (): ContentWidth => {
   const saved = getStored<unknown>("coursereader-width", undefined);
-  if (saved === "narrow" || saved === "standard" || saved === "wide")
-    return saved;
+  if (saved === "narrow" || saved === "standard" || saved === "wide") return saved;
   const legacy = getStored<boolean | undefined>("coursereader-wide", undefined);
   if (legacy === true) return "wide";
   if (legacy === false) return "narrow";
@@ -59,10 +58,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   rightPanel: "sections" as "sections" | "ai" | "notes" | false,
   setRightPanel: (v) => set({ rightPanel: v }),
   locale: getStored<string>("coursereader-locale", "en-US"),
-  transitionStyle: getStored<TransitionStyle>(
-    "coursereader-transition",
-    "none",
-  ),
+  transitionStyle: getStored<TransitionStyle>("coursereader-transition", "none"),
   readingMode: getStored<ReadingMode>("coursereader-reading-mode", "normal"),
   hasApiKey: gemini.hasKey(),
 

@@ -54,17 +54,13 @@ describe("settingsStore", () => {
   test("setTheme sets theme and persists", () => {
     useSettingsStore.getState().setTheme("sepia");
     expect(useSettingsStore.getState().theme).toBe("sepia");
-    expect(JSON.parse(localStorage.getItem("coursereader-theme")!)).toBe(
-      "sepia",
-    );
+    expect(JSON.parse(localStorage.getItem("coursereader-theme")!)).toBe("sepia");
   });
 
   test("setContentWidth sets width and persists", () => {
     useSettingsStore.getState().setContentWidth("wide");
     expect(useSettingsStore.getState().contentWidth).toBe("wide");
-    expect(JSON.parse(localStorage.getItem("coursereader-width")!)).toBe(
-      "wide",
-    );
+    expect(JSON.parse(localStorage.getItem("coursereader-width")!)).toBe("wide");
   });
 
   test("toggleSections flips showSections", () => {
@@ -88,8 +84,6 @@ describe("settingsStore", () => {
   test("setLocale changes locale and persists", () => {
     useSettingsStore.getState().setLocale("zh-TW");
     expect(useSettingsStore.getState().locale).toBe("zh-TW");
-    expect(JSON.parse(localStorage.getItem("coursereader-locale")!)).toBe(
-      "zh-TW",
-    );
+    expect(JSON.parse(localStorage.getItem("coursereader-locale")!)).toBe("zh-TW");
   });
 });

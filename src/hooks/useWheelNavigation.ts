@@ -10,10 +10,7 @@ interface UseWheelNavigationOpts {
   };
 }
 
-export function useWheelNavigation({
-  contentRef,
-  nav,
-}: UseWheelNavigationOpts) {
+export function useWheelNavigation({ contentRef, nav }: UseWheelNavigationOpts) {
   useEffect(() => {
     const el = contentRef.current;
     if (!el) return;

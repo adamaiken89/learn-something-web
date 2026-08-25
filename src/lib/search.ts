@@ -89,10 +89,7 @@ export function initIndex(
   );
 }
 
-function extractSnippet(
-  fullText: string,
-  matchIndices?: readonly [number, number][],
-): string {
+function extractSnippet(fullText: string, matchIndices?: readonly [number, number][]): string {
   if (!matchIndices || matchIndices.length === 0) return fullText.slice(0, 150);
 
   const [start] = matchIndices[0];
@@ -111,8 +108,7 @@ export function search(
   if (!query.trim()) return [];
 
   const courseIDs =
-    options?.courseIDs ??
-    (options?.courseId ? [options.courseId] : [...indices.keys()]);
+    options?.courseIDs ?? (options?.courseId ? [options.courseId] : [...indices.keys()]);
   const results: SearchResult[] = [];
 
   for (const cid of courseIDs) {
@@ -137,9 +133,7 @@ export function search(
         courseName: doc.courseName,
         moduleID: doc.moduleId,
         moduleName: doc.moduleName,
-        sectionID: sectionTitle
-          ? sectionTitle.toLowerCase().replace(/\s+/g, "-")
-          : undefined,
+        sectionID: sectionTitle ? sectionTitle.toLowerCase().replace(/\s+/g, "-") : undefined,
         sectionTitle,
         snippet,
       });

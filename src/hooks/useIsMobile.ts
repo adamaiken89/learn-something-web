@@ -10,8 +10,7 @@ export function useIsMobile(breakpoint = DEFAULT_BREAKPOINT): boolean {
 
   useEffect(() => {
     const mql = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
-    const handler = (e: MediaQueryListEvent | MediaQueryList) =>
-      setIsMobile(e.matches);
+    const handler = (e: MediaQueryListEvent | MediaQueryList) => setIsMobile(e.matches);
 
     handler(mql);
     mql.addEventListener("change", handler);

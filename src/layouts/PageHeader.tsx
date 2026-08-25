@@ -37,7 +37,7 @@ export default function PageHeader({
 
   return (
     <header
-      className={`relative z-40 bg-slate-800/80 border-b border-slate-700/50 backdrop-blur-sm shrink-0 min-h-7 flex flex-col ${collapsed ? "" : ""}`}
+      className={`relative z-40 bg-slate-800/80 border-b border-slate-700/50 backdrop-blur-sm shrink-0 min-h-7 flex flex-col pt-safe-top ${collapsed ? "" : ""}`}
     >
       {!focusMode && (
         <div
@@ -63,11 +63,7 @@ export default function PageHeader({
                 <div className="hidden md:block h-4 w-px bg-slate-600" />
               </>
             )}
-            {title && (
-              <span className="text-sm font-medium text-slate-200 truncate">
-                {title}
-              </span>
-            )}
+            {title && <span className="text-sm font-medium text-slate-200 truncate">{title}</span>}
           </div>
 
           {center && (
@@ -76,14 +72,11 @@ export default function PageHeader({
             </div>
           )}
 
-          {actions && (
-            <div className="ml-auto flex items-center gap-1.5">{actions}</div>
-          )}
+          {actions && <div className="ml-auto flex items-center gap-1.5">{actions}</div>}
 
           {!hideHeaderActions && !actions && (
             <div className="ml-auto flex items-center gap-1.5">
-              {(lastView?.type === "courseList" ||
-                lastView?.type === "moduleList") && (
+              {(lastView?.type === "courseList" || lastView?.type === "moduleList") && (
                 <button
                   onClick={() => push({ type: "dashboard" })}
                   className="hidden sm:inline-flex px-3 py-1.5 text-sm bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors"

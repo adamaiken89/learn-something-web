@@ -72,9 +72,7 @@ export const useQuizStore = create<QuizState>((set, get) => ({
     const q = state.questions[state.currentIndex];
     if (!q) return;
     const selectedAnswers = { ...state.selectedAnswers, [q.id]: answer };
-    const score = state.questions.filter(
-      (q) => selectedAnswers[q.id] === q.answer,
-    ).length;
+    const score = state.questions.filter((q) => selectedAnswers[q.id] === q.answer).length;
     set({
       selectedAnswers,
       textInput: q.type === "cloze" ? answer : state.textInput,
@@ -90,8 +88,7 @@ export const useQuizStore = create<QuizState>((set, get) => ({
       set({
         currentIndex: nextIdx,
         currentQuestion: state.questions[nextIdx],
-        hasAnswer:
-          state.selectedAnswers[state.questions[nextIdx].id] !== undefined,
+        hasAnswer: state.selectedAnswers[state.questions[nextIdx].id] !== undefined,
         textInput: "",
         highlightedIdx: -1,
       });
@@ -107,8 +104,7 @@ export const useQuizStore = create<QuizState>((set, get) => ({
       set({
         currentIndex: nextIdx,
         currentQuestion: state.questions[nextIdx],
-        hasAnswer:
-          state.selectedAnswers[state.questions[nextIdx].id] !== undefined,
+        hasAnswer: state.selectedAnswers[state.questions[nextIdx].id] !== undefined,
         textInput: "",
         highlightedIdx: -1,
       });

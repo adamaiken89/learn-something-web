@@ -30,9 +30,7 @@ export function useNotePopoverOnClick(
       if (target.tagName === "MARK" && target.dataset.highlightId) {
         if (target.dataset.noteId) {
           const highlightId = target.dataset.highlightId;
-          const found = notesRef.current.find(
-            (n) => n.highlightID === highlightId,
-          );
+          const found = notesRef.current.find((n) => n.highlightID === highlightId);
           if (found) {
             const rect = target.getBoundingClientRect();
             useSelectionStore.getState().setPopoverNote({
@@ -52,8 +50,7 @@ export function useNotePopoverOnClick(
         handleTextSelection();
         return;
       }
-      if (target.closest("button") || target.closest("[data-no-select]"))
-        return;
+      if (target.closest("button") || target.closest("[data-no-select]")) return;
       if (!target.closest(".book-content")) return;
       const caretRange = document.caretRangeFromPoint(e.clientX, e.clientY);
       if (!caretRange) return;

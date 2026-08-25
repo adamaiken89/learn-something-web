@@ -21,9 +21,7 @@ function StatItem({
         {animated}
         {suffix}
       </p>
-      <p className="text-[11px] text-slate-500 uppercase tracking-wider">
-        {label}
-      </p>
+      <p className="text-[11px] text-slate-500 uppercase tracking-wider">{label}</p>
     </div>
   );
 }

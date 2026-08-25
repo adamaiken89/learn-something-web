@@ -63,18 +63,14 @@ export default function LayoutSection() {
               className={`flex-1 ${selectableCardVariants({ selected: contentWidth === opt.id })}`}
             >
               <div className="text-sm font-medium">{t(opt.labelKey)}</div>
-              <div className="text-[10px] text-gray-400 mt-0.5">
-                {t(opt.descKey)}
-              </div>
+              <div className="text-[10px] text-gray-400 mt-0.5">{t(opt.descKey)}</div>
             </button>
           ))}
         </div>
       </section>
 
       <section className="bg-gray-800 rounded-xl p-6 mb-6">
-        <h3 className="text-lg font-semibold mb-4">
-          {t("settings.pageTransition")}
-        </h3>
+        <h3 className="text-lg font-semibold mb-4">{t("settings.pageTransition")}</h3>
         <div className="grid grid-cols-2 gap-3">
           {TRANSITION_OPTIONS.map((opt) => (
             <button
@@ -83,9 +79,7 @@ export default function LayoutSection() {
               className={`text-left ${selectableCardVariants({ selected: transitionStyle === opt.id })}`}
             >
               <div className="text-sm font-medium">{t(opt.labelKey)}</div>
-              <div className="text-[10px] text-gray-400 mt-0.5 leading-tight">
-                {t(opt.descKey)}
-              </div>
+              <div className="text-[10px] text-gray-400 mt-0.5 leading-tight">{t(opt.descKey)}</div>
             </button>
           ))}
         </div>

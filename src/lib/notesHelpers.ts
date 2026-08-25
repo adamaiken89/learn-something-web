@@ -9,9 +9,7 @@ export function scrollToHighlightEl(
 ): boolean {
   const container = contentRef.current;
   if (!container) return false;
-  const el = container.querySelector(
-    `mark[data-highlight-id="${highlightId}"]`,
-  );
+  const el = container.querySelector(`mark[data-highlight-id="${highlightId}"]`);
   if (!el) return false;
   const offset =
     el.getBoundingClientRect().top -
@@ -29,9 +27,7 @@ export function findSectionIdForHighlight(
 ): { id: string; heading: string } | null {
   const container = contentRef.current;
   if (!container) return null;
-  const el = container.querySelector(
-    `mark[data-highlight-id="${highlightId}"]`,
-  );
+  const el = container.querySelector(`mark[data-highlight-id="${highlightId}"]`);
   if (!el) return null;
   let node: HTMLElement | null = el.parentElement;
   while (node && node !== container) {

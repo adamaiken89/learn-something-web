@@ -28,9 +28,7 @@ export default function NavigationSectionsTab({
   onModuleSelect,
 }: Props) {
   const { t } = useTranslation();
-  const [expandedModules, setExpandedModules] = useState<Set<string>>(
-    new Set([moduleId]),
-  );
+  const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set([moduleId]));
   const [allSections, setAllSections] = useState<Record<string, Section[]>>({});
   const sectionsRef = useRef<HTMLDivElement>(null);
   const activeModRef = useRef<HTMLButtonElement>(null);
@@ -38,8 +36,7 @@ export default function NavigationSectionsTab({
   const visibleSection = useLessonUIStore((s) => s.visibleSection);
   const currentSections = useLessonViewStore((s) => s.sections);
   const completed = useCompletionStore((s) => s.completed);
-  const bookmarks =
-    useBookmarksStore((s) => s.byModule[`${courseId}:${moduleId}`]) ?? [];
+  const bookmarks = useBookmarksStore((s) => s.byModule[`${courseId}:${moduleId}`]) ?? [];
 
   useEffect(() => {
     setExpandedModules((prev) => {
@@ -54,9 +51,7 @@ export default function NavigationSectionsTab({
 
   useEffect(() => {
     if (!visibleSection || !sectionsRef.current) return;
-    const el = sectionsRef.current.querySelector(
-      `[data-section-id="${visibleSection}"]`,
-    );
+    const el = sectionsRef.current.querySelector(`[data-section-id="${visibleSection}"]`);
     if (el) el.scrollIntoView({ block: "nearest" });
   }, [visibleSection]);
 
@@ -82,9 +77,7 @@ export default function NavigationSectionsTab({
   };
 
   const displaySections = (allSections[moduleId] ?? currentSections).filter(
-    (s) =>
-      s.level > 1 &&
-      !["Drill", "Feynman Explain", "Reframe"].includes(s.heading),
+    (s) => s.level > 1 && !["Drill", "Feynman Explain", "Reframe"].includes(s.heading),
   );
 
   return (
@@ -117,23 +110,14 @@ export default function NavigationSectionsTab({
                 <span className="w-5 text-right text-[10px] tabular-nums text-slate-500">
                   {modules.indexOf(mod) + 1}
                 </span>
-                {isCompleted && (
-                  <Check size={12} className="text-emerald-400 shrink-0" />
-                )}
+                {isCompleted && <Check size={12} className="text-emerald-400 shrink-0" />}
                 {!isCompleted && (
                   <span className="w-3 flex justify-center text-slate-500">
-                    <Circle
-                      size={8}
-                      className="text-slate-500 fill-slate-500 shrink-0"
-                    />
+                    <Circle size={8} className="text-slate-500 fill-slate-500 shrink-0" />
                   </span>
                 )}
                 <span className="w-3 flex justify-center text-slate-500">
-                  {isExpanded ? (
-                    <ChevronDown size={12} />
-                  ) : (
-                    <ChevronRight size={12} />
-                  )}
+                  {isExpanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
                 </span>
               </span>
               <span className="flex-1 min-w-0 whitespace-normal leading-snug text-xs">
@@ -149,17 +133,13 @@ export default function NavigationSectionsTab({
                     isActive={s.id === visibleSection}
                     isBookmarked={bookmarks.some((b) => b.sectionID === s.id)}
                     onScrollTo={() => onScrollToSection(s.id)}
-                    onToggleBookmark={() =>
-                      handleToggleSectionBookmark(s.id, s.heading)
-                    }
+                    onToggleBookmark={() => handleToggleSectionBookmark(s.id, s.heading)}
                   />
                 ))}
               </div>
             )}
             {isExpanded && isCurrent && displaySections.length === 0 && (
-              <div className="p-4 text-center text-xs text-slate-500">
-                {t("lesson.noSections")}
-              </div>
+              <div className="p-4 text-center text-xs text-slate-500">{t("lesson.noSections")}</div>
             )}
           </div>
         );

@@ -5,8 +5,7 @@ type HastElement = {
   properties?: Record<string, string>;
   children: HastNode[];
 };
-type HastNode =
-  HastText | HastElement | { type: string; [key: string]: unknown };
+type HastNode = HastText | HastElement | { type: string; [key: string]: unknown };
 
 const SEARCH_HIGHLIGHT_COLOR = "#f97316";
 
@@ -14,11 +13,7 @@ function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function splitText(
-  text: string,
-  query: string,
-  caseSensitive: boolean,
-): HastNode[] {
+function splitText(text: string, query: string, caseSensitive: boolean): HastNode[] {
   const escaped = escapeRegExp(query);
   const regex = new RegExp(`(${escaped})`, caseSensitive ? "g" : "gi");
   const parts = text.split(regex);
@@ -58,12 +53,7 @@ function transformTree(
       newChildren.push(child);
       continue;
     }
-    if (
-      child.type === "text" &&
-      "value" in child &&
-      typeof child.value === "string" &&
-      !skip
-    ) {
+    if (child.type === "text" && "value" in child && typeof child.value === "string" && !skip) {
       const parts = splitText(child.value, query, caseSensitive);
       newChildren.push(...parts);
     } else {

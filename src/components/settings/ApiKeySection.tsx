@@ -27,9 +27,7 @@ export default function ApiKeySection() {
 
   return (
     <section className="bg-gray-800 rounded-xl p-6 mb-6">
-      <h3 className="text-lg font-semibold mb-4">
-        {t("settings.geminiApiKey")}
-      </h3>
+      <h3 className="text-lg font-semibold mb-4">{t("settings.geminiApiKey")}</h3>
       <p className="text-sm text-gray-400 mb-4">
         {t("settings.geminiApiKeyDesc")}{" "}
         <a
@@ -47,11 +45,7 @@ export default function ApiKeySection() {
           type="password"
           value={apiKey}
           onChange={(e) => setApiKey(e.target.value)}
-          placeholder={
-            hasApiKey
-              ? t("settings.apiKeySet")
-              : t("settings.apiKeyPlaceholder")
-          }
+          placeholder={hasApiKey ? t("settings.apiKeySet") : t("settings.apiKeyPlaceholder")}
           className="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition-colors"
         />
         <Button
@@ -69,9 +63,7 @@ export default function ApiKeySection() {
         )}
       </div>
       {hasApiKey && !saved && (
-        <p className="text-xs text-emerald-400 mt-2">
-          {t("settings.apiKeyConfigured")}
-        </p>
+        <p className="text-xs text-emerald-400 mt-2">{t("settings.apiKeyConfigured")}</p>
       )}
     </section>
   );

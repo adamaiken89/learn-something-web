@@ -15,24 +15,17 @@ export function useQuizKeyboard() {
     if (status !== "ready") return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
-      )
-        return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
       const options =
-        currentQuestion?.type !== "cloze"
-          ? Object.keys(currentQuestion?.options ?? {})
-          : [];
+        currentQuestion?.type !== "cloze" ? Object.keys(currentQuestion?.options ?? {}) : [];
       const maxIdx = options.length - 1;
 
       switch (e.key) {
         case "ArrowDown":
         case "j": {
           e.preventDefault();
-          const next =
-            highlightedIdx < 0 ? 0 : Math.min(highlightedIdx + 1, maxIdx);
+          const next = highlightedIdx < 0 ? 0 : Math.min(highlightedIdx + 1, maxIdx);
           setHighlightedIdx(next);
           break;
         }

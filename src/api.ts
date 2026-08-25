@@ -1,17 +1,13 @@
 import type { Course, QuizQuestion, SearchIndexDoc } from "./lib/types";
 
-const courseLoaders = import.meta.glob<{ default: Course }>(
-  "./content/**/course.json",
-);
+const courseLoaders = import.meta.glob<{ default: Course }>("./content/**/course.json");
 
 const lessonLoaders = import.meta.glob<string>("./content/**/*.md", {
   query: "?raw",
   import: "default",
 });
 
-const quizLoaders = import.meta.glob<{ default: QuizQuestion[] }>(
-  "./content/**/quiz.json",
-);
+const quizLoaders = import.meta.glob<{ default: QuizQuestion[] }>("./content/**/quiz.json");
 
 const searchIndexLoaders = import.meta.glob<{ default: SearchIndexDoc[] }>(
   "./content/**/search-index.json",
@@ -36,10 +32,7 @@ export async function courses(): Promise<Course[]> {
   return all;
 }
 
-export async function loadLesson(
-  courseId: string,
-  moduleId: string,
-): Promise<string> {
+export async function loadLesson(courseId: string, moduleId: string): Promise<string> {
   const key = `${courseId}:${moduleId}`;
   const cached = lessonCache.get(key);
   if (cached) return cached;
@@ -55,10 +48,7 @@ export async function loadLesson(
   return content;
 }
 
-export async function loadQuiz(
-  courseId: string,
-  moduleId: string,
-): Promise<QuizQuestion[]> {
+export async function loadQuiz(courseId: string, moduleId: string): Promise<QuizQuestion[]> {
   const key = `${courseId}:${moduleId}`;
   const cached = quizCache.get(key);
   if (cached) return cached;
@@ -75,9 +65,7 @@ export async function loadQuiz(
   return [];
 }
 
-export async function loadSearchIndex(
-  courseId: string,
-): Promise<SearchIndexDoc[] | null> {
+export async function loadSearchIndex(courseId: string): Promise<SearchIndexDoc[] | null> {
   const cached = searchIndexCache.get(courseId);
   if (cached) return cached;
 

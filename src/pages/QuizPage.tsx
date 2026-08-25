@@ -11,11 +11,7 @@ interface QuizPageProps {
   onBack: () => void;
 }
 
-export default function QuizPage({
-  courseId,
-  moduleId,
-  onBack,
-}: QuizPageProps) {
+export default function QuizPage({ courseId, moduleId, onBack }: QuizPageProps) {
   const replace = useViewStore((s) => s.replace);
   return (
     <PageLayout>

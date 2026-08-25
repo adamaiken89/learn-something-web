@@ -30,9 +30,7 @@ export default function ReviewCardDisplay({
           current: currentIndex + 1,
           total: totalCards,
         })}
-        {card.isStarred && (
-          <span className="ml-2 text-yellow-500">{t("icons.starFilled")}</span>
-        )}
+        {card.isStarred && <span className="ml-2 text-yellow-500">{t("icons.starFilled")}</span>}
       </div>
 
       <div className="bg-gray-800 rounded-xl p-8 min-h-[200px] flex flex-col items-center justify-center text-center mb-6">
@@ -41,7 +39,7 @@ export default function ReviewCardDisplay({
             <h3 className="text-lg font-medium mb-6">{card.front}</h3>
             <button
               onClick={onShowAnswer}
-              className="px-6 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors"
+              className="px-6 min-h-[44px] bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors"
             >
               {t("review.showAnswer")}
             </button>
@@ -49,27 +47,23 @@ export default function ReviewCardDisplay({
         ) : (
           <div className="w-full">
             <div className="mb-4 pb-4 border-b border-gray-700">
-              <p className="text-sm text-gray-400 mb-1">
-                {t("userCardReview.front")}
-              </p>
+              <p className="text-sm text-gray-400 mb-1">{t("userCardReview.front")}</p>
               <p className="text-lg font-medium">{card.front}</p>
             </div>
             <div className="mb-6">
-              <p className="text-sm text-gray-400 mb-1">
-                {t("userCardReview.back")}
-              </p>
+              <p className="text-sm text-gray-400 mb-1">{t("userCardReview.back")}</p>
               <p className="text-lg">{card.back}</p>
             </div>
             <div className="flex gap-3 justify-center">
               <button
                 onClick={() => void onReview(false)}
-                className="px-6 py-2 bg-red-700 hover:bg-red-600 rounded-lg transition-colors"
+                className="px-6 min-h-[44px] bg-red-700 hover:bg-red-600 rounded-lg transition-colors"
               >
                 {t("review.forgot")}
               </button>
               <button
                 onClick={() => void onReview(true)}
-                className="px-6 py-2 bg-emerald-700 hover:bg-emerald-600 rounded-lg transition-colors"
+                className="px-6 min-h-[44px] bg-emerald-700 hover:bg-emerald-600 rounded-lg transition-colors"
               >
                 {t("review.remembered")}
               </button>
@@ -78,18 +72,18 @@ export default function ReviewCardDisplay({
         )}
       </div>
 
-      <div className="flex justify-center gap-2">
+      <div className="flex justify-center gap-2 min-h-[44px] items-center">
         {card.isStarred ? (
           <button
             onClick={() => void onToggleStar()}
-            className="text-xs text-yellow-500 hover:text-yellow-400"
+            className="text-xs text-yellow-500 hover:text-yellow-400 px-3 py-2"
           >
             {t("review.unstar")}
           </button>
         ) : (
           <button
             onClick={() => void onToggleStar()}
-            className="text-xs text-gray-500 hover:text-gray-400"
+            className="text-xs text-gray-500 hover:text-gray-400 px-3 py-2"
           >
             {t("review.star")}
           </button>

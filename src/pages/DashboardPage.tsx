@@ -33,9 +33,7 @@ export default function DashboardPage({ onBack }: DashboardPageProps) {
       <PageLayout>
         <PageHeader onBack={onBack} title={t("dashboard.title")} />
         <PageContent>
-          <div className="text-center text-slate-500 py-12">
-            {t("common.loading")}
-          </div>
+          <div className="text-center text-slate-500 py-12">{t("common.loading")}</div>
         </PageContent>
       </PageLayout>
     );

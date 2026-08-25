@@ -3,13 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 let counter = 0;
 
-export default function MermaidDiagram({
-  code,
-  isDark,
-}: {
-  code: string;
-  isDark: boolean;
-}) {
+export default function MermaidDiagram({ code, isDark }: { code: string; isDark: boolean }) {
   const [svgHtml, setSvgHtml] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showOverlay, setShowOverlay] = useState(false);
@@ -69,24 +63,23 @@ export default function MermaidDiagram({
         className="mermaid-diagram"
         data-testid="mermaid-diagram"
         onClick={() => setShowOverlay(true)}
-        dangerouslySetInnerHTML={{ __html: svgHtml }}
-      />
-      {showOverlay && (
-        <MermaidOverlay svg={svgHtml} onClose={() => setShowOverlay(false)} />
-      )}
+      >
+        <span className="mermaid-expand-hint" aria-hidden="true">
+          ⤢
+        </span>
+        <div dangerouslySetInnerHTML={{ __html: svgHtml }} />
+      </div>
+      {showOverlay && <MermaidOverlay svg={svgHtml} onClose={() => setShowOverlay(false)} />}
     </>
   );
 }
 
-function MermaidOverlay({
-  svg,
-  onClose,
-}: {
-  svg: string;
-  onClose: () => void;
-}) {
+function MermaidOverlay({ svg, onClose }: { svg: string; onClose: () => void }) {
   const [zoom, setZoom] = useState(1);
   const contentRef = useRef<HTMLDivElement>(null);
+  const zoomWrapRef = useRef<HTMLDivElement>(null);
+  const pinch = useRef<{ startDist: number; startZoom: number } | null>(null);
+  const lastTap = useRef<number>(0);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -95,6 +88,58 @@ function MermaidOverlay({
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [onClose]);
+
+  const clampZoom = (z: number) => Math.max(0.25, Math.min(3, z));
+
+  // Native non-passive pinch handler (synthetic touchmove is unreliable for preventDefault)
+  useEffect(() => {
+    const el = zoomWrapRef.current;
+    if (!el) return;
+
+    let startDist = 0;
+    let startZoom = 1;
+
+    const dist = (t: TouchList) =>
+      Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        startDist = dist(e.touches);
+        startZoom = zoom;
+        pinch.current = { startDist, startZoom };
+      }
+    };
+    const onMove = (e: TouchEvent) => {
+      if (e.touches.length === 2 && pinch.current) {
+        e.preventDefault();
+        const d = dist(e.touches);
+        setZoom(clampZoom(pinch.current.startZoom * (d / pinch.current.startDist)));
+      }
+    };
+    const onEnd = () => {
+      pinch.current = null;
+    };
+
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMove, { passive: false });
+    el.addEventListener("touchend", onEnd);
+    return () => {
+      el.removeEventListener("touchstart", onStart);
+      el.removeEventListener("touchmove", onMove);
+      el.removeEventListener("touchend", onEnd);
+    };
+  }, [zoom]);
+
+  // Double-tap toggles between fit and 2x
+  const handleTap = () => {
+    const now = Date.now();
+    if (now - lastTap.current < 300) {
+      setZoom((z) => (z > 1.5 ? 1 : clampZoom(z * 2)));
+      lastTap.current = 0;
+    } else {
+      lastTap.current = now;
+    }
+  };
 
   // Auto-fit: measure SVG natural width vs container, set zoom to fit
   useEffect(() => {
@@ -133,7 +178,7 @@ function MermaidOverlay({
       const containerWidth = container.clientWidth - 48; // minus padding
       if (containerWidth > 0) {
         const fit = containerWidth / svgWidth;
-        setZoom(Math.max(0.25, Math.min(3, fit)));
+        setZoom(clampZoom(fit));
       }
     });
   }, [svg]);
@@ -176,9 +221,7 @@ function MermaidOverlay({
           >
             −
           </button>
-          <span className="mermaid-overlay-zoom-label">
-            {Math.round(zoom * 100)}%
-          </span>
+          <span className="mermaid-overlay-zoom-label">{Math.round(zoom * 100)}%</span>
           <button
             onClick={() => setZoom((z) => Math.min(3, z + 0.25))}
             className="mermaid-overlay-btn"
@@ -201,11 +244,14 @@ function MermaidOverlay({
         </div>
         <div ref={contentRef} className="mermaid-overlay-content">
           <div
+            ref={zoomWrapRef}
             style={{
               width: `${zoom * 100}%`,
               maxWidth: "none",
               margin: "0 auto",
+              touchAction: "pan-x pan-y",
             }}
+            onClick={handleTap}
             dangerouslySetInnerHTML={{ __html: svg }}
           />
         </div>

@@ -30,9 +30,7 @@ export function ColorPickerRow({
           return (
             <button
               key={name}
-              onClick={() =>
-                isActive ? onDeleteHighlight?.() : onSelectColor(name)
-              }
+              onClick={() => (isActive ? onDeleteHighlight?.() : onSelectColor(name))}
               className={`w-5 h-5 rounded-full border transition-transform shrink-0 ${
                 isActive
                   ? "border-white scale-125 ring-1 ring-white"

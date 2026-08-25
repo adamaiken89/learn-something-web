@@ -28,9 +28,7 @@ export default function FontSizeSection() {
         <Button variant="secondary" size="md" onClick={incFontSize}>
           A+
         </Button>
-        <span className="text-sm text-gray-400 w-8 text-center">
-          {fontSize}
-        </span>
+        <span className="text-sm text-gray-400 w-8 text-center">{fontSize}</span>
       </div>
     </section>
   );

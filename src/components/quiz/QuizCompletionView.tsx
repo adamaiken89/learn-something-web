@@ -6,28 +6,18 @@ import { useTranslation } from "react-i18next";
 
 import type { QuizQuestion } from "../../lib/types";
 
-const completionBtn = cva(
-  "px-5 py-2.5 rounded-[10px] text-sm font-medium transition-colors",
-  {
-    variants: {
-      color: {
-        primary: "bg-indigo-600 hover:bg-indigo-500",
-        secondary: "bg-gray-600 hover:bg-gray-500",
-        tertiary: "bg-gray-700 hover:bg-gray-600",
-        success: "bg-emerald-600 hover:bg-emerald-500",
-      },
+const completionBtn = cva("px-5 py-2.5 rounded-[10px] text-sm font-medium transition-colors", {
+  variants: {
+    color: {
+      primary: "bg-indigo-600 hover:bg-indigo-500",
+      secondary: "bg-gray-600 hover:bg-gray-500",
+      tertiary: "bg-gray-700 hover:bg-gray-600",
+      success: "bg-emerald-600 hover:bg-emerald-500",
     },
   },
-);
+});
 
-const CONFETTI_COLORS = [
-  "#6366f1",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#06b6d4",
-  "#8b5cf6",
-];
+const CONFETTI_COLORS = ["#6366f1", "#10b981", "#f59e0b", "#ef4444", "#06b6d4", "#8b5cf6"];
 const CIRCUMFERENCE = 2 * Math.PI * 54;
 
 interface QuestionResult {
@@ -112,9 +102,7 @@ export default function QuizCompletionView({
               strokeWidth="10"
               strokeLinecap="round"
               strokeDasharray={CIRCUMFERENCE}
-              strokeDashoffset={
-                CIRCUMFERENCE - (percentage / 100) * CIRCUMFERENCE
-              }
+              strokeDashoffset={CIRCUMFERENCE - (percentage / 100) * CIRCUMFERENCE}
               className="score-ring"
               transform="rotate(-90 60 60)"
             />
@@ -132,19 +120,16 @@ export default function QuizCompletionView({
             </text>
           </svg>
         </div>
-        <p className="text-gray-400 mb-4">
-          {t("quiz.correct", { score, total })}
-        </p>
+        <p className="text-gray-400 mb-4">{t("quiz.correct", { score, total })}</p>
         <div className="flex gap-2 mb-6 justify-center">
           {(["all", "wrong", "correct"] as const).map((f) => {
-            const count =
-              f === "all" ? total : f === "wrong" ? wrongCount : correctCount;
+            const count = f === "all" ? total : f === "wrong" ? wrongCount : correctCount;
             return (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
                 className={clsx(
-                  "px-3 py-1 text-xs rounded-lg font-medium transition-colors",
+                  "px-3 py-2 md:py-1 min-h-[40px] md:min-h-0 text-xs rounded-lg font-medium transition-colors",
                   filter === f
                     ? "bg-indigo-600/30 text-indigo-300 border border-indigo-500/30"
                     : "text-gray-500 hover:text-gray-300 border border-gray-700/50",
@@ -173,9 +158,7 @@ export default function QuizCompletionView({
                 <span
                   className={clsx(
                     "text-xs font-semibold px-2 py-0.5 rounded flex items-center gap-1",
-                    isCorrect
-                      ? "bg-emerald-500/10 text-emerald-400"
-                      : "bg-red-500/10 text-red-400",
+                    isCorrect ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400",
                   )}
                 >
                   {isCorrect ? <Check size={12} /> : <X size={12} />}
@@ -184,18 +167,14 @@ export default function QuizCompletionView({
                     : t("quiz.incorrectLabel", "Incorrect")}
                 </span>
                 <span className="text-xs text-gray-500">
-                  {t("quiz.yourAnswer")} {userAnswer}. {t("quiz.correctAnswer")}{" "}
-                  {q.answer}
+                  {t("quiz.yourAnswer")} {userAnswer}. {t("quiz.correctAnswer")} {q.answer}
                 </span>
               </div>
-              <p className="font-medium text-sm text-gray-100 mb-3">
-                {q.question}
-              </p>
+              <p className="font-medium text-sm text-gray-100 mb-3">{q.question}</p>
               {q.explanation && (
                 <div className="pt-3 border-t border-gray-700/50 text-sm text-gray-400 leading-relaxed">
                   <span className="font-medium text-gray-300 inline-flex items-center gap-1">
-                    <Lightbulb size={14} />{" "}
-                    {t("quiz.explanation", "Explanation")}:
+                    <Lightbulb size={14} /> {t("quiz.explanation", "Explanation")}:
                   </span>{" "}
                   {q.explanation}
                 </div>
@@ -204,32 +183,20 @@ export default function QuizCompletionView({
           ))}
         </div>
         <div className="flex gap-3 mt-6 justify-center flex-wrap">
-          <button
-            onClick={onRetry}
-            className={completionBtn({ color: "primary" })}
-          >
+          <button onClick={onRetry} className={completionBtn({ color: "primary" })}>
             {t("quiz.retry")}
           </button>
           {onBackToLesson ? (
-            <button
-              onClick={onBackToLesson}
-              className={completionBtn({ color: "secondary" })}
-            >
+            <button onClick={onBackToLesson} className={completionBtn({ color: "secondary" })}>
               {t("quiz.backToLesson")}
             </button>
           ) : onBackToDashboard ? (
-            <button
-              onClick={onBackToDashboard}
-              className={completionBtn({ color: "tertiary" })}
-            >
+            <button onClick={onBackToDashboard} className={completionBtn({ color: "tertiary" })}>
               {t("quiz.backToDashboard")}
             </button>
           ) : null}
           {onNextChapter ? (
-            <button
-              onClick={onNextChapter}
-              className={completionBtn({ color: "success" })}
-            >
+            <button onClick={onNextChapter} className={completionBtn({ color: "success" })}>
               {t("quiz.nextChapter")}
             </button>
           ) : null}

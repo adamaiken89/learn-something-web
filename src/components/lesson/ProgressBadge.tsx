@@ -1,10 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { useCurrentLesson } from "../../hooks/useCurrentLesson";
-import {
-  countCompleted,
-  useCompletionStore,
-} from "../../stores/completionStore";
+import { countCompleted, useCompletionStore } from "../../stores/completionStore";
 
 export default function ProgressBadge() {
   const { t } = useTranslation();
@@ -19,10 +16,7 @@ export default function ProgressBadge() {
   const pct = Math.max(2, (completedCount / totalModules) * 100);
 
   return (
-    <div
-      className="flex items-center gap-1.5 shrink-0"
-      title={t("lesson.progress", "Progress")}
-    >
+    <div className="flex items-center gap-1.5 shrink-0" title={t("lesson.progress", "Progress")}>
       <div className="w-16 h-2 rounded-full overflow-hidden bg-slate-700">
         <div
           className={`h-full rounded-full transition-all duration-500 ${

@@ -64,9 +64,7 @@ export default function ModuleListPage({ course }: Props) {
                       {mod.name}
                     </h2>
                     {mod.timeHours > 0 && (
-                      <p className="text-xs text-slate-500 mt-1">
-                        {mod.timeHours}h
-                      </p>
+                      <p className="text-xs text-slate-500 mt-1">{mod.timeHours}h</p>
                     )}
                     {mod.topics && mod.topics.length > 0 && (
                       <div className="flex flex-wrap gap-1 mt-2">

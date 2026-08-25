@@ -10,10 +10,7 @@ interface UserCardReviewPageProps {
   onBack: () => void;
 }
 
-export default function UserCardReviewPage({
-  courseId,
-  onBack,
-}: UserCardReviewPageProps) {
+export default function UserCardReviewPage({ courseId, onBack }: UserCardReviewPageProps) {
   const replace = useViewStore((s) => s.replace);
   return (
     <PageLayout>

@@ -6,10 +6,7 @@ import { AI_SKILLS, type AISkillId } from "../../ai/skills";
 import { copyPrompt } from "../../ai/utils";
 import { useLessonViewStore } from "../../stores/lessonViewStore";
 
-function extractSkillSection(
-  content: string,
-  label: string,
-): string | undefined {
+function extractSkillSection(content: string, label: string): string | undefined {
   const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const regex = new RegExp(`^## ${escaped}\\s*[\\s\\S]*?(?=^## |\\z)`, "m");
   const match = content.match(regex);

@@ -10,10 +10,7 @@ export default function QuizProgressBar() {
   return (
     <div className="flex gap-1.5 mb-5">
       {questions.map((_, i) => (
-        <div
-          key={i}
-          className={progressSegmentClass(i < currentIndex, i === currentIndex)}
-        />
+        <div key={i} className={progressSegmentClass(i < currentIndex, i === currentIndex)} />
       ))}
     </div>
   );

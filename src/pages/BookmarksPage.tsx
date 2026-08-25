@@ -49,11 +49,7 @@ export default function BookmarksPage({ onBack }: Props) {
     setBookmarks((prev) => prev.filter((b) => b.id !== id));
   };
 
-  const handleOpen = (
-    courseID: string,
-    moduleID: string,
-    sectionID: string | null,
-  ) => {
+  const handleOpen = (courseID: string, moduleID: string, sectionID: string | null) => {
     const course = courses.find((c) => c.id === courseID);
     if (!course) return;
     const mod = course.modules.find((m) => m.id === moduleID);
@@ -70,28 +66,18 @@ export default function BookmarksPage({ onBack }: Props) {
   };
 
   if (loading)
-    return (
-      <div className="p-8 text-center text-slate-400">
-        {t("bookmarks.loadingBookmarks")}
-      </div>
-    );
+    return <div className="p-8 text-center text-slate-400">{t("bookmarks.loadingBookmarks")}</div>;
 
   return (
     <PageLayout>
       <PageHeader
         onBack={onBack}
-        center={
-          <CourseSwitcher
-            onSelect={(course) => replace({ type: "moduleList", course })}
-          />
-        }
+        center={<CourseSwitcher onSelect={(course) => replace({ type: "moduleList", course })} />}
         hideHeaderActions
       />
       <PageContent>
         {bookmarks.length === 0 ? (
-          <p className="text-center text-slate-500 py-12">
-            {t("bookmarks.noBookmarks")}
-          </p>
+          <p className="text-center text-slate-500 py-12">{t("bookmarks.noBookmarks")}</p>
         ) : (
           <div className="space-y-3">
             {bookmarks.map((b) => {
@@ -102,23 +88,16 @@ export default function BookmarksPage({ onBack }: Props) {
                   className="bg-slate-800 hover:bg-slate-750 border border-slate-700 rounded-xl transition-colors group relative"
                 >
                   <button
-                    onClick={() =>
-                      handleOpen(b.courseID, b.moduleID, b.sectionID)
-                    }
+                    onClick={() => handleOpen(b.courseID, b.moduleID, b.sectionID)}
                     className="w-full text-left p-4 pr-10"
                   >
-                    <h3 className="text-sm font-medium text-indigo-300">
-                      {b.title}
-                    </h3>
+                    <h3 className="text-sm font-medium text-indigo-300">{b.title}</h3>
                     <p className="text-xs text-slate-400 mt-1">
                       {course?.displayName ?? b.courseID}
                     </p>
                     <p className="text-[10px] text-slate-500 mt-0.5">
-                      {course?.modules.find((m) => m.id === b.moduleID)?.name ??
-                        ""}
-                      {b.sectionID
-                        ? t("bookmarks.sectionLabel")
-                        : t("bookmarks.moduleLabel")}
+                      {course?.modules.find((m) => m.id === b.moduleID)?.name ?? ""}
+                      {b.sectionID ? t("bookmarks.sectionLabel") : t("bookmarks.moduleLabel")}
                     </p>
                     <p className="text-[10px] text-slate-600 mt-0.5">
                       {new Date(b.createdAt).toLocaleDateString()}
@@ -128,8 +107,9 @@ export default function BookmarksPage({ onBack }: Props) {
                     onClick={(e) => {
                       void handleDelete(e, b.id);
                     }}
-                    className="absolute right-4 top-4 opacity-0 group-hover:opacity-100 px-2 py-0.5 text-xs bg-red-800 hover:bg-red-700 rounded transition-all"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 md:opacity-0 md:group-hover:opacity-100 px-3 py-2 text-xs bg-red-800 hover:bg-red-700 rounded min-h-[44px] min-w-[44px] flex items-center justify-center transition-all"
                     title={t("common.deleteBookmark")}
+                    aria-label={t("common.deleteBookmark")}
                   >
                     {t("common.delete")}
                   </button>

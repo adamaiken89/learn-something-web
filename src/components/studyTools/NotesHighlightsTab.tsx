@@ -23,18 +23,12 @@ export default function NotesHighlightsTab() {
   const deleteNote = useNotesStore((s) => s.remove);
 
   if (hlLoading || nLoading) {
-    return (
-      <div className="text-xs text-slate-500 text-center py-4">
-        {t("common.loading")}
-      </div>
-    );
+    return <div className="text-xs text-slate-500 text-center py-4">{t("common.loading")}</div>;
   }
 
   if (highlights.length === 0 && notes.length === 0) {
     return (
-      <div className="text-xs text-slate-500 text-center py-4">
-        {t("studyTools.noHighlights")}
-      </div>
+      <div className="text-xs text-slate-500 text-center py-4">{t("studyTools.noHighlights")}</div>
     );
   }
 

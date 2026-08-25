@@ -53,19 +53,13 @@ export default function LessonToolbar() {
 
   const { course: curCourse, module: curModule } = useCurrentLesson();
   const curIdx =
-    curCourse && curModule
-      ? curCourse.modules.findIndex((m) => m.id === curModule.id)
-      : -1;
+    curCourse && curModule ? curCourse.modules.findIndex((m) => m.id === curModule.id) : -1;
   const hasPrev = curIdx > 0;
   const hasNext = curIdx < (curCourse?.modules.length ?? 0) - 1;
   const isCompleted = useCompletionStore((s) =>
-    curCourse && curModule
-      ? s.getEffectiveCompleted(curCourse.id, curModule.id)
-      : false,
+    curCourse && curModule ? s.getEffectiveCompleted(curCourse.id, curModule.id) : false,
   );
-  const completionTitle = isCompleted
-    ? t("lesson.completed")
-    : t("lesson.markAsComplete");
+  const completionTitle = isCompleted ? t("lesson.completed") : t("lesson.markAsComplete");
 
   const tbHandlers = useMemo(
     () => ({
@@ -82,26 +76,19 @@ export default function LessonToolbar() {
         const v = views[views.length - 1];
         if (!v || v.type !== "lesson") return;
         const k = `${v.course.id}:${v.module.id}`;
-        const existing = (useBookmarksStore.getState().byModule[k] ?? []).find(
-          (b) => !b.sectionID,
-        );
+        const existing = (useBookmarksStore.getState().byModule[k] ?? []).find((b) => !b.sectionID);
         if (existing) {
           void useBookmarksStore.getState().remove(existing.id);
         } else {
-          void useBookmarksStore
-            .getState()
-            .toggle(v.course.id, v.module.id, v.module.name, null);
+          void useBookmarksStore.getState().toggle(v.course.id, v.module.id, v.module.name, null);
         }
       },
       reviewCards: () => {
         const views = useViewStore.getState().views;
         const v = views[views.length - 1];
         if (v && v.type === "lesson") {
-          const c = useCourseStore
-            .getState()
-            .courses.find((c) => c.id === v.course.id);
-          if (c)
-            useViewStore.getState().push({ type: "userCardReview", course: c });
+          const c = useCourseStore.getState().courses.find((c) => c.id === v.course.id);
+          if (c) useViewStore.getState().push({ type: "userCardReview", course: c });
         }
       },
       quiz: () => {
@@ -146,9 +133,7 @@ export default function LessonToolbar() {
                     const views = useViewStore.getState().views;
                     const lv = views[views.length - 1];
                     if (!lv || lv.type !== "lesson") return;
-                    const idx = lv.course.modules.findIndex(
-                      (m) => m.id === lv.module.id,
-                    );
+                    const idx = lv.course.modules.findIndex((m) => m.id === lv.module.id);
                     if (idx > 0)
                       useViewStore.getState().push({
                         type: "lesson",
@@ -168,9 +153,7 @@ export default function LessonToolbar() {
                     const views = useViewStore.getState().views;
                     const lv = views[views.length - 1];
                     if (!lv || lv.type !== "lesson") return;
-                    const idx = lv.course.modules.findIndex(
-                      (m) => m.id === lv.module.id,
-                    );
+                    const idx = lv.course.modules.findIndex((m) => m.id === lv.module.id);
                     if (idx < lv.course.modules.length - 1)
                       useViewStore.getState().push({
                         type: "lesson",
@@ -203,9 +186,7 @@ export default function LessonToolbar() {
             const views = useViewStore.getState().views;
             const lv = views[views.length - 1];
             if (!lv || lv.type !== "lesson") return;
-            const idx = lv.course.modules.findIndex(
-              (m) => m.id === lv.module.id,
-            );
+            const idx = lv.course.modules.findIndex((m) => m.id === lv.module.id);
             if (idx > 0)
               useViewStore.getState().push({
                 type: "lesson",
@@ -226,9 +207,7 @@ export default function LessonToolbar() {
             const views = useViewStore.getState().views;
             const lv = views[views.length - 1];
             if (!lv || lv.type !== "lesson") return;
-            const idx = lv.course.modules.findIndex(
-              (m) => m.id === lv.module.id,
-            );
+            const idx = lv.course.modules.findIndex((m) => m.id === lv.module.id);
             if (idx < lv.course.modules.length - 1)
               useViewStore.getState().push({
                 type: "lesson",
@@ -250,9 +229,7 @@ export default function LessonToolbar() {
         >
           A-
         </Button>
-        <span className="text-xs text-slate-400 w-8 text-center tabular-nums">
-          {fontSize}
-        </span>
+        <span className="text-xs text-slate-400 w-8 text-center tabular-nums">{fontSize}</span>
         <Button
           variant="secondary"
           size="sm"
@@ -285,9 +262,7 @@ export default function LessonToolbar() {
                 const views = useViewStore.getState().views;
                 const lv = views[views.length - 1];
                 if (!lv || lv.type !== "lesson") return;
-                const idx = lv.course.modules.findIndex(
-                  (m) => m.id === lv.module.id,
-                );
+                const idx = lv.course.modules.findIndex((m) => m.id === lv.module.id);
                 if (idx > 0)
                   useViewStore.getState().push({
                     type: "lesson",
@@ -307,13 +282,9 @@ export default function LessonToolbar() {
                 isCompleted ? "text-emerald-400" : ""
               }`}
               onClick={() => {
-                const c = useViewStore
-                  .getState()
-                  .views.findLast((v) => v.type === "lesson");
+                const c = useViewStore.getState().views.findLast((v) => v.type === "lesson");
                 if (c && c.type === "lesson") {
-                  void useCompletionStore
-                    .getState()
-                    .toggle(c.course.id, c.module.id);
+                  void useCompletionStore.getState().toggle(c.course.id, c.module.id);
                 }
               }}
               title={completionTitle}
@@ -335,9 +306,7 @@ export default function LessonToolbar() {
                 const views = useViewStore.getState().views;
                 const lv = views[views.length - 1];
                 if (!lv || lv.type !== "lesson") return;
-                const idx = lv.course.modules.findIndex(
-                  (m) => m.id === lv.module.id,
-                );
+                const idx = lv.course.modules.findIndex((m) => m.id === lv.module.id);
                 if (idx < lv.course.modules.length - 1)
                   useViewStore.getState().push({
                     type: "lesson",
@@ -358,10 +327,7 @@ export default function LessonToolbar() {
       {createPortal(
         showMore && (
           <>
-            <div
-              className="fixed inset-0 z-50 bg-black/50"
-              onClick={() => setShowMore(false)}
-            />
+            <div className="fixed inset-0 z-50 bg-black/50" onClick={() => setShowMore(false)} />
             <div className="fixed bottom-0 left-0 right-0 z-50 bg-slate-900 border-t border-slate-700/50 rounded-t-2xl max-h-[55vh] overflow-y-auto pb-8">
               <div className="w-10 h-1 bg-slate-600 rounded-full mx-auto mt-2 mb-1" />
               <div className="px-4 py-2 space-y-0.5">
@@ -381,9 +347,9 @@ export default function LessonToolbar() {
                     const v = views[views.length - 1];
                     if (!v || v.type !== "lesson") return;
                     const k = `${v.course.id}:${v.module.id}`;
-                    const existing = (
-                      useBookmarksStore.getState().byModule[k] ?? []
-                    ).find((b) => !b.sectionID);
+                    const existing = (useBookmarksStore.getState().byModule[k] ?? []).find(
+                      (b) => !b.sectionID,
+                    );
                     if (existing) {
                       void useBookmarksStore.getState().remove(existing.id);
                     } else {
@@ -451,9 +417,7 @@ export default function LessonToolbar() {
                     size="sm"
                     onClick={toggleFocusMode}
                   >
-                    {focusMode
-                      ? t("lesson.focusModeOn")
-                      : t("lesson.focusModeOff")}
+                    {focusMode ? t("lesson.focusModeOn") : t("lesson.focusModeOff")}
                   </Button>
                   <Button
                     variant={showPomodoro ? "toggleActive" : "toggle"}
@@ -481,9 +445,7 @@ export default function LessonToolbar() {
                       const views = useViewStore.getState().views;
                       const v = views[views.length - 1];
                       if (v && v.type === "lesson")
-                        useViewStore
-                          .getState()
-                          .push({ type: "review", course: v.course });
+                        useViewStore.getState().push({ type: "review", course: v.course });
                       setShowMore(false);
                     }}
                   >
@@ -499,10 +461,7 @@ export default function LessonToolbar() {
                         const c = useCourseStore
                           .getState()
                           .courses.find((c) => c.id === v.course.id);
-                        if (c)
-                          useViewStore
-                            .getState()
-                            .push({ type: "userCardReview", course: c });
+                        if (c) useViewStore.getState().push({ type: "userCardReview", course: c });
                       }
                       setShowMore(false);
                     }}
@@ -518,9 +477,7 @@ export default function LessonToolbar() {
       )}
 
       {createPortal(
-        showQuizOverlay && (
-          <QuizOverlay onClose={() => setShowQuizOverlay(false)} />
-        ),
+        showQuizOverlay && <QuizOverlay onClose={() => setShowQuizOverlay(false)} />,
         document.body,
       )}
     </>

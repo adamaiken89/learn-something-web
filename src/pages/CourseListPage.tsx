@@ -12,11 +12,7 @@ export default function CourseListPage() {
   const push = useViewStore((s) => s.push);
 
   if (loading)
-    return (
-      <div className="p-8 text-center text-slate-400">
-        {t("courseList.loadingCourses")}
-      </div>
-    );
+    return <div className="p-8 text-center text-slate-400">{t("courseList.loadingCourses")}</div>;
   if (error)
     return (
       <div className="p-8 text-center text-red-400">
@@ -29,9 +25,7 @@ export default function CourseListPage() {
       <PageHeader />
       <PageContent>
         {courses.length === 0 && (
-          <div className="text-center py-12 text-slate-500">
-            {t("courseList.noCourses")}
-          </div>
+          <div className="text-center py-12 text-slate-500">{t("courseList.noCourses")}</div>
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -92,9 +86,7 @@ export default function CourseListPage() {
                         key={i}
                         className="text-sm text-slate-400 flex items-start gap-2.5 leading-relaxed"
                       >
-                        <span className="text-slate-500 mt-0.5 shrink-0 select-none">
-                          ▸
-                        </span>
+                        <span className="text-slate-500 mt-0.5 shrink-0 select-none">▸</span>
                         <span>{obj}</span>
                       </li>
                     ))}

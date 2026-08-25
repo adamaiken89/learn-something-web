@@ -18,8 +18,7 @@ function selectAll(el: Element): void {
 }
 
 function copySelection(): void {
-  if (!navigator.clipboard?.writeText)
-    throw new Error("Clipboard API not available");
+  if (!navigator.clipboard?.writeText) throw new Error("Clipboard API not available");
   const text = window.getSelection()?.toString();
   if (text) {
     navigator.clipboard.writeText(text).catch(() => {});
@@ -48,7 +47,6 @@ export function useClipboardFallback(): void {
     };
 
     window.addEventListener("keydown", handler, { capture: true });
-    return () =>
-      window.removeEventListener("keydown", handler, { capture: true });
+    return () => window.removeEventListener("keydown", handler, { capture: true });
   }, []);
 }

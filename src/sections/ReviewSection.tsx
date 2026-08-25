@@ -23,11 +23,7 @@ export default function ReviewSection({ courseId }: Props) {
   } = useReviewState(courseId);
 
   if (loading)
-    return (
-      <div className="p-8 text-center text-gray-400">
-        {t("review.loadingCards")}
-      </div>
-    );
+    return <div className="p-8 text-center text-gray-400">{t("review.loadingCards")}</div>;
 
   return (
     <div className="max-w-xl mx-auto">
@@ -38,11 +34,7 @@ export default function ReviewSection({ courseId }: Props) {
             onClick={() => setFilter(f)}
             className={filterVariants({ active: filter === f })}
           >
-            {f === "all"
-              ? t("review.all")
-              : f === "due"
-                ? t("review.due")
-                : t("review.starred")}
+            {f === "all" ? t("review.all") : f === "due" ? t("review.due") : t("review.starred")}
           </button>
         ))}
       </div>
@@ -66,21 +58,17 @@ export default function ReviewSection({ courseId }: Props) {
                 total: cards.length,
               })}
               {currentCard.isStarred && (
-                <span className="ml-2 text-yellow-500">
-                  {t("icons.starFilled")}
-                </span>
+                <span className="ml-2 text-yellow-500">{t("icons.starFilled")}</span>
               )}
             </div>
 
             <div className="bg-gray-800 rounded-xl p-8 min-h-[200px] flex flex-col items-center justify-center text-center mb-6">
               {!showAnswer ? (
                 <div>
-                  <h3 className="text-lg font-medium mb-6">
-                    {currentCard.question}
-                  </h3>
+                  <h3 className="text-lg font-medium mb-6">{currentCard.question}</h3>
                   <button
                     onClick={() => setShowAnswer(true)}
-                    className="px-6 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors"
+                    className="px-6 min-h-[44px] bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors"
                   >
                     {t("review.showAnswer")}
                   </button>
@@ -88,37 +76,27 @@ export default function ReviewSection({ courseId }: Props) {
               ) : (
                 <div className="w-full">
                   <div className="mb-4 pb-4 border-b border-gray-700">
-                    <p className="text-sm text-gray-400 mb-1">
-                      {t("review.question")}
-                    </p>
-                    <p className="text-lg font-medium">
-                      {currentCard.question}
-                    </p>
+                    <p className="text-sm text-gray-400 mb-1">{t("review.question")}</p>
+                    <p className="text-lg font-medium">{currentCard.question}</p>
                   </div>
                   <div className="mb-4">
-                    <p className="text-sm text-gray-400 mb-1">
-                      {t("review.answer")}
-                    </p>
+                    <p className="text-sm text-gray-400 mb-1">{t("review.answer")}</p>
                     <p className="text-lg">{currentCard.answer}</p>
                   </div>
                   <div className="mb-6">
-                    <p className="text-sm text-gray-400 mb-1">
-                      {t("review.explanation")}
-                    </p>
-                    <p className="text-sm text-gray-300">
-                      {currentCard.explanation}
-                    </p>
+                    <p className="text-sm text-gray-400 mb-1">{t("review.explanation")}</p>
+                    <p className="text-sm text-gray-300">{currentCard.explanation}</p>
                   </div>
                   <div className="flex gap-3 justify-center">
                     <button
                       onClick={() => void handleReview(false)}
-                      className="px-6 py-2 bg-red-700 hover:bg-red-600 rounded-lg transition-colors"
+                      className="px-6 min-h-[44px] bg-red-700 hover:bg-red-600 rounded-lg transition-colors"
                     >
                       {t("review.forgot")}
                     </button>
                     <button
                       onClick={() => void handleReview(true)}
-                      className="px-6 py-2 bg-emerald-700 hover:bg-emerald-600 rounded-lg transition-colors"
+                      className="px-6 min-h-[44px] bg-emerald-700 hover:bg-emerald-600 rounded-lg transition-colors"
                     >
                       {t("review.remembered")}
                     </button>
@@ -127,18 +105,18 @@ export default function ReviewSection({ courseId }: Props) {
               )}
             </div>
 
-            <div className="flex justify-center gap-2">
+            <div className="flex justify-center gap-2 min-h-[44px] items-center">
               {currentCard.isStarred ? (
                 <button
                   onClick={() => void handleToggleStar()}
-                  className="text-xs text-yellow-500 hover:text-yellow-400"
+                  className="text-xs text-yellow-500 hover:text-yellow-400 px-3 py-2"
                 >
                   {t("review.unstar")}
                 </button>
               ) : (
                 <button
                   onClick={() => void handleToggleStar()}
-                  className="text-xs text-gray-500 hover:text-gray-400"
+                  className="text-xs text-gray-500 hover:text-gray-400 px-3 py-2"
                 >
                   {t("review.star")}
                 </button>

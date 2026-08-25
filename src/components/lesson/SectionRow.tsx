@@ -48,9 +48,7 @@ export default function SectionRow({
       }}
     >
       <div className="flex items-start gap-0.5" style={{ paddingRight: "2px" }}>
-        <span className="flex-1 whitespace-normal break-words min-w-0">
-          {section.heading}
-        </span>
+        <span className="flex-1 whitespace-normal break-words min-w-0">{section.heading}</span>
         <span
           onClick={(e) => {
             e.stopPropagation();
@@ -64,11 +62,7 @@ export default function SectionRow({
                 ? SECTION_ACTIVE_TEXT
                 : SECTION_INACTIVE_BOOKMARK,
           }}
-          title={
-            isBookmarked
-              ? t("lesson.removeBookmark")
-              : t("lesson.bookmarkSection")
-          }
+          title={isBookmarked ? t("lesson.removeBookmark") : t("lesson.bookmarkSection")}
         >
           <Star size={12} fill={isBookmarked ? "currentColor" : "none"} />
         </span>

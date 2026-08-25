@@ -82,10 +82,7 @@ interface UseQuizEngineReturn {
   retry: () => void;
 }
 
-export function useQuizEngine(
-  courseId: string,
-  moduleId: string,
-): UseQuizEngineReturn {
+export function useQuizEngine(courseId: string, moduleId: string): UseQuizEngineReturn {
   const [state, dispatch] = useReducer(quizReducer, INITIAL);
 
   useEffect(() => {
@@ -106,20 +103,12 @@ export function useQuizEngine(
         {
           courseId,
           moduleId,
-          score: state.questions.filter(
-            (q) => state.selectedAnswers[q.id] === q.answer,
-          ).length,
+          score: state.questions.filter((q) => state.selectedAnswers[q.id] === q.answer).length,
         },
         "Quiz completed",
       );
     }
-  }, [
-    state.status,
-    courseId,
-    moduleId,
-    state.questions,
-    state.selectedAnswers,
-  ]);
+  }, [state.status, courseId, moduleId, state.questions, state.selectedAnswers]);
 
   const selectAnswer = useCallback((answer: string) => {
     dispatch({ type: "SELECT_ANSWER", answer });
@@ -141,13 +130,9 @@ export function useQuizEngine(
   const hasAnswer = currentQuestion
     ? state.selectedAnswers[currentQuestion.id] !== undefined
     : false;
-  const score = state.questions.filter(
-    (q) => state.selectedAnswers[q.id] === q.answer,
-  ).length;
+  const score = state.questions.filter((q) => state.selectedAnswers[q.id] === q.answer).length;
   const percentage =
-    state.questions.length > 0
-      ? Math.round((score / state.questions.length) * 100)
-      : 0;
+    state.questions.length > 0 ? Math.round((score / state.questions.length) * 100) : 0;
 
   return {
     status: state.status,

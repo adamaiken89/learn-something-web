@@ -22,7 +22,6 @@ afterEach(() => {
   document.body.innerHTML = "";
   localStorage.clear();
   Object.assign(mermaidMockImpl, {
-    render: (..._args: unknown[]) =>
-      Promise.resolve({ svg: "<svg>mock</svg>" }),
+    render: (..._args: unknown[]) => Promise.resolve({ svg: "<svg>mock</svg>" }),
   });
 });

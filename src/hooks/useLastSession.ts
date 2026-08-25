@@ -4,12 +4,7 @@ import type { Course, ModuleMeta } from "../lib/types";
 import { useLessonUIStore } from "../stores/lessonUIStore";
 import { useLessonViewStore } from "../stores/lessonViewStore";
 
-function write(
-  course: Course,
-  module: ModuleMeta,
-  sectionId: string,
-  scrollPosition: number,
-) {
+function write(course: Course, module: ModuleMeta, sectionId: string, scrollPosition: number) {
   const updatedAt = new Date().toISOString();
   try {
     localStorage.setItem(

@@ -29,10 +29,7 @@ export function useDashboard() {
             .eq("user_id", user.id)
             .order("created_at", { ascending: false })
             .limit(1),
-          sb
-            .from("user_progress")
-            .select("course_id, completed")
-            .eq("user_id", user.id),
+          sb.from("user_progress").select("course_id, completed").eq("user_id", user.id),
         ]);
 
         if (cancelled) return;
@@ -58,9 +55,7 @@ export function useDashboard() {
         const totalMap: Record<string, number> = {};
         for (const row of progress ?? []) {
           totalMap[row.course_id] = (totalMap[row.course_id] ?? 0) + 1;
-          if (row.completed)
-            completedMap[row.course_id] =
-              (completedMap[row.course_id] ?? 0) + 1;
+          if (row.completed) completedMap[row.course_id] = (completedMap[row.course_id] ?? 0) + 1;
         }
 
         const courseIDs = Object.keys(totalMap);
@@ -72,10 +67,7 @@ export function useDashboard() {
         setGlobalStats({
           totalCourses: courseIDs.length,
           totalModules: Object.values(totalMap).reduce((a, b) => a + b, 0),
-          totalCompletedModules: Object.values(completedMap).reduce(
-            (a, b) => a + b,
-            0,
-          ),
+          totalCompletedModules: Object.values(completedMap).reduce((a, b) => a + b, 0),
           streak: 0,
           totalStudyMinutes: Math.round(totalStudyMinutes),
           courseSummaries: courseIDs.map((cid) => {

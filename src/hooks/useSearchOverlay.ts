@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useTransition,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 
 import { loadSearchIndex } from "../api";
 import { indexedCourses, initIndex, search } from "../lib/search";
@@ -32,10 +25,7 @@ export interface UseSearchOverlayReturn {
   handleKeyDown: (e: React.KeyboardEvent) => void;
   handleSelectionChange: (ids: string[]) => void;
   navigate: (courseID: string, moduleID: string, sectionID?: string) => void;
-  groupedResults: Map<
-    string,
-    { courseName: string; items: { r: SearchResult; idx: number }[] }
-  >;
+  groupedResults: Map<string, { courseName: string; items: { r: SearchResult; idx: number }[] }>;
 }
 
 async function ensureIndex(courseId: string, courseName: string) {
@@ -82,9 +72,7 @@ export function useSearchOverlay({
   const [query, setQuery] = useState("");
   const [allResults, setAllResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
-  const [courseFilters, setCourseFilters] = useState<string[]>(
-    () => initialCourseIDs ?? [],
-  );
+  const [courseFilters, setCourseFilters] = useState<string[]>(() => initialCourseIDs ?? []);
   const [selectedIdx, setSelectedIdx] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -113,8 +101,7 @@ export function useSearchOverlay({
     setLoading(true);
     timerRef.current = setTimeout(() => {
       try {
-        const opts =
-          courseFilters.length > 0 ? { courseIDs: courseFilters } : undefined;
+        const opts = courseFilters.length > 0 ? { courseIDs: courseFilters } : undefined;
         const res = search(query, opts);
         setAllResults(res);
         setSelectedIdx(-1);
@@ -155,11 +142,7 @@ export function useSearchOverlay({
         setSelectedIdx((i) => Math.max(i - 1, 0));
         return;
       }
-      if (
-        e.key === "Enter" &&
-        selectedIdx >= 0 &&
-        selectedIdx < results.length
-      ) {
+      if (e.key === "Enter" && selectedIdx >= 0 && selectedIdx < results.length) {
         e.preventDefault();
         const r = results[selectedIdx];
         navigate(r.courseID, r.moduleID, r.sectionID);

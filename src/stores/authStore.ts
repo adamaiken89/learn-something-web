@@ -31,14 +31,12 @@ export const useAuthStore = create<AuthState>((set) => ({
       initialized: true,
     });
 
-    sb.auth.onAuthStateChange(
-      (_event: AuthChangeEvent, session: Session | null) => {
-        set({ user: session?.user ?? null, loading: false });
-        if (session?.user) {
-          void useSettingsStore.getState().loadFromSupabase();
-        }
-      },
-    );
+    sb.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
+      set({ user: session?.user ?? null, loading: false });
+      if (session?.user) {
+        void useSettingsStore.getState().loadFromSupabase();
+      }
+    });
   },
 
   login: async () => {

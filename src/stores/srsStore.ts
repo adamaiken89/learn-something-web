@@ -11,11 +11,7 @@ interface SRSState {
   loadDeck(courseId: string): Promise<void>;
   reviewCard(courseId: string, cardId: string, correct: boolean): Promise<void>;
   toggleStarCard(courseId: string, cardId: string): Promise<void>;
-  createCard(
-    courseId: string,
-    moduleId: string,
-    question: QuizQuestion,
-  ): Promise<void>;
+  createCard(courseId: string, moduleId: string, question: QuizQuestion): Promise<void>;
 }
 
 function rowToCard(row: {
@@ -98,10 +94,7 @@ export const useSRSStore = create<SRSState>((set, get) => ({
         deckId = deckData.id;
       }
 
-      const { data: cards } = await sb
-        .from("srs_cards")
-        .select("*")
-        .eq("deck_id", deckId);
+      const { data: cards } = await sb.from("srs_cards").select("*").eq("deck_id", deckId);
 
       const cardMap: Record<string, SRSCard> = {};
       for (const row of cards ?? []) {
@@ -171,10 +164,7 @@ export const useSRSStore = create<SRSState>((set, get) => ({
 
     try {
       const card = updatedDeck.cards[cardId];
-      await sb
-        .from("srs_cards")
-        .update({ starred: card.isStarred })
-        .eq("id", cardId);
+      await sb.from("srs_cards").update({ starred: card.isStarred }).eq("id", cardId);
     } catch {
       showToast.error("toast.saveFailed");
     }
@@ -224,7 +214,7 @@ export const useSRSStore = create<SRSState>((set, get) => ({
           ...s.decks,
           [courseId]: {
             cards: {
-              ...(s.decks[courseId]?.cards ?? {}),
+              ...s.decks[courseId]?.cards,
               [savedCard.id]: savedCard,
             },
           },

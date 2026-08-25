@@ -68,10 +68,7 @@ export default function QuizPopover() {
             {t("lesson.quizMCQ", "MCQ")}
           </button>
           {hasCloze && (
-            <button
-              onClick={() => handleQuiz("clozeQuiz")}
-              className={btnClass}
-            >
+            <button onClick={() => handleQuiz("clozeQuiz")} className={btnClass}>
               <CheckSquare className="w-3.5 h-3.5" />
               {t("lesson.quizCloze", "Cloze")}
             </button>

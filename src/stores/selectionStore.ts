@@ -100,8 +100,7 @@ export const useSelectionStore = create<SelectionState>((set, get) => ({
       selection: null,
     }),
 
-  closeCardEditor: () =>
-    set({ showCardEditor: false, showToolbar: false, selection: null }),
+  closeCardEditor: () => set({ showCardEditor: false, showToolbar: false, selection: null }),
 
   resetSelection: () => set({ showToolbar: false, selection: null }),
 }));

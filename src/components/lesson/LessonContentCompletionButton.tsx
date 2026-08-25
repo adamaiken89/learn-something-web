@@ -10,9 +10,7 @@ export default function LessonContentCompletionButton() {
   const { t } = useTranslation();
   const courseId = useLessonViewStore((s) => s.courseId);
   const moduleId = useLessonViewStore((s) => s.moduleId);
-  const isCompleted = useCompletionStore((s) =>
-    s.getEffectiveCompleted(courseId, moduleId),
-  );
+  const isCompleted = useCompletionStore((s) => s.getEffectiveCompleted(courseId, moduleId));
 
   const handleClick = useCallback(() => {
     void handleToggle();
@@ -48,9 +46,7 @@ export default function LessonContentCompletionButton() {
 export async function handleToggle() {
   const courseId = useLessonViewStore.getState().courseId;
   const moduleId = useLessonViewStore.getState().moduleId;
-  const wasCompleted = useCompletionStore
-    .getState()
-    .getEffectiveCompleted(courseId, moduleId);
+  const wasCompleted = useCompletionStore.getState().getEffectiveCompleted(courseId, moduleId);
   await useCompletionStore.getState().toggle(courseId, moduleId);
   if (!wasCompleted) {
     const user = useAuthStore.getState().user;

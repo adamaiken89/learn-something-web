@@ -58,12 +58,7 @@ interface UserCardsState {
   byCourse: Record<string, UserCard[]>;
   loading: Record<string, boolean>;
   load(courseId: string, moduleId?: string): Promise<void>;
-  create(
-    courseId: string,
-    moduleId: string,
-    front: string,
-    back: string,
-  ): Promise<void>;
+  create(courseId: string, moduleId: string, front: string, back: string): Promise<void>;
   remove(id: string): Promise<void>;
   review(id: string, correct: boolean): Promise<void>;
   toggleStar(id: string): Promise<void>;
@@ -112,11 +107,7 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
         isStarred: false,
         createdAt: new Date().toISOString(),
       };
-      const { data, error } = await sb
-        .from("user_cards")
-        .insert(cardToRow(card))
-        .select()
-        .single();
+      const { data, error } = await sb.from("user_cards").insert(cardToRow(card)).select().single();
       if (error) throw error;
       if (!data) return;
       const created = rowToCard(data);
@@ -222,18 +213,13 @@ export const useUserCardsStore = create<UserCardsState>((set, get) => ({
     set((s) => {
       const byCourse = { ...s.byCourse };
       for (const k of Object.keys(byCourse)) {
-        byCourse[k] = byCourse[k].map((c) =>
-          c.id === id ? { ...c, isStarred: !c.isStarred } : c,
-        );
+        byCourse[k] = byCourse[k].map((c) => (c.id === id ? { ...c, isStarred: !c.isStarred } : c));
       }
       return { byCourse };
     });
 
     try {
-      await sb
-        .from("user_cards")
-        .update({ starred: !card.isStarred })
-        .eq("id", id);
+      await sb.from("user_cards").update({ starred: !card.isStarred }).eq("id", id);
     } catch {
       showToast.error("toast.saveFailed");
     }

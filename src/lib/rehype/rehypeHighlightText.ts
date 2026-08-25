@@ -12,8 +12,7 @@ export type HastRoot = {
   children: HastNode[];
   [key: string]: unknown;
 };
-export type HastNode =
-  HastText | HastElement | HastRoot | { type: string; [key: string]: unknown };
+export type HastNode = HastText | HastElement | HastRoot | { type: string; [key: string]: unknown };
 
 export const HIGHLIGHT_COLORS: Record<string, string> = {
   yellow: "#fbbf24",
@@ -47,9 +46,7 @@ function isMermaidCode(el: HastElement): boolean {
   const cls = el.properties?.className;
   if (!cls) return false;
   const classes = Array.isArray(cls) ? cls : [cls];
-  return classes.some(
-    (c) => typeof c === "string" && c.includes("language-mermaid"),
-  );
+  return classes.some((c) => typeof c === "string" && c.includes("language-mermaid"));
 }
 
 function splitText(text: string, highlights: Highlight[]): HastNode[] {
@@ -68,11 +65,7 @@ function splitText(text: string, highlights: Highlight[]): HastNode[] {
   return [{ type: "text", value: text }];
 }
 
-function transformTree(
-  node: HastElement,
-  highlights: Highlight[],
-  skip = false,
-): void {
+function transformTree(node: HastElement, highlights: Highlight[], skip = false): void {
   if (!node?.children || !Array.isArray(node.children)) return;
 
   const newChildren: HastNode[] = [];
@@ -81,12 +74,7 @@ function transformTree(
       newChildren.push(child);
       continue;
     }
-    if (
-      child.type === "text" &&
-      "value" in child &&
-      typeof child.value === "string" &&
-      !skip
-    ) {
+    if (child.type === "text" && "value" in child && typeof child.value === "string" && !skip) {
       const parts = splitText(child.value, highlights);
       newChildren.push(...parts);
     } else {
@@ -98,16 +86,13 @@ function transformTree(
       if (
         el.tagName === "pre" &&
         el.children?.some(
-          (c) =>
-            (c as HastElement).tagName === "code" &&
-            isMermaidCode(c as HastElement),
+          (c) => (c as HastElement).tagName === "code" && isMermaidCode(c as HastElement),
         )
       ) {
         newChildren.push(child);
         continue;
       }
-      const deeper =
-        skip || el.tagName === "mark" || el.tagName === "blockquote";
+      const deeper = skip || el.tagName === "mark" || el.tagName === "blockquote";
       if ("children" in child && child.children != null) {
         transformTree(el, highlights, deeper);
       }
@@ -117,10 +102,7 @@ function transformTree(
   node.children = newChildren;
 }
 
-function applyHighlightsByOffset(
-  node: HastElement,
-  highlights: Highlight[],
-): void {
+function applyHighlightsByOffset(node: HastElement, highlights: Highlight[]): void {
   if (!node?.children || !Array.isArray(node.children)) return;
 
   const sorted = [...highlights].sort((a, b) => a.startOffset - b.startOffset);
@@ -135,11 +117,7 @@ function applyHighlightsByOffset(
         continue;
       }
 
-      if (
-        child.type === "text" &&
-        "value" in child &&
-        typeof child.value === "string"
-      ) {
+      if (child.type === "text" && "value" in child && typeof child.value === "string") {
         const textStart = pos;
         const textEnd = pos + child.value.length;
         pos = textEnd;
@@ -159,10 +137,7 @@ function applyHighlightsByOffset(
           let cursor = 0;
           for (const h of overlapping) {
             const localS = Math.max(0, h.startOffset - textStart);
-            const localE = Math.min(
-              child.value.length,
-              h.endOffset - textStart,
-            );
+            const localE = Math.min(child.value.length, h.endOffset - textStart);
             if (localS > cursor)
               out.push({
                 type: "text",
@@ -184,16 +159,13 @@ function applyHighlightsByOffset(
         if (
           el.tagName === "pre" &&
           el.children?.some(
-            (c) =>
-              (c as HastElement).tagName === "code" &&
-              isMermaidCode(c as HastElement),
+            (c) => (c as HastElement).tagName === "code" && isMermaidCode(c as HastElement),
           )
         ) {
           out.push(child);
           continue;
         }
-        const deeper =
-          skip || el.tagName === "mark" || el.tagName === "blockquote";
+        const deeper = skip || el.tagName === "mark" || el.tagName === "blockquote";
         if (el.children && Array.isArray(el.children)) {
           el.children = walk(el.children, deeper);
         }

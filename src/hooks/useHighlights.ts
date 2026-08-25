@@ -15,15 +15,11 @@ interface UseHighlightsReturn {
   deleteHighlight: (id: string) => Promise<void>;
 }
 
-export function useHighlights(
-  courseId: string,
-  moduleId: string,
-): UseHighlightsReturn {
+export function useHighlights(courseId: string, moduleId: string): UseHighlightsReturn {
   const load = useHighlightsStore((s) => s.load);
   const add = useHighlightsStore((s) => s.add);
   const remove = useHighlightsStore((s) => s.remove);
-  const loading =
-    useHighlightsStore((s) => s.loading[`${courseId}:${moduleId}`]) ?? false;
+  const loading = useHighlightsStore((s) => s.loading[`${courseId}:${moduleId}`]) ?? false;
 
   useEffect(() => {
     void load(courseId, moduleId);
@@ -33,12 +29,7 @@ export function useHighlights(
   const highlights = useHighlightsStore((s) => s.byModule[k]) ?? [];
 
   const addHighlight = useCallback(
-    async (
-      text: string,
-      color: string,
-      startOffset?: number,
-      endOffset?: number,
-    ) => {
+    async (text: string, color: string, startOffset?: number, endOffset?: number) => {
       await add(courseId, moduleId, text, color, startOffset, endOffset);
     },
     [add, courseId, moduleId],

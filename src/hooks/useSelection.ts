@@ -7,9 +7,7 @@ import { useSelectionStore } from "../stores/selectionStore";
 
 export type { TextSelection };
 
-export function useSelection(
-  scrollContainerRef?: RefObject<HTMLElement | null>,
-) {
+export function useSelection(scrollContainerRef?: RefObject<HTMLElement | null>) {
   const rafRef = useRef<number>(0);
   const hideRafRef = useRef<number>(0);
 

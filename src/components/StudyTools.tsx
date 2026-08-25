@@ -29,9 +29,7 @@ export default function StudyTools({ onClose }: StudyToolsProps) {
       {/* Mobile overlay */}
       <div className="md:hidden fixed inset-0 z-50 flex flex-col bg-gray-900">
         <div className="flex items-center justify-between px-3 py-2 border-b border-gray-700 shrink-0">
-          <span className="text-xs font-semibold text-indigo-400">
-            {t("studyTools.title")}
-          </span>
+          <span className="text-xs font-semibold text-indigo-400">{t("studyTools.title")}</span>
           <Button variant="ghost" size="sm" onClick={onClose}>
             {t("icons.close")}
           </Button>
@@ -62,9 +60,7 @@ export default function StudyTools({ onClose }: StudyToolsProps) {
       {/* Desktop sidebar */}
       <aside className="hidden md:flex w-72 bg-gray-850 border-r border-gray-700 flex-col shrink-0 overflow-hidden min-h-screen">
         <div className="flex items-center justify-between px-3 py-2 border-b border-gray-700 shrink-0">
-          <span className="text-xs font-semibold text-indigo-400">
-            {t("studyTools.title")}
-          </span>
+          <span className="text-xs font-semibold text-indigo-400">{t("studyTools.title")}</span>
           <Button variant="ghost" size="sm" onClick={onClose}>
             {t("icons.close")}
           </Button>

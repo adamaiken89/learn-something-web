@@ -8,9 +8,7 @@ const supported = ["en-US", "en-GB", "en-CA", "en-AU", "zh-TW"];
 let detected = "en-US";
 try {
   const stored = localStorage.getItem("coursereader-locale");
-  detected =
-    stored ??
-    (supported.includes(navigator.language) ? navigator.language : "en-US");
+  detected = stored ?? (supported.includes(navigator.language) ? navigator.language : "en-US");
 } catch {
   /* ignore */
 }

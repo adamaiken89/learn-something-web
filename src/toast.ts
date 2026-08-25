@@ -21,10 +21,7 @@ export const showToast = {
   warning(key: string, opts?: Opts) {
     return sonnerToast.warning(t(key, opts?.values), opts);
   },
-  promise<T>(
-    promise: Promise<T>,
-    msgs: { loading: string; success: string; error: string },
-  ) {
+  promise<T>(promise: Promise<T>, msgs: { loading: string; success: string; error: string }) {
     return sonnerToast.promise(promise, {
       loading: t(msgs.loading),
       success: t(msgs.success),

@@ -57,13 +57,7 @@ export default function App() {
       case "moduleList":
         return <ModuleListPage course={currentView.course} />;
       case "lesson":
-        return (
-          <LessonPage
-            course={currentView.course}
-            module={currentView.module}
-            onBack={back}
-          />
-        );
+        return <LessonPage course={currentView.course} module={currentView.module} onBack={back} />;
       case "quiz":
       case "clozeQuiz":
         return (
@@ -91,9 +85,7 @@ export default function App() {
       case "review":
         return <ReviewPage courseId={currentView.course.id} onBack={back} />;
       case "userCardReview":
-        return (
-          <UserCardReviewPage courseId={currentView.course.id} onBack={back} />
-        );
+        return <UserCardReviewPage courseId={currentView.course.id} onBack={back} />;
       case "settings":
         return <SettingsPage onBack={back} />;
       case "bookmarks":
