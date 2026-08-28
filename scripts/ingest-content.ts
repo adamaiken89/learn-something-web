@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import * as yaml from 'js-yaml';
@@ -166,6 +166,13 @@ function main() {
             lessonOrder: searchDocs.length,
             lessonMd: mdContent,
           });
+        }
+
+        // Copy diagrams/ folder (ASCII art panels, rendered PNGs)
+        const diagramsSrc = join(modDir, 'diagrams');
+        if (existsSync(diagramsSrc)) {
+          const diagramsOut = join(modOutDir, 'diagrams');
+          cpSync(diagramsSrc, diagramsOut, { recursive: true });
         }
 
         // Parse and write quiz.json

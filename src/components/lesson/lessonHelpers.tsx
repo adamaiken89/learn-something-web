@@ -1,6 +1,8 @@
-import { isValidElement, useCallback, useState } from "react";
+import { isValidElement, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { resolveDiagramAsset } from "../../api";
+import { useLessonViewStore } from "../../stores/lessonViewStore";
 import { useSettingsStore } from "../../stores/settingsStore";
 import { THEME_TOKENS } from "../../themes";
 import MermaidDiagram from "./MermaidDiagram";
@@ -66,19 +68,44 @@ function InteractiveCheckbox({
   children?: React.ReactNode;
 }) {
   const [checked, setChecked] = useState(initialChecked);
-  const handleChange = useCallback(() => setChecked((c) => !c), []);
+  const toggle = () => setChecked((c) => !c);
   return (
     <li className={`task-list-item ${checked ? "checked" : ""}`}>
       <input
         type="checkbox"
         className="task-checkbox"
         checked={checked}
-        onChange={handleChange}
+        onChange={toggle}
         aria-label="Task item"
       />
       <span>{children}</span>
     </li>
   );
+}
+
+function LessonImage({ src, alt }: { src?: string; alt?: string }) {
+  const courseId = useLessonViewStore((s) => s.courseId);
+  const moduleId = useLessonViewStore((s) => s.moduleId);
+  const [resolved, setResolved] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!src) {
+      setResolved(null);
+      return;
+    }
+    if (/^https?:\/\//.test(src) || src.startsWith("data:") || src.startsWith("/")) {
+      setResolved(src);
+      return;
+    }
+    if (courseId && moduleId) {
+      void resolveDiagramAsset(courseId, moduleId, src).then(setResolved);
+    }
+  }, [src, courseId, moduleId]);
+
+  if (!resolved) {
+    return <span className="lesson-diagram-placeholder" aria-label={alt} data-pending="true" />;
+  }
+  return <img src={resolved} alt={alt} loading="lazy" className="lesson-diagram" />;
 }
 
 export const components = {
@@ -99,6 +126,7 @@ export const components = {
     }
     return <CodeBlockWithCopy>{children}</CodeBlockWithCopy>;
   },
+  img: ({ src, alt }: { src?: string; alt?: string }) => <LessonImage src={src} alt={alt} />,
   code: ({ className, children }: { className?: string; children?: React.ReactNode }) => {
     if (className?.includes("language-mermaid")) {
       const code = typeof children === "string" ? children : String(children);

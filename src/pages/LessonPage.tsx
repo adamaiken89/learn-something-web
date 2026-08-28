@@ -10,7 +10,6 @@ import NavigationPanel from "../components/lesson/NavigationPanel";
 import NotePopover from "../components/lesson/NotePopover";
 import ProgressBadge from "../components/lesson/ProgressBadge";
 import SelectionToolbar from "../components/lesson/SelectionToolbar";
-import ModuleSwitcher from "../components/ModuleSwitcher";
 import StudyTools from "../components/StudyTools";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { useLastSession } from "../hooks/useLastSession";
@@ -209,11 +208,6 @@ export default function LessonPage({ course, module, onBack }: LessonFeatureProp
         hideHeaderActions
         center={
           <div className="hidden md:flex items-center gap-2 md:gap-3">
-            <ModuleSwitcher
-              modules={course.modules}
-              currentModuleId={module.id}
-              onSelect={(m) => push({ type: "lesson", course, module: m })}
-            />
             <ProgressBadge />
           </div>
         }
