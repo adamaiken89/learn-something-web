@@ -1,5 +1,4 @@
 {
-  "bunVersion": "1.4.x",
   "installCommand": "bun install",
   "buildCommand": "bun run build",
   "framework": "nextjs",
@@ -10,7 +9,10 @@
     {
       "source": "/content/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]

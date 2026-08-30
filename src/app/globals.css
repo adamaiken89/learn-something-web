@@ -408,6 +408,8 @@ body {
   cursor: zoom-in;
 }
 .lesson .mermaid svg {
+  display: block;
+  margin-inline: auto; /* center when narrower than the column */
   max-width: none;
   height: auto;
 }

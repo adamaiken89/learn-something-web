@@ -62,8 +62,5 @@
   "trustedDependencies": [
     "sharp",
     "unrs-resolver"
-  ],
-  "engines": {
-    "bun": "1.4.0"
-  }
+  ]
 }
