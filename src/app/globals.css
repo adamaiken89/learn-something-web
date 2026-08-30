@@ -411,6 +411,28 @@ body {
   max-width: none;
   height: auto;
 }
+.lesson .mermaid .nodeLabel,
+.lesson .mermaid .nodeLabel span,
+.lesson .mermaid .label {
+  /* mermaid's dark theme gives mindmap/section labels near-black text on dark fills.
+     NB: no padding/margins here — mermaid measures labels before inserting them,
+     and post-hoc padding re-wraps the text outside the foreignObject clip. */
+  color: var(--fg) !important;
+}
+/* edge labels: blend into the surface instead of mermaid's light-grey chips.
+   NB: fill inherits in SVG — never set fill:transparent on groups, it hides text. */
+.lesson .mermaid .edgeLabel rect,
+.lesson .mermaid .labelBkg {
+  fill: var(--bg-elev) !important;
+  background-color: var(--bg-elev);
+}
+.lesson .mermaid .edgeLabel foreignObject div,
+.lesson .mermaid .edgeLabel span.edgeLabel {
+  background-color: var(--bg-elev) !important;
+  color: var(--fg) !important;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
 
 /* Cloze blanks (interactive once hydrated) */
 .lesson .cloze {

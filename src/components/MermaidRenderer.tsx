@@ -15,8 +15,7 @@ function initMermaid(dark: boolean) {
     darkMode: dark,
     // natural-size output: diagrams keep their intrinsic width and scroll,
     // instead of being squeezed into a phone-width column
-    flowchart: { useMaxWidth: false, padding: 8 },
-    mindmap: { useMaxWidth: false, padding: 8 },
+    flowchart: { useMaxWidth: false, nodeSpacing: 40, rankSpacing: 45 },
     themeVariables: {
       fontSize: "15px",
       ...(dark
