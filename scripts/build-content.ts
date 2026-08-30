@@ -38,7 +38,7 @@ import {
 } from "../src/lib/content/types";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
-const SRC = process.env.COURSE_CONTENT_PATH || join(__dirname, "..", "..", "content-source");
+const SRC = process.env.COURSE_CONTENT_PATH || join(__dirname, "..", "content-source");
 const OUT = join(__dirname, "..", "public", "content");
 
 const SHIKI_LANGS = [

@@ -1,8 +1,22 @@
-dist/
-src/content/
+# dependencies / build
 node_modules/
-.DS_Store
-*.local
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# generated content (built by `bun run content` from the content-source submodule)
+public/content/
+
+# env
 .env
+.env*.local
+*.local
+
+# old vite build (removed)
+dist/
+
+# misc
+.DS_Store
 .mimocode/
 .zcode/

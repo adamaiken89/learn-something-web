@@ -1,18 +1,14 @@
-import { defineConfig } from 'vitest/config';
-import path from 'path';
+import { defineConfig } from "vitest/config";
+import { fileURLToPath } from "url";
 
 export default defineConfig({
+  test: {
+    environment: "happy-dom",
+    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
+  },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src'),
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
-  },
-  test: {
-    environment: 'happy-dom',
-    setupFiles: ['./src/setup.tsx'],
-    globals: true,
-    css: true,
-    include: ['src/**/*.test.{ts,tsx}'],
-    exclude: ['node_modules', 'dist', 'e2e'],
   },
 });

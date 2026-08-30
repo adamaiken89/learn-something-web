@@ -1,135 +1,156 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import Fuse from "fuse.js";
+import { useRouter } from "next/navigation";
+import { Search, X } from "lucide-react";
+import { contentClient } from "@/lib/content/client";
 import { useTranslation } from "react-i18next";
+import { useUI } from "@/stores/ui";
+import type { SearchDoc } from "@/lib/content/types";
 
-import { useIsMobile } from "../hooks/useIsMobile";
-import { useSearchOverlay } from "../hooks/useSearchOverlay";
-import { useCourseStore } from "../stores/courseStore";
-import CourseFilterChips from "./CourseFilterChips";
-import SearchResultItem from "./SearchResultItem";
-
-interface SearchOverlayProps {
-  initialCourseIDs?: string[];
-  onClose: () => void;
+interface SearchItem {
+  courseId: string;
+  courseTitle: string;
+  moduleSlug: string;
+  moduleId: string;
+  moduleTitle: string;
+  sectionId: string;
+  sectionTitle: string;
+  text: string;
 }
 
-export default function SearchOverlay({ initialCourseIDs, onClose }: SearchOverlayProps) {
+/** Flatten course search docs into section-level items. */
+function flatten(docs: SearchDoc[], courseId: string, courseTitle: string): SearchItem[] {
+  return docs.flatMap((doc) =>
+    doc.sections.map((s) => ({
+      courseId,
+      courseTitle,
+      moduleSlug: doc.moduleSlug,
+      moduleId: doc.moduleId,
+      moduleTitle: doc.moduleTitle,
+      sectionId: s.id,
+      sectionTitle: s.heading,
+      text: s.text,
+    })),
+  );
+}
+
+export function SearchOverlay() {
+  const { searchOpen, closeSearch } = useUI();
   const { t } = useTranslation();
-  const courses = useCourseStore((s) => s.courses);
-  const isMobile = useIsMobile();
+  const router = useRouter();
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const {
-    query,
-    setQuery,
-    results,
-    loading,
-    courseFilters,
-    selectedIdx,
-    inputRef,
-    resultsRef,
-    closing,
-    handleClose,
-    handleKeyDown,
-    handleSelectionChange,
-    navigate,
-    groupedResults,
-  } = useSearchOverlay({ initialCourseIDs, onClose });
+  const { data: index } = useQuery({
+    queryKey: ["content-index"],
+    queryFn: contentClient.index,
+    enabled: searchOpen,
+  });
 
-  const inner = (
-    <div
-      className={`relative bg-gray-800 border border-gray-700 shadow-2xl w-full ${
-        isMobile ? "h-full rounded-none border-0 flex flex-col" : "rounded-xl max-w-lg mx-4"
-      } ${closing ? "anim-pop-out" : "anim-pop-in"}`}
-      onKeyDown={handleKeyDown}
-    >
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-700 shrink-0">
-        <span className="text-gray-400 text-base">{t("icons.search")}</span>
-        <input
-          ref={inputRef}
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={
-            courseFilters.length > 0
-              ? t("search.placeholderFiltered", {
-                  count: courseFilters.length,
-                })
-              : t("search.placeholder")
-          }
-          className="flex-1 bg-transparent text-base text-gray-200 placeholder-gray-500 outline-none focus:ring-0 min-w-0"
-        />
-        {loading && <span className="text-xs text-gray-500">...</span>}
-        {!isMobile && (
-          <button
-            onClick={handleClose}
-            className="text-xs text-gray-500 hover:text-gray-300 px-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
-            aria-label={t("common.close")}
-          >
-            ESC
-          </button>
-        )}
-      </div>
+  const { data: allItems } = useQuery({
+    queryKey: ["search-all"],
+    enabled: searchOpen,
+    staleTime: Infinity,
+    queryFn: async () => {
+      const courses = index?.courses ?? [];
+      const results = await Promise.all(
+        courses.map(async (c) => flatten(await contentClient.search(c.id).catch(() => []), c.id, c.title)),
+      );
+      return results.flat();
+    },
+  });
 
-      <CourseFilterChips
-        allCourses={courses}
-        selectedIDs={courseFilters}
-        onSelectionChange={handleSelectionChange}
-        onEscape={() => inputRef.current?.focus()}
-      />
-
-      <div className={`overflow-y-auto flex-1 ${isMobile ? "" : "max-h-96"}`} ref={resultsRef}>
-        {results.length > 0 && (
-          <div className="px-2 py-1 text-[10px] text-gray-500 border-b border-gray-700">
-            {t("search.results", { count: results.length })}
-          </div>
-        )}
-        {results.length === 0 && query.trim() && !loading && (
-          <div className="px-4 py-8 text-center text-sm text-gray-500">{t("search.noResults")}</div>
-        )}
-        {Array.from(groupedResults.entries()).map(([courseID, group]) => (
-          <div key={courseID}>
-            <div className="px-3 py-1.5 text-[11px] font-medium text-gray-400 bg-gray-800 border-b border-gray-700/50 sticky top-0 z-[1]">
-              {group.courseName}
-            </div>
-            {group.items.map(({ r, idx }) => (
-              <SearchResultItem
-                key={`${r.type}:${r.courseID}:${r.moduleID}:${idx}`}
-                result={r}
-                query={query}
-                isActive={selectedIdx === idx}
-                onNavigate={() => {
-                  navigate(r.courseID, r.moduleID, r.sectionID);
-                  handleClose();
-                }}
-              />
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
+  const fuse = useMemo(
+    () =>
+      allItems
+        ? new Fuse(allItems, {
+            keys: [
+              { name: "sectionTitle", weight: 2 },
+              { name: "moduleTitle", weight: 1.5 },
+              { name: "text", weight: 1 },
+            ],
+            threshold: 0.4,
+            ignoreLocation: true,
+            includeMatches: true,
+          })
+        : null,
+    [allItems],
   );
 
-  if (isMobile) {
-    return (
-      <div
-        className={`fixed inset-0 z-[100] bg-gray-800 flex flex-col pt-safe-top ${closing ? "anim-overlay-out" : "anim-overlay-in"}`}
-      >
-        <button
-          onClick={handleClose}
-          className="absolute top-2 right-2 z-10 min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-300 hover:text-white"
-          aria-label={t("common.close")}
-        >
-          ✕
-        </button>
-        {inner}
-      </div>
-    );
-  }
+  const results = useMemo(() => {
+    if (!query.trim() || !fuse) return [];
+    return fuse.search(query).slice(0, 12);
+  }, [query, fuse]);
+
+  useEffect(() => {
+    if (searchOpen) {
+      setQuery("");
+      setSelected(0);
+      setTimeout(() => inputRef.current?.focus(), 30);
+    }
+  }, [searchOpen]);
+
+  if (!searchOpen) return null;
+
+  const go = (r: SearchItem) => {
+    closeSearch();
+    router.push(`/course/${r.courseId}/${r.moduleSlug}#${r.sectionId}`);
+  };
 
   return (
-    <div
-      className={`fixed inset-0 z-[100] flex items-start justify-center pt-20 ${closing ? "anim-overlay-out" : "anim-overlay-in"}`}
-    >
-      <div className="fixed inset-0 bg-black/50" onClick={handleClose} />
-      {inner}
+    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm" onClick={closeSearch}>
+      <div
+        className="mx-auto mt-[12vh] w-[min(92vw,640px)] overflow-hidden rounded-2xl border border-line bg-elev shadow-[var(--shadow)]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+          <Search size={18} className="shrink-0 text-muted" />
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSelected(0);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown") setSelected((s) => Math.min(s + 1, results.length - 1));
+              if (e.key === "ArrowUp") setSelected((s) => Math.max(s - 1, 0));
+              if (e.key === "Enter" && results[selected]) go(results[selected].item);
+              if (e.key === "Escape") closeSearch();
+            }}
+            placeholder={t("nav.searchPlaceholder")}
+            className="w-full bg-transparent text-[15px] outline-none placeholder:text-faint"
+          />
+          <button onClick={closeSearch} aria-label="Close search" className="text-muted hover:text-fg">
+            <X size={18} />
+          </button>
+        </div>
+        <ul className="max-h-[50vh] overflow-y-auto p-1.5">
+          {results.length === 0 && (
+            <li className="px-3 py-8 text-center text-sm text-faint">
+              {query ? t("nav.noMatches") : allItems ? t("nav.typeToSearch") : t("nav.loadingIndex")}
+            </li>
+          )}
+          {results.map((r, i) => (
+            <li key={`${r.item.courseId}-${r.item.moduleSlug}-${r.item.sectionId}`}>
+              <button
+                onClick={() => go(r.item)}
+                onMouseEnter={() => setSelected(i)}
+                className={`w-full rounded-lg px-3 py-2.5 text-left ${i === selected ? "bg-hover" : ""}`}
+              >
+                <div className="text-[14px] font-medium">{r.item.sectionTitle}</div>
+                <div className="mt-0.5 line-clamp-1 text-[12.5px] text-muted">
+                  {r.item.courseTitle} · {r.item.moduleTitle}
+                </div>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

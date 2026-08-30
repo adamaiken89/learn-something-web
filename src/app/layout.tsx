@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 
 const themeInit = `try{var s=JSON.parse(localStorage.getItem("learn-settings")||"{}").state||{};document.documentElement.dataset.theme=s.theme||"dark";}catch(e){document.documentElement.dataset.theme="dark";}`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>

@@ -1,8 +1,8 @@
 # Learn Something — web app (rewrite)
 
-Next.js 16 (App Router) + Supabase + local-first IndexedDB rewrite of the CourseReader Vite SPA
-(`../src`, kept runnable until cutover). Content comes from the `content-source/` submodule and is
-compiled to static JSON + pre-rendered HTML at build time.
+Next.js 16 (App Router) + Supabase + local-first IndexedDB course reader.
+Content comes from the `content-source/` submodule and is compiled to static
+JSON + pre-rendered HTML at build time.
 
 ## Run
 
@@ -12,7 +12,7 @@ cp .env.example .env.local    # fill in Supabase URL/anon key (and GEMINI_API_KE
 bun run dev                   # http://localhost:3000
 bun run build                 # content pipeline → next build
 bun run test                  # vitest (quiz engine, FSRS wrapper, cloze parsing)
-bun run content               # rebuild public/content from ../content-source only
+bun run content               # rebuild public/content from content-source only
 ```
 
 ## Architecture
@@ -37,7 +37,7 @@ src/app/api/ai/route.ts    Gemini proxy (server key, per-user rate limit) — re
 Everything works signed out: progress, highlights, notes, bookmarks, quiz attempts, study sessions
 and SRS cards persist in IndexedDB. Signing in with GitHub (Supabase OAuth) runs a full merge —
 local-only records are uploaded, newer server records overwrite local ones, then delta sync runs on
-focus/every 5 min. Migrations: `../supabase/migrations/00002_web_rewrite.sql` (quiz attempts,
+focus/every 5 min. Migrations: `supabase/migrations/00002_web_rewrite.sql` (quiz attempts,
 push/reminder scaffolding, updated_at triggers, FSRS columns).
 
 ### Design system

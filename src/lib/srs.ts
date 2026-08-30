@@ -1,217 +1,67 @@
-import type { QuizQuestion, SRSCard, SRSDeck } from "./types";
+import {
+  fsrs,
+  generatorParameters,
+  createEmptyCard,
+  Rating,
+  State,
+  type Card as FsrsCard,
+  type Grade,
+} from "ts-fsrs";
+import type { SrsCardRecord } from "./db";
 
-const W = [
-  0.212, 1.2931, 2.3065, 8.2956, 8.2956, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835,
-  0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542,
-];
+const params = generatorParameters({ enable_fuzz: true });
+const scheduler = fsrs(params);
 
-const DECAY = -W[20];
-const FACTOR = 0.9 ** (1 / DECAY) - 1;
-const MAX_INTERVAL = 36500;
-
-function clamp(v: number, lo = 0.001, hi = MAX_INTERVAL): number {
-  return Math.max(lo, Math.min(hi, v));
-}
-
-function retrievability(elapsedDays: number, stability: number): number {
-  return (1 + (FACTOR * elapsedDays) / stability) ** DECAY;
-}
-
-function initStability(rating: number): number {
-  return clamp(W[rating - 1]);
-}
-
-function initDifficulty(rating: number): number {
-  const d = W[4] - Math.exp(W[5] * (rating - 1)) + 1;
-  return Math.max(1, Math.min(10, d));
-}
-
-function shortTermStability(stability: number, rating: number): number {
-  let increase = Math.exp(W[17] * (rating - 3 + W[18])) * stability ** -W[19];
-  if (rating >= 3) increase = Math.max(increase, 1.0);
-  return clamp(stability * increase);
-}
-
-function linearDamping(deltaD: number, d: number): number {
-  return ((10 - d) * deltaD) / 9;
-}
-
-function meanReversion(arg1: number, arg2: number): number {
-  return W[7] * arg1 + (1 - W[7]) * arg2;
-}
-
-function nextDifficulty(difficulty: number, rating: number): number {
-  const arg1 = W[4] - Math.exp(W[5] * (4 - 1)) + 1;
-  const deltaD = -W[6] * (rating - 3);
-  const arg2 = difficulty + linearDamping(deltaD, difficulty);
-  const nd = meanReversion(arg1, arg2);
-  return Math.max(1, Math.min(10, nd));
-}
-
-function nextRecallStability(
-  difficulty: number,
-  stability: number,
-  retriev: number,
-  rating: number,
-): number {
-  const hardPenalty = rating === 2 ? W[15] : 1;
-  const easyBonus = rating === 4 ? W[16] : 1;
-  const delta =
-    Math.exp(W[8]) *
-    (11 - difficulty) *
-    stability ** -W[9] *
-    (Math.exp((1 - retriev) * W[10]) - 1) *
-    hardPenalty *
-    easyBonus;
-  return clamp(stability * (1 + delta));
-}
-
-function nextForgetStability(difficulty: number, stability: number, retriev: number): number {
-  const longTerm =
-    W[11] * difficulty ** -W[12] * ((stability + 1) ** W[13] - 1) * Math.exp((1 - retriev) * W[14]);
-  const shortTerm = stability / Math.exp(W[17] * W[18]);
-  return clamp(Math.min(longTerm, shortTerm));
-}
-
-function nextInterval(stability: number): number {
-  const interval = (stability / FACTOR) * (0.9 ** (1 / DECAY) - 1);
-  return Math.max(1, Math.min(MAX_INTERVAL, Math.round(interval)));
-}
-
-function rating(correct: boolean): number {
-  return correct ? 3 : 1;
-}
-
-function migrateSM2Card(card: SRSCard): void {
-  if (card.stability !== undefined) return;
-  card.stability = Math.max(1.0, card.interval);
-  card.difficulty = Math.max(1, Math.min(10, 5 + (2.5 - card.easeFactor) * 2));
-  card.lapses = 0;
-  card.state = card.repetitions > 0 ? "Review" : "New";
-}
-
-export function getDueCards(deck: SRSDeck, now?: Date): SRSCard[] {
-  const nowDate = now ?? new Date();
-  return Object.values(deck.cards)
-    .filter((c) => new Date(c.nextReviewDate) <= nowDate)
-    .sort((a, b) => new Date(a.nextReviewDate).getTime() - new Date(b.nextReviewDate).getTime());
-}
-
-export function getStarredCards(deck: SRSDeck): SRSCard[] {
-  return Object.values(deck.cards)
-    .filter((c) => c.isStarred)
-    .sort((a, b) => new Date(a.nextReviewDate).getTime() - new Date(b.nextReviewDate).getTime());
-}
-
-export function getAllCards(deck: SRSDeck): SRSCard[] {
-  return Object.values(deck.cards).sort(
-    (a, b) => new Date(a.nextReviewDate).getTime() - new Date(b.nextReviewDate).getTime(),
-  );
-}
-
-export function getCardsForCourse(deck: SRSDeck, courseId: string): SRSCard[] {
-  return getAllCards(deck).filter((c) => c.courseId === courseId);
-}
-
-export function getDueCardsForCourse(deck: SRSDeck, courseId: string, now?: Date): SRSCard[] {
-  return getDueCards(deck, now).filter((c) => c.courseId === courseId);
-}
-
-export function getStarredCardsForCourse(deck: SRSDeck, courseId: string): SRSCard[] {
-  return getStarredCards(deck).filter((c) => c.courseId === courseId);
-}
-
-export function createSRSCard(
-  question: QuizQuestion,
-  moduleId: string,
-  courseId: string,
-  now?: Date,
-): SRSCard {
-  const nowISO = (now ?? new Date()).toISOString();
+function toFsrsCard(rec: Pick<SrsCardRecord, "stability" | "difficulty" | "due" | "state" | "lapses" | "reps" | "lastReviewed">): FsrsCard {
   return {
-    id: `${courseId}-${moduleId}-${question.id}`,
-    questionId: question.id,
-    moduleId,
-    courseId,
-    question: question.question,
-    answer: `${question.answer}. ${question.options[question.answer] ?? ""}`,
-    explanation: question.explanation,
-    easeFactor: 2.5,
-    interval: 0,
-    repetitions: 0,
-    nextReviewDate: nowISO,
-    lastReviewed: null,
-    isStarred: false,
+    due: new Date(rec.due),
+    stability: rec.stability,
+    difficulty: rec.difficulty,
+    elapsed_days: 0,
+    scheduled_days: 0,
+    learning_steps: 0,
+    reps: rec.reps,
+    lapses: rec.lapses,
+    state: rec.state as State,
+    last_review: rec.lastReviewed ? new Date(rec.lastReviewed) : undefined,
   };
 }
 
-export function performReview(card: SRSCard, correct: boolean, now?: Date): SRSCard {
-  migrateSM2Card(card);
-
-  const nowDate = now ?? new Date();
-  const updated = { ...card };
-  const r = rating(correct);
-  const state = updated.state ?? "New";
-
-  let elapsedDays = 0;
-  if (updated.lastReviewed) {
-    const lr = new Date(updated.lastReviewed);
-    elapsedDays = Math.max(
-      0,
-      Math.floor((nowDate.getTime() - lr.getTime()) / (1000 * 60 * 60 * 24)),
-    );
-  }
-
-  if (state === "New") {
-    updated.stability = initStability(r);
-    updated.difficulty = initDifficulty(r);
-    updated.lapses = 0;
-    updated.state = "Review";
-  } else if (elapsedDays < 1) {
-    if (r >= 3) {
-      updated.stability = shortTermStability(updated.stability!, r);
-    } else {
-      updated.stability = nextForgetStability(updated.difficulty!, updated.stability!, 1.0);
-    }
-    updated.difficulty = nextDifficulty(updated.difficulty!, r);
-    if (r < 3) {
-      updated.lapses = (updated.lapses ?? 0) + 1;
-      updated.state = "Relearning";
-    }
-  } else if (r >= 3) {
-    const ret = retrievability(elapsedDays, updated.stability!);
-    updated.stability = nextRecallStability(updated.difficulty!, updated.stability!, ret, r);
-    updated.difficulty = nextDifficulty(updated.difficulty!, r);
-  } else {
-    const ret = retrievability(elapsedDays, updated.stability!);
-    updated.lapses = (updated.lapses ?? 0) + 1;
-    updated.stability = nextForgetStability(updated.difficulty!, updated.stability!, ret);
-    updated.difficulty = nextDifficulty(updated.difficulty!, r);
-    updated.state = "Relearning";
-  }
-
-  const interval = nextInterval(updated.stability!);
-  updated.interval = interval;
-  updated.easeFactor =
-    Math.round(Math.max(1.3, Math.min(5.0, 2.5 - (updated.difficulty! - 5) * 0.15)) * 100) / 100;
-  updated.repetitions = r >= 3 ? (updated.repetitions || 0) + 1 : 0;
-
-  const nextDate = new Date(nowDate);
-  nextDate.setDate(nextDate.getDate() + interval);
-  updated.nextReviewDate = nextDate.toISOString();
-  updated.lastReviewed = nowDate.toISOString();
-
-  return updated;
-}
-
-export function toggleStar(deck: SRSDeck, cardId: string): SRSDeck {
-  const card = deck.cards[cardId];
-  if (!card) return deck;
+function fromFsrsCard(card: FsrsCard): Pick<SrsCardRecord, "stability" | "difficulty" | "due" | "state" | "lapses" | "reps" | "lastReviewed"> {
   return {
-    ...deck,
-    cards: {
-      ...deck.cards,
-      [cardId]: { ...card, isStarred: !card.isStarred },
-    },
+    stability: card.stability,
+    difficulty: card.difficulty,
+    due: card.due.toISOString(),
+    state: card.state as number,
+    lapses: card.lapses,
+    reps: card.reps,
+    lastReviewed: card.last_review ? card.last_review.toISOString() : null,
   };
 }
+
+export function newCardRecordFields(now = new Date()) {
+  const card = createEmptyCard(now);
+  return fromFsrsCard(card);
+}
+
+export function isDue(rec: SrsCardRecord, now = new Date()): boolean {
+  return rec.state !== State.New ? new Date(rec.due) <= now : true;
+}
+
+/** Apply a review grade (1=Again, 2=Hard, 3=Good, 4=Easy). Returns the patched fields. */
+export function reviewCard(rec: SrsCardRecord, grade: Grade, now = new Date()): Partial<SrsCardRecord> {
+  const scheduling = scheduler.repeat(toFsrsCard(rec), now)[grade];
+  return { ...fromFsrsCard(scheduling.card), updatedAt: now.toISOString() };
+}
+
+/** Binary convenience for auto-created quiz cards: wrong=Again, right=Good. */
+export function reviewBinary(rec: SrsCardRecord, correct: boolean, now = new Date()) {
+  return reviewCard(rec, correct ? Rating.Good : Rating.Again, now);
+}
+
+export const GRADE_LABELS: Record<Grade, string> = {
+  [Rating.Again]: "Again",
+  [Rating.Hard]: "Hard",
+  [Rating.Good]: "Good",
+  [Rating.Easy]: "Easy",
+};
