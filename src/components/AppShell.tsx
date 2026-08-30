@@ -156,7 +156,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
       </nav>
 
-      <main className="mx-auto min-h-dvh w-full max-w-4xl px-4 pb-24 pt-4 md:pl-60 md:pr-6 md:pb-10 safe-top">
+      <main className="mx-auto min-h-dvh w-full max-w-[1440px] px-4 pb-24 pt-4 md:px-8 md:pb-10 md:pl-64 safe-top">
         {children}
       </main>
     </div>

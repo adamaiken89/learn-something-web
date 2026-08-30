@@ -398,6 +398,8 @@ export function LessonShell(props: LessonShellProps) {
         </div>
       </header>
 
+      {/* content column — reserves the right rail's gutter on wide screens */}
+      <div className="xl:pr-56">
       {/* lesson meta */}
       {(lesson.studyTime || lesson.description) && (
         <div className="mb-8 rounded-xl border border-line bg-elev px-5 py-4">
@@ -508,6 +510,8 @@ export function LessonShell(props: LessonShellProps) {
           </Link>
         ) : <div />}
       </nav>
+
+      </div>
 
       {/* mobile lesson action bar — replaces the app tab bar while reading */}
       {mobileNavMode === "lesson" && (

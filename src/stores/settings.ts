@@ -17,7 +17,7 @@ interface SettingsState {
   set: (patch: Partial<Omit<SettingsState, "set">>) => void;
 }
 
-const MEASURE: Record<WidthName, string> = { narrow: "38rem", standard: "42rem", wide: "52rem" };
+const MEASURE: Record<WidthName, string> = { narrow: "44rem", standard: "56rem", wide: "64rem" };
 
 export const useSettings = create<SettingsState>()(
   persist(

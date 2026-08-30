@@ -61,7 +61,7 @@ function slugify(text: string): string {
     .slice(0, 64) || "section";
 }
 
-const META_LINE = /^(Est\.? study time|Language|Description|Framework):\s*(.*)$/i;
+const META_LINE = /^(?:Estimated\s+time|Est\.?\s*study\s+time|Language|Description|Framework)\s*:\s*(.*)$/i;
 
 /** "Module 03: Asset Class Basics: ETF" → "Asset Class Basics: ETF" */
 function cleanModuleTitle(h1: string): string {
@@ -106,8 +106,9 @@ function extractMeta(tree: Root): { studyTime: string | null; language: string; 
     for (const line of lines) {
       const m = META_LINE.exec(line);
       if (!m) continue;
-      const [, key, value] = m;
-      if (/study time/i.test(key)) meta.studyTime = value.trim();
+      const key = m[0].split(":")[0];
+      const value = m[1];
+      if (/time/i.test(key)) meta.studyTime = value.trim();
       else if (/language/i.test(key)) meta.language = value.trim().toLowerCase() === "yue" ? "yue" : "en";
       else if (/description/i.test(key)) meta.description = value.trim();
       else if (/framework/i.test(key)) meta.framework = value.trim();
