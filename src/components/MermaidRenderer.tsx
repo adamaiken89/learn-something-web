@@ -6,21 +6,103 @@ import { createPortal } from "react-dom";
 import { Minus, Plus, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-function initMermaid(dark: boolean) {
-  // idempotent — re-run on theme change
+/** Map every UI theme → mermaid base theme + palette overrides.
+ *  mermaid ships neutral + dark bases; we always pull colors from CSS custom
+ *  properties so diagrams match the live theme (including light/sepia/nord/…). */
+type MermaidBase = "neutral" | "dark";
+
+interface Palette {
+  base: MermaidBase;
+  primaryColor: string;
+  primaryTextColor: string;
+  primaryBorderColor: string;
+  lineColor: string;
+  secondaryColor: string;
+  tertiaryColor: string;
+  fontSize: string;
+}
+
+function readVar(el: Element, name: string): string {
+  const v = getComputedStyle(el).getPropertyValue(name).trim();
+  return v || "#000";
+}
+
+function paletteFor(theme: string, html: Element): Palette {
+  // Light-ish bases: neutral theme ships dark text on light surfaces.
+  // Dark-ish bases (dark/nord/monokai/…): the "dark" mermaid base ships
+  // light text on dark surfaces.
+  const isLight = theme === "light" || theme === "sepia";
+  const base: MermaidBase = isLight ? "neutral" : "dark";
+  const fg = readVar(html, "--fg");
+  const fgMuted = readVar(html, "--fg-muted");
+  const bg = readVar(html, "--bg");
+  const bgElev = readVar(html, "--bg-elev");
+  const border = readVar(html, "--border");
+  return {
+    base,
+    // node body — sit one shade above surface so it's distinguishable
+    primaryColor: bgElev,
+    // node label reads on the node body
+    primaryTextColor: fg,
+    // node outline uses border, not accent (accent is reserved for highlights)
+    primaryBorderColor: border,
+    // edge strokes match muted fg so they read on either bg/elev
+    lineColor: fgMuted,
+    // sub-cluster / nested node fills
+    secondaryColor: bg,
+    // tertiary fills (subgraph interiors, alternating fills)
+    tertiaryColor: bgElev,
+    fontSize: "15px",
+  };
+}
+
+function initMermaid(palette: Palette) {
+  // mermaid keeps `themeVariables` per init; re-init is idempotent on theme change
   mermaid.initialize({
     startOnLoad: false,
     securityLevel: "strict",
-    theme: dark ? "dark" : "neutral",
-    darkMode: dark,
-    // natural-size output: diagrams keep their intrinsic width and scroll,
-    // instead of being squeezed into a phone-width column
+    theme: palette.base,
+    darkMode: palette.base === "dark",
     flowchart: { useMaxWidth: false, nodeSpacing: 40, rankSpacing: 45 },
     themeVariables: {
-      fontSize: "15px",
-      ...(dark
-        ? { primaryColor: "#262633", primaryTextColor: "#e4e4ef", lineColor: "#8b8b9e" }
-        : { primaryColor: "#f0eeea", primaryTextColor: "#26241f", lineColor: "#6f6b62" }),
+      fontSize: palette.fontSize,
+      background: palette.tertiaryColor,
+      primaryColor: palette.primaryColor,
+      primaryTextColor: palette.primaryTextColor,
+      primaryBorderColor: palette.primaryBorderColor,
+      secondaryColor: palette.secondaryColor,
+      tertiaryColor: palette.tertiaryColor,
+      lineColor: palette.lineColor,
+      textColor: palette.primaryTextColor,
+      // class diagram fills
+      classText: palette.primaryTextColor,
+      // sequence diagram
+      actorBkg: palette.secondaryColor,
+      actorBorder: palette.primaryBorderColor,
+      actorTextColor: palette.primaryTextColor,
+      actorLineColor: palette.lineColor,
+      signalColor: palette.primaryTextColor,
+      signalTextColor: palette.primaryTextColor,
+      labelBoxBkgColor: palette.secondaryColor,
+      labelBoxBorderColor: palette.primaryBorderColor,
+      labelTextColor: palette.primaryTextColor,
+      loopTextColor: palette.primaryTextColor,
+      noteBorderColor: palette.primaryBorderColor,
+      noteBkgColor: palette.secondaryColor,
+      noteTextColor: palette.primaryTextColor,
+      // state diagram
+      labelColor: palette.primaryTextColor,
+      // git graph
+      git0: palette.primaryColor,
+      git1: palette.tertiaryColor,
+      git2: palette.secondaryColor,
+      gitInv0: palette.primaryTextColor,
+      gitInv1: palette.primaryTextColor,
+      gitInv2: palette.primaryTextColor,
+      commitLabelColor: palette.primaryTextColor,
+      tagLabelColor: palette.primaryTextColor,
+      tagLabelBackground: palette.secondaryColor,
+      branchLabelColor: palette.primaryTextColor,
     },
   });
 }
@@ -43,8 +125,8 @@ export function MermaidRenderer({ containerRef, theme }: { containerRef: React.R
     if (!blocks.length || rendering.current) return;
     rendering.current = true;
 
-    const dark = theme !== "light" && theme !== "sepia";
-    initMermaid(dark);
+    const palette = paletteFor(theme, document.documentElement);
+    initMermaid(palette);
 
     (async () => {
       let uid = 0;
@@ -128,12 +210,19 @@ export function MermaidRenderer({ containerRef, theme }: { containerRef: React.R
               onClick={(e) => e.stopPropagation()}
               style={{ touchAction: "pan-x pan-y" }}
             >
-              {/* CSS `zoom` keeps layout flow, so the scroll container pans naturally */}
-              <div
-                className="mx-auto w-max"
-                style={{ zoom, filter: "drop-shadow(0 4px 24px rgba(0,0,0,0.5))" }}
-                dangerouslySetInnerHTML={{ __html: viewerSvg }}
-              />
+              {/* shadow goes on a sibling layer so the SVG itself is unfiltered
+                  — drop-shadow forces the browser to rasterize the SVG (incl.
+                  tiny edge-label text) which made it look blurry. */}
+              <div className="relative mx-auto w-max">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 rounded-2xl bg-black/40"
+                  style={{ filter: "blur(20px)" }}
+                />
+                <div className="relative" style={{ zoom }}>
+                  <div dangerouslySetInnerHTML={{ __html: viewerSvg }} />
+                </div>
+              </div>
             </div>
           </div>,
           document.body,

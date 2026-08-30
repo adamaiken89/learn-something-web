@@ -7,12 +7,15 @@ export type ThemeName = "dark" | "light" | "sepia" | "nord" | "monokai" | "dracu
 export type WidthName = "narrow" | "standard" | "wide";
 export type UiLanguage = "en" | "zh-HK";
 
+export type FocusAuto = "off" | "lesson";
+
 interface SettingsState {
   theme: ThemeName;
   fontSize: number; // px
   width: WidthName;
   readerFont: "serif" | "sans";
   focusMode: boolean;
+  focusAuto: FocusAuto;
   language: UiLanguage;
   set: (patch: Partial<Omit<SettingsState, "set">>) => void;
 }
@@ -27,6 +30,7 @@ export const useSettings = create<SettingsState>()(
       width: "standard",
       readerFont: "serif",
       focusMode: false,
+      focusAuto: "off",
       language: "en",
       set: (patch) => set(patch),
     }),
@@ -42,5 +46,11 @@ export function applySettings(s: SettingsState) {
   html.style.setProperty("--reader-size", `${s.fontSize}px`);
   html.style.setProperty("--reader-measure", MEASURE[s.width]);
   html.style.setProperty("--reader-font", s.readerFont === "serif" ? "var(--font-serif)" : "var(--font-sans)");
-  document.body.classList.toggle("focus-mode", s.focusMode);
+  applyFocusMode(s.focusMode);
+}
+
+/** Toggle the focus-mode body class without touching persisted state.
+ *  Used by LessonShell auto-enable, keyboard shortcuts, and the focus pill. */
+export function applyFocusMode(on: boolean) {
+  document.body.classList.toggle("focus-mode", on);
 }

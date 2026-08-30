@@ -47,6 +47,8 @@ const zhHK: typeof en = {
     bookmark: "書籤",
     deleteHighlight: "刪除標示",
     tapToShowAnswer: "㩒一下顯示答案",
+    focusEnter: "進入專注",
+    focusExit: "離開專注",
     showNav: "顯示導覽",
     showTools: "顯示閱讀工具",
     zoomIn: "放大",
@@ -160,6 +162,10 @@ const zhHK: typeof en = {
     sans: "無襯線",
     focusMode: "專注模式",
     focusDesc: "閱讀時隱藏介面元素，掂一下邊緣就會返返嚟。",
+    focusAuto: "自動啟用",
+    focusAutoOff: "關",
+    focusAutoLesson: "喺課文頁",
+    focusState: "狀態",
     on: "開",
     off: "關",
     language: "語言",
@@ -171,6 +177,8 @@ const zhHK: typeof en = {
   },
   course: {
     resume: "繼續上次嘅位置",
+    moduleQuiz: "測驗",
+    moduleCloze: "填空",
   },
   libraryPage: {
     title: "課程庫",

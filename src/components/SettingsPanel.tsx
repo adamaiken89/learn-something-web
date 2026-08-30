@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@/stores/auth";
-import { useSettings, type ThemeName, type WidthName, type UiLanguage } from "@/stores/settings";
+import { useSettings, type FocusAuto, type ThemeName, type WidthName, type UiLanguage } from "@/stores/settings";
 import { useTranslation } from "react-i18next";
 
 const THEMES: Array<{ id: ThemeName; key: string }> = [
@@ -115,14 +115,33 @@ export function SettingsPanel() {
 
       <Section title={t("settings.focusMode")}>
         <p className="mb-3 text-[13px] text-muted">{t("settings.focusDesc")}</p>
-        <button
-          onClick={() => set({ focusMode: !settings.focusMode })}
-          className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
-            settings.focusMode ? "bg-accent text-accent-fg" : "border border-line text-muted hover:bg-hover"
-          }`}
-        >
-          {settings.focusMode ? t("settings.on") : t("settings.off")}
-        </button>
+        <Row label={t("settings.focusAuto")}>
+          <div className="flex gap-1.5">
+            {(["off", "lesson"] as FocusAuto[]).map((v) => (
+              <button
+                key={v}
+                onClick={() => set({ focusAuto: v })}
+                className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
+                  settings.focusAuto === v ? "bg-accent text-accent-fg" : "border border-line text-muted hover:bg-hover"
+                }`}
+              >
+                {v === "off" ? t("settings.focusAutoOff") : t("settings.focusAutoLesson")}
+              </button>
+            ))}
+          </div>
+        </Row>
+        <div className="mt-3">
+          <Row label={t("settings.focusState")}>
+            <button
+              onClick={() => set({ focusMode: !settings.focusMode })}
+              className={`rounded-full px-4 py-1.5 text-[12.5px] font-medium transition-colors ${
+                settings.focusMode ? "bg-accent text-accent-fg" : "border border-line text-muted hover:bg-hover"
+              }`}
+            >
+              {settings.focusMode ? t("settings.on") : t("settings.off")}
+            </button>
+          </Row>
+        </div>
       </Section>
     </div>
   );

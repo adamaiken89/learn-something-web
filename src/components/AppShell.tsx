@@ -73,7 +73,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh">
       {/* Desktop sidebar */}
-      <aside className="app-chrome fixed inset-y-0 left-0 z-30 hidden w-56 flex-col border-r border-line bg-elev px-3 py-4 md:flex">
+      <aside className="app-chrome-ui fixed inset-y-0 left-0 z-30 hidden w-56 flex-col border-r border-line bg-elev px-3 py-4 md:flex">
         <Link href="/" className="mb-6 flex items-center gap-2 px-2">
           <GraduationCap size={22} className="text-accent" />
           <span className="text-[15px] font-semibold tracking-tight">Learn Something</span>
@@ -118,7 +118,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile bottom tab bar — replaced by the lesson action bar while reading */}
       <nav
-        className={`app-chrome safe-bottom fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-elev md:hidden ${
+        className={`app-chrome-ui safe-bottom fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-elev md:hidden ${
           lessonOwnsBottomBar ? "hidden" : ""
         }`}
       >

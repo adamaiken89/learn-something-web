@@ -6,11 +6,11 @@ import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft, BookMarked, BookmarkCheck, ChevronLeft, ChevronRight, CircleCheck,
-  Circle, ChevronsDownUp, List, Sparkles, Trash2, X,
+  Circle, ChevronsDownUp, Eye, EyeOff, List, Sparkles, Trash2, X,
 } from "lucide-react";
 import { useUI } from "@/stores/ui";
 import { MermaidRenderer } from "@/components/MermaidRenderer";
-import { useSettings } from "@/stores/settings";
+import { applyFocusMode, useSettings } from "@/stores/settings";
 import { db, progressKey, type HighlightRecord, type StudySessionRecord } from "@/lib/db";
 import { useLiveQuery } from "dexie-react-hooks";
 import { applyHighlights, captureAnchor, HIGHLIGHT_COLORS } from "@/lib/annotate";
@@ -56,6 +56,60 @@ export function LessonShell(props: LessonShellProps) {
   const [aiOpen, setAiOpen] = useState(false);
   const [showTocDesktop] = useState(true);
   const theme = useSettings((s) => s.theme);
+  const focusMode = useSettings((s) => s.focusMode);
+  const focusAuto = useSettings((s) => s.focusAuto);
+  const setSettings = useSettings((s) => s.set);
+  // effective focus state — explicit toggle wins; auto-enable flips this on for the lifetime of the lesson
+  const [autoFocus, setAutoFocus] = useState(false);
+  const focusOn = focusMode || autoFocus;
+  const toggleFocus = useCallback(() => {
+    if (focusMode || autoFocus) {
+      // explicit off — clear both so the user isn't surprised by auto re-enabling
+      setSettings({ focusMode: false });
+      setAutoFocus(false);
+    } else {
+      setSettings({ focusMode: true });
+    }
+  }, [focusMode, autoFocus, setSettings]);
+
+  // Mirror effective focus state to the body class on every flip.
+  useEffect(() => {
+    applyFocusMode(focusOn);
+  }, [focusOn]);
+
+  // Auto-enable focus on lesson pages when the user opted in.
+  // Cleanup always turns it off, so navigating to /library or /profile exits focus.
+  useEffect(() => {
+    if (focusAuto !== "lesson") return;
+    if (focusMode) return; // explicit toggle already on
+    setAutoFocus(true);
+    return () => setAutoFocus(false);
+  }, [focusAuto, focusMode]);
+
+  // Tap-to-reveal zones: a touch inside the 14px top/bottom strip toggles .focus-revealed
+  // on <body> for 3s, which restores hidden ui chrome. A second tap during the window
+  // collapses it immediately (handled by toggling back to !revealed in the effect).
+  useEffect(() => {
+    if (!focusOn) return;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const onTouch = () => {
+      const body = document.body;
+      if (body.classList.contains("focus-revealed")) {
+        body.classList.remove("focus-revealed");
+        if (timer) { clearTimeout(timer); timer = null; }
+        return;
+      }
+      body.classList.add("focus-revealed");
+      timer = setTimeout(() => body.classList.remove("focus-revealed"), 3000);
+    };
+    const zones = document.querySelectorAll<HTMLElement>(".focus-zone");
+    zones.forEach((z) => z.addEventListener("touchstart", onTouch, { passive: true }));
+    return () => {
+      zones.forEach((z) => z.removeEventListener("touchstart", onTouch));
+      if (timer) clearTimeout(timer);
+      document.body.classList.remove("focus-revealed");
+    };
+  }, [focusOn]);
 
   const highlights = useLiveQuery(
     () => db.highlights.where("courseId").equals(courseId).and((h) => h.moduleId === moduleSlug).toArray(),
@@ -317,17 +371,29 @@ export function LessonShell(props: LessonShellProps) {
     return () => document.removeEventListener("click", close, true);
   }, [hlPopover]);
 
-  // ------------------------------------------------------------------ keyboard module switching
+  // ------------------------------------------------------------------ keyboard module switching + focus shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable) return;
       if (e.key === "ArrowLeft" && prev) router.push(`/course/${courseId}/${prev.slug}`);
       if (e.key === "ArrowRight" && next) router.push(`/course/${courseId}/${next.slug}`);
+      // Esc always exits focus if on
+      if (e.key === "Escape" && focusOn) {
+        e.preventDefault();
+        toggleFocus();
+        return;
+      }
+      // F or Cmd+. toggles focus
+      const isFocusShortcut = e.key === "f" || e.key === "F" || ((e.metaKey || e.ctrlKey) && e.key === ".");
+      if (isFocusShortcut) {
+        e.preventDefault();
+        toggleFocus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router, courseId, prev, next]);
+  }, [router, courseId, prev, next, focusOn, toggleFocus]);
 
   // ------------------------------------------------------------------ swipe navigation
   useEffect(() => {
@@ -385,7 +451,7 @@ export function LessonShell(props: LessonShellProps) {
   return (
     <div className="relative pb-6 md:pb-0">
       {/* top bar — back + title; actions moved to the bottom bar on mobile */}
-      <header className="app-chrome safe-top sticky top-0 z-30 -mx-4 mb-6 md:mx-0 md:rounded-none">
+      <header className="app-chrome-ui safe-top sticky top-0 z-30 -mx-4 mb-6 md:mx-0 md:rounded-none">
         <div className="flex items-center gap-2 border-b border-line bg-bg/85 px-4 py-2.5 backdrop-blur">
           <Link href={`/course/${courseId}`} className="rounded p-1.5 text-muted hover:bg-hover hover:text-fg" aria-label="Back to course">
             <ArrowLeft size={18} />
@@ -403,7 +469,7 @@ export function LessonShell(props: LessonShellProps) {
             </button>
             <button
               onClick={toggleComplete}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+              className={`flex w-[150px] items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
                 completion?.completed ? "bg-accent text-accent-fg" : "border border-line text-muted hover:bg-hover hover:text-fg"
               }`}
             >
@@ -412,6 +478,16 @@ export function LessonShell(props: LessonShellProps) {
             </button>
           </div>
         </div>
+        {/* focus pill — top-right corner of the page, not bound to the header so it stays put when chrome hides */}
+        <button
+          onClick={toggleFocus}
+          aria-label={focusOn ? t("lesson.focusExit") : t("lesson.focusEnter")}
+          title={`${focusOn ? t("lesson.focusExit") : t("lesson.focusEnter")} (F)`}
+          className="app-chrome-tool fixed top-3 right-3 z-40 flex items-center gap-1.5 rounded-full border border-line bg-elev/90 px-3 py-1.5 text-[11.5px] font-medium text-muted shadow-[var(--shadow)] backdrop-blur transition-colors hover:text-fg"
+        >
+          {focusOn ? <EyeOff size={13} /> : <Eye size={13} />}
+          <span className="hidden sm:inline">{focusOn ? t("lesson.focusExit") : t("lesson.focusEnter")}</span>
+        </button>
         {/* reading progress — docked to the bottom edge of the top bar */}
         <div className="h-[3px] bg-transparent">
           <div className="h-full bg-accent transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
@@ -441,7 +517,7 @@ export function LessonShell(props: LessonShellProps) {
 
       {/* desktop TOC (right rail) */}
       {showTocDesktop && (
-        <aside className="app-chrome fixed top-24 right-6 z-20 hidden w-56 xl:block">
+        <aside className="app-chrome-ui fixed top-24 right-6 z-20 hidden w-56 xl:block">
           <div className="mb-2 px-2 text-[11px] font-semibold tracking-wider text-faint uppercase">{t("lesson.onThisPage")}</div>
           <TocList />
         </aside>
@@ -480,7 +556,7 @@ export function LessonShell(props: LessonShellProps) {
       {/* floating selection toolbar */}
       {selection && (
         <div
-          className="app-chrome fixed z-40 flex -translate-x-1/2 -translate-y-full gap-1 rounded-full border border-line bg-elev p-1 shadow-[var(--shadow)]"
+          className="app-chrome-tool fixed z-40 flex -translate-x-1/2 -translate-y-full gap-1 rounded-full border border-line bg-elev p-1 shadow-[var(--shadow)]"
           style={{ left: selection.x, top: selection.y - 8 }}
         >
           {Object.entries(HIGHLIGHT_COLORS).map(([name, css]) => (
@@ -499,7 +575,7 @@ export function LessonShell(props: LessonShellProps) {
       {hlPopover && (
         <div
           data-hl-popover
-          className="app-chrome fixed z-40 flex -translate-x-1/2 -translate-y-full items-center gap-1 rounded-full border border-line bg-elev p-1 shadow-[var(--shadow)]"
+          className="app-chrome-tool fixed z-40 flex -translate-x-1/2 -translate-y-full items-center gap-1 rounded-full border border-line bg-elev p-1 shadow-[var(--shadow)]"
           style={{ left: hlPopover.x, top: hlPopover.y - 8 }}
         >
           {Object.entries(HIGHLIGHT_COLORS).map(([name, css]) => (
@@ -542,7 +618,7 @@ export function LessonShell(props: LessonShellProps) {
 
       {/* mobile lesson action bar — replaces the app tab bar while reading */}
       {mobileNavMode === "lesson" && (
-        <div className="app-chrome safe-bottom fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-elev md:hidden">
+        <div className="app-chrome-tool safe-bottom fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-elev md:hidden">
           {[
             { key: "contents", label: t("lesson.contents"), icon: <List size={20} />, onClick: () => setTocOpen(true), active: tocOpen },
             { key: "bookmark", label: t("lesson.bookmark"), icon: bookmark ? <BookmarkCheck size={20} /> : <BookMarked size={20} />, onClick: toggleBookmark, active: !!bookmark },
@@ -627,6 +703,14 @@ export function LessonShell(props: LessonShellProps) {
       )}
 
       {aiOpen && <AiDrawer courseId={courseId} moduleSlug={moduleSlug} sectionTitle={lesson.sections.find((s) => s.id === activeSection)?.title ?? lesson.title} sectionText={activeSection ? contentRef.current?.querySelector(`#${CSS.escape(activeSection)}`)?.textContent ?? "" : ""} onClose={() => setAiOpen(false)} />}
+
+      {/* tap-to-reveal zones — only relevant in focus mode; the touch handler effect is gated on focusOn */}
+      {focusOn && (
+        <>
+          <div className="focus-zone focus-zone-top" aria-hidden />
+          <div className="focus-zone focus-zone-bottom" aria-hidden />
+        </>
+      )}
     </div>
   );
 }

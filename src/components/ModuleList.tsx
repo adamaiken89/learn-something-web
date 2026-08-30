@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { CircleCheck, Circle, FileQuestion, Shapes } from "lucide-react";
+import { CircleCheck, Circle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, progressKey } from "@/lib/db";
 
@@ -16,6 +17,7 @@ export interface CourseModuleItem {
 }
 
 export function ModuleList({ courseId, modules }: { courseId: string; modules: CourseModuleItem[] }) {
+  const { t } = useTranslation();
   const progress = useLiveQuery(() => db.progress.where("courseId").equals(courseId).toArray(), [courseId]);
   const doneMap = new Map((progress ?? []).map((p) => [p.moduleId, p.completed]));
 
@@ -38,8 +40,12 @@ export function ModuleList({ courseId, modules }: { courseId: string; modules: C
                 )}
               </div>
               <div className="flex shrink-0 items-center gap-2 text-faint">
-                {m.hasQuiz && <FileQuestion size={15} aria-label="Has quiz" />}
-                {m.hasCloze && <Shapes size={15} aria-label="Has cloze" />}
+                {m.hasQuiz && (
+                  <span className="rounded-full border border-line px-2 py-0.5 text-[10.5px]">{t("course.moduleQuiz")}</span>
+                )}
+                {m.hasCloze && (
+                  <span className="rounded-full border border-line px-2 py-0.5 text-[10.5px]">{t("course.moduleCloze")}</span>
+                )}
                 {m.timeHours > 0 && <span className="text-[12px] tabular-nums">{m.timeHours}h</span>}
                 {done ? <CircleCheck size={17} className="text-accent" /> : <Circle size={17} className="opacity-40" />}
               </div>

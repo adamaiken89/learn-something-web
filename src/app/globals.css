@@ -404,6 +404,13 @@ body {
   margin: 1.4em 0;
   text-align: center;
   color: var(--fg);
+  /* All mermaid text uses fill="currentColor" via inline style below;
+     this single declaration propagates to every text-bearing node. */
+  --mermaid-fg: var(--fg);
+  --mermaid-fg-muted: var(--fg-muted);
+  --mermaid-bg: var(--bg);
+  --mermaid-bg-elev: var(--bg-elev);
+  --mermaid-border: var(--border);
   overflow-x: auto; /* natural-size diagrams scroll instead of shrinking */
   cursor: zoom-in;
 }
@@ -413,27 +420,72 @@ body {
   max-width: none;
   height: auto;
 }
+/* node + label text reads as fg; node fills/strokes come from themeVariables.
+   Mermaid hard-codes fill/stroke on text nodes in some renderers — `!important`
+   beats them. The cascade covers flowchart/class/state/sequence/mindmap. */
 .lesson .mermaid .nodeLabel,
 .lesson .mermaid .nodeLabel span,
-.lesson .mermaid .label {
-  /* mermaid's dark theme gives mindmap/section labels near-black text on dark fills.
-     NB: no padding/margins here — mermaid measures labels before inserting them,
-     and post-hoc padding re-wraps the text outside the foreignObject clip. */
+.lesson .mermaid .label,
+.lesson .mermaid .label text,
+.lesson .mermaid text,
+.lesson .mermaid .messageText,
+.lesson .mermaid .noteText,
+.lesson .mermaid .loopText,
+.lesson .mermaid .sequenceNumber,
+.lesson .mermaid .actor,
+.lesson .mermaid text.actor,
+.lesson .mermaid .stateLabel,
+.lesson .mermaid .statediagram-state text,
+.lesson .mermaid .statediagram-cluster text,
+.lesson .mermaid .sectionTitle,
+.lesson .mermaid .mindmap-node text,
+.lesson .mermaid .git-commit-label,
+.lesson .mermaid .git-tag-label,
+.lesson .mermaid .git-branch-label,
+.lesson .mermaid .tagLabel,
+.lesson .mermaid .tagLabel text,
+.lesson .mermaid .commit-label,
+.lesson .mermaid .commit-label text,
+.lesson .mermaid .pieLabel,
+.lesson .mermaid .pieTitleText,
+.lesson .mermaid .pieCircle,
+.lesson .mermaid .er.relationshipLabel,
+.lesson .mermaid .er.entityLabel,
+.lesson .mermaid .er.attributeBoxOdd rect,
+.lesson .mermaid .er.attributeBoxEven rect {
   color: var(--fg) !important;
+  fill: var(--fg) !important;
 }
-/* edge labels: blend into the surface instead of mermaid's light-grey chips.
-   NB: fill inherits in SVG — never set fill:transparent on groups, it hides text. */
+/* edge labels: own scope, can't be stolen by .label / .nodeLabel / text rules
+   above. Backing rect blends with the bg so it sits on top of edge strokes. */
+.lesson .mermaid .edgeLabel .labelBkg,
 .lesson .mermaid .edgeLabel rect,
-.lesson .mermaid .labelBkg {
-  fill: var(--bg-elev) !important;
-  background-color: var(--bg-elev);
+.lesson .mermaid .edgeLabel foreignObject div {
+  fill: var(--bg) !important;
 }
-.lesson .mermaid .edgeLabel foreignObject div,
-.lesson .mermaid .edgeLabel span.edgeLabel {
-  background-color: var(--bg-elev) !important;
+.lesson .mermaid .edgeLabel text,
+.lesson .mermaid .edgeLabel foreignObject div {
+  fill: var(--fg) !important;
   color: var(--fg) !important;
-  border-radius: 4px;
-  padding: 1px 6px;
+}
+/* sequence + state diagram label boxes share the surface treatment */
+.lesson .mermaid .labelBox,
+.lesson .mermaid .labelBox rect,
+.lesson .mermaid rect.labelBox,
+.lesson .mermaid .note,
+.lesson .mermaid .note rect {
+  fill: var(--bg-elev) !important;
+}
+/* edges + arrowheads: pull stroke from fg-muted via currentColor on parent group */
+.lesson .mermaid .flowchart-link,
+.lesson .mermaid .edgePath,
+.lesson .mermaid .transition,
+.lesson .mermaid path.flowchart-link,
+.lesson .mermaid path.edgePath,
+.lesson .mermaid .arrowheadPath,
+.lesson .mermaid marker path,
+.lesson .mermaid defs marker path {
+  stroke: var(--fg-muted) !important;
 }
 
 /* Cloze blanks (interactive once hydrated) */
@@ -480,15 +532,60 @@ body {
   color: inherit;
 }
 
-/* Focus mode hides chrome; applied via body class */
-body.focus-mode .app-chrome {
+/* Focus mode
+   - .app-chrome-ui   : nav, sidebars, top/bottom bars, right-rail TOC (hideable)
+   - .app-chrome-tool : popovers, selection toolbar, AI drawer, focus pill (always shown)
+   - .app-chrome      : backwards-compat alias = .app-chrome-ui
+   - .focus-zone      : 12px edge strips on mobile; tapping reveals chrome for 3s
+   body.focus-mode           hides ui chrome
+   body.focus-mode:hover     or focus-within or .focus-revealed → reveals ui chrome
+*/
+.app-chrome,
+.app-chrome-ui {
+  /* alias: anything tagged only .app-chrome behaves as ui chrome */
+}
+.app-chrome-tool {
+  /* marker class — no styling; tool chrome must always remain interactive */
+}
+body.focus-mode .app-chrome-ui {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s;
 }
-body.focus-mode:hover .app-chrome,
-body.focus-mode:focus-within .app-chrome {
+body.focus-mode:hover .app-chrome-ui,
+body.focus-mode:focus-within .app-chrome-ui,
+body.focus-mode.focus-revealed .app-chrome-ui {
   opacity: 1;
+  pointer-events: auto;
+}
+
+/* Tap-to-reveal zones — invisible strips at the very top and bottom of the viewport.
+   On touchstart they add .focus-revealed to <body> for 3s, which restores ui chrome.
+   A second tap during the reveal window collapses it immediately. */
+.focus-zone {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 14px;
+  z-index: 60;
+  background: transparent;
+  touch-action: manipulation;
+}
+.focus-zone-top {
+  top: 0;
+}
+.focus-zone-bottom {
+  bottom: 0;
+}
+
+/* Reading-tuned visuals while in focus mode */
+body.focus-mode {
+  --reader-measure: 72rem;
+  background: var(--bg);
+}
+body.focus-mode .checkpoint {
+  border-color: transparent;
+  background: transparent;
 }
 
 /* Safe areas (iOS PWA) */

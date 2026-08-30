@@ -44,6 +44,8 @@ const en = {
     bookmark: "Bookmark lesson",
     deleteHighlight: "Delete highlight",
     tapToShowAnswer: "Tap to show answer",
+    focusEnter: "Enter focus",
+    focusExit: "Exit focus",
     showNav: "Show navigation",
     showTools: "Show lesson tools",
     zoomIn: "Zoom in",
@@ -157,6 +159,10 @@ const en = {
     sans: "Sans",
     focusMode: "Focus mode",
     focusDesc: "Hide the navigation chrome while reading. Hover an edge to bring it back.",
+    focusAuto: "Auto-enable",
+    focusAutoOff: "Off",
+    focusAutoLesson: "On lesson pages",
+    focusState: "State",
     on: "On",
     off: "Off",
     language: "Language",
@@ -168,6 +174,8 @@ const en = {
   },
   course: {
     resume: "Continue where you left off",
+    moduleQuiz: "Quiz",
+    moduleCloze: "Cloze",
   },
   libraryPage: {
     title: "Library",
