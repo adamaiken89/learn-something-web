@@ -268,7 +268,7 @@ async function processLesson(
   moduleSlug: string,
   highlighter: Awaited<ReturnType<typeof createHighlighter>>,
 ): Promise<{ meta: Omit<LessonMeta, "slug" | "moduleId">; html: string; searchSections: SearchSection[] }> {
-  const parse = unified().use(remarkParse).use(remarkGfm).use(remarkMath);
+  const parse = unified().use(remarkParse).use(remarkGfm).use(remarkMath, { singleDollarTextMath: false });
   const tree = parse.parse(markdown) as Root;
 
   const meta = extractMeta(tree);
