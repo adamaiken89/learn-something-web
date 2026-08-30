@@ -165,3 +165,11 @@ Run order: `lint → typecheck → test` before commits.
 ## Migration
 
 CLI tool at `scripts/migrate-local-data.ts` imports `~/.coursereader/data.json` into Supabase.
+
+## Rewrite (`app/`) — active development
+
+A full rewrite lives in `app/` (Next.js 16 App Router + Supabase + local-first Dexie). The old
+Vite SPA in `src/` remains runnable but is frozen. See `app/README.md` for architecture, env
+vars and deploy notes; `supabase/migrations/00002_web_rewrite.sql` is the rewrite's schema.
+Build: `cd app && bun run build` (runs the content pipeline from `content-source/` first).
+Tests: `cd app && bun run test`.
