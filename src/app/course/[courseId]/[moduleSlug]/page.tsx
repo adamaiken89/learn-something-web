@@ -37,6 +37,7 @@ export default async function LessonPage({ params }: Props) {
       moduleSlug={moduleSlug}
       moduleIndex={idx}
       moduleCount={manifest.modules.length}
+      modules={manifest.modules}
       prev={prev ? { slug: prev.slug, name: prev.name } : null}
       next={next ? { slug: next.slug, name: next.name } : null}
       hasQuiz={manifest.modules[idx]?.hasQuiz ?? false}

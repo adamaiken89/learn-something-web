@@ -60,6 +60,8 @@ const en = {
     reviewCardsForCourse: "Review cards for this course",
     prerequisites: "Prerequisites",
     milestoneQuizzes: "Milestone quizzes",
+    switchModule: "Switch module",
+    currentModule: "Current",
     questions: "questions",
   },
   quiz: {

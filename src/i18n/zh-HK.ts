@@ -63,6 +63,8 @@ const zhHK: typeof en = {
     reviewCardsForCourse: "複習呢個課程嘅卡",
     prerequisites: "先修要求",
     milestoneQuizzes: "里程碑測驗",
+    switchModule: "切換單元",
+    currentModule: "當前",
     questions: "條問題",
   },
   quiz: {

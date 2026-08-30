@@ -14,7 +14,7 @@ import { useSettings } from "@/stores/settings";
 import { db, progressKey, type HighlightRecord, type StudySessionRecord } from "@/lib/db";
 import { useLiveQuery } from "dexie-react-hooks";
 import { applyHighlights, captureAnchor, HIGHLIGHT_COLORS } from "@/lib/annotate";
-import type { LessonPayload } from "@/lib/content/types";
+import type { LessonPayload, ManifestModule } from "@/lib/content/types";
 
 export interface LessonNav {
   slug: string;
@@ -32,12 +32,13 @@ interface LessonShellProps {
   hasCloze: boolean;
   moduleIndex: number;
   moduleCount: number;
+  modules: ManifestModule[];
 }
 
 const SESSION_KEY = "learn-last-session";
 
 export function LessonShell(props: LessonShellProps) {
-  const { lesson, courseId, courseTitle, moduleSlug, prev, next, hasQuiz, hasCloze, moduleIndex, moduleCount } = props;
+  const { lesson, courseId, courseTitle, moduleSlug, prev, next, hasQuiz, hasCloze, moduleIndex, moduleCount, modules } = props;
   const router = useRouter();
   const { t } = useTranslation();
   const mobileNavMode = useUI((s) => s.mobileNavMode);
@@ -245,6 +246,13 @@ export function LessonShell(props: LessonShellProps) {
   // ------------------------------------------------------------------ selection → highlight
   const [selection, setSelection] = useState<{ x: number; y: number } | null>(null);
   const [hlPopover, setHlPopover] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [moduleSheetOpen, setModuleSheetOpen] = useState(false);
+
+  const courseProgress = useLiveQuery(
+    () => db.progress.where("courseId").equals(courseId).toArray(),
+    [courseId],
+  );
+  const completedModuleIds = new Set((courseProgress ?? []).filter((p) => p.completed).map((p) => p.moduleId));
   useEffect(() => {
     const root = contentRef.current;
     if (!root) return;
@@ -308,6 +316,18 @@ export function LessonShell(props: LessonShellProps) {
     document.addEventListener("click", close, true);
     return () => document.removeEventListener("click", close, true);
   }, [hlPopover]);
+
+  // ------------------------------------------------------------------ keyboard module switching
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable) return;
+      if (e.key === "ArrowLeft" && prev) router.push(`/course/${courseId}/${prev.slug}`);
+      if (e.key === "ArrowRight" && next) router.push(`/course/${courseId}/${next.slug}`);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [router, courseId, prev, next]);
 
   // ------------------------------------------------------------------ swipe navigation
   useEffect(() => {
@@ -404,7 +424,14 @@ export function LessonShell(props: LessonShellProps) {
       {(lesson.studyTime || lesson.description) && (
         <div className="mb-8 rounded-xl border border-line bg-elev px-5 py-4">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted">
-            <span className="rounded-full border border-line px-2 py-0.5">{moduleIndex + 1} / {moduleCount}</span>
+            <button
+              onClick={() => setModuleSheetOpen(true)}
+              className="flex items-center gap-1 rounded-full border border-line px-2 py-0.5 transition-colors hover:border-accent hover:text-accent"
+              title={t("lesson.switchModule")}
+            >
+              {moduleIndex + 1} / {moduleCount}
+              <ChevronRight size={11} className="-rotate-90" />
+            </button>
             {lesson.studyTime && <span>~{lesson.studyTime}</span>}
             {lesson.language === "yue" && <span className="rounded-full border border-line px-2 py-0.5">{t("lang.cantonese")}</span>}
           </div>
@@ -540,6 +567,46 @@ export function LessonShell(props: LessonShellProps) {
           >
             <ChevronsDownUp size={18} />
           </button>
+        </div>
+      )}
+
+      {/* module switcher */}
+      {moduleSheetOpen && (
+        <div className="fixed inset-0 z-50 bg-black/50" onClick={() => setModuleSheetOpen(false)}>
+          <div
+            className="safe-bottom absolute inset-x-0 bottom-0 max-h-[70dvh] overflow-y-auto rounded-t-2xl border-t border-line bg-elev p-4 md:bottom-auto md:left-auto md:right-6 md:top-20 md:max-h-[75dvh] md:w-[420px] md:rounded-2xl md:border"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <div className="text-[14px] font-semibold">{t("lesson.switchModule")}</div>
+              <button onClick={() => setModuleSheetOpen(false)} className="rounded p-1.5 text-muted hover:bg-hover"><X size={18} /></button>
+            </div>
+            <ol className="space-y-0.5">
+              {modules.map((m, i) => {
+                const current = m.slug === moduleSlug;
+                return (
+                  <li key={m.slug}>
+                    <Link
+                      href={`/course/${courseId}/${m.slug}`}
+                      onClick={() => setModuleSheetOpen(false)}
+                      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-hover ${
+                        current ? "bg-hover" : ""
+                      }`}
+                    >
+                      <span className={`w-6 text-[12px] font-medium tabular-nums ${current ? "text-accent" : "text-faint"}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className={`min-w-0 flex-1 truncate text-[14px] ${current ? "font-medium text-accent" : completedModuleIds.has(m.id) ? "text-muted line-through decoration-1" : ""}`}>
+                        {m.name}
+                      </span>
+                      {current && <span className="shrink-0 rounded-full border border-accent/50 px-2 py-0.5 text-[10px] text-accent">{t("lesson.currentModule")}</span>}
+                      {completedModuleIds.has(m.id) && !current && <CircleCheck size={15} className="shrink-0 text-accent" />}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
       )}
 
