@@ -1,8 +1,6 @@
-import { isValidElement, useEffect, useState } from "react";
+import { isValidElement, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { resolveDiagramAsset } from "../../api";
-import { useLessonViewStore } from "../../stores/lessonViewStore";
 import { useSettingsStore } from "../../stores/settingsStore";
 import { THEME_TOKENS } from "../../themes";
 import MermaidDiagram from "./MermaidDiagram";
@@ -83,31 +81,6 @@ function InteractiveCheckbox({
   );
 }
 
-function LessonImage({ src, alt }: { src?: string; alt?: string }) {
-  const courseId = useLessonViewStore((s) => s.courseId);
-  const moduleId = useLessonViewStore((s) => s.moduleId);
-  const [resolved, setResolved] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!src) {
-      setResolved(null);
-      return;
-    }
-    if (/^https?:\/\//.test(src) || src.startsWith("data:") || src.startsWith("/")) {
-      setResolved(src);
-      return;
-    }
-    if (courseId && moduleId) {
-      void resolveDiagramAsset(courseId, moduleId, src).then(setResolved);
-    }
-  }, [src, courseId, moduleId]);
-
-  if (!resolved) {
-    return <span className="lesson-diagram-placeholder" aria-label={alt} data-pending="true" />;
-  }
-  return <img src={resolved} alt={alt} loading="lazy" className="lesson-diagram" />;
-}
-
 export const components = {
   h1: headingRenderer(1),
   h2: headingRenderer(2),
@@ -126,7 +99,9 @@ export const components = {
     }
     return <CodeBlockWithCopy>{children}</CodeBlockWithCopy>;
   },
-  img: ({ src, alt }: { src?: string; alt?: string }) => <LessonImage src={src} alt={alt} />,
+  img: ({ src, alt }: { src?: string; alt?: string }) => (
+    <img src={src} alt={alt} loading="lazy" className="lesson-diagram" />
+  ),
   code: ({ className, children }: { className?: string; children?: React.ReactNode }) => {
     if (className?.includes("language-mermaid")) {
       const code = typeof children === "string" ? children : String(children);

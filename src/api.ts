@@ -13,18 +13,9 @@ const searchIndexLoaders = import.meta.glob<{ default: SearchIndexDoc[] }>(
   "./content/**/search-index.json",
 );
 
-const diagramLoaders = import.meta.glob<string>(
-  "./content/**/diagrams/*.{png,jpg,jpeg,webp,gif,svg}",
-  {
-    query: "?url",
-    import: "default",
-  },
-);
-
 const lessonCache = new Map<string, string>();
 const quizCache = new Map<string, QuizQuestion[]>();
 const searchIndexCache = new Map<string, SearchIndexDoc[]>();
-const diagramCache = new Map<string, string>();
 
 let coursesCache: Course[] | null = null;
 
@@ -85,27 +76,6 @@ export async function loadSearchIndex(courseId: string): Promise<SearchIndexDoc[
         searchIndexCache.set(courseId, mod.default);
         return mod.default;
       }
-    }
-  }
-  return null;
-}
-
-export async function resolveDiagramAsset(
-  courseId: string,
-  moduleId: string,
-  relPath: string,
-): Promise<string | null> {
-  const trimmed = relPath.replace(/^\.\//, "").replace(/^diagrams\//, "");
-  const key = `${courseId}:${moduleId}:${trimmed}`;
-  const cached = diagramCache.get(key);
-  if (cached) return cached;
-
-  const prefix = `./content/${courseId}/modules/${moduleId}/diagrams/`;
-  for (const path in diagramLoaders) {
-    if (path.startsWith(prefix) && path.endsWith("/" + trimmed)) {
-      const url = await diagramLoaders[path]();
-      diagramCache.set(key, url);
-      return url;
     }
   }
   return null;
