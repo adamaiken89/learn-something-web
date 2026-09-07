@@ -1,12 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Search } from "lucide-react";
 import { contentClient } from "@/lib/content/client";
 import { db } from "@/lib/db";
+import { sortCourses } from "@/lib/sortCourses";
+import { useFavouriteIds, useToggleFavourite } from "@/lib/useFavourite";
+import { CourseCard } from "@/components/CourseCard";
 import { useTranslation } from "react-i18next";
 
 export function LibraryGrid() {
@@ -14,7 +16,11 @@ export function LibraryGrid() {
   const { data: index } = useQuery({ queryKey: ["content-index"], queryFn: contentClient.index });
   const [filter, setFilter] = useState("");
   const [lang, setLang] = useState<"all" | "en" | "yue">("all");
+  const [favOnly, setFavOnly] = useState(false);
   const progress = useLiveQuery(() => db.progress.toArray(), []);
+  const sessions = useLiveQuery(() => db.studySessions.toArray(), []);
+  const favouriteIds = useFavouriteIds();
+  const toggleFavourite = useToggleFavourite();
 
   const doneByCourse = useMemo(() => {
     const map = new Map<string, number>();
@@ -22,14 +28,18 @@ export function LibraryGrid() {
     return map;
   }, [progress]);
 
-  const courses = (index?.courses ?? []).filter((c) => {
+  const filtered = (index?.courses ?? []).filter((c) => {
+    if (favOnly && !favouriteIds.has(c.id)) return false;
     if (lang !== "all" && c.language !== lang) return false;
     if (filter && !c.title.toLowerCase().includes(filter.toLowerCase()) && !c.domain.toLowerCase().includes(filter.toLowerCase()))
       return false;
     return true;
   });
 
-  const domains = [...new Set((index?.courses ?? []).map((c) => c.domain))].sort();
+  const courses = useMemo(
+    () => sortCourses(filtered, sessions ?? [], progress ?? []),
+    [filtered, sessions, progress],
+  );
 
   return (
     <div>
@@ -58,6 +68,14 @@ export function LibraryGrid() {
             {l === "all" ? t("lang.all") : l === "yue" ? t("lang.cantonese") : t("lang.english")}
           </button>
         ))}
+        <button
+          onClick={() => setFavOnly(!favOnly)}
+          className={`rounded-full px-3.5 py-2 text-[12.5px] font-medium transition-colors ${
+            favOnly ? "bg-accent text-accent-fg" : "border border-line text-muted hover:bg-hover"
+          }`}
+        >
+          {t("libraryPage.favourites")}
+        </button>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -65,27 +83,23 @@ export function LibraryGrid() {
           const done = doneByCourse.get(c.id) ?? 0;
           const pct = c.moduleCount ? Math.round((done / c.moduleCount) * 100) : 0;
           return (
-            <Link key={c.id} href={`/course/${c.id}`} className="rounded-2xl border border-line bg-elev p-4 transition-colors hover:bg-hover">
-              <div className="flex items-baseline justify-between gap-2">
-                <div className="line-clamp-2 text-[14.5px] font-semibold" title={c.title}>
-                  {c.title}
-                </div>
-                {pct > 0 && <span className="shrink-0 text-[12px] font-medium tabular-nums text-accent">{pct}%</span>}
-              </div>
-              <div className="mt-0.5 text-[12px] text-faint">
-                {c.domain} · {c.moduleCount} {t("dashboard.modules")} · ~{Math.round(c.timeBudgetHours)}h
-                {c.language === "yue" && <> · {t("lang.cantonese")}</>}
-              </div>
-              <div className="mt-3 h-1 overflow-hidden rounded-full bg-hover">
-                <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${pct}%` }} />
-              </div>
-            </Link>
+            <CourseCard
+              key={c.id}
+              course={c}
+              done={done}
+              pct={pct}
+              isFavourite={favouriteIds.has(c.id)}
+              onToggleFavourite={toggleFavourite}
+            />
           );
         })}
       </div>
 
-      {courses.length === 0 && <p className="py-16 text-center text-[14px] text-faint">{t("libraryPage.noMatch")}</p>}
-      <div className="sr-only">{domains.join(",")}</div>
+      {courses.length === 0 && (
+        <p className="py-16 text-center text-[14px] text-faint">
+          {favOnly ? t("libraryPage.noFavourites") : t("libraryPage.noMatch")}
+        </p>
+      )}
     </div>
   );
 }

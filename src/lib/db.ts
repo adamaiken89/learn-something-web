@@ -99,6 +99,11 @@ export interface StudySessionRecord {
   updatedAt: string;
 }
 
+export interface FavouriteRecord {
+  courseId: string;
+  createdAt: string;
+}
+
 export class LearnDb extends Dexie {
   progress!: Table<ProgressRecord, string>;
   highlights!: Table<HighlightRecord, string>;
@@ -107,17 +112,19 @@ export class LearnDb extends Dexie {
   srsCards!: Table<SrsCardRecord, string>;
   quizAttempts!: Table<QuizAttemptRecord, string>;
   studySessions!: Table<StudySessionRecord, string>;
+  favourites!: Table<FavouriteRecord, string>;
 
   constructor() {
     super("learn-something");
-    this.version(1).stores({
+    this.version(3).stores({
       progress: "key, courseId, updatedAt",
-      highlights: "id, courseId, moduleId, updatedAt",
-      notes: "id, courseId, moduleId, updatedAt",
-      bookmarks: "id, courseId, moduleId, updatedAt",
-      srsCards: "id, courseId, kind, due, starred, updatedAt",
-      quizAttempts: "id, courseId, createdAt, updatedAt",
-      studySessions: "id, courseId, startedAt, updatedAt",
+      highlights: "courseId, moduleId, updatedAt",
+      notes: "courseId, moduleId, updatedAt",
+      bookmarks: "courseId, moduleId, updatedAt",
+      srsCards: "courseId, due, starred, updatedAt",
+      quizAttempts: "courseId, updatedAt",
+      studySessions: "courseId, startedAt, updatedAt",
+      favourites: "courseId",
     });
   }
 }

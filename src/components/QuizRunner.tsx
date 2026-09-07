@@ -1,15 +1,29 @@
 "use client";
 
-import { useEffect, useReducer, useRef } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Check, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { contentClient } from "@/lib/content/client";
 import { initQuizState, isCorrect, quizReducer, type QuizQuestionLike } from "@/lib/quiz-engine";
-import { db, progressKey, type QuizAttemptRecord, type SrsCardRecord, type StudySessionRecord } from "@/lib/db";
-import { newCardRecordFields, reviewBinary } from "@/lib/srs";
+import { persistQuizResult } from "@/lib/persistQuiz";
 import { QuizResults } from "@/components/QuizResults";
+
+function renderClozeQuestion(text: string) {
+  const parts = text.split(/(\{[^{}]+\})/g);
+  return parts.map((part, i) => {
+    const m = /^\{([^{}]+)\}$/.exec(part);
+    if (m) {
+      return (
+        <span key={i} className="inline-block min-w-[4rem] border-b-2 border-accent mx-0.5 text-accent font-semibold">
+          &nbsp;
+        </span>
+      );
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
 
 export function QuizRunner({
   courseId,
@@ -47,7 +61,30 @@ export function QuizRunner({
   useEffect(() => {
     if (!questions || state.phase !== "done" || saved.current) return;
     saved.current = true;
-    persistAttempt(questions, state.answers, courseId, moduleSlug, quizType, quizId, Math.round((Date.now() - startedAt.current) / 1000));
+    persistQuizResult(
+      state.answers.map((a) => {
+        const q = questions.find((qq) => qq.id === a.questionId)!;
+        const opts = q.options ?? {};
+        const back = q.type === "cloze"
+          ? q.answer
+          : q.type === "tf"
+            ? `${q.answer}. ${opts[q.answer.toLowerCase().trim()] ?? ""}`
+            : `${q.answer.toUpperCase()}. ${opts[q.answer.toLowerCase().trim()] ?? ""}`;
+        return {
+          questionId: a.questionId,
+          correct: a.correct,
+          selected: a.selected,
+          front: q.question,
+          back,
+          explanation: q.explanation,
+        };
+      }),
+      courseId,
+      moduleSlug,
+      quizType,
+      quizId,
+      Math.round((Date.now() - startedAt.current) / 1000),
+    );
   }, [state.phase, questions, courseId, moduleSlug, quizType, quizId, state.answers]);
 
   if (isLoading) return <div className="py-20 text-center text-[14px] text-muted">{t("quiz.loading")}</div>;
@@ -80,12 +117,6 @@ export function QuizRunner({
   const answered = state.phase === "answered";
   const correct = isCorrect(q, state.selected);
 
-  const finish = () => {
-    // move to done by setting phase via a final 'next' after last question:
-    // handled by QuizResults dispatch below
-  };
-  void finish;
-
   return (
     <div className="mx-auto max-w-2xl">
       <header className="mb-8 flex items-center justify-between">
@@ -101,37 +132,58 @@ export function QuizRunner({
         <div className="h-full bg-accent transition-all" style={{ width: `${(state.index / questions.length) * 100}%` }} />
       </div>
 
-      <h1 className="mb-6 text-[19px] leading-relaxed font-semibold">{q.question}</h1>
+      <h1 className="mb-6 text-[19px] leading-relaxed font-semibold">
+        {q.type === "cloze" ? renderClozeQuestion(q.question) : q.question}
+      </h1>
 
-      <div className="space-y-2.5">
-        {Object.entries(q.options).map(([letter, text]) => {
-          const isSelected = state.selected === letter;
-          const isAnswer = letter === q.answer.toLowerCase().trim();
-          let cls = "border-line bg-elev hover:bg-hover";
-          if (answered) {
-            if (isAnswer) cls = "border-emerald-600/60 bg-emerald-600/10";
-            else if (isSelected) cls = "border-red-500/60 bg-red-500/10";
-            else cls = "border-line opacity-50";
-          } else if (isSelected) {
-            cls = "border-accent bg-accent/10";
-          }
-          return (
-            <button
-              key={letter}
-              disabled={answered}
-              onClick={() => dispatch({ type: "select", letter })}
-              className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-[14.5px] transition-colors ${cls}`}
-            >
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-line text-[12px] font-semibold uppercase">
-                {letter}
-              </span>
-              <span className="flex-1">{text}</span>
-              {answered && isAnswer && <Check size={17} className="mt-0.5 shrink-0 text-emerald-500" />}
-              {answered && isSelected && !isAnswer && <X size={17} className="mt-0.5 shrink-0 text-red-500" />}
-            </button>
-          );
-        })}
-      </div>
+      {q.type === "cloze" ? (
+        <div className="space-y-2.5">
+          <input
+            type="text"
+            disabled={answered}
+            value={state.selected ?? ""}
+            onChange={(e) => dispatch({ type: "select", letter: e.target.value })}
+            placeholder={t("quiz.typeAnswer") ?? "Type your answer..."}
+            className="w-full rounded-xl border border-line bg-elev px-4 py-3.5 text-[14.5px] transition-colors placeholder:text-muted focus:border-accent focus:outline-none"
+          />
+          {answered && (
+            <div className={`flex items-center gap-2 text-[13.5px] font-semibold ${correct ? "text-emerald-500" : "text-red-400"}`}>
+              {correct ? <Check size={15} /> : <X size={15} />}
+              {correct ? t("quiz.correct") : `${t("quiz.incorrect")} — ${q.answer}`}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="space-y-2.5">
+          {Object.entries(q.options ?? {}).map(([letter, text]) => {
+            const isSelected = state.selected === letter;
+            const isAnswer = letter === q.answer.toLowerCase().trim();
+            let cls = "border-line bg-elev hover:bg-hover";
+            if (answered) {
+              if (isAnswer) cls = "border-emerald-600/60 bg-emerald-600/10";
+              else if (isSelected) cls = "border-red-500/60 bg-red-500/10";
+              else cls = "border-line opacity-50";
+            } else if (isSelected) {
+              cls = "border-accent bg-accent/10";
+            }
+            return (
+              <button
+                key={letter}
+                disabled={answered}
+                onClick={() => dispatch({ type: "select", letter })}
+                className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-[14.5px] transition-colors ${cls}`}
+              >
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-line text-[12px] font-semibold uppercase">
+                  {letter}
+                </span>
+                <span className="flex-1">{text}</span>
+                {answered && isAnswer && <Check size={17} className="mt-0.5 shrink-0 text-emerald-500" />}
+                {answered && isSelected && !isAnswer && <X size={17} className="mt-0.5 shrink-0 text-red-500" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {answered && (
         <div className="mt-5 rounded-xl border border-line bg-elev p-4">
@@ -162,69 +214,4 @@ export function QuizRunner({
       )}
     </div>
   );
-}
-
-async function persistAttempt(
-  questions: QuizQuestionLike[],
-  answers: { questionId: string; correct: boolean; selected: string }[],
-  courseId: string,
-  moduleSlug: string,
-  quizType: "mcq" | "cloze" | "cumulative",
-  quizId: string | null,
-  durationSeconds: number,
-) {
-  const now = new Date().toISOString();
-  const realAnswers = answers;
-  const attempt: QuizAttemptRecord = {
-    id: crypto.randomUUID(),
-    courseId,
-    moduleId: moduleSlug,
-    quizType,
-    quizId,
-    score: realAnswers.filter((a) => a.correct).length,
-    total: realAnswers.length,
-    durationSeconds,
-    answers: realAnswers,
-    createdAt: now,
-    updatedAt: now,
-  };
-  await db.quizAttempts.put(attempt);
-
-  const session: StudySessionRecord = {
-    id: crypto.randomUUID(),
-    courseId,
-    moduleId: moduleSlug,
-    type: "quiz",
-    startedAt: new Date(Date.now() - durationSeconds * 1000).toISOString(),
-    durationSeconds,
-    score: attempt.score,
-    total: attempt.total,
-    updatedAt: now,
-  };
-  await db.studySessions.add(session);
-
-  // FSRS: every question becomes/updates a card; grade = outcome
-  for (const a of realAnswers) {
-    const q = questions.find((qq) => qq.id === a.questionId);
-    if (!q) continue;
-    const cardId = `${courseId}:${moduleSlug}:${q.id}`;
-    const existing = await db.srsCards.get(cardId);
-    const baseFields = newCardRecordFields();
-    const rec: SrsCardRecord = existing ?? {
-      id: cardId,
-      courseId,
-      moduleId: moduleSlug,
-      questionId: q.id,
-      kind: "quiz",
-      front: q.question,
-      back: `${q.answer.toUpperCase()}. ${q.options[q.answer.toLowerCase().trim()] ?? ""}`,
-      explanation: q.explanation,
-      ...baseFields,
-      starred: false,
-      createdAt: now,
-      updatedAt: now,
-    };
-    const updated = { ...rec, ...reviewBinary(rec, a.correct, new Date()), updatedAt: now };
-    await db.srsCards.put(updated);
-  }
 }

@@ -46,10 +46,13 @@ export async function POST(request: Request) {
   const prompt = `${instruction}\n\nCourse: ${body.context?.courseId ?? ""}\nSection: ${body.context?.sectionTitle ?? ""}\n\nSection content:\n${context}`;
 
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${apiKey}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { temperature: 0.7, maxOutputTokens: 800 },

@@ -125,7 +125,7 @@ export function SearchOverlay() {
             placeholder={t("nav.searchPlaceholder")}
             className="w-full bg-transparent text-[15px] outline-none placeholder:text-faint"
           />
-          <button onClick={closeSearch} aria-label="Close search" className="text-muted hover:text-fg">
+          <button onClick={closeSearch} aria-label={t("nav.closeSearch")} className="text-muted hover:text-fg">
             <X size={18} />
           </button>
         </div>

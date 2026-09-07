@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useMemo } from "react";
 import { CircleCheck, Circle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, progressKey } from "@/lib/db";
+import { sortModules } from "@/lib/sortModules";
 
 export interface CourseModuleItem {
   id: string;
@@ -19,11 +21,17 @@ export interface CourseModuleItem {
 export function ModuleList({ courseId, modules }: { courseId: string; modules: CourseModuleItem[] }) {
   const { t } = useTranslation();
   const progress = useLiveQuery(() => db.progress.where("courseId").equals(courseId).toArray(), [courseId]);
+  const sessions = useLiveQuery(() => db.studySessions.where("courseId").equals(courseId).toArray(), [courseId]);
   const doneMap = new Map((progress ?? []).map((p) => [p.moduleId, p.completed]));
+
+  const sorted = useMemo(
+    () => sortModules(modules, courseId, sessions ?? [], progress ?? []),
+    [modules, courseId, sessions, progress],
+  );
 
   return (
     <ol className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-elev">
-      {modules.map((m, i) => {
+      {sorted.map((m, i) => {
         const done = doneMap.get(m.id);
         return (
           <li key={m.slug}>

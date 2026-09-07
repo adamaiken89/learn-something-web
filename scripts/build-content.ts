@@ -3,7 +3,7 @@
  * Compiles content-source/ (markdown courses) into static JSON + pre-rendered
  * HTML under public/content/, so the app never parses markdown at runtime.
  *
- * Run: bun scripts/build-content.ts
+ * Run: bun scripts/build-content.ts [--dry-run]
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { join } from "path";
@@ -40,6 +40,18 @@ import {
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const SRC = process.env.COURSE_CONTENT_PATH || join(__dirname, "..", "content-source");
 const OUT = join(__dirname, "..", "public", "content");
+const DRY_RUN = process.argv.includes("--dry-run");
+
+function writeOutput(filePath: string, data: string) {
+  if (DRY_RUN) {
+    const rel = filePath.replace(OUT + "/", "");
+    const lines = JSON.parse(data);
+    const preview = typeof lines === "object" ? JSON.stringify(lines).length : data.length;
+    console.log(`  [dry-run] ${rel} (${preview} bytes)`);
+    return;
+  }
+  writeFileSync(filePath, data);
+}
 
 const SHIKI_LANGS = [
   "typescript", "tsx", "javascript", "jsx", "python", "sql", "bash", "shell",
@@ -322,12 +334,33 @@ function parseQuizYaml(content: string, file: string): QuizQuestion[] {
   if (!Array.isArray(raw)) return [];
   const out: QuizQuestion[] = [];
   for (const item of raw) {
+    const qType = String(item.type ?? "mcq").toLowerCase().trim();
+    let question = String(item.question ?? "");
+    let options: Record<string, string> = Object.fromEntries(
+      Object.entries(item.options ?? {}).map(([k, v]) => [k.toLowerCase().trim(), String(v)]),
+    );
+
+    if (qType === "tf") {
+      question = question || String(item.statement ?? "");
+      if (Object.keys(options).length === 0) {
+        options = { a: "True", b: "False" };
+      }
+      // Map boolean answer to option key
+      const rawAnswer = item.answer;
+      if (typeof rawAnswer === "boolean") {
+        item.answer = rawAnswer ? "a" : "b";
+      } else if (rawAnswer === "true" || rawAnswer === "True") {
+        item.answer = "a";
+      } else if (rawAnswer === "false" || rawAnswer === "False") {
+        item.answer = "b";
+      }
+    }
+
     const parsed = QuizQuestionSchema.safeParse({
       id: String(item.id ?? ""),
-      question: String(item.question ?? ""),
-      options: Object.fromEntries(
-        Object.entries(item.options ?? {}).map(([k, v]) => [k.toLowerCase().trim(), String(v)]),
-      ),
+      type: qType,
+      question,
+      options,
       answer: String(item.answer ?? "").toLowerCase().trim(),
       explanation: String(item.explanation ?? ""),
       difficulty: Number(item.difficulty) || 1,
@@ -400,8 +433,10 @@ async function main() {
     langs: SHIKI_LANGS,
   });
 
-  rmSync(OUT, { recursive: true, force: true });
-  mkdirSync(OUT, { recursive: true });
+  if (!DRY_RUN) {
+    rmSync(OUT, { recursive: true, force: true });
+    mkdirSync(OUT, { recursive: true });
+  }
 
   const index: ContentIndexEntry[] = [];
   let courseCount = 0, lessonCount = 0, quizCount = 0, clozeCount = 0;
@@ -432,7 +467,7 @@ async function main() {
 
     const courseOut = join(OUT, course.id);
     const modulesOut = join(courseOut, "modules");
-    mkdirSync(modulesOut, { recursive: true });
+    if (!DRY_RUN) mkdirSync(modulesOut, { recursive: true });
 
     // Map syllabus modules to directories
     const modulesDir = join(courseDir, "modules");
@@ -472,7 +507,7 @@ async function main() {
         // The lesson H1 ("Module NN: …") is the authoritative display title
         name = cleanModuleTitle(lesson.meta.title) || fallbackName;
         sectionCount = lesson.meta.sections.length;
-        writeFileSync(join(modulesOut, `${slug}.json`), JSON.stringify({ slug, moduleId: modId, ...lesson.meta, html: lesson.html }));
+        writeOutput(join(modulesOut, `${slug}.json`), JSON.stringify({ slug, moduleId: modId, ...lesson.meta, html: lesson.html }));
         searchDocs.push({ moduleSlug: slug, moduleId: modId, moduleTitle: name, sections: lesson.searchSections });
         lessonCount++;
       }
@@ -482,7 +517,7 @@ async function main() {
       if (existsSync(quizPath)) {
         const questions = parseQuizYaml(readFileSync(quizPath, "utf8"), `${entry.name}/${slug}/quiz.yaml`);
         if (questions.length) {
-          writeFileSync(join(modulesOut, `${slug}.quiz.json`), JSON.stringify(questions));
+          writeOutput(join(modulesOut, `${slug}.quiz.json`), JSON.stringify(questions));
           hasQuiz = true;
           quizCount += questions.length;
         }
@@ -493,7 +528,7 @@ async function main() {
       if (existsSync(clozePath)) {
         const cloze = parseClozeYaml(readFileSync(clozePath, "utf8"), `${entry.name}/${slug}/cloze.yaml`);
         if (cloze.length) {
-          writeFileSync(join(modulesOut, `${slug}.cloze.json`), JSON.stringify(cloze));
+          writeOutput(join(modulesOut, `${slug}.cloze.json`), JSON.stringify(cloze));
           hasCloze = true;
           clozeCount += cloze.length;
         }
@@ -518,7 +553,7 @@ async function main() {
         });
       }
     }
-    writeFileSync(join(courseOut, "cumulative.json"), JSON.stringify(cumulative));
+    writeOutput(join(courseOut, "cumulative.json"), JSON.stringify(cumulative));
 
     // Static SRS deck
     let hasSrsDeck = false;
@@ -526,12 +561,12 @@ async function main() {
     if (existsSync(deckPath)) {
       const cards = parseSrsDeck(readFileSync(deckPath, "utf8"), course.id);
       if (cards.length) {
-        writeFileSync(join(courseOut, "srs.json"), JSON.stringify(cards));
+          writeOutput(join(courseOut, "srs.json"), JSON.stringify(cards));
         hasSrsDeck = true;
       }
     }
 
-    writeFileSync(join(courseOut, "search.json"), JSON.stringify(searchDocs));
+    writeOutput(join(courseOut, "search.json"), JSON.stringify(searchDocs));
 
     const manifest = {
       ...course,
@@ -539,7 +574,7 @@ async function main() {
       hasSrsDeck,
       cumulative: cumulative.map((c) => ({ id: c.id, title: c.title, fromModule: c.fromModule, toModule: c.toModule, questionCount: c.questions.length })),
     };
-    writeFileSync(join(courseOut, "manifest.json"), JSON.stringify(manifest));
+    writeOutput(join(courseOut, "manifest.json"), JSON.stringify(manifest));
 
     index.push({
       id: course.id,
@@ -555,7 +590,7 @@ async function main() {
     console.log(`✓ ${course.id}: ${outModules.length} modules, ${cumulative.length} cumulative quizzes${hasSrsDeck ? ", srs deck" : ""}`);
   }
 
-  writeFileSync(join(OUT, "index.json"), JSON.stringify({ courses: index }));
+  writeOutput(join(OUT, "index.json"), JSON.stringify({ courses: index }));
   console.log(`\nDone: ${courseCount} courses, ${lessonCount} lessons, ${quizCount} quiz + ${clozeCount} cloze questions → ${OUT}`);
 }
 

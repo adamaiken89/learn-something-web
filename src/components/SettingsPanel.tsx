@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@/stores/auth";
-import { useSettings, type FocusAuto, type ThemeName, type WidthName, type UiLanguage } from "@/stores/settings";
+import { useSettings, type ThemeName, type WidthName, type UiLanguage } from "@/stores/settings";
 import { useTranslation } from "react-i18next";
 
 const THEMES: Array<{ id: ThemeName; key: string }> = [
@@ -31,9 +31,44 @@ export function SettingsPanel() {
   const settings = useSettings();
   const set = useSettings((s) => s.set);
   const { t } = useTranslation();
+  const user = useAuth((s) => s.user);
+  const signIn = useAuth((s) => s.signIn);
+  const signOut = useAuth((s) => s.signOut);
+  const authAvailable = useAuth((s) => s.authAvailable);
 
   return (
     <div className="max-w-xl space-y-6">
+      {authAvailable && (
+        <Section title={t("settings.account")}>
+          {user ? (
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 text-[13px] font-semibold text-accent">
+                  {user.user_metadata?.name?.[0]?.toUpperCase() ?? "U"}
+                </div>
+                <div>
+                  <div className="text-[14px] font-medium">{user.user_metadata?.name ?? "Account"}</div>
+                  <div className="text-[12.5px] text-muted">{user.email}</div>
+                </div>
+              </div>
+              <button
+                onClick={signOut}
+                className="w-full rounded-lg border border-line bg-bg px-4 py-2.5 text-[13px] font-medium text-muted transition-colors hover:bg-hover hover:text-fg"
+              >
+                {t("settings.signOut")}
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={signIn}
+              className="w-full rounded-lg bg-accent px-4 py-2.5 text-[13.5px] font-semibold text-accent-fg transition-colors hover:opacity-90"
+            >
+              {t("settings.signInWithGithub")}
+            </button>
+          )}
+        </Section>
+      )}
+
       <Section title={t("settings.theme")}>
         <div className="flex flex-wrap gap-2">
           {THEMES.map((th) => (
@@ -109,37 +144,6 @@ export function SettingsPanel() {
                 </button>
               ))}
             </div>
-          </Row>
-        </div>
-      </Section>
-
-      <Section title={t("settings.focusMode")}>
-        <p className="mb-3 text-[13px] text-muted">{t("settings.focusDesc")}</p>
-        <Row label={t("settings.focusAuto")}>
-          <div className="flex gap-1.5">
-            {(["off", "lesson"] as FocusAuto[]).map((v) => (
-              <button
-                key={v}
-                onClick={() => set({ focusAuto: v })}
-                className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
-                  settings.focusAuto === v ? "bg-accent text-accent-fg" : "border border-line text-muted hover:bg-hover"
-                }`}
-              >
-                {v === "off" ? t("settings.focusAutoOff") : t("settings.focusAutoLesson")}
-              </button>
-            ))}
-          </div>
-        </Row>
-        <div className="mt-3">
-          <Row label={t("settings.focusState")}>
-            <button
-              onClick={() => set({ focusMode: !settings.focusMode })}
-              className={`rounded-full px-4 py-1.5 text-[12.5px] font-medium transition-colors ${
-                settings.focusMode ? "bg-accent text-accent-fg" : "border border-line text-muted hover:bg-hover"
-              }`}
-            >
-              {settings.focusMode ? t("settings.on") : t("settings.off")}
-            </button>
           </Row>
         </div>
       </Section>

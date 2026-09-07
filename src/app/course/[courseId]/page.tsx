@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getManifest } from "@/lib/content/server";
+import { getContentIndex, getManifest } from "@/lib/content/server";
 import { ModuleList } from "@/components/ModuleList";
 import { CumulativeQuizList } from "@/components/CumulativeQuizList";
 import { CourseChips, Prerequisites } from "@/components/CourseIntro";
@@ -12,7 +12,8 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return [];
+  const index = await getContentIndex();
+  return index.courses.map((c) => ({ courseId: c.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

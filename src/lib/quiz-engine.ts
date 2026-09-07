@@ -2,8 +2,9 @@
 
 export interface QuizQuestionLike {
   id: string;
+  type?: "mcq" | "tf" | "cloze";
   question: string;
-  options: Record<string, string>;
+  options?: Record<string, string>;
   answer: string;
   explanation: string;
 }
@@ -35,7 +36,11 @@ export function initQuizState(): QuizState {
 }
 
 export function isCorrect(q: QuizQuestionLike, selected: string | null): boolean {
-  return !!selected && selected.toLowerCase() === q.answer.toLowerCase().trim();
+  if (!selected) return false;
+  if (q.type === "cloze") {
+    return selected.trim().toLowerCase() === q.answer.toLowerCase().trim();
+  }
+  return selected.toLowerCase() === q.answer.toLowerCase().trim();
 }
 
 export function quizReducer(state: QuizState, action: QuizAction): QuizState {

@@ -6,8 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { contentClient } from "@/lib/content/client";
 import type { ClozeQuestion } from "@/lib/content/types";
-import { db, type QuizAttemptRecord, type SrsCardRecord, type StudySessionRecord } from "@/lib/db";
-import { newCardRecordFields, reviewCard } from "@/lib/srs";
+import { persistQuizResult } from "@/lib/persistQuiz";
 import { useTranslation } from "react-i18next";
 
 /** Split "a {b} c {d}" into text/answer segments. */
@@ -58,56 +57,23 @@ export function ClozeRunner({ courseId, moduleSlug }: { courseId: string; module
     setChecked(true);
     if (saved.current || !results) return;
     saved.current = true;
-    const now = new Date().toISOString();
     const durationSeconds = Math.round((Date.now() - startedAt.current) / 1000);
 
-    const attempt: QuizAttemptRecord = {
-      id: crypto.randomUUID(),
-      courseId,
-      moduleId: moduleSlug,
-      quizType: "cloze",
-      quizId: null,
-      score,
-      total: results.length,
-      durationSeconds,
-      answers: results.map((r) => ({ questionId: r.q.id, correct: r.correct, selected: (inputs[r.q.id] ?? []).join(" | ") })),
-      createdAt: now,
-      updatedAt: now,
-    };
-    await db.quizAttempts.put(attempt);
-    const session: StudySessionRecord = {
-      id: crypto.randomUUID(),
-      courseId,
-      moduleId: moduleSlug,
-      type: "quiz",
-      startedAt: new Date(Date.now() - durationSeconds * 1000).toISOString(),
-      durationSeconds,
-      score,
-      total: results.length,
-      updatedAt: now,
-    };
-    await db.studySessions.add(session);
-
-    for (const r of results) {
-      const cardId = `${courseId}:${moduleSlug}:cloze:${r.q.id}`;
-      const existing = await db.srsCards.get(cardId);
-      const rec: SrsCardRecord = existing ?? {
-        id: cardId,
-        courseId,
-        moduleId: moduleSlug,
+    await persistQuizResult(
+      results.map((r) => ({
         questionId: r.q.id,
-        kind: "quiz",
+        correct: r.correct,
+        selected: (inputs[r.q.id] ?? []).join(" | "),
         front: r.q.question.replace(/\{([^{}]+)\}/g, "___"),
         back: r.q.answer,
         explanation: r.q.explanation,
-        ...newCardRecordFields(),
-        starred: false,
-        createdAt: now,
-        updatedAt: now,
-      };
-      const grade = r.correct ? 3 : 1;
-      await db.srsCards.put({ ...rec, ...reviewCard(rec, grade as 1 | 3, new Date()), updatedAt: now });
-    }
+      })),
+      courseId,
+      moduleSlug,
+      "cloze",
+      null,
+      durationSeconds,
+    );
   };
 
   return (

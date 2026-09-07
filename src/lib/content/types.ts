@@ -27,8 +27,9 @@ export type Course = z.infer<typeof CourseSchema>;
 
 export const QuizQuestionSchema = z.object({
   id: z.string(),
-  question: z.string().min(1),
-  options: z.record(z.string(), z.string()),
+  type: z.enum(["mcq", "tf", "cloze"]).default("mcq"),
+  question: z.string().default(""),
+  options: z.record(z.string(), z.string()).default({}),
   answer: z.string().min(1),
   explanation: z.string().default(""),
   difficulty: z.number().int().min(1).max(3).default(1),

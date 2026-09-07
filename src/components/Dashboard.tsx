@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Flame, GraduationCap, Play, Clock } from "lucide-react";
 import { contentClient } from "@/lib/content/client";
 import { db } from "@/lib/db";
+import { sortCourses } from "@/lib/sortCourses";
+import { useFavouriteIds, useToggleFavourite } from "@/lib/useFavourite";
+import { CourseCard } from "@/components/CourseCard";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/stores/auth";
 
@@ -31,6 +35,8 @@ export function Dashboard() {
   const progress = useLiveQuery(() => db.progress.toArray(), []);
   const cards = useLiveQuery(() => db.srsCards.toArray(), []);
   const sessions = useLiveQuery(() => db.studySessions.toArray(), []);
+  const favouriteIds = useFavouriteIds();
+  const toggleFavourite = useToggleFavourite();
   const resume = typeof window === "undefined" ? null : lastSession();
 
   const dueCount = (cards ?? []).filter(
@@ -42,6 +48,11 @@ export function Dashboard() {
   );
   const streak = computeStreak(studyDays);
   const totalMinutes = Math.round((sessions ?? []).reduce((sum, s) => sum + s.durationSeconds, 0) / 60);
+
+  const sortedCourses = useMemo(
+    () => sortCourses(index?.courses ?? [], sessions ?? [], progress ?? []),
+    [index?.courses, sessions, progress],
+  );
 
   const doneByCourse = new Map<string, number>();
   for (const p of progress ?? []) if (p.completed) doneByCourse.set(p.courseId, (doneByCourse.get(p.courseId) ?? 0) + 1);
@@ -109,52 +120,23 @@ export function Dashboard() {
           </Link>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          {(index?.courses ?? []).slice(0, 6).map((c) => {
+          {sortedCourses.slice(0, 6).map((c) => {
             const done = doneByCourse.get(c.id) ?? 0;
             const pct = c.moduleCount ? Math.round((done / c.moduleCount) * 100) : 0;
             return (
-              <Link key={c.id} href={`/course/${c.id}`} className="rounded-2xl border border-line bg-elev p-4 transition-colors hover:bg-hover">
-                <div className="flex items-baseline justify-between gap-2">
-                  <div className="line-clamp-2 text-[14.5px] font-semibold" title={c.title}>
-                    {c.title}
-                  </div>
-                  {pct > 0 && <span className="shrink-0 text-[12px] font-medium tabular-nums text-accent">{pct}%</span>}
-                </div>
-                <div className="mt-0.5 text-[12px] text-faint">
-                  {c.moduleCount} {t("dashboard.modules")} · ~{Math.round(c.timeBudgetHours)}h
-                  {c.language === "yue" && <> · {t("lang.cantonese")}</>}
-                </div>
-                <div className="mt-3 h-1 overflow-hidden rounded-full bg-hover">
-                  <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${pct}%` }} />
-                </div>
-              </Link>
+              <CourseCard
+                key={c.id}
+                course={c}
+                done={done}
+                pct={pct}
+                isFavourite={favouriteIds.has(c.id)}
+                onToggleFavourite={toggleFavourite}
+              />
             );
           })}
         </div>
       </section>
-
-      {!user && (
-        <div className="mt-10 rounded-2xl border border-dashed border-line p-5 text-center">
-          <p className="text-[13.5px] text-muted">
-            {t("dashboard.studyingLocally")}{" "}
-            <span className="font-medium text-fg">{t("dashboard.signInCta")}</span> — {t("dashboard.signInPitch")}
-          </p>
-          <SignInButton />
-        </div>
-      )}
     </div>
-  );
-}
-
-function SignInButton() {
-  const signIn = useAuth((s) => s.signIn);
-  return (
-    <button
-      onClick={signIn}
-      className="mt-4 rounded-full border border-line bg-elev px-5 py-2.5 text-[13.5px] font-semibold transition-colors hover:bg-hover"
-    >
-      Continue with GitHub
-    </button>
   );
 }
 

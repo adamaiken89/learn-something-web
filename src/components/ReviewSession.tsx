@@ -85,8 +85,7 @@ const GRADE_STYLE: Record<Grade, string> = {
 export function ReviewSession({ courseId }: { courseId: string | null }) {
   useStaticDeckSeed(courseId);
   const { t } = useTranslation();
-  const [includeNew] = useState(true);
-  const due = useDueCards(courseId, includeNew);
+  const due = useDueCards(courseId, true);
   const [queue, setQueue] = useState<SrsCardRecord[] | null>(null);
   const [pos, setPos] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -103,8 +102,8 @@ export function ReviewSession({ courseId }: { courseId: string | null }) {
 
   useEffect(() => {
     if (queue) {
-      const seconds = Math.round((Date.now() - startedAt.current) / 1000);
       return () => {
+        const seconds = Math.round((Date.now() - startedAt.current) / 1000);
         if (seconds >= 30 && reviewed > 0) {
           db.studySessions.add({
             id: crypto.randomUUID(),
@@ -139,7 +138,7 @@ export function ReviewSession({ courseId }: { courseId: string | null }) {
         {courseId && (
           <div className="mt-4">
             <Link href={`/course/${courseId}`} className="text-[13px] text-muted underline underline-offset-4 hover:text-accent">
-              Back to course
+              {t("review.backToCourse")}
             </Link>
           </div>
         )}

@@ -420,6 +420,14 @@ body {
   max-width: none;
   height: auto;
 }
+/* Mobile: prevent horizontal swipe-to-navigate over scrollable content */
+@media (hover: none) and (pointer: coarse) {
+  .lesson .mermaid,
+  .lesson pre,
+  .lesson table {
+    touch-action: pan-y pinch-zoom;
+  }
+}
 /* node + label text reads as fg; node fills/strokes come from themeVariables.
    Mermaid hard-codes fill/stroke on text nodes in some renderers — `!important`
    beats them. The cascade covers flowchart/class/state/sequence/mindmap. */

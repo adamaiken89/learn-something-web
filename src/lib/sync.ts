@@ -8,6 +8,7 @@
  */
 import { getSupabase } from "@/lib/supabase/client";
 import { db, progressKey, type QuizAnswerRecord, type SrsCardRecord, type QuizAttemptRecord, type StudySessionRecord } from "./db";
+import { cardToRow, rowToCard, attemptToRow, sessionToRow } from "./sync-transforms";
 
 type SupabaseClient = NonNullable<ReturnType<typeof getSupabase>>;
 
@@ -33,7 +34,7 @@ function setWatermark(w: Watermark) {
 }
 
 // ---------------------------------------------------------------------------
-// record <-> row mapping
+// record <-> row mapping (transforms extracted to sync-transforms.ts)
 // ---------------------------------------------------------------------------
 
 async function deckIdFor(sb: SupabaseClient, userId: string, courseId: string): Promise<string | null> {
@@ -48,89 +49,14 @@ async function deckIdFor(sb: SupabaseClient, userId: string, courseId: string): 
   return created.id;
 }
 
-function cardToRow(rec: SrsCardRecord, deckId: string) {
-  return {
-    id: rec.id,
-    deck_id: deckId,
-    front: rec.front,
-    back: rec.back,
-    question_id: rec.questionId,
-    kind: rec.kind,
-    explanation: rec.explanation,
-    module_id: rec.moduleId,
-    stability: rec.stability,
-    difficulty: rec.difficulty,
-    state: rec.state,
-    reps: rec.reps,
-    lapses: rec.lapses,
-    due_date: rec.due,
-    last_reviewed: rec.lastReviewed,
-    starred: rec.starred,
-    updated_at: rec.updatedAt,
-  };
-}
-
-function rowToCard(row: Record<string, unknown>): SrsCardRecord {
-  return {
-    id: row.id as string,
-    courseId: (row.course_id as string) ?? "",
-    moduleId: (row.module_id as string) ?? "",
-    questionId: (row.question_id as string) ?? null,
-    kind: ((row.kind as string) as SrsCardRecord["kind"]) ?? "user",
-    front: (row.front as string) ?? "",
-    back: (row.back as string) ?? "",
-    explanation: (row.explanation as string) ?? "",
-    stability: (row.stability as number) ?? 0,
-    difficulty: (row.difficulty as number) ?? 0,
-    due: ((row.due_date as string) ?? new Date().toISOString()),
-    state: (row.state as number) ?? 0,
-    lapses: (row.lapses as number) ?? 0,
-    reps: (row.reps as number) ?? 0,
-    starred: Boolean(row.starred),
-    lastReviewed: (row.last_reviewed as string) ?? null,
-    createdAt: (row.created_at as string) ?? "",
-    updatedAt: (row.updated_at as string) ?? "",
-  };
-}
-
-function attemptToRow(a: QuizAttemptRecord, userId: string) {
-  return {
-    id: a.id,
-    user_id: userId,
-    course_id: a.courseId,
-    module_id: a.moduleId,
-    quiz_type: a.quizType,
-    quiz_id: a.quizId,
-    score: a.score,
-    total: a.total,
-    duration_seconds: a.durationSeconds,
-    updated_at: a.updatedAt,
-  };
-}
-
-function sessionToRow(s: StudySessionRecord, userId: string) {
-  return {
-    id: s.id,
-    user_id: userId,
-    course_id: s.courseId,
-    module_id: s.moduleId,
-    duration_seconds: s.durationSeconds,
-    session_type: s.type,
-    score: s.score,
-    total: s.total,
-    updated_at: s.updatedAt,
-  };
-}
-
 // ---------------------------------------------------------------------------
 // push / pull
 // ---------------------------------------------------------------------------
 
 async function pushTable(sb: SupabaseClient, userId: string, table: SyncTable, since: string) {
-  const updated = (iso: string) => iso > since;
   switch (table) {
     case "progress": {
-      const rows = (await db.progress.toArray()).filter((r) => updated(r.updatedAt));
+      const rows = await db.progress.where("updatedAt").above(since).toArray();
       if (rows.length)
         await sb.from("user_progress").upsert(
           rows.map((r) => ({
@@ -146,7 +72,7 @@ async function pushTable(sb: SupabaseClient, userId: string, table: SyncTable, s
       break;
     }
     case "highlights": {
-      const rows = (await db.highlights.toArray()).filter((r) => updated(r.updatedAt));
+      const rows = await db.highlights.where("updatedAt").above(since).toArray();
       if (rows.length)
         await sb.from("highlights").upsert(
           rows.map((r) => ({
@@ -166,7 +92,7 @@ async function pushTable(sb: SupabaseClient, userId: string, table: SyncTable, s
       break;
     }
     case "notes": {
-      const rows = (await db.notes.toArray()).filter((r) => updated(r.updatedAt));
+      const rows = await db.notes.where("updatedAt").above(since).toArray();
       if (rows.length)
         await sb.from("notes").upsert(
           rows.map((r) => ({
@@ -183,7 +109,7 @@ async function pushTable(sb: SupabaseClient, userId: string, table: SyncTable, s
       break;
     }
     case "bookmarks": {
-      const rows = (await db.bookmarks.toArray()).filter((r) => updated(r.updatedAt));
+      const rows = await db.bookmarks.where("updatedAt").above(since).toArray();
       if (rows.length)
         await sb.from("bookmarks").upsert(
           rows.map((r) => ({
@@ -199,7 +125,7 @@ async function pushTable(sb: SupabaseClient, userId: string, table: SyncTable, s
       break;
     }
     case "srsCards": {
-      const rows = (await db.srsCards.toArray()).filter((r) => updated(r.updatedAt));
+      const rows = await db.srsCards.where("updatedAt").above(since).toArray();
       if (!rows.length) break;
       const byCourse = new Map<string, SrsCardRecord[]>();
       for (const r of rows) byCourse.set(r.courseId, [...(byCourse.get(r.courseId) ?? []), r]);
@@ -211,7 +137,7 @@ async function pushTable(sb: SupabaseClient, userId: string, table: SyncTable, s
       break;
     }
     case "quizAttempts": {
-      const rows = (await db.quizAttempts.toArray()).filter((r) => updated(r.updatedAt));
+      const rows = await db.quizAttempts.where("updatedAt").above(since).toArray();
       if (!rows.length) break;
       await sb.from("quiz_attempts").upsert(rows.map((a) => attemptToRow(a, userId)));
       await sb.from("quiz_attempt_answers").upsert(
@@ -228,7 +154,7 @@ async function pushTable(sb: SupabaseClient, userId: string, table: SyncTable, s
       break;
     }
     case "studySessions": {
-      const rows = (await db.studySessions.toArray()).filter((r) => updated(r.updatedAt));
+      const rows = await db.studySessions.where("updatedAt").above(since).toArray();
       if (rows.length)
         await sb.from("study_sessions").upsert(rows.map((s) => sessionToRow(s, userId)));
       break;

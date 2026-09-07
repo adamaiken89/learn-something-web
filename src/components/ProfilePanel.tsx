@@ -17,7 +17,7 @@ export function ProfilePanel() {
   const highlights = useLiveQuery(() => db.highlights.toArray(), []);
   const notes = useLiveQuery(() => db.notes.toArray(), []);
   const sessions = useLiveQuery(() => db.studySessions.toArray(), []);
-  const attempts = useLiveQuery(() => db.quizAttempts.toArray(), []);
+  const attemptCount = useLiveQuery(() => db.quizAttempts.count(), []);
 
   return (
     <div className="mx-auto max-w-xl">
@@ -73,7 +73,7 @@ export function ProfilePanel() {
       <section className="mb-6 grid grid-cols-3 gap-3">
         <Stat value={bookmarks?.length ?? 0} label={t("profile.bookmarks")} />
         <Stat value={highlights?.length ?? 0} label={t("profile.highlights")} />
-        <Stat value={attempts?.length ?? 0} label={t("profile.quizAttempts")} />
+        <Stat value={attemptCount ?? 0} label={t("profile.quizAttempts")} />
       </section>
 
       <StudyHeatmap sessions={sessions ?? []} />

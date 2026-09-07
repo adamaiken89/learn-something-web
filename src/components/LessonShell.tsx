@@ -11,6 +11,8 @@ import {
 import { useUI } from "@/stores/ui";
 import { MermaidRenderer } from "@/components/MermaidRenderer";
 import { applyFocusMode, useSettings } from "@/stores/settings";
+import { THEME_CYCLE, WIDTH_CYCLE } from "@/lib/shortcuts";
+import { useShortcuts } from "@/lib/useShortcuts";
 import { db, progressKey, type HighlightRecord, type StudySessionRecord } from "@/lib/db";
 import { useLiveQuery } from "dexie-react-hooks";
 import { applyHighlights, captureAnchor, HIGHLIGHT_COLORS } from "@/lib/annotate";
@@ -56,41 +58,30 @@ export function LessonShell(props: LessonShellProps) {
   const [aiOpen, setAiOpen] = useState(false);
   const [showTocDesktop] = useState(true);
   const theme = useSettings((s) => s.theme);
+  const width = useSettings((s) => s.width);
+  const readerFont = useSettings((s) => s.readerFont);
+  const fontSize = useSettings((s) => s.fontSize);
   const focusMode = useSettings((s) => s.focusMode);
-  const focusAuto = useSettings((s) => s.focusAuto);
   const setSettings = useSettings((s) => s.set);
-  // effective focus state — explicit toggle wins; auto-enable flips this on for the lifetime of the lesson
-  const [autoFocus, setAutoFocus] = useState(false);
-  const focusOn = focusMode || autoFocus;
   const toggleFocus = useCallback(() => {
-    if (focusMode || autoFocus) {
-      // explicit off — clear both so the user isn't surprised by auto re-enabling
-      setSettings({ focusMode: false });
-      setAutoFocus(false);
-    } else {
-      setSettings({ focusMode: true });
-    }
-  }, [focusMode, autoFocus, setSettings]);
+    setSettings({ focusMode: !focusMode });
+  }, [focusMode, setSettings]);
 
-  // Mirror effective focus state to the body class on every flip.
-  useEffect(() => {
-    applyFocusMode(focusOn);
-  }, [focusOn]);
+  const cycleIn = <T,>(arr: readonly T[], current: T, set: (v: T) => void) => {
+    const i = arr.indexOf(current);
+    set(arr[i === -1 ? 0 : (i + 1) % arr.length]);
+  };
 
-  // Auto-enable focus on lesson pages when the user opted in.
-  // Cleanup always turns it off, so navigating to /library or /profile exits focus.
+  // Mirror focus state to the body class on every flip.
   useEffect(() => {
-    if (focusAuto !== "lesson") return;
-    if (focusMode) return; // explicit toggle already on
-    setAutoFocus(true);
-    return () => setAutoFocus(false);
-  }, [focusAuto, focusMode]);
+    applyFocusMode(focusMode);
+  }, [focusMode]);
 
   // Tap-to-reveal zones: a touch inside the 14px top/bottom strip toggles .focus-revealed
   // on <body> for 3s, which restores hidden ui chrome. A second tap during the window
   // collapses it immediately (handled by toggling back to !revealed in the effect).
   useEffect(() => {
-    if (!focusOn) return;
+    if (!focusMode) return;
     let timer: ReturnType<typeof setTimeout> | null = null;
     const onTouch = () => {
       const body = document.body;
@@ -109,7 +100,7 @@ export function LessonShell(props: LessonShellProps) {
       if (timer) clearTimeout(timer);
       document.body.classList.remove("focus-revealed");
     };
-  }, [focusOn]);
+  }, [focusMode]);
 
   const highlights = useLiveQuery(
     () => db.highlights.where("courseId").equals(courseId).and((h) => h.moduleId === moduleSlug).toArray(),
@@ -371,38 +362,76 @@ export function LessonShell(props: LessonShellProps) {
     return () => document.removeEventListener("click", close, true);
   }, [hlPopover]);
 
-  // ------------------------------------------------------------------ keyboard module switching + focus shortcuts
+  // ------------------------------------------------------------------ keyboard shortcuts
+  useShortcuts("lesson", {
+    prevModule: () => { if (prev) router.push(`/course/${courseId}/${prev.slug}`); },
+    nextModule: () => { if (next) router.push(`/course/${courseId}/${next.slug}`); },
+    jumpSection1: () => jumpToSection(0),
+    jumpSection2: () => jumpToSection(1),
+    jumpSection3: () => jumpToSection(2),
+    jumpSection4: () => jumpToSection(3),
+    jumpSection5: () => jumpToSection(4),
+    jumpSection6: () => jumpToSection(5),
+    jumpSection7: () => jumpToSection(6),
+    jumpSection8: () => jumpToSection(7),
+    jumpSection9: () => jumpToSection(8),
+    bookmark: () => { void toggleBookmark(); },
+    toggleAI: () => setAiOpen((v) => !v),
+    focusMode: () => toggleFocus(),
+    incFontSize: () => bumpFontSize(1),
+    decFontSize: () => bumpFontSize(-1),
+    resetFontSize: () => setSettings({ fontSize: 18 }),
+    cycleTheme: () => cycleIn(THEME_CYCLE, theme, (v) => setSettings({ theme: v })),
+    cycleWidth: () => cycleIn(WIDTH_CYCLE, width, (v) => setSettings({ width: v })),
+    toggleFont: () => setSettings({ readerFont: readerFont === "serif" ? "sans" : "serif" }),
+  });
+
+  // Cascade Esc: focus off → close AI → close TOC → close module sheet.
+  // Bound here instead of via useShortcuts so we can keep cascade logic in one place.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable) return;
-      if (e.key === "ArrowLeft" && prev) router.push(`/course/${courseId}/${prev.slug}`);
-      if (e.key === "ArrowRight" && next) router.push(`/course/${courseId}/${next.slug}`);
-      // Esc always exits focus if on
-      if (e.key === "Escape" && focusOn) {
-        e.preventDefault();
-        toggleFocus();
-        return;
-      }
-      // F or Cmd+. toggles focus
-      const isFocusShortcut = e.key === "f" || e.key === "F" || ((e.metaKey || e.ctrlKey) && e.key === ".");
-      if (isFocusShortcut) {
-        e.preventDefault();
-        toggleFocus();
-      }
+      if (e.key !== "Escape") return;
+      if (focusMode) { toggleFocus(); return; }
+      if (aiOpen) { setAiOpen(false); return; }
+      if (tocOpen) { setTocOpen(false); return; }
+      if (moduleSheetOpen) { setModuleSheetOpen(false); return; }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router, courseId, prev, next, focusOn, toggleFocus]);
+  }, [focusMode, toggleFocus, aiOpen, tocOpen, moduleSheetOpen]);
+
+  // jump to the nth section (0-indexed) if it exists
+  const jumpToSection = (i: number) => {
+    const section = lesson.sections[i];
+    if (!section) return;
+    const el = contentRef.current?.querySelector(`#${CSS.escape(section.id)}`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const bumpFontSize = (delta: number) => {
+    setSettings({ fontSize: Math.min(26, Math.max(14, fontSize + delta)) });
+  };
 
   // ------------------------------------------------------------------ swipe navigation
   useEffect(() => {
-    let startX = 0, startY = 0;
+    let startX = 0, startY = 0, tracking = false;
+    const hasHorizontalOverflow = (el: Element | null) => {
+      for (let e = el; e && e !== document.body; e = e.parentElement) {
+        const s = getComputedStyle(e);
+        if ((s.overflowX === "auto" || s.overflowX === "scroll") &&
+            (e as HTMLElement).scrollWidth > (e as HTMLElement).clientWidth) return true;
+      }
+      return false;
+    };
     const onStart = (e: TouchEvent) => {
+      if (hasHorizontalOverflow(e.target as Element)) return;
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
+      tracking = true;
     };
     const onEnd = (e: TouchEvent) => {
+      if (!tracking) return;
+      tracking = false;
       const dx = e.changedTouches[0].clientX - startX;
       const dy = e.changedTouches[0].clientY - startY;
       if (Math.abs(dx) > 72 && Math.abs(dy) < 48 && !window.getSelection()?.toString()) {
@@ -481,12 +510,12 @@ export function LessonShell(props: LessonShellProps) {
         {/* focus pill — top-right corner of the page, not bound to the header so it stays put when chrome hides */}
         <button
           onClick={toggleFocus}
-          aria-label={focusOn ? t("lesson.focusExit") : t("lesson.focusEnter")}
-          title={`${focusOn ? t("lesson.focusExit") : t("lesson.focusEnter")} (F)`}
+          aria-label={focusMode ? t("lesson.focusExit") : t("lesson.focusEnter")}
+          title={`${focusMode ? t("lesson.focusExit") : t("lesson.focusEnter")} (F)`}
           className="app-chrome-tool fixed top-3 right-3 z-40 flex items-center gap-1.5 rounded-full border border-line bg-elev/90 px-3 py-1.5 text-[11.5px] font-medium text-muted shadow-[var(--shadow)] backdrop-blur transition-colors hover:text-fg"
         >
-          {focusOn ? <EyeOff size={13} /> : <Eye size={13} />}
-          <span className="hidden sm:inline">{focusOn ? t("lesson.focusExit") : t("lesson.focusEnter")}</span>
+          {focusMode ? <EyeOff size={13} /> : <Eye size={13} />}
+          <span className="hidden sm:inline">{focusMode ? t("lesson.focusExit") : t("lesson.focusEnter")}</span>
         </button>
         {/* reading progress — docked to the bottom edge of the top bar */}
         <div className="h-[3px] bg-transparent">
@@ -704,8 +733,8 @@ export function LessonShell(props: LessonShellProps) {
 
       {aiOpen && <AiDrawer courseId={courseId} moduleSlug={moduleSlug} sectionTitle={lesson.sections.find((s) => s.id === activeSection)?.title ?? lesson.title} sectionText={activeSection ? contentRef.current?.querySelector(`#${CSS.escape(activeSection)}`)?.textContent ?? "" : ""} onClose={() => setAiOpen(false)} />}
 
-      {/* tap-to-reveal zones — only relevant in focus mode; the touch handler effect is gated on focusOn */}
-      {focusOn && (
+      {/* tap-to-reveal zones — only relevant in focus mode; the touch handler effect is gated on focusMode */}
+      {focusMode && (
         <>
           <div className="focus-zone focus-zone-top" aria-hidden />
           <div className="focus-zone focus-zone-bottom" aria-hidden />

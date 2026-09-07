@@ -33,7 +33,7 @@ export function QuizResults({
       <div className="rounded-2xl border border-line bg-elev p-8 text-center">
         <div className="text-[40px] font-bold tabular-nums">{pct}%</div>
         <div className="mt-1 text-[14px] text-muted">
-          {score} of {answers.length} correct
+          {t("quiz.scoreLine", { score, total: answers.length })}
         </div>
         <p className="mt-3 text-[13.5px] text-muted">
           {pct >= 80 ? t("quiz.strongRecall") : pct >= 50 ? t("quiz.shakySpots") : t("quiz.addedToDeck")}
@@ -74,7 +74,7 @@ export function QuizResults({
                       <Check size={15} className="mt-0.5 shrink-0 text-emerald-500" />
                       <span>
                         <span className="font-semibold uppercase text-emerald-500">{q.answer}</span>{" "}
-                        {q.options[q.answer.toLowerCase().trim()]}
+                        {q.type === "cloze" ? "" : q.options?.[q.answer.toLowerCase().trim()]}
                       </span>
                     </div>
                     {q.explanation && <p className="mt-2 text-[13px] leading-relaxed text-muted">{q.explanation}</p>}

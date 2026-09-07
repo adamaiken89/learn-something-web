@@ -1,16 +1,24 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { LessonShell } from "@/components/LessonShell";
-import { getManifest, getLesson } from "@/lib/content/server";
+import { getContentIndex, getManifest, getLesson } from "@/lib/content/server";
 
 interface Props {
   params: Promise<{ courseId: string; moduleSlug: string }>;
 }
 
 export async function generateStaticParams() {
-  // lessons are also discoverable via the course page; generating all upfront
-  // would need the pipeline output — iterate manifests at build time
-  return [];
+  const index = await getContentIndex();
+  const params: { courseId: string; moduleSlug: string }[] = [];
+  for (const c of index.courses) {
+    const manifest = await getManifest(c.id);
+    if (manifest) {
+      for (const m of manifest.modules) {
+        params.push({ courseId: c.id, moduleSlug: m.slug });
+      }
+    }
+  }
+  return params;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
